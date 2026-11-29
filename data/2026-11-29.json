@@ -1,0 +1,507 @@
+{
+  "date": "2026-11-29",
+  "published_at": "2026-11-29T06:11:53Z",
+  "intro": "Journée marquée par la compromission de l'environnement GitHub de SAP, une faille NFS2ROOT dans le noyau Linux et un zero-day Cacti. Les pannes concernent AFP, le DWP britannique et Free.",
+  "topics": [
+    {
+      "id": "2026-11-29/sap-github-code-source",
+      "slug": "sap-github-code-source",
+      "theme": "breach",
+      "title": "SAP confirme un incident après une intrusion signalée dans son environnement GitHub",
+      "summary": "SAP a confirmé avoir détecté une activité suspecte dans son environnement informatique, après des révélations de Der Spiegel. Selon le magazine, qui cite une note interne, des attaquants ont volé des jetons d'authentification d'employés et s'en sont servis pour copier et modifier du code source sur GitHub. L'opération interne s'appellerait « Project Granite », d'après Handelsblatt. Toujours selon Handelsblatt, SAP a remplacé des clés de signature, restreint l'accès à GitHub et suspendu des processus de développement automatisés. SAP affirme n'avoir trouvé aucune preuve d'accès non autorisé aux données métier de ses clients. L'entreprise n'a pas précisé les environnements touchés ni si les clients qui récupèrent du code depuis ses dépôts doivent agir. Aucun des articles n'indique que du code altéré ait été livré aux clients. Des sources de Der Spiegel évoquent une aide possible de l'IA, ce qui n'est pas confirmé. Les auteurs, le mode d'accès initial et l'état du confinement restent inconnus. Un précédent existe : en avril, du code malveillant avait été injecté dans plusieurs paquets open source de SAP.",
+      "why_it_matters": "Si vous consommez des paquets, SDK ou exemples publiés par SAP sur GitHub, surveillez les avis de l'éditeur. En attendant, épinglez les versions et vérifiez les signatures. Le vol de jetons d'employés donnant accès au code est un schéma de chaîne d'approvisionnement à surveiller. Révoquez et limitez la durée de vie de vos propres jetons GitHub.",
+      "sources": [
+        {
+          "article_id": "c137",
+          "feed": "BleepingComputer",
+          "title": "SAP confirms security incident after suspicious GitHub activity",
+          "url": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
+          "key": "link:https://bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity"
+        },
+        {
+          "article_id": "c149",
+          "feed": "SecurityWeek",
+          "title": "SAP Confirms Cyberattack, Source Code Reportedly Compromised",
+          "url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+          "key": "link:https://securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised"
+        },
+        {
+          "article_id": "c118",
+          "feed": "The Record",
+          "title": "Software giant SAP confirms cyber incident amid reports of source code breach",
+          "url": "https://therecord.media/sap-germany-cyberattack-github",
+          "key": "link:https://therecord.media/sap-germany-cyberattack-github"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/nfs2root-noyau-linux-cve-2026-99362",
+      "slug": "nfs2root-noyau-linux-cve-2026-99362",
+      "theme": "breach",
+      "title": "NFS2ROOT : CVE-2026-99362, root à distance via le serveur NFS du noyau Linux",
+      "summary": "Une faille critique vieille de 12 ans touche le serveur NFS du noyau Linux (nfsd). Suivie sous CVE-2026-99362 et surnommée NFS2ROOT par OpenSec, elle a été trouvée par Jérémy Jean, de l'ANSSI. Il s'agit d'un débordement de tampon sur le tas, présent depuis le noyau 3.16 (mars 2014). Sont concernés les noyaux antérieurs à 6.12.117, 6.18.61, 7.3.2 ou 7.4-rc1, lorsque nfsd (v4.1 ou 4.2) est chargé et que le port TCP 2049 est joignable. Un attaquant sans privilège peut corrompre la mémoire du noyau, contourner KASLR et obtenir les droits root, sans interaction ni authentification. OpenSec dit avoir transmis un exploit complet et un correctif aux mainteneurs fin septembre. Selon Next, la faille a été corrigée le 19 novembre. Aucune exploitation dans la nature n'est signalée. Sans correctif immédiat, BleepingComputer conseille de restreindre le port 2049 aux clients de confiance, ou de désactiver nfs-server si NFS n'est pas nécessaire. OpenSec liste aussi des indices de détection : avertissements noyau nfsd4_check_resp_size, shells lancés par des kernel workers, rafales de courtes sessions NFSv4.1.",
+      "why_it_matters": "Si vous exposez NFS (NAS, serveurs de fichiers, fermes de build, nœuds de stockage Kubernetes), appliquez le noyau corrigé de votre distribution et redémarrez. Vérifiez qu'aucun port 2049 n'est joignable depuis Internet ou depuis des réseaux non fiables. Sinon, filtrez-le ou coupez nfs-server.",
+      "sources": [
+        {
+          "article_id": "c145",
+          "feed": "BleepingComputer",
+          "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+          "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
+          "key": "link:https://bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges"
+        },
+        {
+          "article_id": "c142",
+          "feed": "Next",
+          "title": "La faille NFS2ROOT permet de prendre le contrôle de NAS et nœuds Kubernetes",
+          "url": "https://next.ink/270556/la-faille-nfs2root-permet-de-prendre-le-controle-de-nas-et-noeuds-kubernetes/",
+          "key": "link:https://next.ink/270556/la-faille-nfs2root-permet-de-prendre-le-controle-de-nas-et-noeuds-kubernetes"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/cacti-zero-day-4http2shell",
+      "slug": "cacti-zero-day-4http2shell",
+      "theme": "breach",
+      "title": "Cacti : zero-day 4HTTP2SHELL avec PoC public, un correctif est désormais fusionné",
+      "summary": "Un chercheur connu sous le nom d'ek0ms savi0r a publié le jour de Thanksgiving un zero-day de Cacti, la plateforme open source de supervision réseau, avec un PoC nommé 4HTTP2SHELL. Il permet à un attaquant non authentifié d'exécuter des commandes avec quatre requêtes HTTP. La faille est une injection SQL stockée, via la validation insuffisante des préférences d'affichage de graphiques du compte invité, qui permet de modifier la configuration du poller. L'attaque exige que le compte invité (guest) soit activé. Le chercheur a testé Cacti Core 1.2.31 ; on ignore si des versions plus anciennes sont touchées. Selon watchTowr, les privilèges obtenus dépendent du compte qui exécute le serveur web et le poller, et ne sont pas forcément root. La faille n'avait pas été signalée aux développeurs avant publication. Le 28 novembre, le développeur Sean Mancini a confirmé à BleepingComputer qu'un correctif était fusionné dans la branche de maintenance 1.2.31. Il empêche les invités d'enregistrer leurs préférences et ajoute des validations. L'équipe recommande de le tester en labo avant la production. Aucune exploitation n'était signalée au 27 novembre.",
+      "why_it_matters": "Cacti stocke des identifiants et des communautés SNMP : un serveur compromis ouvre l'accès au reste du réseau. Désactivez le compte guest, limitez l'interface web aux réseaux de confiance, puis appliquez le correctif. Cherchez dans les configurations du poller des commandes inattendues et dans les logs des avertissements sur des valeurs non numériques.",
+      "sources": [
+        {
+          "article_id": "c100",
+          "feed": "BleepingComputer",
+          "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
+          "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
+          "key": "link:https://bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/drupal-cve-2026-136716-installer",
+      "slug": "drupal-cve-2026-136716-installer",
+      "theme": "breach",
+      "title": "Drupal : CVE-2026-136716, seconde faille de prise de contrôle via l'installeur, exploitée",
+      "summary": "Une semaine après CVE-2026-132165 (Fail2Install), Drupal a corrigé une seconde vulnérabilité critique, CVE-2026-136716. Elle vise des vecteurs restés ouverts : des sites dans des états d'installation inhabituels ou incomplets, y compris en production, restent vulnérables à la prise de contrôle via l'installeur. Selon Drupal, l'interface n'indique pas si un site est dans cet état, et un site déjà compromis peut ne plus l'être. L'équipe de sécurité indique que la faille est exploitée dans la nature et que tout site dont l'installeur est resté accessible après SA-CORE-2026-017 a pu être compromis. La CISA l'a inscrite à son catalogue KEV. Les correctifs sont dans Drupal 10.6.23, 11.3.23 et 11.4.14. Drupal conseille de vérifier que l'adresse e-mail de l'utilisateur 1 est bien contrôlée et d'envisager de la changer. Il faut aussi inspecter les journaux : modifications inattendues de ce compte ou faites par lui. Sans mise à jour possible, bloquez /core/install.php dans le serveur web ou le .htaccess.",
+      "why_it_matters": "Si vous gérez des sites Drupal, mettez à jour vers 10.6.23, 11.3.23 ou 11.4.14, ou bloquez /core/install.php dès maintenant. Même après correctif de la première faille, un site peut être compromis : contrôlez l'e-mail de l'utilisateur 1 et les logs d'accès.",
+      "sources": [
+        {
+          "article_id": "c135",
+          "feed": "BleepingComputer",
+          "title": "Drupal warns of new site takeover flaw exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks"
+        },
+        {
+          "article_id": "c160",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-136716 — Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/college-board-ia-comptes",
+      "slug": "college-board-ia-comptes",
+      "theme": "leak",
+      "title": "College Board : intrusion attribuée à des outils d'IA, comptes et dossiers d'aide financière visés",
+      "summary": "College Board, qui gère le SAT, les examens AP et le CSS Profile, a confirmé une brèche après des changements de mot de passe non sollicités signalés par des étudiants à Thanksgiving. Selon l'organisation, des attaquants ont accédé aux systèmes de création de comptes et de dépôt des demandes CSS Profile. Elle juge à titre préliminaire que l'activité a mobilisé des outils d'IA sophistiqués. Elle a précisé à BleepingComputer que ces outils ont servi à trouver une vulnérabilité dans la page d'inscription des comptes professionnels. Les attaquants ont pu lancer des réinitialisations de mot de passe et lire des informations de base saisies à l'inscription, comme noms et adresses e-mail. College Board affirme que seule une petite part de ses utilisateurs est touchée. Un prestataire qui stocke les données d'aide financière aurait subi une brèche distincte au même moment, qu'elle juge liée ; l'enquête cherche à savoir quelles données ont été consultées. Les inscriptions et l'accès au CSS Profile sont suspendus. Le référentiel de scores et de questions d'examen n'a pas été touché. Aucune revendication n'a été vue.",
+      "why_it_matters": "Les dossiers d'aide financière contiennent des données sensibles, comme des revenus et des numéros de sécurité sociale, selon l'article. Les utilisateurs concernés doivent changer leur mot de passe et se méfier du phishing. Pour les équipes, un cas de plus d'une faille d'inscription trouvée par IA, avec réinitialisations de mot de passe en masse.",
+      "sources": [
+        {
+          "article_id": "c047",
+          "feed": "BleepingComputer",
+          "title": "College Board confirms data breach after unauthorized password changes",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "key": "link:https://bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes"
+        },
+        {
+          "article_id": "c029",
+          "feed": "Google Actualités : breaches EN",
+          "title": "College Board data breach: AI hack hits CSS Profile accounts - Washington Examiner",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbi04eGFrdV9sTUVZTDBvaWVUbVFVZDVHTDJ6Qm5Yb0ZxSE1jbnF2YlhxdWxTUlJZOTlXYUJyazZTOUpxUXhVRWlOY2c3eE5jRHJFaWt4SUpjNHJ2Y09hbHVQN3hxYkUzMzhMalh5UmZxdmJLMGxZRS1HejM5ZHcwUDNYLUVROVZ2VmU2bktaT19VanFmUks3c2h4bmluODdVVzN3?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiowFBVV95cUxNbi04eGFrdV9sTUVZTDBvaWVUbVFVZDVHTDJ6Qm5Yb0ZxSE1jbnF2YlhxdWxTUlJZOTlXYUJyazZTOUpxUXhVRWlOY2c3eE5jRHJFaWt4SUpjNHJ2Y09hbHVQN3hxYkUzMzhMalh5UmZxdmJLMGxZRS1HejM5ZHcwUDNYLUVROVZ2VmU2bktaT19VanFmUks3c2h4bmluODdVVzN3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/afp-forum-cyberattaque",
+      "slug": "afp-forum-cyberattaque",
+      "theme": "outage",
+      "title": "AFP : une cyberattaque met hors ligne la plateforme AFP Forum",
+      "summary": "L'Agence France-Presse a été visée par une cyberattaque dans la nuit de mercredi à jeudi. Elle a mis hors ligne AFP Forum, l'une des plateformes par lesquelles ses clients parcourent et téléchargent textes, photos et vidéos. Selon The Record, qui cite un e-mail interne de la direction, les équipes ont agi pour contenir l'intrusion et coupé la plateforme par précaution. L'agence enquête avec des experts externes. AFP Forum était toujours inaccessible vendredi, avec un message de maintenance en plusieurs langues. L'AFP propose aux abonnés d'autres moyens d'accéder à ses contenus. L'auteur de l'attaque n'est pas identifié, aucun calendrier de remise en service n'est donné, et on ignore si des données sensibles ou d'autres systèmes sont touchés. En septembre 2024, l'AFP avait déjà subi une cyberattaque perturbant des services de diffusion à ses abonnés.",
+      "why_it_matters": "Pour un fournisseur de contenu, couper la plateforme d'accès est la réponse prudente mais elle coupe aussi les clients. Si vous intégrez des flux ou des API de tiers, prévoyez un mode dégradé et un canal alternatif. Pas d'action technique directe pour la plupart des lecteurs.",
+      "sources": [
+        {
+          "article_id": "c157",
+          "feed": "The Record",
+          "title": "Cyberattack disrupts global news distribution platform at France’s AFP",
+          "url": "https://therecord.media/france-afp-hit-by-cyberattack",
+          "key": "link:https://therecord.media/france-afp-hit-by-cyberattack"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/dwp-incident-cyber-services-hors-ligne",
+      "slug": "dwp-incident-cyber-services-hors-ligne",
+      "theme": "outage",
+      "title": "Royaume-Uni : le DWP met des services en ligne hors service après un incident cyber",
+      "summary": "Le Department for Work and Pensions britannique a indiqué vendredi avoir mis certains services en ligne hors ligne par précaution après un incident cyber. Il administre la pension d'État et diverses prestations. La nature de l'incident n'est pas précisée. Un porte-parole affirme que les paiements réguliers de prestations et de pensions ne sont pas affectés. Le département travaille avec le NCSC et le Government Cyber Coordination Centre pour enquêter et rétablir les services au plus vite. L'incident survient quelques jours après que le NCSC a observé une hausse nette depuis septembre des attaques assistées par l'IA. Le gouvernement britannique avait aussi reconnu cette année qu'il serait impossible d'atteindre l'objectif de sécuriser toutes les organisations publiques d'ici 2030. Aucun lien entre ces éléments et l'incident n'est établi dans l'article.",
+      "why_it_matters": "L'information est maigre : ni cause ni durée. Elle s'ajoute à la série d'incidents touchant des institutions publiques. Pas d'action pour la plupart des lecteurs, mais l'exemple rappelle l'intérêt de pouvoir isoler des services rapidement sans interrompre les fonctions vitales, comme ici les paiements.",
+      "sources": [
+        {
+          "article_id": "c158",
+          "feed": "The Record",
+          "title": "British government takes services offline following ‘cyber incident’",
+          "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
+          "key": "link:https://therecord.media/uk-department-work-pensions-cyber-incident"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/free-panne-yvelines",
+      "slug": "free-panne-yvelines",
+      "theme": "outage",
+      "title": "Free : panne dans les Yvelines, 103 antennes mobiles coupées samedi soir",
+      "summary": "Une panne de l'opérateur Free a privé des milliers de foyers des Yvelines de téléphone, de télévision et d'Internet samedi 28 novembre, selon Ouest-France et Le Parisien. D'après Stéphane Larue News, 103 antennes mobiles restaient coupées samedi soir. Clubic rapporte que Free promettait une fin de la panne avant minuit. Les articles disponibles ne sont que des extraits : la cause et l'état exact du rétablissement ne sont pas précisés.",
+      "why_it_matters": "La cause n'est pas connue. Si vous dépendez d'une seule liaison Free dans la zone, pour une astreinte par exemple, prévoyez un accès de secours en 4G ou 5G d'un autre opérateur. Le retour à la normale annoncé reste à confirmer.",
+      "sources": [
+        {
+          "article_id": "c030",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Panne de l’opérateur Free dans les Yvelines : des milliers de foyers privés de téléphone, de télévision et d’Internet - Ouest-France",
+          "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOX0pmT1hDV1owVTlQdWdXVG1FelUtTENQaDRLUEFhVDRNeWlaZFhjZGd2eUFqcDR3ZU5MZ1I0eTZlSmswaWVqbTBNODBZbVg2eHRFUDNJUUQwLXJQRzBmeW93a2FmQ21qQWFMZmc4MlBIV1B1aWF1T3pLUGpsSFR1SEROdV9feE95b1FzRmd5NFlVSWVmemJJdEJ4c1NnamdDMUY4Q2duQ1ZoVjdhS2c4QWhweTMzQUlyNVl6alc5dGJUXzV6eEVOdUJEM0J6ZXBDQ2RxQkpBMWZOM3VrY21IUWhBWEtTa0h0dTZHbVo4Qm01cXNZY1lHZkxtYWpGMmZzeWp4dTRfUW95clVUZE9kSjJ6OGxyal9Yd2dUTnhEYUp5dw?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiogJBVV95cUxOX0pmT1hDV1owVTlQdWdXVG1FelUtTENQaDRLUEFhVDRNeWlaZFhjZGd2eUFqcDR3ZU5MZ1I0eTZlSmswaWVqbTBNODBZbVg2eHRFUDNJUUQwLXJQRzBmeW93a2FmQ21qQWFMZmc4MlBIV1B1aWF1T3pLUGpsSFR1SEROdV9feE95b1FzRmd5NFlVSWVmemJJdEJ4c1NnamdDMUY4Q2duQ1ZoVjdhS2c4QWhweTMzQUlyNVl6alc5dGJUXzV6eEVOdUJEM0J6ZXBDQ2RxQkpBMWZOM3VrY21IUWhBWEtTa0h0dTZHbVo4Qm01cXNZY1lHZkxtYWpGMmZzeWp4dTRfUW95clVUZE9kSjJ6OGxyal9Yd2dUTnhEYUp5dw?oc=5"
+        },
+        {
+          "article_id": "c039",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Panne chez Free : ni réseau ni Internet pour des milliers de personnes dans les Yvelines, l’opérateur promet un retour à la normale sous peu - Le Parisien",
+          "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOLWVnWjJzY2lmSnZqS2hPM1dIdW43S01fakpwazBBZDZmcjFBUEVhS3ZvWWZ5aFhnX3VrMWlJLUFtZmNJMmxJMHhCcFNaZU5fMEp5OXQya292MFZJcXpqOHJFSlQ1VWFES0JCZWJ6ZElhNFlmN3dtTWtrM1FFY1g2bllNQUhEUUdvYkZacHhHWjItRzhGOU1tdlRIZDhwclNwWFFuLXkyNHJienFxc290WmM3MVZ5aUFZUVRKSHFiVldTdlJHallZVGZQUU12Tk9hYk5GZmduWVRoTlZwNnRELWRqVFhlbjdhNXZZTGFSX3VZQ3RUT0hzVjlNWVZzZExJLWdCNERLUGk4d2ZxV21JcW1GSWNJUk1GUkRJZmFtN3hmOEd3YmlVdWEtSlYySFF3aVhhMW15S2lwczky?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMivAJBVV95cUxOLWVnWjJzY2lmSnZqS2hPM1dIdW43S01fakpwazBBZDZmcjFBUEVhS3ZvWWZ5aFhnX3VrMWlJLUFtZmNJMmxJMHhCcFNaZU5fMEp5OXQya292MFZJcXpqOHJFSlQ1VWFES0JCZWJ6ZElhNFlmN3dtTWtrM1FFY1g2bllNQUhEUUdvYkZacHhHWjItRzhGOU1tdlRIZDhwclNwWFFuLXkyNHJienFxc290WmM3MVZ5aUFZUVRKSHFiVldTdlJHallZVGZQUU12Tk9hYk5GZmduWVRoTlZwNnRELWRqVFhlbjdhNXZZTGFSX3VZQ3RUT0hzVjlNWVZzZExJLWdCNERLUGk4d2ZxV21JcW1GSWNJUk1GUkRJZmFtN3hmOEd3YmlVdWEtSlYySFF3aVhhMW15S2lwczky?oc=5"
+        },
+        {
+          "article_id": "c025",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Free promet la fin de sa panne géante dans les Yvelines avant minuit - Clubic.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOUURtUkNrbGd0QVdoazBFc09xSWFpeHVWUmtaUE5hSjNkUlVJR0lydGtWTERmMzFnTkFEZUhEWkVQRDhwXzV2VTdyUXRrTXlSZEV0empxQzk3cFAzMjNBMUpIb0VlcXYybXpiR1p0cjVlQno3QmYyRzJ2WjhxbHdwM1R0RGNockpYTFZzdlNUaDl5LXRjY1IwUUtVNDY2Z2NlazJHdVFobDNOX3FxcXJ2XzNiSQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiswFBVV95cUxOUURtUkNrbGd0QVdoazBFc09xSWFpeHVWUmtaUE5hSjNkUlVJR0lydGtWTERmMzFnTkFEZUhEWkVQRDhwXzV2VTdyUXRrTXlSZEV0empxQzk3cFAzMjNBMUpIb0VlcXYybXpiR1p0cjVlQno3QmYyRzJ2WjhxbHdwM1R0RGNockpYTFZzdlNUaDl5LXRjY1IwUUtVNDY2Z2NlazJHdVFobDNOX3FxcXJ2XzNiSQ?oc=5"
+        },
+        {
+          "article_id": "c028",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Panne Free dans les Yvelines : 103 antennes mobiles restent coupées samedi soir - Stéphane Larue News",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPa0puUGpwSGEwVlBJS2hTX0lsQkViajd5LUZINDNBc0pkMi0wbzZCTnhxQm1rWk9fZTFIT3FEQ2tHZjBBY0llSWczWE5IeDM4V3BVUjVJY3dkWUpGbmNWWjRFREp5OHVNUFVlQUJzQzhiajR1YjdZQVV4MGwyanVSTzZHTFNNekpMRlFzUjM3SlFxWjAwX24zVDBiZm1UcVdLZ2kzdUpSUQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMipwFBVV95cUxPa0puUGpwSGEwVlBJS2hTX0lsQkViajd5LUZINDNBc0pkMi0wbzZCTnhxQm1rWk9fZTFIT3FEQ2tHZjBBY0llSWczWE5IeDM4V3BVUjVJY3dkWUpGbmNWWjRFREp5OHVNUFVlQUJzQzhiajR1YjdZQVV4MGwyanVSTzZHTFNNekpMRlFzUjM3SlFxWjAwX24zVDBiZm1UcVdLZ2kzdUpSUQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29/systemd-263-rc1-rust",
+      "slug": "systemd-263-rc1-rust",
+      "theme": "new_tech",
+      "title": "systemd 263-rc1 : premier code Rust, broker de pseudo-TTY et outil de manifestes",
+      "summary": "systemd 263-rc1 est sortie. Elle introduit la prise en charge du langage Rust : du code Rust est présent dans les composants périphériques, pas encore dans la bibliothèque centrale. L'objectif est de l'utiliser pour du nouveau développement, pas de réécrire le C existant. La version ajoute un service expérimental systemd-ptybrokerd, qui garde des pseudo-TTY ouverts indépendamment du client. On peut ainsi se déconnecter d'une console de conteneur et s'y reconnecter sans arrêter le conteneur. Autres nouveautés : l'outil systemd-manifest pour générer et vérifier des manifestes de fichiers (format UAPI.16 par défaut) ; systemd-keyring-setup.service, qui enregistre des certificats X.509 dans les trousseaux dm-verity, fs-verity et BPF au démarrage puis les scelle ; un réglage IOuringFilter= pour autoriser ou refuser des opérations io_uring ; la vérification de signatures DNSSEC ML-DSA-44 dans systemd-resolved. La lecture des journaux volumineux serait environ 1,7 fois plus rapide, et networkd et networkctl sont fusionnés en un binaire unique.",
+      "why_it_matters": "C'est une préversion : à tester sur des machines hors production. IOuringFilter= est utile pour durcir des services, et le broker de pseudo-TTY intéresse l'administration de conteneurs. Le Rust dans systemd est une tendance à suivre pour les chaînes de build des distributions.",
+      "sources": [
+        {
+          "article_id": "c124",
+          "feed": "Phoronix",
+          "title": "systemd 263-rc1 Ships Initial Rust Code, Experimental Pseudo TTY Broker \u0026 Manifest",
+          "url": "https://www.phoronix.com/news/systemd-263-rc1",
+          "key": "link:https://phoronix.com/news/systemd-263-rc1"
+        }
+      ]
+    }
+  ],
+  "episode_title": "SAP, NFS2ROOT, Cacti et Drupal : un week-end chargé",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le dimanche 29 novembre 2026. Au programme : SAP et son GitHub, une grosse faille dans le noyau Linux, Cacti, Drupal, quelques pannes, et un peu de systemd pour finir.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un dimanche matin avec un café, et des failles plein le programme. On commence par SAP ?",
+      "style": "relaxed, friendly"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Allez. SAP a confirmé avoir détecté une activité suspecte dans son environnement informatique, après des révélations de Der Spiegel. D'après le magazine, qui cite une note interne, des attaquants ont volé des jetons d'authentification d'employés et s'en sont servis pour copier et modifier du code source sur GitHub.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe. Modifier du code, pas juste le lire. Et du coup, est-ce que du code piégé est arrivé chez les clients ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aucun des articles ne dit que du code altéré a été livré. SAP affirme n'avoir trouvé aucune preuve d'accès non autorisé aux données métier de ses clients. Selon Handelsblatt, l'opération interne s'appellerait Project Granite, et SAP a remplacé des clés de signature, restreint l'accès à GitHub et suspendu des processus de développement automatisés.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc plutôt une réponse sérieuse. Mais il reste pas mal d'inconnues, non ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. On ne connaît ni les auteurs, ni l'accès initial, ni l'état du confinement. SAP n'a pas dit quels environnements sont touchés, ni si les clients qui récupèrent du code depuis ses dépôts doivent agir. Des sources de Der Spiegel parlent d'une aide possible de l'IA, mais ce n'est pas confirmé. Et en avril, du code malveillant avait déjà été injecté dans plusieurs paquets open source de SAP.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, si tu consommes des paquets ou des SDK SAP depuis GitHub, j'épinglerais les versions, je vérifierais les signatures et je surveillerais les avis de l'éditeur. Et c'est l'occasion de réduire la durée de vie de tes propres jetons GitHub.",
+      "style": "relaxed, opinionated"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons au noyau Linux, parce que celle-là est costaude. Elle s'appelle NFS2ROOT, c'est la CVE 2026 tiret 99362, et elle touche le serveur NFS du noyau, nfsd. Elle a été trouvée par Jérémy Jean, de l'ANSSI.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, root à distance via NFS ? C'est quoi le mécanisme ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un débordement de tampon sur le tas, présent depuis le noyau 3.16, donc mars 2014. Ça fait environ 12 ans. Un attaquant sans privilège peut corrompre la mémoire du noyau, contourner KASLR et obtenir root, sans authentification ni interaction.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Y a des conditions, quand même ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Il faut nfsd en version 4.1 ou 4.2 chargé, et le port TCP 2049 joignable. Les noyaux concernés sont ceux antérieurs à 6.12.117, 6.18.61, 7.3.2 ou 7.4-rc1. Selon Next, c'est corrigé depuis le 19 novembre, et aucune exploitation dans la nature n'est signalée.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc : noyau corrigé de ta distribution, et redémarrage. Sinon tu restreins le port 2049 aux clients de confiance, ou tu coupes nfs-server si tu n'en as pas besoin.",
+      "style": "relaxed, practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et pour détecter, OpenSec cite des avertissements noyau nfsd4_check_resp_size, des shells lancés par des kernel workers, et des rafales de courtes sessions NFSv4.1.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ensuite Cacti, l'outil de supervision réseau. Un chercheur, ek0ms savi0r, a publié un zero-day le jour de Thanksgiving, avec un PoC qui s'appelle 4HTTP2SHELL.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le nom dit tout : quatre requêtes HTTP, et tu exécutes des commandes sans être authentifié.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est une injection SQL stockée, via la validation insuffisante des préférences d'affichage de graphiques du compte invité. Ça permet de modifier la configuration du poller. Condition : le compte guest doit être activé. Testé sur Cacti Core 1.2.31, on ne sait pas pour les versions plus anciennes.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et c'est root à la fin ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pas forcément. Selon watchTowr, ça dépend du compte qui fait tourner le serveur web et le poller. Et la faille n'avait pas été signalée aux développeurs avant publication. Bonne nouvelle : le 28 novembre, Sean Mancini a confirmé à BleepingComputer qu'un correctif est fusionné dans la branche de maintenance 1.2.31. Il empêche les invités d'enregistrer leurs préférences et ajoute des validations.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et l'équipe recommande de le tester en labo avant la prod. En attendant, désactive guest et limite l'interface web aux réseaux de confiance. Parce que Cacti stocke des identifiants et des communautés SNMP, donc un serveur compromis ouvre la porte au reste du réseau. Aucune exploitation signalée au 27 novembre.",
+      "style": "relaxed, opinionated"
+    },
+    {
+      "speaker": "Max",
+      "text": "Troisième du bloc failles : Drupal. Une semaine après la CVE 2026 tiret 132165, surnommée Fail2Install, une seconde critique est corrigée, la CVE 2026 tiret 136716.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et celle-là est exploitée dans la nature, et inscrite au catalogue KEV de la CISA. Elle vise des sites dans des états d'installation inhabituels ou incomplets, même en production, qui restent vulnérables à la prise de contrôle via l'installeur.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et l'interface ne dit pas si ton site est dans cet état ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non. Et un site déjà compromis peut ne plus apparaître comme tel. Drupal dit que tout site dont l'installeur est resté accessible après SA-CORE-2026-017 a pu être compromis. Les correctifs sont dans les versions 10.6.23, 11.3.23 et 11.4.14.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc tu mets à jour, tu vérifies que l'e-mail de l'utilisateur 1 est bien contrôlé, et tu inspectes les journaux pour des modifications suspectes de ce compte. Si tu ne peux pas mettre à jour, tu bloques core/install.php dans le serveur web ou le .htaccess.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On enchaîne avec College Board, qui gère le SAT, les examens AP et le CSS Profile. Ils ont confirmé une brèche après des changements de mot de passe non sollicités signalés par des étudiants à Thanksgiving.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et là, l'IA est dans l'histoire.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils jugent à titre préliminaire que l'activité a mobilisé des outils d'IA sophistiqués, qui auraient servi à trouver une vulnérabilité dans la page d'inscription des comptes professionnels. Les attaquants ont pu lancer des réinitialisations de mot de passe et lire des infos de base comme noms et adresses e-mail. Seule une petite part des utilisateurs serait touchée.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les dossiers d'aide financière ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un prestataire qui les stocke aurait subi une brèche distincte au même moment, jugée liée. L'enquête cherche à savoir quelles données ont été consultées. Selon l'article, ces dossiers contiennent des revenus et des numéros de sécurité sociale. Inscriptions et accès au CSS Profile sont suspendus, et le référentiel de scores et de questions d'examen n'a pas été touché.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc pour les utilisateurs : changer le mot de passe et se méfier du phishing.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté pannes maintenant. L'AFP a été visée par une cyberattaque dans la nuit de mercredi à jeudi, et AFP Forum, une des plateformes par lesquelles les clients téléchargent textes, photos et vidéos, a été mise hors ligne.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Coupée par précaution, d'après The Record, qui cite un e-mail interne. Elle était toujours inaccessible vendredi, avec un message de maintenance en plusieurs langues. L'AFP propose d'autres moyens d'accéder aux contenus.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On ne sait pas qui est derrière, ni quand ça revient, ni si des données ou d'autres systèmes sont touchés. En septembre 2024, l'AFP avait déjà subi une attaque perturbant la diffusion.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Couper, c'est prudent, mais ça coupe aussi les clients. Si tu intègres des flux ou des API de tiers, prévois un mode dégradé et un canal alternatif.",
+      "style": "opinionated"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Même genre d'histoire au Royaume-Uni : le DWP, qui administre la pension d'État et diverses prestations, a mis certains services en ligne hors ligne vendredi par précaution après un incident cyber.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "On sait ce que c'est ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, la nature n'est pas précisée. Le porte-parole dit que les paiements réguliers ne sont pas affectés, et le département travaille avec le NCSC et le Government Cyber Coordination Centre. Ça tombe quelques jours après que le NCSC a observé une hausse nette des attaques assistées par l'IA depuis septembre, mais aucun lien n'est établi.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ce que je retiens, c'est de pouvoir isoler des services vite sans toucher aux fonctions vitales, comme les paiements ici.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Plus proche de nous : une panne Free a privé des milliers de foyers des Yvelines de téléphone, télévision et Internet samedi 28 novembre, selon Ouest-France et Le Parisien.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et 103 antennes mobiles restaient coupées samedi soir, d'après Stéphane Larue News. Clubic dit que Free promettait un retour avant minuit. Mais on n'a que des extraits : cause et rétablissement exact pas précisés.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Si tu es d'astreinte avec une seule liaison Free dans le coin, un secours en 4G ou 5G d'un autre opérateur, c'est une bonne idée.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Max",
+      "text": "On finit sur une note plus légère : systemd 263-rc1 est sortie, et elle apporte le premier code Rust.",
+      "style": "upbeat"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ah, le sujet qui fait toujours réagir. Il faut préciser : le Rust est dans des composants périphériques, pas dans la bibliothèque centrale. L'idée, c'est du nouveau développement, pas de réécrire le C existant.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et il y a des trucs sympas. Un service expérimental, systemd-ptybrokerd, qui garde des pseudo-TTY ouverts indépendamment du client. Tu te déconnectes d'une console de conteneur, tu te reconnectes, et le conteneur n'a pas bougé.",
+      "style": "enthusiastic"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pratique. Quoi d'autre ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un outil systemd-manifest pour générer et vérifier des manifestes de fichiers. Un service qui enregistre des certificats X.509 dans les trousseaux dm-verity, fs-verity et BPF au démarrage, puis les scelle. Un réglage IOuringFilter pour autoriser ou refuser des opérations io_uring, et la vérification de signatures DNSSEC ML-DSA-44 dans systemd-resolved.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et la lecture des gros journaux serait environ 1,7 fois plus rapide. Plus networkd et networkctl fusionnés en un seul binaire.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est une préversion, donc machines hors production. Mais IOuringFilter pour durcir des services, ça m'intéresse.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Patchez votre noyau, vos Drupal, et profitez de votre dimanche.",
+      "style": "warm, relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain pour une nouvelle veille !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "SAP, NFS2ROOT, Cacti et Drupal : un week-end chargé",
+    "release_tag": "ep-2026-11-29",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-11-29/veille-2026-11-29.mp3",
+    "bytes": 4881069,
+    "duration_s": 610,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 35955,
+      "out": 5734,
+      "cost_usd": 0.201156
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7326,
+      "out": 5484,
+      "cost_usd": 0.08413999999999999
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 42237,
+      "out": 5515,
+      "cost_usd": 0.011204700000000001
+    }
+  }
+}

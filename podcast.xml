@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 26 Nov 2026 06:11:19 &#43;0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 06:11:53 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>SAP, NFS2ROOT, Cacti et Drupal : un week-end chargé</title>
+<link>https://elohyrr.github.io/veille/jours/2026-11-29/</link>
+<guid isPermaLink="false">ep-2026-11-29</guid>
+<pubDate>Sun, 29 Nov 2026 06:11:53 &#43;0000</pubDate>
+<description>- SAP confirme un incident après une intrusion signalée dans son environnement GitHub
+- NFS2ROOT : CVE-2026-99362, root à distance via le serveur NFS du noyau Linux
+- Cacti : zero-day 4HTTP2SHELL avec PoC public, un correctif est désormais fusionné
+- Drupal : CVE-2026-136716, seconde faille de prise de contrôle via l&#39;installeur, exploitée
+- College Board : intrusion attribuée à des outils d&#39;IA, comptes et dossiers d&#39;aide financière visés
+- AFP : une cyberattaque met hors ligne la plateforme AFP Forum
+- Royaume-Uni : le DWP met des services en ligne hors service après un incident cyber
+- Free : panne dans les Yvelines, 103 antennes mobiles coupées samedi soir
+- systemd 263-rc1 : premier code Rust, broker de pseudo-TTY et outil de manifestes
+https://elohyrr.github.io/veille/jours/2026-11-29/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-11-29/veille-2026-11-29.mp3" length="4881069" type="audio/mpeg"/>
+<itunes:duration>00:10:10</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Hex.pm, 1Password, GeoServer et le code rouge de Microsoft</title>
 <link>https://elohyrr.github.io/veille/jours/2026-11-26/</link>
