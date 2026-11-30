@@ -1,0 +1,444 @@
+{
+  "date": "2026-11-30",
+  "published_at": "2026-11-30T06:04:17Z",
+  "intro": "Journée calme côté pannes, avec deux coupures réseau chez Scaleway et la cause de la panne Free. Côté sécurité : une base de 2 milliards d'identifiants exposée, Apple qui retire sa confiance à des certificats eMudhra, et une injection SQL critique dans Umami.",
+  "topics": [
+    {
+      "id": "2026-11-30/base-2-milliards-identifiants-exposee",
+      "slug": "base-2-milliards-identifiants-exposee",
+      "theme": "leak",
+      "title": "Près de 2 milliards d'identifiants exposés dans une base publique, cookies et jetons inclus",
+      "summary": "Le chercheur Jeremiah Fowler a découvert une base de données accessible sans mot de passe ni chiffrement. Elle contenait environ 2 milliards d'identifiants : adresses e-mail, noms de connexion, mots de passe en clair, mais aussi, dans l'échantillon examiné, des mots de passe de navigateur, des cookies, des jetons de session et des données d'appareil. Il s'agit, selon lui, de la plus grande collection d'identifiants qu'il ait rencontrée, plus de 13 fois les 149 millions de logins d'une exposition qu'il avait signalée plus tôt dans l'année. La base compte 8 471 dossiers, certains classés par pays (US, UK, FR, DE, ES, MX), et environ 400 000 documents issus de malwares avancés, avec un dossier par victime. Des milliers d'adresses .onion y figurent. Aucune information n'identifie le propriétaire. Fowler a alerté l'hébergeur, qui a restreint l'accès plusieurs jours plus tard. Les comptes peuvent apparaître en doublon.",
+      "why_it_matters": "Les jetons de session et cookies contournent un mot de passe, voire la MFA. Si des postes de votre parc ont pu être infectés par un infostealer, révoquez les sessions et rotatez les secrets, pas seulement les mots de passe. Une base de ce type confirme que les malwares voleurs restent une source majeure de compromissions.",
+      "sources": [
+        {
+          "article_id": "c047",
+          "feed": "Hacker News (150+ pts)",
+          "title": "Nearly 2B credentials exposed in a publicly accessible database",
+          "url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+          "key": "link:https://expressvpn.com/research/2billion-credentials-exposed"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/apple-retire-confiance-certificats-emudhra",
+      "slug": "apple-retire-confiance-certificats-emudhra",
+      "theme": "breach",
+      "title": "Apple retire sa confiance à des certificats eMudhra pour cause de clés privées faibles",
+      "summary": "Selon DataBreaches.net, qui relaie un article de presse, Apple retire sa confiance à certains certificats de sécurité de sites web émis par l'autorité de certification eMudhra. La décision fait suite à la découverte d'une vulnérabilité qui pourrait permettre à des attaquants d'usurper des sites légitimes. Le défaut concerne des clés privées de chiffrement inhabituellement faibles. Le changement commence dimanche. Le titre de l'article évoque 59 universités américaines touchées, et les services d'authentification d'universités et d'entreprises pourraient être affectés. Nous ne disposons que d'un résumé : le périmètre exact des certificats et le calendrier précis ne sont pas détaillés.",
+      "why_it_matters": "Si vous utilisez des certificats émis par eMudhra, notamment pour des portails d'authentification, vérifiez-les et prévoyez un remplacement par une autre autorité. Les appareils Apple pourraient afficher des erreurs de confiance. Cet épisode rappelle que la robustesse des clés d'une AC se joue en dehors de votre périmètre.",
+      "sources": [
+        {
+          "article_id": "c019",
+          "feed": "DataBreaches.net",
+          "title": "Apple to block security certificates over encryption flaw affecting 59 US universities",
+          "url": "https://databreaches.net/2026/11/29/apple-to-block-security-certificates-over-encryption-flaw-affecting-59-us-universities/",
+          "key": "link:https://databreaches.net/2026/11/29/apple-to-block-security-certificates-over-encryption-flaw-affecting-59-us-universities"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/umami-injection-sql-cve-2026-138445",
+      "slug": "umami-injection-sql-cve-2026-138445",
+      "theme": "breach",
+      "title": "Umami jusqu'à 3.5.0 : CVE-2026-138445 (CVSS 9.9), injection SQL dans l'API Reports",
+      "summary": "La NVD publie CVE-2026-138445, d'un score CVSS de 9.9, pour Umami, l'outil d'analyse d'audience, jusqu'à la version 3.5.0 incluse. La faille est une injection SQL. Elle permet à un détenteur de jeton de partage ou à un utilisateur authentifié d'injecter du SQL via un champ prefix dans les filtres d'objets de l'API Reports. En envoyant des filtres forgés aux endpoints /api/reports/, l'attaquant exploite la fonction getFilterQuery, qui concatène la valeur sans guillemets dans des clauses WHERE Postgres. Il peut ainsi lire ou modifier des données au-delà du site demandé. La notice ne mentionne pas de version corrigée ni d'exploitation active.",
+      "why_it_matters": "Si vous auto-hébergez Umami avec Postgres, vérifiez votre version et surveillez la sortie d'un correctif. En attendant, limitez les liens de partage publics et les comptes. Restreindre l'accès à /api/reports/ au niveau du reverse proxy est une mesure d'atténuation possible.",
+      "sources": [
+        {
+          "article_id": "c030",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-138445 (CVSS 9.9) — Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated u…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-138445"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/air-force-cloud-one-intrusion",
+      "slug": "air-force-cloud-one-intrusion",
+      "theme": "breach",
+      "title": "Air Force : des pirates ont infiltré la plateforme Cloud One début 2026",
+      "summary": "Selon SecurityWeek, qui cite une personne informée sous couvert d'anonymat et une première information de Reuters vendredi, des pirates ont infiltré le système de cloud de l'US Air Force, Cloud One, début 2026. Cette source parle d'une nuisance mineure, sans impact sur des systèmes critiques ou classifiés. L'incident est examiné par le Conseil de sécurité nationale et le Conseil de sécurité intérieure de la Maison-Blanche. Le Cyber Defense Command du Pentagone aurait neutralisé la menace. Cloud One sert notamment aux opérations, à la logistique, aux dossiers de maintenance, au suivi des armements et aux données du personnel. L'Air Force n'a pas commenté l'état de réseaux précis. L'article cite aussi d'autres incidents récents : piratages d'un système non classifié de la CIA et de la base du FBI.",
+      "why_it_matters": "Les détails techniques manquent : l'ampleur reste connue seulement par une source anonyme. Le sujet compte pour la tendance : les plateformes cloud gouvernementales, comme celles des entreprises, sont des cibles. Aucune action directe pour le lecteur.",
+      "sources": [
+        {
+          "article_id": "c085",
+          "feed": "SecurityWeek",
+          "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
+          "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+          "key": "link:https://securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/mise-a-jour-decathlon-hibp-prestataire",
+      "slug": "mise-a-jour-decathlon-hibp-prestataire",
+      "theme": "leak",
+      "title": "Mise à jour : Decathlon, HIBP ajoute 137 535 comptes issus d'un prestataire externe",
+      "summary": "Have I Been Pwned a ajouté le 29 novembre la fuite Decathlon. Selon HIBP, l'enseigne française d'articles de sport a subi en novembre 2026 une brèche chez l'un de ses prestataires externes. Les données ont ensuite été publiées sur un forum de pirates. Elles contiennent 137 535 adresses e-mail uniques, avec noms, numéros de téléphone, adresses postales, informations de commande et de livraison remontant à 2021. Decathlon a confirmé l'incident et indique qu'aucun mot de passe ni information bancaire n'a été compromis.",
+      "why_it_matters": "Les clients Decathlon peuvent vérifier leur adresse sur HIBP. Pas de mot de passe en jeu, mais adresses et historique de commandes alimentent l'hameçonnage ciblé. Pour les entreprises, c'est un nouveau cas de fuite via un sous-traitant.",
+      "update_of": "2026-11-23/fuites-revendiquees-france-23-novembre",
+      "what_is_new": "HIBP chiffre la fuite à 137 535 adresses et précise qu'elle provient d'un prestataire externe. Decathlon a confirmé l'incident et exclut mots de passe et données bancaires.",
+      "sources": [
+        {
+          "article_id": "c023",
+          "feed": "HaveIBeenPwned",
+          "title": "Decathlon - 137,535 breached accounts",
+          "url": "https://haveibeenpwned.com/Breach/Decathlon",
+          "key": "link:https://haveibeenpwned.com/Breach/Decathlon"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/mise-a-jour-free-panne-yvelines-cause",
+      "slug": "mise-a-jour-free-panne-yvelines-cause",
+      "theme": "outage",
+      "title": "Mise à jour : panne Free dans les Yvelines, une coupure de fibre liée à un chantier du métro",
+      "summary": "Après plus de 24 heures sans communication, Free a expliqué samedi soir sur X que la coupure, en cours depuis vendredi 27 novembre au matin, est liée à un chantier de la ligne 18 du Grand Paris Express. L'accès au chantier était extrêmement compliqué, selon l'opérateur, qui annonçait un rétablissement avant minuit. Le support a précisé à un abonné que les dégâts touchaient une infrastructure externe au réseau de Free. Les communes concernées incluent Trappes, Guyancourt, Montigny-le-Bretonneux, Plaisir et Élancourt. Selon Le Parisien, près de 90 sites mobiles étaient en panne samedi. Des abonnés réclament un dédommagement, et Free indique qu'une étude sera menée après l'incident. Au moment de l'article, le rétablissement complet restait à confirmer.",
+      "why_it_matters": "Un chantier tiers a coupé un lien fibre, ce qui a dégradé à la fois le fixe et le mobile. Pour vos propres sites, un unique cheminement physique ou un seul opérateur reste un point de défaillance, même quand le réseau est redondant sur le papier.",
+      "update_of": "2026-11-29/free-panne-yvelines",
+      "what_is_new": "Free attribue la panne à un chantier de la ligne 18 du Grand Paris Express et annonçait un rétablissement avant minuit samedi. Les abonnés demandent un dédommagement.",
+      "sources": [
+        {
+          "article_id": "c086",
+          "feed": "Univers Freebox",
+          "title": "Une panne Freebox et Free Mobile en plein week-end : des abonnés d’une zone très peuplée en colère, Free s’explique finalement",
+          "url": "https://www.universfreebox.com/article/602015/une-panne-freebox-et-free-mobile-en-plein-week-end-des-abonnes-dune-zone-tres-peuplee-en-colere-free-sexplique-finalement",
+          "key": "link:https://universfreebox.com/article/602015/une-panne-freebox-et-free-mobile-en-plein-week-end-des-abonnes-dune-zone-tres-peuplee-en-colere-free-sexplique-finalement"
+        },
+        {
+          "article_id": "c063",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Des milliers d'abonnés Free privés de réseau et d'internet dans les Yvelines, voici ce qu'annonce l'opérateur - NextPlz",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeFFGem1qQXVSaTAySDY2c1FVYlFyYVpiRDFwTGhtQW5QTDhwel8tWU5ORTFZVjF6R0daMk93TlltTmdSRWo4eGJUUlE0dXBRU2xIZ2hlazRVVlFEREQ0bEFabGJ1WG5FYUZXODRBZlJqcURMNDY0ajNNVFVOUjl6MElsOGJKdjBqR0lDR2dEUXFGWW5Xd0xwdU9wbEFSNTVVeEtQZ2JGelVfWFV6MHAzaUZHTTFYMXV3T3NxT2dGWEJqRDFKNXB1SlNGdHNnWW80anQ2UWdXLTJSQQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeFFGem1qQXVSaTAySDY2c1FVYlFyYVpiRDFwTGhtQW5QTDhwel8tWU5ORTFZVjF6R0daMk93TlltTmdSRWo4eGJUUlE0dXBRU2xIZ2hlazRVVlFEREQ0bEFabGJ1WG5FYUZXODRBZlJqcURMNDY0ajNNVFVOUjl6MElsOGJKdjBqR0lDR2dEUXFGWW5Xd0xwdU9wbEFSNTVVeEtQZ2JGelVfWFV6MHAzaUZHTTFYMXV3T3NxT2dGWEJqRDFKNXB1SlNGdHNnWW80anQ2UWdXLTJSQQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/fuites-revendiquees-france-30-novembre",
+      "slug": "fuites-revendiquees-france-30-novembre",
+      "theme": "leak",
+      "title": "Fuites revendiquées en France : Entoria, MonSiteAssuré, Comité Champagne, Greta CFA HRA",
+      "summary": "Plusieurs sites de suivi des fuites en France ont signalé de nouveaux cas, d'après des titres seulement. Selon Cyberattaque.org, des dossiers d'invalidité et près de 10 000 numéros de Sécurité sociale auraient fuité chez Entoria. French Breaches rapporte un piratage de MonSiteAssuré, avec des milliers de numéros de Sécurité sociale, d'IBAN et de documents de santé exposés. Le Comité Champagne est cité par deux sources : un pirate y diffuserait les données de milliers de vignerons et de prestataires (Cyberattaque.org), et les données de viticulteurs et de professionnels seraient potentiellement exposées (French Breaches). Enfin, French Breaches signale une fuite revendiquée visant les candidats du Greta CFA HRA, avec des mineurs potentiellement exposés. Aucun de ces éléments n'est confirmé par les organisations concernées dans les extraits.",
+      "why_it_matters": "Ces revendications ne sont pas vérifiées. Numéros de Sécurité sociale, IBAN et données de santé servent à l'usurpation d'identité et à l'hameçonnage ciblé. Si vous êtes client ou membre de ces organisations, soyez attentif aux courriels et appels suspects.",
+      "sources": [
+        {
+          "article_id": "c001",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Entoria : les dossiers d’invalidité et près de 10 000 numéros de Sécurité sociale en fuite - Cyberattaque.org",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSGplQ3RSNXFCOWo0TnZQeW5UUzA5ajJjSVExNWM3T2NhcVRDWG85SnRHdUdfMDlBNzdqWVl0SG9VWmJHc3JVVFR0d1Q5YXVKZDd0NW1GdVRkZmtfRzF1MmRzWUxidm1iODJXb2FKVmpQNk8xaWM4bkZJOFYyZW8wbnZ4emZ0MFZydnBkU3Jlendhb1B2ZDN6NVkybngyNnY3dUxXbEk2ZmR4ckRxTW40N1UyNklqT1Nw?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSGplQ3RSNXFCOWo0TnZQeW5UUzA5ajJjSVExNWM3T2NhcVRDWG85SnRHdUdfMDlBNzdqWVl0SG9VWmJHc3JVVFR0d1Q5YXVKZDd0NW1GdVRkZmtfRzF1MmRzWUxidm1iODJXb2FKVmpQNk8xaWM4bkZJOFYyZW8wbnZ4emZ0MFZydnBkU3Jlendhb1B2ZDN6NVkybngyNnY3dUxXbEk2ZmR4ckRxTW40N1UyNklqT1Nw?oc=5"
+        },
+        {
+          "article_id": "c022",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Piratage de MonSiteAssuré : des milliers de numéros de Sécurité sociale, d’IBAN et de documents de santé exposés - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSkU2Tlc2ME82b1ZTT21UbXpQTHlJOUpKZjBHS004cjkxX0xBY3VMN2MxZEgzOWFpR2YtYjZETEgwbUR3WFUtTG5tWUpvVVQ4UFp2bjJMcjlmcTREczVlOS1zc0tMUDNlZFpqSGpXb0l6ZjlNV3N3NWNTV3lUZ2t1SzNXalRfbG00VG0xRjNfOVlfTUxvVFJ2T2l6dV8wWUF3eEtfVGJpOFk?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiqAFBVV95cUxPSkU2Tlc2ME82b1ZTT21UbXpQTHlJOUpKZjBHS004cjkxX0xBY3VMN2MxZEgzOWFpR2YtYjZETEgwbUR3WFUtTG5tWUpvVVQ4UFp2bjJMcjlmcTREczVlOS1zc0tMUDNlZFpqSGpXb0l6ZjlNV3N3NWNTV3lUZ2t1SzNXalRfbG00VG0xRjNfOVlfTUxvVFJ2T2l6dV8wWUF3eEtfVGJpOFk?oc=5"
+        },
+        {
+          "article_id": "c002",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Comité Champagne : un hacker diffuse les données de milliers de vignerons et prestataires - Cyberattaque.org",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaE9uS1Z2enJpbnI4ZFZEVk5VUHZFYjV3ZWtGbHZ5QWxFc08wbUMwb1htek0wVFJVcmVBS2RxcDRMaHhLb3hhNHhTOHV3b2RCU0JvUlhIeGxEUTZscVlIUXFOdGVXT0J6anFmWjZxWFIxRm9CSmZ1NHpDUVBaSFJWRG9OUzNUT0ZXeW93MzZ6TmRqQ2RJV1lWQ0FLZlU2Q3JfbW1UbEx1Z010dUJiS2lpNXRPT2gyaUN5?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaE9uS1Z2enJpbnI4ZFZEVk5VUHZFYjV3ZWtGbHZ5QWxFc08wbUMwb1htek0wVFJVcmVBS2RxcDRMaHhLb3hhNHhTOHV3b2RCU0JvUlhIeGxEUTZscVlIUXFOdGVXT0J6anFmWjZxWFIxRm9CSmZ1NHpDUVBaSFJWRG9OUzNUT0ZXeW93MzZ6TmRqQ2RJV1lWQ0FLZlU2Q3JfbW1UbEx1Z010dUJiS2lpNXRPT2gyaUN5?oc=5"
+        },
+        {
+          "article_id": "c021",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Piratage du Comité Champagne : les données de viticulteurs et de professionnels de la filière potentiellement exposées - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcWhFWjh2LUs0d0FHN29FLURuekJMc09pczF5UjNYUloxZUpVSXllWldDMDc1T1A5UHA4eXdudXRsaDlCU2gxay0xc3l5bFJNMFItTm5sM0tHZElhX0ZUQlZ2aXJKNF95Vm5QYk1nT3Vmc18wdVlCTjRtc1ZIMWNOZlNaNkVTNFVwZkktTXBiczNOMzVzVnlBcTVwVmtmNkhGU2dOYWgxVjV6eG8?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcWhFWjh2LUs0d0FHN29FLURuekJMc09pczF5UjNYUloxZUpVSXllWldDMDc1T1A5UHA4eXdudXRsaDlCU2gxay0xc3l5bFJNMFItTm5sM0tHZElhX0ZUQlZ2aXJKNF95Vm5QYk1nT3Vmc18wdVlCTjRtc1ZIMWNOZlNaNkVTNFVwZkktTXBiczNOMzVzVnlBcTVwVmtmNkhGU2dOYWgxVjV6eG8?oc=5"
+        },
+        {
+          "article_id": "c034",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Greta CFA HRA : une fuite de données personnelles de candidats revendiquée, des mineurs potentiellement exposés - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPdE9nWVNsNDB5U1QzTUZxb0tIb05Malc5aTJ3NUdVd1B4RnlGUnBWSy0zSXJ0UjBGMEdVa2RRS3hiWFBuVVFZbFplNVAwYllkbTkxVW5NM1B2Z3hMLU82bUQwTk9sQVdrLXJ2T0FvRmhDQzdaaFp0bzg5V21HZE0wZVRrRkttOGljOGRpQW5yX0RjNVV4bHMycmtjQlRYeE1JXzdzS3RnVm1tcFo2dzk5RmQ0QWhBTnFLVnl1NkpqbkpkRGdvNmNyWm9BWXNyWXNDdmtxZFoyamM5X0ZGc3BTRGlwaXJKWG5YWEFKMG9vZHlQV2phemFXZUFkaS1ydHExODJR?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMigwJBVV95cUxPdE9nWVNsNDB5U1QzTUZxb0tIb05Malc5aTJ3NUdVd1B4RnlGUnBWSy0zSXJ0UjBGMEdVa2RRS3hiWFBuVVFZbFplNVAwYllkbTkxVW5NM1B2Z3hMLU82bUQwTk9sQVdrLXJ2T0FvRmhDQzdaaFp0bzg5V21HZE0wZVRrRkttOGljOGRpQW5yX0RjNVV4bHMycmtjQlRYeE1JXzdzS3RnVm1tcFo2dzk5RmQ0QWhBTnFLVnl1NkpqbkpkRGdvNmNyWm9BWXNyWXNDdmtxZFoyamM5X0ZGc3BTRGlwaXJKWG5YWEFKMG9vZHlQV2phemFXZUFkaS1ydHExODJR?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/scaleway-switchs-publics-dc3-dc5",
+      "slug": "scaleway-switchs-publics-dc3-dc5",
+      "theme": "outage",
+      "title": "Scaleway : pannes de switchs publics à DC5 et DC3, résolues par remplacement",
+      "summary": "Scaleway a signalé dimanche 29 novembre deux incidents réseau distincts, tous deux résolus. Dans DC5 (FR-PAR-2), un switch public de la salle S1, rack B13, a causé une perte de connectivité à partir de 14 h 20 CET. Il a été remplacé et les serveurs reconnectés, incident clos à 16 h 00. Dans DC3, deux switchs publics de la salle S44, racks C11 et C12, ont causé une perte de connectivité à 19 h 26 CET. Ils ont été remplacés et les serveurs reconnectés correctement à 21 h 46. Les extraits ne précisent ni le nombre de clients touchés ni la cause des défaillances.",
+      "why_it_matters": "Si vos serveurs Scaleway ont perdu le réseau dimanche, c'est probablement lié. Le même jour, deux défaillances de switchs sur deux datacenters rappellent l'intérêt d'une interface réseau redondante ou d'un déploiement sur plusieurs zones pour les charges sensibles.",
+      "sources": [
+        {
+          "article_id": "c036",
+          "feed": "Scaleway Status",
+          "title": "[DC3] Two Public Switch down in room S44 rack C11 \u0026 C12",
+          "url": "https://status.scaleway.com/incidents/nc8jdlpl8br6",
+          "key": "link:https://status.scaleway.com/incidents/nc8jdlpl8br6"
+        },
+        {
+          "article_id": "c062",
+          "feed": "Scaleway Status",
+          "title": "[DC5][FR-PAR-2] Public Switch down in room S1 rack B13",
+          "url": "https://status.scaleway.com/incidents/zjql86lpd74l",
+          "key": "link:https://status.scaleway.com/incidents/zjql86lpd74l"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30/linux-7-4-doc-signalement-failles-noyau",
+      "slug": "linux-7-4-doc-signalement-failles-noyau",
+      "theme": "new_tech",
+      "title": "Linux 7.4 : la documentation de signalement des failles de sécurité du noyau est refondue",
+      "summary": "Willy Tarreau a refondu le document security-bugs.rst, fusionné juste avant la sortie de Linux 7.4-rc5. Il décrit ce qui constitue un bug de sécurité, la préparation d'un rapport pour les développeurs amont, l'usage responsable de l'IA pour trouver des bugs, le choix des contacts et mainteneurs, l'envoi du rapport, la divulgation, la gestion des informations sous embargo et l'attribution des CVE. Le fond existait déjà, mais le texte est plus lisible. Il suggère aux primo-déclarants de ne soumettre qu'un seul rapport au départ, pour limiter la pression sur les mainteneurs et l'équipe sécurité. Il couvre aussi quoi faire sans réponse, quand mettre l'équipe sécurité en copie, ne jamais publier de reproducteurs de bugs à impact sécurité et ne pas envoyer d'archives ni de pièces jointes binaires.",
+      "why_it_matters": "Utile si vous signalez des failles au noyau ou si vous utilisez des outils d'IA pour en chercher : les règles sur les rapports, les reproducteurs et les CVE sont désormais plus explicites. Pour les autres, c'est un indicateur de la façon dont le projet gère l'afflux de rapports.",
+      "sources": [
+        {
+          "article_id": "c035",
+          "feed": "Phoronix",
+          "title": "Linux Overhauls Documentation For Reporting Kernel Security Bugs",
+          "url": "https://www.phoronix.com/news/Linux-7.4-Security-Bugs-Doc",
+          "key": "link:https://phoronix.com/news/Linux-7.4-Security-Bugs-Doc"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Deux milliards d'identifiants, des certificats lâchés par Apple et une panne Free qui s'explique",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le lundi 30 novembre 2026. Au programme aujourd'hui : une énorme base d'identifiants, Apple qui lâche une autorité de certification, la cause de la panne Free, et quelques autres trucs.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Ça sent le lundi chargé côté sécu, mais côté pannes c'est plutôt calme. On commence par la grosse base ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Allez. Le chercheur Jeremiah Fowler a trouvé une base de données accessible sans mot de passe ni chiffrement, avec environ 2 milliards d'identifiants dedans. Adresses e-mail, noms de connexion, mots de passe en clair.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, 2 milliards ? Et en clair en plus ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Et dans l'échantillon qu'il a regardé, il y avait aussi des mots de passe de navigateur, des cookies, des jetons de session, des données d'appareil. Selon lui c'est la plus grande collection qu'il ait croisée, plus de 13 fois les 149 millions de logins d'une exposition qu'il avait signalée plus tôt dans l'année.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les cookies et les jetons, c'est ça le vrai souci. Ça contourne un mot de passe, voire la MFA. Perso, si j'avais un doute sur un poste du parc, je révoquerais les sessions et je rotaterais les secrets, pas juste les mots de passe.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. La base a 8 471 dossiers, certains classés par pays dont la France, et environ 400 000 documents issus de malwares avancés, un dossier par victime. On ne sait pas à qui elle appartient. Fowler a prévenu l'hébergeur, qui a restreint l'accès plusieurs jours plus tard. Et il y a probablement des doublons.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc les infostealers restent une source majeure de compromissions. Rien de nouveau, mais là c'est à l'échelle industrielle.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans le registre confiance, Apple retire sa sienne à certains certificats émis par l'autorité eMudhra. C'est relayé par DataBreaches.net, donc on n'a qu'un résumé.",
+      "style": "upbeat, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pourquoi ce retrait ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une vulnérabilité découverte : des clés privées inhabituellement faibles, qui pourraient permettre d'usurper des sites légitimes. Le changement commence dimanche. Le titre parle de 59 universités américaines touchées, et des services d'authentification d'universités et d'entreprises pourraient être affectés. Le périmètre exact n'est pas détaillé.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si t'as des certificats eMudhra, surtout sur des portails d'authentification, tu vérifies et tu prévois de changer d'autorité. Sinon, erreurs de confiance sur les appareils Apple. Et ça rappelle que la solidité des clés d'une AC, ça se joue hors de ton périmètre.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre sujet sécu : Umami, l'outil d'analyse d'audience. La CVE 2026 tiret 138445, score CVSS de 9.9, jusqu'à la version 3.5.0 incluse.",
+      "style": "neutral, moving on"
+    },
+    {
+      "speaker": "Max",
+      "text": "9.9, aïe. C'est quoi la faille ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une injection SQL. Quelqu'un avec un jeton de partage ou un compte authentifié peut injecter du SQL via un champ prefix dans les filtres de l'API Reports. La fonction getFilterQuery concatène la valeur sans guillemets dans des clauses WHERE Postgres, donc on peut lire ou modifier des données au-delà du site demandé.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté correctif ?",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La notice ne mentionne ni version corrigée ni exploitation active. En attendant, si tu auto-héberges avec Postgres, limite les liens de partage publics et les comptes. Restreindre l'accès à /api/reports au niveau du reverse proxy est une piste.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, moi je ferais ça tout de suite. Ensuite, l'US Air Force : des pirates auraient infiltré sa plateforme cloud, Cloud One, début 2026.",
+      "style": "relaxed, agreeing"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Prudence, c'est SecurityWeek, qui cite une source anonyme et une première info de Reuters vendredi. Cette source parle d'une nuisance mineure, sans impact sur des systèmes critiques ou classifiés. L'incident est examiné par le Conseil de sécurité nationale et celui de la sécurité intérieure à la Maison-Blanche.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est utilisé pour quoi, Cloud One ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Opérations, logistique, dossiers de maintenance, suivi des armements, données du personnel. Le Cyber Defense Command du Pentagone aurait neutralisé la menace. L'article cite aussi des piratages récents d'un système non classifié de la CIA et de la base du FBI.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Peu de détails techniques, donc pas d'action directe. C'est surtout la tendance : le cloud gouvernemental est une cible, comme celui des entreprises.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons aux fuites en France. D'abord une suite : tu te souviens de la fuite Decathlon évoquée le 23 novembre ?",
+      "style": "upbeat, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, dans les fuites revendiquées. Alors, du nouveau ?",
+      "style": "recalling"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Have I Been Pwned l'a ajoutée le 29 novembre. La brèche vient d'un prestataire externe, et les données ont été publiées sur un forum de pirates. 137 535 adresses e-mail uniques, avec noms, téléphones, adresses postales, infos de commande et de livraison remontant à 2021.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Decathlon a confirmé, et dit qu'aucun mot de passe ni info bancaire n'est concerné. Bon, mais adresses plus historique de commandes, c'est du bon carburant pour l'hameçonnage ciblé. Les clients peuvent vérifier sur HIBP. Et encore un cas de fuite via un sous-traitant.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et d'autres revendications aujourd'hui, mais attention, ce sont des titres de sites de suivi, rien n'est confirmé par les organisations. Entoria : des dossiers d'invalidité et près de 10 000 numéros de Sécurité sociale. MonSiteAssuré : des milliers de numéros de Sécurité sociale, d'IBAN et de documents de santé.",
+      "style": "neutral, continuing"
+    },
+    {
+      "speaker": "Max",
+      "text": "Là c'est du lourd pour l'usurpation d'identité. Il y a d'autres noms ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le Comité Champagne, avec les données de vignerons et de prestataires, cité par deux sources. Et le Greta CFA HRA, avec des candidats dont des mineurs potentiellement exposés. Si tu es client ou membre de ces organisations, méfie-toi des mails et appels suspects.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Côté pannes maintenant. Et on commence par la suite de la panne Free dans les Yvelines, celle d'hier.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, une coupure en cours depuis vendredi 27 novembre au matin. Après plus de 24 heures de silence, Free a expliqué samedi soir sur X que c'était lié à un chantier de la ligne 18 du Grand Paris Express, avec un accès au chantier extrêmement compliqué. Rétablissement annoncé avant minuit.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc c'est pas le réseau de Free en soi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le support a dit à un abonné que les dégâts touchaient une infrastructure externe au réseau. Ça concerne Trappes, Guyancourt, Montigny-le-Bretonneux, Plaisir, Élancourt. Le Parisien parle de près de 90 sites mobiles en panne samedi. Des abonnés réclament un dédommagement, et Free promet une étude après coup. Le rétablissement complet restait à confirmer.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moi ça me rappelle que même redondant sur le papier, si tout passe par le même cheminement physique ou le même opérateur, t'as un point de défaillance.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et chez Scaleway, deux incidents réseau dimanche 29 novembre, tous deux résolus. À DC5, un switch public de la salle S1, rack B13, a coupé la connectivité à 14 h 20, remplacé, clos à 16 h.",
+      "style": "neutral"
+    },
+    {
+      "speaker": "Max",
+      "text": "Puis à DC3, deux switchs publics de la salle S44, racks C11 et C12, perte de connectivité à 19 h 26, remplacés, tout reconnecté à 21 h 46. On ne sait ni combien de clients, ni la cause.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deux datacenters le même jour, ça donne envie d'une interface réseau redondante ou de plusieurs zones pour les trucs sensibles.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "On finit avec Linux 7.4. Willy Tarreau a refondu security-bugs.rst, fusionné juste avant la 7.4-rc5.",
+      "style": "upbeat, transitioning"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça change quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le fond existait déjà, mais c'est plus lisible. Ça décrit ce qu'est un bug de sécurité, comment préparer un rapport, l'usage responsable de l'IA pour chercher des bugs, la divulgation, les embargos, l'attribution des CVE. Il suggère aux nouveaux de ne soumettre qu'un seul rapport au départ, pour limiter la pression sur les mainteneurs.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et ne jamais publier de reproducteurs de bugs à impact sécurité, ni envoyer d'archives ou de pièces jointes binaires. Bien utile si tu signales au noyau, et ça montre comment le projet gère l'afflux de rapports.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Pense à vérifier tes certificats et tes sessions.",
+      "style": "warm, closing"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Bonne semaine à tous, et à demain.",
+      "style": "warm, closing"
+    }
+  ],
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 26059,
+      "out": 5724,
+      "cost_usd": 0.161472
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 6717,
+      "out": 4540,
+      "cost_usd": 0.072264
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 32074,
+      "out": 3561,
+      "cost_usd": 0.0081951
+    }
+  }
+}
