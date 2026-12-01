@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-01",
+  "published_at": "2026-12-01T06:16:11Z",
+  "intro": "Journée chargée côté failles exploitées (Cacti, WP Rocket, HFS, React2Shell) et côté fuites (easyDNS, Turnitin). Les cyberattaques perturbent aussi des services au Ghana et au DWP britannique.",
+  "topics": [
+    {
+      "id": "2026-12-01/easydns-cles-aws-exposees",
+      "slug": "easydns-cles-aws-exposees",
+      "theme": "leak",
+      "title": "easyDNS : clés AWS de clients et hashes de mots de passe easyMail exposés",
+      "summary": "Le registrar et fournisseur DNS canadien easyDNS a subi une intrusion dans son propre compte AWS. Selon l'entreprise, la connexion non autorisée a été détectée mercredi dernier, le matin même où des clients signalaient une utilisation non autorisée de leurs clés AWS stockées dans le panneau de contrôle. Ces clés servent à l'intégration easyRoute53. Les données exposées varient : noms, adresses, téléphones, données de facturation limitées (quatre derniers chiffres de carte, expiration) et hashes de mots de passe easyMail, stockés en SHA-256 sans sel. Selon l'entreprise, aucun numéro de carte complet, mot de passe du panneau, clé d'API REST, jeton DNS dynamique ni code de récupération n'a été pris. Les notices font état de signalements d'usage frauduleux de clés, sans décrire d'activité précise. L'intégration Route 53 est coupée depuis mercredi et les paiements en cryptomonnaie sont suspendus. Depuis hier, easyMail utilise SHA-512-CRYPT avec sel et 50 000 itérations. Une réinitialisation des mots de passe du panneau est imposée à la prochaine connexion.",
+      "why_it_matters": "Si vous avez enregistré une clé AWS dans le panneau easyDNS, faites-la tourner immédiatement : créez-en une nouvelle, mettez à jour vos applications, puis supprimez l'ancienne. Examinez CloudTrail et IAM pour repérer des clés, rôles ou politiques inconnus. Changez votre mot de passe easyMail, et ailleurs s'il est réutilisé.",
+      "sources": [
+        {
+          "article_id": "c086",
+          "feed": "The Hacker News",
+          "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+          "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+          "key": "link:https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html"
+        },
+        {
+          "article_id": "c139",
+          "feed": "BleepingComputer",
+          "title": "easyDNS data breach exposes customer personal info, AWS keys",
+          "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+          "key": "link:https://bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/mise-a-jour-cacti-4http2shell-exploitee",
+      "slug": "mise-a-jour-cacti-4http2shell-exploitee",
+      "theme": "breach",
+      "title": "Mise à jour : Cacti, la faille 4HTTP2SHELL est exploitée dans des attaques",
+      "summary": "SecurityWeek rapporte que la vulnérabilité 4HTTP2SHELL de Cacti est désormais exploitée dans la nature. Il s'agit d'une injection SQL qui permettrait à un utilisateur non authentifié d'exécuter des commandes sur le serveur Cacti. Nous n'avons qu'un résumé de l'article, sans détail sur l'ampleur des attaques.",
+      "why_it_matters": "Cacti est souvent exposé sur les réseaux d'administration. Si vous l'hébergez, appliquez dès maintenant le correctif fusionné, ou limitez l'accès réseau à l'interface tant que ce n'est pas fait, et cherchez des traces de compromission.",
+      "update_of": "2026-11-29/cacti-zero-day-4http2shell",
+      "what_is_new": "La faille, jusque-là publiée avec un PoC, est désormais exploitée dans des attaques, selon SecurityWeek.",
+      "sources": [
+        {
+          "article_id": "c062",
+          "feed": "SecurityWeek",
+          "title": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+          "key": "link:https://securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/react2keys-react2shell-identifiants",
+      "slug": "react2keys-react2shell-identifiants",
+      "theme": "breach",
+      "title": "React2Keys : une campagne automatisée via React2Shell vole des identifiants chez 400 organisations",
+      "summary": "Selon CloudSEK, un attaquant a mis en place une opération automatisée de collecte d'identifiants fondée sur React2Shell (CVE-2025-55182), faille d'exécution de code à distance sans authentification dans les Server Actions de Next.js. La campagne, nommée React2Keys, aurait touché les pipelines CI/CD, le cloud et l'infrastructure IA de plus de 400 organisations. Plus de 50 000 identifiants (IA, cloud, bases de données, paiement, registrars, crypto) auraient été saisis sur plus de 19 000 hôtes Next.js. L'attaquant surveille six journaux Certificate Transparency toutes les trois minutes pour cibler les nouveaux certificats. Seuls 3 % des hôtes identifiés passent son filtre. Il envoie ensuite une requête POST unique qui exécute du JavaScript dans le processus Node.js. CloudSEK propose un outil de vérification d'exposition et recommande les paquets React Server Components 19.0.1, 19.1.2, 19.2.1 ou plus récents, et une version de Next.js corrigée.",
+      "why_it_matters": "Corriger ne suffit pas : un expert cité par Dark Reading rappelle que les secrets volés restent valides après le correctif. Si vous avez exposé une application Next.js vulnérable, mettez à jour, puis renouvelez les clés cloud, jetons GitHub, mots de passe de bases et clés d'IA.",
+      "sources": [
+        {
+          "article_id": "c053",
+          "feed": "Dark Reading",
+          "title": "'React2Keys' Campaign Plunders Org Credentials via React2Shell",
+          "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
+          "key": "link:https://darkreading.com/application-security/react2keys-campaign-credentials-react2shell"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/wp-rocket-cve-2026-125812-exploitee",
+      "slug": "wp-rocket-cve-2026-125812-exploitee",
+      "theme": "breach",
+      "title": "WP Rocket : CVE-2026-125812 exploitée, exécution de code PHP sur des sites WordPress",
+      "summary": "Selon BleepingComputer, des attaquants exploitent activement une faille critique, CVE-2026-125812, dans le plugin de cache WordPress WP Rocket. Elle permet d'exécuter du code PHP arbitraire sur les sites concernés. Nous n'avons qu'un extrait de l'article, sans version corrigée ni détail sur l'ampleur.",
+      "why_it_matters": "Si vous gérez des sites WordPress avec WP Rocket, mettez le plugin à jour dès que le correctif de l'éditeur est disponible et inspectez les fichiers PHP et les comptes administrateurs à la recherche d'ajouts suspects.",
+      "sources": [
+        {
+          "article_id": "c083",
+          "feed": "BleepingComputer",
+          "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+          "key": "link:https://bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/hfs-typo3-kev-cisa",
+      "slug": "hfs-typo3-kev-cisa",
+      "theme": "breach",
+      "title": "CISA KEV : Rejetto HFS (CVE-2026-61500) et TYPO3 (CVE-2026-125160) exploitées",
+      "summary": "La CISA a ajouté lundi deux failles à son catalogue des vulnérabilités exploitées. CVE-2026-61500 (CVSS v4 9.3) touche Rejetto HTTP File Server : un générateur pseudo-aléatoire faible permet à un attaquant distant non authentifié de retrouver la clé de signature des cookies de session, de forger un cookie administrateur, puis d'exécuter du code via la fonction server_code. CVE-2026-125160 touche TYPO3 CMS : un message d'erreur divulgue les chemins de stockage des envois et l'URL publique de fichiers déposés par l'attaquant, ce qui peut permettre du XSS selon la configuration. The Hacker News titre que des pirates exploitent Rejetto HFS pour cibler des serveurs Check Point.",
+      "why_it_matters": "Si vous exposez HFS ou TYPO3, appliquez les correctifs éditeur et retirez HFS d'Internet si possible. Vérifiez les fichiers déposés et les sessions administrateur suspectes. L'inscription au KEV signale une exploitation réelle.",
+      "sources": [
+        {
+          "article_id": "c151",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-61500 — Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
+        },
+        {
+          "article_id": "c149",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-125160 — TYPO3 CMS Information Disclosure Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
+        },
+        {
+          "article_id": "c007",
+          "feed": "The Hacker News",
+          "title": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+          "key": "link:https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/rabbitmq-oauth2-acces-admin",
+      "slug": "rabbitmq-oauth2-acces-admin",
+      "theme": "breach",
+      "title": "RabbitMQ : faille critique OAuth2 donnant un accès administrateur sans identifiants",
+      "summary": "Une vulnérabilité critique de RabbitMQ, suivie GHSA-cfvg-5q96-8mhm, permet à toute personne atteignant le port de gestion de créer des jetons d'accès privilégiés sans identifiants. Elle concerne les déploiements qui utilisent la connexion OAuth2 du plugin de gestion. Les mainteneurs l'ont divulguée en fin de semaine dernière. Les versions corrigées 4.4.1 et 4.3.8 sont disponibles depuis le 16 novembre, selon The Hacker News (extrait seulement).",
+      "why_it_matters": "Si vous utilisez le plugin de gestion RabbitMQ avec OAuth2, passez à 4.4.1 ou 4.3.8. En attendant, ne laissez pas le port de gestion accessible hors d'un réseau de confiance.",
+      "sources": [
+        {
+          "article_id": "c120",
+          "feed": "The Hacker News",
+          "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
+          "url": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+          "key": "link:https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/freeipa-cve-2026-108122-hash-nt-zero",
+      "slug": "freeipa-cve-2026-108122-hash-nt-zero",
+      "theme": "breach",
+      "title": "FreeIPA : CVE-2026-108122 (CVSS 9.8), hash NT à zéro et pass-the-hash via Samba",
+      "summary": "La NVD publie CVE-2026-108122 (CVSS 9.8) pour FreeIPA. Quand la génération du hash NT est désactivée, l'attribut ipaNTHash écrit au changement de mot de passe suivant prend une valeur prévisible, entièrement à zéro, au lieu de rester non défini. Le backend passdb Samba de FreeIPA accepte cette valeur sans la valider. Un attaquant distant qui connaît un nom d'utilisateur valide peut donc s'authentifier par pass-the-hash NTLM sans mot de passe. Le texte, tronqué, évoque aussi le cas des serveurs configurés pour Active Directory. Aucune version corrigée n'apparaît dans l'extrait.",
+      "why_it_matters": "Si vous exploitez FreeIPA avec Samba et la génération de hash NT désactivée, vérifiez les valeurs ipaNTHash des comptes ayant changé de mot de passe récemment et suivez l'avis de l'éditeur pour le correctif.",
+      "sources": [
+        {
+          "article_id": "c033",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-108122 (CVSS 9.8) — A flaw was found in FreeIPA. When NT hash generation is disabled, the `ipaNTHash` attribute written on the nex…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108122",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-108122"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/turnitin-acces-non-autorise-octobre-novembre",
+      "slug": "turnitin-acces-non-autorise-octobre-novembre",
+      "theme": "leak",
+      "title": "Turnitin : accès non autorisé du 1er octobre au 23 novembre, noms et e-mails exposés",
+      "summary": "Turnitin a précisé que des attaquants ont eu accès à certains systèmes entre le 1er octobre et le 23 novembre. L'accès s'étend aux systèmes de Similarity, SimCheck, iThenticate et Feedback Studio. Selon le PDG, les données potentiellement exposées se limitent aux noms et adresses e-mail d'un sous-ensemble d'utilisateurs. L'entreprise n'a aucun indice d'accès aux copies déposées par les étudiants. ExamSoft, Gradescope, LiftUpp et ProctorExam ne sont pas touchés. Turnitin dit avoir identifié et corrigé les vulnérabilités exploitées. Kroll assiste l'enquête. Chaque établissement recevra un avis détaillé avant le 14 décembre et aura jusqu'au 8 janvier 2027 pour décider de qui notifie les personnes. Le nombre d'utilisateurs touchés n'est pas communiqué.",
+      "why_it_matters": "Si votre organisation est cliente de Turnitin, attendez l'avis d'ici le 14 décembre et préparez la décision de notification. Les e-mails exposés augmentent le risque d'hameçonnage ciblé des étudiants et enseignants.",
+      "sources": [
+        {
+          "article_id": "c044",
+          "feed": "BleepingComputer",
+          "title": "Turnitin confirms student data exposed in education platform breach",
+          "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+          "key": "link:https://bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/ghana-cyberattaques-banques",
+      "slug": "ghana-cyberattaques-banques",
+      "theme": "outage",
+      "title": "Ghana : cyberattaques et perturbations touchant des dizaines de banques",
+      "summary": "La Banque du Ghana a confirmé dimanche des cyberattaques visant plusieurs secteurs, dont le système financier, et des perturbations de services bancaires et de paiement numérique. Des pannes techniques depuis une semaine ont touché Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank et d'autres. La banque centrale affirme que rien n'indique que les dépôts aient été compromis. Les banques prolongent les heures d'ouverture en agence, plafonnent les transactions des agents de mobile money et abaissent les plafonds quotidiens. Certaines applications sont coupées. Le président a créé lundi une task force, présidée par l'autorité de cybersécurité, avec une semaine pour rendre un rapport. Les agences n'ont pas précisé les auteurs ni d'éventuels vols de fonds.",
+      "why_it_matters": "Cas à suivre : une attaque touchant plusieurs banques en parallèle suggère peut-être un point commun, mais les sources ne le disent pas. Si vous opérez des services financiers au Ghana, attendez-vous à des plafonds et à une vigilance accrue.",
+      "sources": [
+        {
+          "article_id": "c047",
+          "feed": "The Record",
+          "title": "Ghana warns of cyberattacks on financial system amid banking disruptions",
+          "url": "https://therecord.media/ghana-cyberattack-financial-system",
+          "key": "link:https://therecord.media/ghana-cyberattack-financial-system"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01/mise-a-jour-dwp-cyberattaque-confirmee",
+      "slug": "mise-a-jour-dwp-cyberattaque-confirmee",
+      "theme": "outage",
+      "title": "Mise à jour : le DWP britannique confirme une cyberattaque délibérée",
+      "summary": "Le Department for Work and Pensions a confirmé samedi que l'incident ayant entraîné la mise hors ligne de ses systèmes était une cyberattaque, une tentative d'accès non autorisé. Détecté jeudi soir, il a coupé plusieurs services par précaution, dont certains restaient hors ligne samedi. Le DWP affirme n'avoir aucune preuve de compromission de données personnelles, et les paiements de pensions et d'aides continuent. Il travaille avec le NCSC et le Government Cyber Coordination Centre. Le bureau du Premier ministre dit ne voir aucune preuve que d'autres ministères soient ciblés. La source de l'attaque n'est pas divulguée.",
+      "why_it_matters": "Le passage d'un incident à une attaque confirmée montre l'intérêt de couper des services par précaution. Aucune action n'est demandée aux lecteurs, mais l'absence de preuve de fuite reste provisoire.",
+      "update_of": "2026-11-29/dwp-incident-cyber-services-hors-ligne",
+      "what_is_new": "Le DWP confirme que l'incident est une cyberattaque délibérée, sans preuve de compromission de données, et que certains services restaient hors ligne samedi.",
+      "sources": [
+        {
+          "article_id": "c141",
+          "feed": "SecurityWeek",
+          "title": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+          "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+          "key": "link:https://securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Clés AWS, Cacti et banques ghanéennes",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille. On est le mardi 1er décembre 2026.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Au programme aujourd'hui : pas mal de failles exploitées, deux fuites de données, et des cyberattaques qui perturbent des services au Ghana et au Royaume-Uni.",
+      "style": "relaxed, cheerful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On commence par easyDNS. Le registrar canadien a subi une intrusion dans son propre compte AWS. Ça a été détecté mercredi dernier, le matin même où des clients signalaient une utilisation non autorisée de leurs clés AWS.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, des clés AWS de clients ? Elles étaient stockées où ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans le panneau de contrôle, pour l'intégration easyRoute53. Côté données exposées, ça varie : noms, adresses, téléphones, un peu de facturation avec les quatre derniers chiffres de carte et l'expiration. Et aussi les hashes de mots de passe easyMail, en SHA-256 sans sel.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe, sans sel. Ça, c'est pas l'idéal. Ils disent que les numéros de carte complets, les mots de passe du panneau et les clés d'API REST n'ont pas été pris, c'est ça ?",
+      "style": "wincing, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, selon eux. Ils ont coupé l'intégration Route 53 et suspendu les paiements en cryptomonnaie. Depuis hier, easyMail utilise SHA-512-CRYPT avec sel et 50 000 itérations, et une réinitialisation du mot de passe du panneau est imposée à la prochaine connexion.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si t'avais une clé AWS là-dedans, perso je la ferais tourner tout de suite : nouvelle clé, mise à jour des applis, suppression de l'ancienne. Et un coup d'œil à CloudTrail et IAM pour repérer des clés, rôles ou politiques inconnus.",
+      "style": "serious, friendly"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et on change son mot de passe easyMail, y compris ailleurs s'il est réutilisé. Allez, on passe aux failles exploitées. Tu te souviens de Cacti, le zero-day 4HTTP2SHELL de dimanche ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, celui avec le PoC public. Eh ben maintenant, selon SecurityWeek, il est exploité dans la nature. C'est une injection SQL qui permettrait à un utilisateur non authentifié d'exécuter des commandes sur le serveur.",
+      "style": "recalling"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et un correctif est fusionné, c'est ça ? On n'a pas de détail sur l'ampleur des attaques, juste un résumé de l'article.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà. Cacti traîne souvent sur les réseaux d'administration, donc j'appliquerais le correctif maintenant, ou je limiterais l'accès réseau à l'interface en attendant. Et je chercherais des traces de compromission.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre gros morceau : React2Keys. Selon CloudSEK, un attaquant a monté une collecte d'identifiants automatisée, basée sur React2Shell, la CVE 2025 tiret 55182, une exécution de code à distance sans authentification dans les Server Actions de Next.js.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et l'échelle est costaude : plus de 400 organisations touchées, plus de 50 000 identifiants saisis sur plus de 19 000 hôtes Next.js. Pipelines CI/CD, cloud, infra IA...",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Comment il trouve ses cibles ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il surveille six journaux Certificate Transparency toutes les trois minutes, pour repérer les nouveaux certificats. Seuls 3 % des hôtes passent son filtre. Ensuite, une seule requête POST qui exécute du JavaScript dans le processus Node.js.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le point important : corriger ne suffit pas. Un expert cité par Dark Reading rappelle que les secrets volés restent valides après le correctif. Donc on met à jour, avec React Server Components 19.0.1, 19.1.2, 19.2.1 ou plus récent et un Next.js corrigé, puis on renouvelle clés cloud, jetons GitHub, mots de passe de bases et clés d'IA.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "CloudSEK propose aussi un outil de vérification d'exposition, si tu veux voir où tu en es.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté WordPress maintenant : WP Rocket, le plugin de cache. Selon BleepingComputer, la CVE 2026 tiret 125812 est exploitée activement et permet d'exécuter du code PHP arbitraire.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "On n'a qu'un extrait, donc pas de version corrigée ni d'ampleur. Si t'as des sites avec WP Rocket, mets à jour dès que le correctif de l'éditeur est là, et inspecte les fichiers PHP et les comptes admin à la recherche d'ajouts suspects.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ensuite, la CISA a ajouté lundi deux failles à son catalogue des vulnérabilités exploitées. D'abord Rejetto HTTP File Server, la CVE 2026 tiret 61500, CVSS v4 de 9,3.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un générateur pseudo-aléatoire faible : l'attaquant retrouve la clé de signature des cookies de session, forge un cookie administrateur, puis exécute du code via la fonction server_code. Et The Hacker News titre que des pirates l'exploitent pour cibler des serveurs Check Point.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'autre, c'est TYPO3, la CVE 2026 tiret 125160. Un message d'erreur divulgue les chemins de stockage des envois et l'URL publique de fichiers déposés par l'attaquant, ce qui peut mener à du XSS selon la configuration.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dans les deux cas, correctifs éditeur. Et HFS, si tu peux le retirer d'Internet, fais-le. Vérifie aussi les fichiers déposés et les sessions admin suspectes. Le KEV, ça veut dire exploitation réelle.",
+      "style": "relaxed, direct"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On enchaîne avec RabbitMQ. Une faille critique, GHSA-cfvg-5q96-8mhm, permet à quiconque atteint le port de gestion de créer des jetons d'accès privilégiés sans identifiants.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "Sans identifiants, donc. Ça concerne les déploiements avec la connexion OAuth2 du plugin de gestion. Les correctifs 4.4.1 et 4.3.8 sont dispos depuis le 16 novembre, selon The Hacker News, qui n'a qu'un extrait.",
+      "style": "alarmed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc on passe à 4.4.1 ou 4.3.8, et en attendant, port de gestion uniquement dans un réseau de confiance.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un dernier côté failles : FreeIPA. La NVD publie la CVE 2026 tiret 108122, CVSS 9,8. Quand la génération du hash NT est désactivée, l'attribut ipaNTHash écrit au changement de mot de passe suivant prend une valeur toute à zéro, au lieu de rester non défini.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le backend Samba l'accepte sans la valider ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Exactement. Du coup, un attaquant distant qui connaît un nom d'utilisateur valide peut s'authentifier en pass-the-hash NTLM, sans mot de passe. Le texte est tronqué, il évoque aussi les serveurs configurés pour Active Directory, et aucune version corrigée n'apparaît.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Si tu fais tourner FreeIPA avec Samba et le hash NT désactivé, regarde les valeurs ipaNTHash des comptes qui ont changé de mot de passe récemment, et suis l'avis de l'éditeur.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons à la deuxième fuite : Turnitin. Des attaquants ont eu accès à certains systèmes entre le 1er octobre et le 23 novembre. Ça couvre Similarity, SimCheck, iThenticate et Feedback Studio.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et côté données ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Selon le PDG, ça se limite aux noms et adresses e-mail d'un sous-ensemble d'utilisateurs. Pas d'indice d'accès aux copies déposées par les étudiants. ExamSoft, Gradescope, LiftUpp et ProctorExam ne sont pas touchés. Kroll assiste l'enquête.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Chaque établissement recevra un avis détaillé avant le 14 décembre, puis aura jusqu'au 8 janvier 2027 pour décider qui notifie les personnes. Le nombre d'utilisateurs touchés n'est pas communiqué. Et avec des e-mails dans la nature, le risque d'hameçonnage ciblé monte pour étudiants et enseignants.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons aux cyberattaques. Au Ghana, la Banque centrale a confirmé dimanche des cyberattaques visant plusieurs secteurs, dont le système financier, avec des perturbations de services bancaires et de paiement numérique.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des pannes depuis une semaine chez Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank et d'autres. La banque centrale affirme que rien n'indique que les dépôts soient compromis.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les banques prolongent les heures d'agence, plafonnent les transactions des agents de mobile money et baissent les plafonds quotidiens. Certaines applications sont coupées. Le président a créé lundi une task force, avec une semaine pour rendre un rapport.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas d'auteurs ni de vol de fonds précisés. Moi, plusieurs banques en parallèle, ça me fait penser à un point commun possible, mais les sources ne le disent pas.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bien dit, on reste prudent. Dernier sujet, une suite : le DWP britannique, dont on parlait dimanche. Il confirme que c'était bien une cyberattaque, une tentative d'accès non autorisé.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Détecté jeudi soir, avec plusieurs services coupés par précaution, dont certains toujours hors ligne samedi. Aucune preuve de compromission de données personnelles, et les paiements de pensions et d'aides continuent.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils travaillent avec le NCSC et le Government Cyber Coordination Centre. Le bureau du Premier ministre ne voit aucune preuve que d'autres ministères soient ciblés, et la source n'est pas divulguée.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et l'absence de preuve de fuite, c'est provisoire. Couper par précaution, ça a l'air d'avoir payé.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Pense à tourner tes secrets.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Merci d'avoir écouté, et à demain.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Clés AWS, Cacti et banques ghanéennes",
+    "release_tag": "ep-2026-12-01",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-01/veille-2026-12-01.mp3",
+    "bytes": 4278189,
+    "duration_s": 535,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 83957,
+      "out": 10663,
+      "cost_usd": 0.29277580000000003
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 6786,
+      "out": 4884,
+      "cost_usd": 0.07597999999999999
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 42895,
+      "out": 6888,
+      "cost_usd": 0.0120228
+    }
+  }
+}

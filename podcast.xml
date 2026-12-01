@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sun, 29 Nov 2026 06:11:53 &#43;0000</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 06:16:11 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Clés AWS, Cacti et banques ghanéennes</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-01/</link>
+<guid isPermaLink="false">ep-2026-12-01</guid>
+<pubDate>Tue, 01 Dec 2026 06:16:11 &#43;0000</pubDate>
+<description>- easyDNS : clés AWS de clients et hashes de mots de passe easyMail exposés
+- Mise à jour : Cacti, la faille 4HTTP2SHELL est exploitée dans des attaques
+- React2Keys : une campagne automatisée via React2Shell vole des identifiants chez 400 organisations
+- WP Rocket : CVE-2026-125812 exploitée, exécution de code PHP sur des sites WordPress
+- CISA KEV : Rejetto HFS (CVE-2026-61500) et TYPO3 (CVE-2026-125160) exploitées
+- RabbitMQ : faille critique OAuth2 donnant un accès administrateur sans identifiants
+- FreeIPA : CVE-2026-108122 (CVSS 9.8), hash NT à zéro et pass-the-hash via Samba
+- Turnitin : accès non autorisé du 1er octobre au 23 novembre, noms et e-mails exposés
+- Ghana : cyberattaques et perturbations touchant des dizaines de banques
+- Mise à jour : le DWP britannique confirme une cyberattaque délibérée
+https://elohyrr.github.io/veille/jours/2026-12-01/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-01/veille-2026-12-01.mp3" length="4278189" type="audio/mpeg"/>
+<itunes:duration>00:08:55</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>SAP, NFS2ROOT, Cacti et Drupal : un week-end chargé</title>
 <link>https://elohyrr.github.io/veille/jours/2026-11-29/</link>
