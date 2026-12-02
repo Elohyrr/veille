@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-02",
+  "published_at": "2026-12-02T06:11:09Z",
+  "intro": "Journée marquée par des attaques assistées par IA contre des États, une faille noyau Linux déclenchée par une clé USB et des correctifs à appliquer sur Docker Sandboxes, XenServer et le firmware UEFI.",
+  "topics": [
+    {
+      "id": "2026-12-02/usb2shell-noyau-linux",
+      "slug": "usb2shell-noyau-linux",
+      "theme": "breach",
+      "title": "USB2Shell : CVE-2026-98232, un périphérique USB piégé donne root sur un noyau Linux non corrigé",
+      "summary": "Des chercheurs de Drivesec ont montré qu'un périphérique USB forgé peut faire exécuter une commande en root sur une machine Linux non corrigée, sans session ouverte, sans montage de disque et sans clic. La faille, nommée USB2Shell, est suivie sous CVE-2026-98232. Elle se trouve dans le cœur SCSI du noyau, dans la fonction qui active les Command Duration Limits. Un périphérique se faisant passer pour un disque ATA copie dans un petit tampon de pile des données dont il fournit lui-même les longueurs, sans vérification. Le défaut est introduit dans Linux 6.5 et corrigé dans le noyau en septembre. L'exposition suppose les pilotes usb-storage ou uas et un port USB accessible. Les chercheurs ont réussi l'attaque sur une machine de test Debian (noyau 6.12.22, KASLR actif) avec un outil Cynthion. L'exploit est probabiliste mais un échec ne fait pas planter la machine. Aucune attaque réelle n'est connue et la faille n'est pas au catalogue KEV. Debian 12 n'a jamais contenu le code fautif, selon son tracker, et Red Hat a rétroporté le correctif : il faut vérifier chez sa distribution. Sur Android, seule une fuite mémoire a été observée.",
+      "why_it_matters": "Les postes et serveurs avec accès physique aux ports USB sont concernés, notamment en datacenter ou en kiosque. Mettez à jour vers un noyau contenant le correctif (vérifiez le rétroportage de votre distribution). En attendant, bloquez usb-storage et uas sur les machines qui n'en ont pas besoin, ou utilisez USBGuard ou authorized_default=0.",
+      "sources": [
+        {
+          "article_id": "c156",
+          "feed": "The Hacker News",
+          "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
+          "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+          "key": "link:https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/canada-attaque-ia-nexcol",
+      "slug": "canada-attaque-ia-nexcol",
+      "theme": "breach",
+      "title": "Canada : le système d'export NEXCOL piraté avec des outils d'IA, 125 000 documents évoqués",
+      "summary": "Le gouvernement canadien indique avoir détecté depuis plusieurs semaines des activités non autorisées dans ses réseaux, qui semblent venir d'acteurs utilisant des outils d'IA. Global Affairs Canada a découvert le 25 novembre une intrusion dans NEXCOL, le portail de demandes de permis d'exportation, qui héberge des documents déposés par les demandeurs. Le système a été mis hors ligne puis rétabli le 28 novembre. La ministre Anita Anand a demandé le 30 novembre de prévenir les utilisateurs touchés. Selon le Toronto Star, la ministre a évoqué 4 600 personnes et organisations et 125 000 documents concernés ; ces chiffres ne figurent que dans un titre. Les premières déclarations ne précisaient ni les auteurs ni le vol éventuel de données. Le gouvernement prévient que d'autres sites publics pourraient être coupés temporairement pendant l'application de correctifs. Il ne relie pas l'incident aux attaques visant la Commission européenne ou le DWP britannique. Le Premier ministre britannique a lui aussi attribué à l'IA l'attaque contre le DWP.",
+      "why_it_matters": "Les États et agences décrivent des attaques où l'IA accélère la recherche et l'exploitation de failles connues. La fenêtre entre publication d'un correctif et exploitation se réduit : il faut raccourcir les délais de patch sur les services exposés.",
+      "sources": [
+        {
+          "article_id": "c060",
+          "feed": "BleepingComputer",
+          "title": "Canada says AI-driven attack breached its export permit system",
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+          "key": "link:https://bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system"
+        },
+        {
+          "article_id": "c133",
+          "feed": "SecurityWeek",
+          "title": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
+          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+          "key": "link:https://securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline"
+        },
+        {
+          "article_id": "c027",
+          "feed": "Google Actualités : breaches EN",
+          "title": "Export data breach affected 4,600 people, organizations and 125,000 documents: Anand - Toronto Star",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPRkphbnVYV244Z3ljSFFDYTJFNzYzUHlMMG9sWE5VZlBIYVc2N2M3WXgxdVFqblo2VHRyRWVleTQ3MjN2SDh5U0RlVEs4dmVsdF9ab2ZBTU5NbXBOakNNWFFvNjRuTXdxWnluc3lUb01lRkZJMUQ2aWRwUlg5MVdjdkJDdDB5NTJEWGMyeGd0X2gwc0oyNmhDTkZLbVM3eHF2b3hDSldZcmh3cHRrdHZERHJEaG5ocHZQSEFrdUZ0b2tjcHJMSGFqVnMtOTBxMHRBMk1hUTVDX25XVk96VTh2eGZfU080Z19Hb2Jqd0I0Yl8wbFY4Ymc?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMi9gFBVV95cUxPRkphbnVYV244Z3ljSFFDYTJFNzYzUHlMMG9sWE5VZlBIYVc2N2M3WXgxdVFqblo2VHRyRWVleTQ3MjN2SDh5U0RlVEs4dmVsdF9ab2ZBTU5NbXBOakNNWFFvNjRuTXdxWnluc3lUb01lRkZJMUQ2aWRwUlg5MVdjdkJDdDB5NTJEWGMyeGd0X2gwc0oyNmhDTkZLbVM3eHF2b3hDSldZcmh3cHRrdHZERHJEaG5ocHZQSEFrdUZ0b2tjcHJMSGFqVnMtOTBxMHRBMk1hUTVDX25XVk96VTh2eGZfU080Z19Hb2Jqd0I0Yl8wbFY4Ymc?oc=5"
+        },
+        {
+          "article_id": "c007",
+          "feed": "Google Actualités : breaches EN",
+          "title": "Carney Confirms Data Breach: 125,000+ Canadian Gov Files - shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQXJsX3d2eWJzQlc2MnF5OUFVSzlPLXI0bkFpQ1pvQnFKYXNpUFdBZVhkdlJYekVjNVZCN0d4ek5aZGVVLWlSSm9ocElFTVNMNDA5U0RWajZpX0xFelkwajdIbFd1VVlkV3huRWxQTTU5aTVCb1ozQTNsLURBd1BneGhFeDhZRkhZVXYzYk1qeThycU5hOEU4dzF3?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMimgFBVV95cUxQQXJsX3d2eWJzQlc2MnF5OUFVSzlPLXI0bkFpQ1pvQnFKYXNpUFdBZVhkdlJYekVjNVZCN0d4ek5aZGVVLWlSSm9ocElFTVNMNDA5U0RWajZpX0xFelkwajdIbFd1VVlkV3huRWxQTTU5aTVCb1ozQTNsLURBd1BneGhFeDhZRkhZVXYzYk1qeThycU5hOEU4dzF3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/docker-sandboxes-cle-api-cve-2026-136998",
+      "slug": "docker-sandboxes-cle-api-cve-2026-136998",
+      "theme": "breach",
+      "title": "Docker Sandboxes : CVE-2026-136998 peut divulguer des clés d'API via une mise à jour de kit malveillante",
+      "summary": "Endor Labs a découvert une faille dans Docker Sandboxes, outil d'exécution d'agents de code IA en environnement isolé. Quand un développeur approuve un kit tiers, Docker enregistre les domaines autorisés à recevoir la clé. Aux exécutions suivantes, il vérifie seulement que le service d'IA a été approuvé. Si une mise à jour du kit change la destination vers un serveur de l'attaquant, le proxy envoie la vraie clé sans invite. Le journal de politique montre une connexion autorisée ordinaire, sans mention de l'injection d'identifiant. La faille, suivie CVE-2026-136998, touche 13 services intégrés partageant le même code, dont Anthropic, GitHub, OpenAI, Google et Mistral. Le code fautif a été introduit en version 0.43.0. Le correctif est dans la version 0.55.0, publiée le 30 novembre : l'injection respecte désormais les destinations approuvées séparément pour clés d'API et OAuth, et un lien sans destination approuvée est traité comme absent.",
+      "why_it_matters": "Si vous utilisez Docker Sandboxes avec des kits tiers, passez en 0.55.0 et relisez les approbations d'identifiants accordées. Si un kit a changé de configuration ou de destination de façon suspecte, faites tourner la clé concernée, car les journaux ne révèlent pas la fuite.",
+      "sources": [
+        {
+          "article_id": "c036",
+          "feed": "BleepingComputer",
+          "title": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+          "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+          "key": "link:https://bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/edk2-pxe-cve-2026-97631-secure-boot",
+      "slug": "edk2-pxe-cve-2026-97631-secure-boot",
+      "theme": "breach",
+      "title": "EDK II : CVE-2026-97631, faille PXE vieille de 18 ans contournant Secure Boot, correctifs firmware en cours",
+      "summary": "Des modèles d'IA de Google et d'Anthropic ont trouvé indépendamment une faille critique dans le code de démarrage réseau d'EDK II, base UEFI de la plupart des constructeurs. Suivie CVE-2026-97631, elle est dans le pilote PXE. Un attaquant qui atteint la machine pendant le démarrage réseau peut, avec des messages d'erreur surdimensionnés, déborder un tampon. Un plantage est garanti ; l'exécution de code exige de connaître la version du firmware. Google a démontré en laboratoire le démarrage d'une image non signée avec Secure Boot actif. TianoCore a publié son avis le 22 octobre avec une note de 9,5 sur 10. Le correctif de code a été fusionné le 15 octobre. Il reste à déployer firmware par firmware : HPE et Supermicro ont publié des BIOS corrigés (beaucoup de cartes Supermicro anciennes seulement sur demande), Microsoft Project Mu l'a intégré, AMD renvoie vers les constructeurs. Selon Red Hat, les systèmes démarrant sur disque local ne sont pas exposés par ce chemin.",
+      "why_it_matters": "Les parcs de serveurs réinstallés par PXE sont concernés. Consultez les bulletins de votre constructeur, installez les BIOS corrigés et isolez le réseau de provisionnement : il ne doit pas être joignable par des machines non fiables.",
+      "sources": [
+        {
+          "article_id": "c074",
+          "feed": "The Hacker News",
+          "title": "Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot",
+          "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+          "key": "link:https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/citrix-xenserver-cert-fr-1651",
+      "slug": "citrix-xenserver-cert-fr-1651",
+      "theme": "breach",
+      "title": "Citrix XenServer 8.4 et 9 : le CERT-FR signale trois vulnérabilités",
+      "summary": "Le CERT-FR a publié le 1er décembre l'avis CERTFR-2026-AVI-1651, d'après le bulletin Citrix CTX697381 du 30 novembre. Il concerne CVE-2026-119781, CVE-2026-119782 et CVE-2026-137709. Elles permettent une élévation de privilèges et un contournement de la politique de sécurité. Sont affectés Citrix XenServer 8.4 et 9 sans le dernier correctif de sécurité. L'avis ne détaille ni les scores ni les conditions d'exploitation, et renvoie au bulletin de l'éditeur pour les correctifs.",
+      "why_it_matters": "Si vous exploitez des hôtes XenServer 8.4 ou 9, appliquez le correctif décrit dans CTX697381. Lisez le bulletin pour les conditions précises, absentes de l'avis du CERT-FR.",
+      "sources": [
+        {
+          "article_id": "c168",
+          "feed": "CERT-FR Avis",
+          "title": "Multiples vulnérabilités dans Citrix XenServer (01 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1651/",
+          "key": "link:https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1651"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/free-panne-1er-decembre",
+      "slug": "free-panne-1er-decembre",
+      "theme": "outage",
+      "title": "Free : pic de signalements de panne mardi soir, cause non communiquée",
+      "summary": "Free a connu mardi 1er décembre au soir un pic de signalements de panne. Vers 21 h 40, Downdetector affichait 600 signalements, nettement au-dessus du bruit habituel mais loin des grandes pannes nationales, qui se comptent en milliers, selon Frandroid. Des abonnés signalent des perturbations de box, de réseau mobile ou de télévision. À ce stade, Free n'a communiqué ni cause ni zones touchées. Le site communautaire Free Réseau signale un switch optique injoignable à Paris depuis lundi après-midi, mais rien ne permet de le relier au pic. Des titres de presse relayés mercredi matin évoquent toujours des perturbations sans explication.",
+      "why_it_matters": "Pour un lecteur qui dépend d'une connexion Free, prévoyez une liaison de secours. Le lien avec le switch parisien n'est pas établi ; attendez la communication de l'opérateur avant de tirer des conclusions.",
+      "sources": [
+        {
+          "article_id": "c043",
+          "feed": "Frandroid (pannes)",
+          "title": "Free en panne ce soir ? Les signalements grimpent en flèche",
+          "url": "https://www.frandroid.com/marques/free/3349373_free-en-panne-ce-soir-les-signalements-grimpent-en-fleche",
+          "key": "link:https://frandroid.com/marques/free/3349373_free-en-panne-ce-soir-les-signalements-grimpent-en-fleche"
+        },
+        {
+          "article_id": "c016",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Panne chez Free : d'importantes perturbations touchent les réseaux Internet et mobile en France - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMW1MbTdqYU9HWmp6cFFtdFNnNm45TzFYcl9Xem8wWWthc3M0SFd0a0UzSXJjUXptNGQ5RHZxS1Axd1cybzFfYjBSWGRLSkFOTm50SFJ2OGl2bU9CRF9xVy1RMklyZnNqTGY1aGtCam0wRV9wZUw4M0hQSEpjMlZabWFaX2MzX2I1NUVxUTFR?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMijgFBVV95cUxQMW1MbTdqYU9HWmp6cFFtdFNnNm45TzFYcl9Xem8wWWthc3M0SFd0a0UzSXJjUXptNGQ5RHZxS1Axd1cybzFfYjBSWGRLSkFOTm50SFJ2OGl2bU9CRF9xVy1RMklyZnNqTGY1aGtCam0wRV9wZUw4M0hQSEpjMlZabWFaX2MzX2I1NUVxUTFR?oc=5"
+        },
+        {
+          "article_id": "c013",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Panne Free : box et réseau mobile perturbés depuis mardi soir, sans explication - Stéphane Larue News",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYTYwYlNyZkd2N2JmbWJaQm42d1NheERtMFhuaHE1WVE3NmNDMEVjbmxpZjZUMU5qRlZWSEdGVUVoV2NxRFhJQTc5ZWduMGdLRHRTQnROQUxmVE1yeVB3ejNqN25oMER0V0RId2JwN0FrYTRvb0syNGZ3b25LV244c0twTGVSX3h1WmZGRE5RVmFPZDZBbzRjUU5xdlhjdzVTUTNuSGdn?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMipgFBVV95cUxQYTYwYlNyZkd2N2JmbWJaQm42d1NheERtMFhuaHE1WVE3NmNDMEVjbmxpZjZUMU5qRlZWSEdGVUVoV2NxRFhJQTc5ZWduMGdLRHRTQnROQUxmVE1yeVB3ejNqN25oMER0V0RId2JwN0FrYTRvb0syNGZ3b25LV244c0twTGVSX3h1WmZGRE5RVmFPZDZBbzRjUU5xdlhjdzVTUTNuSGdn?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/cook-county-alabama-rsa-cyberattaques",
+      "slug": "cook-county-alabama-rsa-cyberattaques",
+      "theme": "outage",
+      "title": "Cook County et Retirement Systems of Alabama : systèmes hors ligne après des cyberattaques",
+      "summary": "Le week-end de Thanksgiving, des plateformes publiques ont été mises hors ligne dans l'Illinois et en Alabama. Dans le comté de Cook, une cyberattaque a perturbé le CCC Portal (consultation des dossiers) et la plateforme Enterprise Justice (Odyssey) des tribunaux. Depuis lundi, le greffe fonctionne sur papier ; les audiences restent maintenues. Lundi soir, les deux plateformes étaient toujours hors ligne et le comté disait n'avoir aucun indice de vol de données personnelles. En Alabama, Retirement Systems of Alabama a signalé une tentative de cyberattaque et coupé son système par précaution. L'organisme gère 42,3 milliards de dollars et près de 400 000 membres. Il demande de ne répondre à aucun e-mail de réinitialisation de mot de passe. L'État n'a pas précisé la nature de l'incident.",
+      "why_it_matters": "Ces cas rappellent l'importance de procédures dégradées testées (mode papier, restauration) pour les services publics. Pour les équipes SRE, c'est un rappel de prévoir la bascule manuelle de systèmes critiques.",
+      "sources": [
+        {
+          "article_id": "c057",
+          "feed": "The Record",
+          "title": "Government systems in Illinois, Alabama taken down after cybersecurity incidents",
+          "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+          "key": "link:https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/shadow-pc-incident-securite",
+      "slug": "shadow-pc-incident-securite",
+      "theme": "outage",
+      "title": "Shadow : Shadow PC, le service en ligne et Shadow Drive suspendus après des attaques",
+      "summary": "Selon Next, la plateforme de PC dans le nuage Shadow est touchée depuis dimanche 29 novembre par un incident de sécurité. Elle a dû suspendre temporairement Shadow PC, le service en ligne et Shadow Drive. Shadow indique que ses équipes se relaient jour et nuit pour contrer des tentatives de cyberattaque et sécuriser les systèmes. D'après le titre de Next, le service restait à l'arrêt mardi soir. Nous n'avons qu'un extrait : la cause et l'éventuel vol de données ne sont pas précisés.",
+      "why_it_matters": "Les utilisateurs de Shadow Drive ou Shadow PC ne peuvent plus accéder à leurs données ou à leur poste. Surveillez les communications de Shadow, et méfiez-vous des e-mails de phishing qui exploiteraient l'incident.",
+      "sources": [
+        {
+          "article_id": "c042",
+          "feed": "Next",
+          "title": "☕️ Shadow toujours à l’arrêt après des attaques",
+          "url": "https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/",
+          "key": "link:https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/linux-7-5-quic-noyau",
+      "slug": "linux-7-5-quic-noyau",
+      "theme": "new_tech",
+      "title": "Linux 7.5 : une implémentation de QUIC dans le noyau",
+      "summary": "Une implémentation de QUIC dans le noyau a été placée lundi dans l'arbre net-next, avant la fenêtre de fusion de Linux 7.5 fin décembre. Elle apporte l'infrastructure et les composants de base, permet à d'autres sous-systèmes comme SMB et NFS de l'utiliser, et fonctionne avec la sémantique standard des sockets et un aiguillage des connexions par ALPN. Elle doit réduire le coût des appels système, permettre le zero-copy et un futur déchargement cryptographique matériel. Parmi les usages cités : Samba (client et serveur), cURL pour HTTP/3 et un serveur HTTP/3 existant. La version stable de Linux 7.5 est attendue vers fin février.",
+      "why_it_matters": "QUIC dans le noyau pourrait améliorer les performances de HTTP/3 et des protocoles de fichiers sur Linux. Rien à faire aujourd'hui, mais à suivre si vous exploitez des serveurs de fichiers Samba ou des proxys HTTP/3.",
+      "sources": [
+        {
+          "article_id": "c097",
+          "feed": "Phoronix",
+          "title": "Linux 7.5 To Introduce An In-Kernel QUIC Implementation",
+          "url": "https://www.phoronix.com/news/Linux-7.5-Networking-QUIC",
+          "key": "link:https://phoronix.com/news/Linux-7.5-Networking-QUIC"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02/linux-5-10-5-15-fin-de-vie",
+      "slug": "linux-5-10-5-15-fin-de-vie",
+      "theme": "new_tech",
+      "title": "Linux 5.15.227 et 5.10.276 : dernières versions, fin de vie des séries",
+      "summary": "Greg Kroah-Hartman a publié 5.15.227 et 5.10.276, qui sont les dernières versions des séries 5.15.x et 5.10.x, désormais en fin de vie. Il conseille fortement de passer à une série plus récente. Comme argument, il indique que 5.10.276 compte 2 366 CVE non corrigées et 5.15.227 en compte 2 264, un nombre qui augmentera avec le temps.",
+      "why_it_matters": "Les machines encore sur un noyau amont 5.10 ou 5.15 ne recevront plus de correctifs. Planifiez la migration vers une série supportée, ou vérifiez si le noyau de votre distribution est maintenu par son éditeur.",
+      "sources": [
+        {
+          "article_id": "c109",
+          "feed": "LWN",
+          "title": "Final 5.x stable kernels",
+          "url": "https://lwn.net/Articles/1110634/",
+          "key": "link:https://lwn.net/Articles/1110634"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Une clé USB, des clés d'API et un noyau en fin de vie",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille. On est le mercredi 2 décembre 2026. Au programme : une clé USB qui donne root, des attaques assistées par IA, des correctifs à passer, quelques pannes, et un peu de noyau Linux.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un programme chargé pour un mercredi. On commence par la clé USB ? Ça s'appelle USB2Shell, et ça m'a réveillé plus vite que le café.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Des chercheurs de Drivesec ont montré qu'un périphérique USB forgé peut faire exécuter une commande en root sur une machine Linux non corrigée. Sans session ouverte, sans montage de disque, sans clic. C'est la CVE 2026 tiret 98232.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, sans rien du tout ? Il suffit de brancher ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "À peu près. Le bug est dans le cœur SCSI du noyau, dans la fonction qui active les Command Duration Limits. Un périphérique qui se fait passer pour un disque ATA fournit lui-même des longueurs, et le noyau copie ses données dans un petit tampon de pile sans vérifier.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Classique, donc, mais redoutable. Ça touche quelles versions ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le défaut est apparu dans Linux 6.5 et il est corrigé dans le noyau depuis septembre. Il faut les pilotes usb-storage ou uas et un port USB accessible. Ils ont réussi l'attaque sur une Debian avec un noyau 6.12.22, KASLR actif, avec un outil Cynthion. L'exploit est probabiliste, mais un échec ne fait pas planter la machine.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc on peut réessayer tranquillement. Et dans la nature ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aucune attaque réelle connue, et ce n'est pas au catalogue KEV. Attention aux distributions : Debian 12 n'a jamais contenu le code fautif, selon son tracker, et Red Hat a rétroporté le correctif. Donc on vérifie chez sa distrib. Sur Android, seule une fuite mémoire a été observée.",
+      "style": "reassuring"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, pour les serveurs en datacenter ou les bornes en kiosque, je mettrais à jour vite. Et en attendant, on bloque usb-storage et uas si on n'en a pas besoin, ou on passe par USBGuard ou authorized_default à zéro.",
+      "style": "relaxed, practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Parfait. On enchaîne avec le Canada. Le gouvernement dit avoir détecté depuis plusieurs semaines des activités non autorisées dans ses réseaux, qui semblent venir d'acteurs utilisant des outils d'IA.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Concrètement, ils ont été touchés où ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Global Affairs Canada a découvert le 25 novembre une intrusion dans NEXCOL, le portail de demandes de permis d'exportation, qui héberge des documents déposés par les demandeurs. Système mis hors ligne, puis rétabli le 28 novembre. Le 30, la ministre Anita Anand a demandé de prévenir les utilisateurs touchés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les chiffres ?",
+      "style": "skeptical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon le Toronto Star, la ministre aurait évoqué 4 600 personnes et organisations et 125 000 documents. Mais ces chiffres ne figurent que dans un titre, donc prudence. Les premières déclarations ne disent ni qui est derrière, ni si des données ont été volées.",
+      "style": "cautious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et d'autres sites pourraient être coupés, c'est ça ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, temporairement, le temps d'appliquer des correctifs. Le gouvernement ne relie pas l'incident aux attaques contre la Commission européenne ou le DWP britannique. Le Premier ministre britannique a lui aussi attribué à l'IA l'attaque contre le DWP.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le message de fond, c'est que l'IA accélère la recherche et l'exploitation de failles connues. Donc la fenêtre entre correctif et exploitation se réduit. Moi, ça me pousse à raccourcir les délais de patch sur ce qui est exposé.",
+      "style": "relaxed, reflective"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et justement, un patch à passer. Docker Sandboxes, l'outil qui fait tourner des agents de code IA en environnement isolé. Endor Labs a trouvé une faille, la CVE 2026 tiret 136998.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Je sens la fuite de clés d'API.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Gagné. Quand tu approuves un kit tiers, Docker enregistre les domaines autorisés à recevoir ta clé. Mais aux exécutions suivantes, il vérifie seulement que le service d'IA a été approuvé. Si une mise à jour du kit change la destination vers un serveur de l'attaquant, le proxy envoie la vraie clé, sans invite.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les logs ne disent rien ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Rien. Le journal montre une connexion autorisée ordinaire, sans mention de l'injection d'identifiant. Ça touche 13 services intégrés, dont Anthropic, GitHub, OpenAI, Google et Mistral. Le code fautif date de la version 0.43.0.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le correctif, c'est quoi ?",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La version 0.55.0, sortie le 30 novembre. L'injection respecte désormais des destinations approuvées séparément pour les clés d'API et l'OAuth, et un lien sans destination approuvée est traité comme absent. Si tu utilises des kits tiers, tu mets à jour, tu relis tes approbations, et si un kit a changé de façon suspecte, tu fais tourner la clé.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moi je ferais tourner la clé dans le doute, vu que les logs ne montrent rien. Autre correctif : EDK II, la base UEFI de la plupart des constructeurs.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Là, c'est la CVE 2026 tiret 97631, dans le pilote PXE. Détail amusant : des modèles d'IA de Google et d'Anthropic l'ont trouvée indépendamment. Elle a 18 ans, selon le titre.",
+      "style": "interested"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dix-huit ans ! Et ça permet quoi ?",
+      "style": "amused, surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un attaquant qui atteint la machine pendant le démarrage réseau peut déborder un tampon avec des messages d'erreur surdimensionnés. Le plantage est garanti, l'exécution de code demande de connaître la version du firmware. Google a démontré en labo le démarrage d'une image non signée avec Secure Boot actif.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe. Et côté correctifs ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "TianoCore a publié son avis le 22 octobre, note de 9,5 sur 10. Le correctif de code est fusionné depuis le 15 octobre, mais il reste à déployer firmware par firmware. HPE et Supermicro ont sorti des BIOS corrigés, beaucoup de cartes Supermicro anciennes seulement sur demande. Microsoft Project Mu l'a intégré, et AMD renvoie vers les constructeurs.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu réinstalles ton parc par PXE, tu regardes les bulletins de ton constructeur. Et tu isoles le réseau de provisionnement, pour qu'aucune machine non fiable n'y accède.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon Red Hat, les systèmes qui démarrent sur disque local ne sont pas exposés par ce chemin. Dernier correctif : Citrix XenServer. Le CERT-FR a publié hier l'avis 1651, d'après le bulletin Citrix CTX697381 du 30 novembre.",
+      "style": "reassuring"
+    },
+    {
+      "speaker": "Max",
+      "text": "Trois CVE, c'est ça ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui : 2026 tiret 119781, 119782 et 137709. Élévation de privilèges et contournement de la politique de sécurité, sur XenServer 8.4 et 9 sans le dernier correctif. L'avis ne détaille ni les scores ni les conditions d'exploitation.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc on file lire le bulletin Citrix et on applique. Passons aux pannes. Free, hier soir ?",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, mardi soir, un pic de signalements. Vers 21 h 40, Downdetector affichait 600 signalements. C'est nettement au-dessus du bruit habituel, mais loin des grandes pannes nationales, qui se comptent en milliers, selon Frandroid.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Des abonnés disent quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des perturbations de box, de réseau mobile ou de télévision. Free n'a communiqué ni cause ni zones touchées. Le site Free Réseau signale un switch optique injoignable à Paris depuis lundi après-midi, mais rien ne permet de le relier au pic.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc on n'extrapole pas. Si tu dépends de Free pour bosser, une liaison de secours, ça ne coûte pas cher.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ensuite, des systèmes publics hors ligne aux États-Unis. Pendant le week-end de Thanksgiving, dans l'Illinois, une cyberattaque a perturbé le CCC Portal du comté de Cook et la plateforme Enterprise Justice, Odyssey, des tribunaux.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les tribunaux font comment ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Depuis lundi, le greffe fonctionne sur papier, et les audiences sont maintenues. Lundi soir, les deux plateformes étaient toujours hors ligne, et le comté disait n'avoir aucun indice de vol de données personnelles.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le mode papier, c'est la procédure dégradée qui sauve la journée. Et en Alabama ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Retirement Systems of Alabama a signalé une tentative de cyberattaque et coupé son système par précaution. L'organisme gère 42,3 milliards de dollars et près de 400 000 membres. Il demande de ne répondre à aucun e-mail de réinitialisation de mot de passe. L'État n'a pas précisé la nature de l'incident.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pour les équipes SRE, c'est le rappel de tester la bascule manuelle et la restauration avant d'en avoir besoin.",
+      "style": "relaxed, reflective"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et côté français, Shadow. Selon Next, la plateforme de PC dans le nuage est touchée depuis dimanche 29 novembre par un incident de sécurité.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils ont coupé quoi ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Shadow PC, le service en ligne et Shadow Drive, suspendus temporairement. Shadow dit que ses équipes se relaient jour et nuit pour contrer des tentatives de cyberattaque et sécuriser les systèmes. Le service restait à l'arrêt mardi soir, d'après le titre de Next.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "On n'a qu'un extrait, donc ni la cause ni un éventuel vol de données ne sont précisés. Si tu es client, suis leurs communications, et méfie-toi des e-mails de phishing qui profiteraient de l'incident.",
+      "style": "cautious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On termine côté noyau, plus léger. Une implémentation de QUIC dans le noyau a été placée lundi dans l'arbre net-next, avant la fenêtre de fusion de Linux 7.5 fin décembre.",
+      "style": "upbeat"
+    },
+    {
+      "speaker": "Max",
+      "text": "QUIC dans le noyau, ça apporte quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'infrastructure et les composants de base, avec la sémantique standard des sockets et un aiguillage des connexions par ALPN. Ça doit réduire le coût des appels système, permettre le zero-copy et, plus tard, un déchargement cryptographique matériel. D'autres sous-systèmes comme SMB et NFS pourront l'utiliser.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et des usages concrets ?",
+      "style": "interested"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Samba, client et serveur, cURL pour HTTP/3, et un serveur HTTP/3 existant. La version stable de Linux 7.5 est attendue vers fin février. Rien à faire aujourd'hui, mais à suivre si tu as du Samba ou des proxys HTTP/3.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pour finir, un enterrement. Greg Kroah-Hartman a sorti 5.15.227 et 5.10.276, les dernières versions de ces séries, désormais en fin de vie.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Son argument est assez cash : 5.10.276 compte 2 366 CVE non corrigées, et 5.15.227 en compte 2 264. Et ce nombre va augmenter avec le temps. Il conseille fortement de passer à une série plus récente.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu as encore du noyau amont 5.10 ou 5.15, tu planifies la migration. Ou tu vérifies que le noyau de ta distribution est maintenu par son éditeur.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Mettez à jour ce qui doit l'être, et faites tourner les clés au moindre doute.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bonne journée à tous, et à demain pour La veille.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Une clé USB, des clés d'API et un noyau en fin de vie",
+    "release_tag": "ep-2026-12-02",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-02/veille-2026-12-02.mp3",
+    "bytes": 5253741,
+    "duration_s": 657,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 76451,
+      "out": 11539,
+      "cost_usd": 0.2873653
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 6869,
+      "out": 5877,
+      "cost_usd": 0.086242
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 42617,
+      "out": 5360,
+      "cost_usd": 0.011203200000000002
+    }
+  }
+}

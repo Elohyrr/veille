@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Tue, 01 Dec 2026 06:16:11 &#43;0000</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 06:11:09 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Une clé USB, des clés d&#39;API et un noyau en fin de vie</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-02/</link>
+<guid isPermaLink="false">ep-2026-12-02</guid>
+<pubDate>Wed, 02 Dec 2026 06:11:09 &#43;0000</pubDate>
+<description>- USB2Shell : CVE-2026-98232, un périphérique USB piégé donne root sur un noyau Linux non corrigé
+- Canada : le système d&#39;export NEXCOL piraté avec des outils d&#39;IA, 125 000 documents évoqués
+- Docker Sandboxes : CVE-2026-136998 peut divulguer des clés d&#39;API via une mise à jour de kit malveillante
+- EDK II : CVE-2026-97631, faille PXE vieille de 18 ans contournant Secure Boot, correctifs firmware en cours
+- Citrix XenServer 8.4 et 9 : le CERT-FR signale trois vulnérabilités
+- Free : pic de signalements de panne mardi soir, cause non communiquée
+- Cook County et Retirement Systems of Alabama : systèmes hors ligne après des cyberattaques
+- Shadow : Shadow PC, le service en ligne et Shadow Drive suspendus après des attaques
+- Linux 7.5 : une implémentation de QUIC dans le noyau
+- Linux 5.15.227 et 5.10.276 : dernières versions, fin de vie des séries
+https://elohyrr.github.io/veille/jours/2026-12-02/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-02/veille-2026-12-02.mp3" length="5253741" type="audio/mpeg"/>
+<itunes:duration>00:10:57</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Clés AWS, Cacti et banques ghanéennes</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-01/</link>
