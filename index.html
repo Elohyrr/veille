@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mercredi 2 décembre 2026 — La veille</title>
+<title>jeudi 3 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,185 +18,189 @@
 <main>
 
 
-<h1>mercredi 2 décembre 2026</h1>
+<h1>jeudi 3 décembre 2026</h1>
 <p class="meta">10 sujets · lecture estimée : 8 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 11 min · Une clé USB, des clés d&#39;API et un noyau en fin de vie</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-02/veille-2026-12-02.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-02/veille-2026-12-02.mp3" download>Télécharger le MP3</a> <span class="muted">(5,3 Mo)</span></p>
+<p><strong>Écouter</strong> · 10 min · Identifiants codés en dur, Django4Shell et banques qui trinquent</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-03/veille-2026-12-03.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-03/veille-2026-12-03.mp3" download>Télécharger le MP3</a> <span class="muted">(5,0 Mo)</span></p>
 </section>
 
-<p class="intro">Journée marquée par des attaques assistées par IA contre des États, une faille noyau Linux déclenchée par une clé USB et des correctifs à appliquer sur Docker Sandboxes, XenServer et le firmware UEFI.</p>
+<p class="intro">Journée chargée côté sécurité : HPE, Django et OpenSSL publient des correctifs à appliquer, et les attaques assistées par IA continuent de faire les titres. Côté fuites, la BRED et Osaic Wealth sont touchées.</p>
 
 <nav class="toc" aria-label="Sommaire">
 <section class="toc-group t-new_tech">
-<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
 <ul>
-<li><a href="#linux-7-5-quic-noyau">Linux 7.5 : une implémentation de QUIC dans le noyau</a></li>
-<li><a href="#linux-5-10-5-15-fin-de-vie">Linux 5.15.227 et 5.10.276 : dernières versions, fin de vie des séries</a></li>
+<li><a href="#nsa-transition-post-quantique-ia">NSA, CISA et ONCD : accélérer la transition vers la cryptographie post-quantique</a></li>
 </ul>
 </section>
 <section class="toc-group t-outage">
-<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">3</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
 <ul>
-<li><a href="#free-panne-1er-decembre">Free : pic de signalements de panne mardi soir, cause non communiquée</a></li>
-<li><a href="#cook-county-alabama-rsa-cyberattaques">Cook County et Retirement Systems of Alabama : systèmes hors ligne après des cyberattaques</a></li>
-<li><a href="#shadow-pc-incident-securite">Shadow : Shadow PC, le service en ligne et Shadow Drive suspendus après des attaques</a></li>
+<li><a href="#scaleway-nl-ams-etcd-clusters-kubernetes">Scaleway NL-AMS : perte de révision etcd sur plusieurs clusters Kubernetes après un correctif de sécurité</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
 <h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
 <ul>
-<li><a href="#usb2shell-noyau-linux">USB2Shell : CVE-2026-98232, un périphérique USB piégé donne root sur un noyau Linux non corrigé</a></li>
-<li><a href="#canada-attaque-ia-nexcol">Canada : le système d&#39;export NEXCOL piraté avec des outils d&#39;IA, 125 000 documents évoqués</a></li>
-<li><a href="#docker-sandboxes-cle-api-cve-2026-136998">Docker Sandboxes : CVE-2026-136998 peut divulguer des clés d&#39;API via une mise à jour de kit malveillante</a></li>
-<li><a href="#edk2-pxe-cve-2026-97631-secure-boot">EDK II : CVE-2026-97631, faille PXE vieille de 18 ans contournant Secure Boot, correctifs firmware en cours</a></li>
-<li><a href="#citrix-xenserver-cert-fr-1651">Citrix XenServer 8.4 et 9 : le CERT-FR signale trois vulnérabilités</a></li>
+<li><a href="#hpe-networking-cop-failles-critiques">HPE Networking Central On-Premises : deux failles CVSS 10.0 (identifiants codés en dur), correctif 2.5.8.13</a></li>
+<li><a href="#django4shell-geodjango-cve-2026-124827">Django4Shell : CVE-2026-124827 (CVSS 9.0), RCE via RasterField, correctifs 6.1.4, 6.0.11 et 5.2.20</a></li>
+<li><a href="#openssl-avis-cert-fr-1656">OpenSSL : le CERT-FR signale des vulnérabilités, correctifs en 3.5.10, 4.0.4 et 4.1.1</a></li>
+<li><a href="#cyberstrikeai-fai-linux-ia">CyberStrikeAI : Microsoft détaille l&#39;intrusion assistée par IA chez un FAI, 13 minutes pour trois serveurs</a></li>
+<li><a href="#mise-a-jour-canada-nexcol-donnees-volees">Mise à jour : Canada, 125 000 documents touchés et 4 600 personnes notifiées après l&#39;attaque</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
+<ul>
+<li><a href="#bred-fuite-donnees-banque-en-ligne">BRED Banque Populaire : fuite de données confirmée, accès en ligne suspendus</a></li>
+<li><a href="#osaic-wealth-3-3-millions-personnes">Osaic Wealth : données de 3,3 millions de personnes exposées, dont numéros de sécurité sociale</a></li>
+<li><a href="#foxconn-accenture-revendications-rancongiciel">Foxconn et Accenture confirment des intrusions après des revendications de groupes de rançongiciel</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="linux-7-5-quic-noyau" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Linux 7.5 : une implémentation de QUIC dans le noyau</h3>
+<article id="nsa-transition-post-quantique-ia" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>NSA, CISA et ONCD : accélérer la transition vers la cryptographie post-quantique</h3>
 
-<p>Une implémentation de QUIC dans le noyau a été placée lundi dans l&#39;arbre net-next, avant la fenêtre de fusion de Linux 7.5 fin décembre. Elle apporte l&#39;infrastructure et les composants de base, permet à d&#39;autres sous-systèmes comme SMB et NFS de l&#39;utiliser, et fonctionne avec la sémantique standard des sockets et un aiguillage des connexions par ALPN. Elle doit réduire le coût des appels système, permettre le zero-copy et un futur déchargement cryptographique matériel. Parmi les usages cités : Samba (client et serveur), cURL pour HTTP/3 et un serveur HTTP/3 existant. La version stable de Linux 7.5 est attendue vers fin février.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>QUIC dans le noyau pourrait améliorer les performances de HTTP/3 et des protocoles de fichiers sur Linux. Rien à faire aujourd&#39;hui, mais à suivre si vous exploitez des serveurs de fichiers Samba ou des proxys HTTP/3.</p></div>
+<p>Les agences américaines NSA, CISA et ONCD indiquent que des entreprises d&#39;IA leur ont divulgué des découvertes touchant la sécurité de certains systèmes cryptographiques actuels. Elles précisent que cela ne représente pas de menace immédiate et généralisée. La NSA demande séparément aux opérateurs de réseaux classifiés et militaires d&#39;accélérer immédiatement leur passage à une cryptographie résistante au quantique. Son guide leur demande de retirer des méthodes de chiffrement non approuvées pour l&#39;État, dont certaines très utilisées pour les sites web et la signature de logiciels. Il suggère de passer à des RSA plus longs, comme 3 072 bits, en solution transitoire. Les standards post-quantiques basés sur les réseaux euclidiens restent inchangés. Cela survient quelques jours après une recherche d&#39;Anthropic sur une attaque potentielle contre la cryptographie à réseaux, qui parle d&#39;une baisse de confiance à long terme. Le décret de juin fixe 2035 pour la migration.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ce guide cible surtout les systèmes d&#39;État, mais il oriente le calendrier. Faites l&#39;inventaire de vos usages cryptographiques (TLS, signatures, PKI) et de leur agilité, avant que la migration ne devienne contrainte.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" rel="noopener nofollow">Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance</a> <span class="feed">The Record</span></li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener nofollow">NSA advises immediate transition to post-quantum cryptography</a> <span class="feed">Hacker News (150&#43; pts)</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="scaleway-nl-ams-etcd-clusters-kubernetes" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Scaleway NL-AMS : perte de révision etcd sur plusieurs clusters Kubernetes après un correctif de sécurité</h3>
+
+<p>Scaleway a signalé le 2 décembre un incident dans la région NL-AMS touchant Kubernetes, Registry et Observability. Selon le statut, après le remplacement d&#39;un nœud etcd pour un correctif de sécurité, plusieurs clusters ont perdu leur révision etcd. L&#39;ingestion de données de Cockpit dans NL-AMS a été partiellement indisponible, puis est revenue à un état nominal à 10 h 14 (CET). À 14 h 35, Scaleway indique que tous les apiservers des clusters concernés ont été redéployés et sont revenus à un état nominal. L&#39;incident est résolu. Le nombre de clusters touchés n&#39;est pas précisé.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cet incident rappelle qu&#39;une opération de maintenance sur etcd peut corrompre l&#39;état d&#39;un plan de contrôle. Sur vos clusters, vérifiez vos sauvegardes etcd, testez leur restauration et limitez les remplacements de nœuds en parallèle.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.phoronix.com/news/Linux-7.5-Networking-QUIC" rel="noopener nofollow">Linux 7.5 To Introduce An In-Kernel QUIC Implementation</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://status.scaleway.com/incidents/0b740t7vfcyh" rel="noopener nofollow">[nl-ams] [Kubernetes , Registry, Observability] multiple cluster failed on NS-AMS</a> <span class="feed">Scaleway Status</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="linux-5-10-5-15-fin-de-vie" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Linux 5.15.227 et 5.10.276 : dernières versions, fin de vie des séries</h3>
+<article id="hpe-networking-cop-failles-critiques" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>HPE Networking Central On-Premises : deux failles CVSS 10.0 (identifiants codés en dur), correctif 2.5.8.13</h3>
 
-<p>Greg Kroah-Hartman a publié 5.15.227 et 5.10.276, qui sont les dernières versions des séries 5.15.x et 5.10.x, désormais en fin de vie. Il conseille fortement de passer à une série plus récente. Comme argument, il indique que 5.10.276 compte 2 366 CVE non corrigées et 5.15.227 en compte 2 264, un nombre qui augmentera avec le temps.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les machines encore sur un noyau amont 5.10 ou 5.15 ne recevront plus de correctifs. Planifiez la migration vers une série supportée, ou vérifiez si le noyau de votre distribution est maintenu par son éditeur.</p></div>
+<p>HPE a publié des correctifs pour plusieurs failles critiques dans Networking Central On-Premises (COP). Deux d&#39;entre elles, CVE-2026-137285 et CVE-2026-137286, ont un score CVSS de 10.0. Ce sont des identifiants codés en dur. La première permet à un attaquant non authentifié ayant un accès réseau de se connecter en SSH à l&#39;appliance et d&#39;en prendre le contrôle administratif complet. La seconde permet d&#39;obtenir ou de modifier des informations sensibles. Neuf autres failles sont corrigées, de CVE-2026-137287 à CVE-2026-137297, avec des scores de 8.3 à 9.9. On y trouve des contournements d&#39;authentification de l&#39;API, de la désérialisation non sûre, une SSRF, une CSRF et des injections de commandes. Toutes les failles ont été découvertes en interne. Elles touchent les versions 2.5.8.12 et antérieures, corrigées dans la 2.5.8.13. HPE n&#39;a pas connaissance d&#39;exploitation dans la nature, mais demande une mise à jour rapide vu la complexité, l&#39;étendue et l&#39;impact des failles.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez Networking Central On-Premises, passez en 2.5.8.13 sans attendre. En attendant, suivez la recommandation de HPE : limiter les interfaces CLI et web à un VLAN ou segment L2 dédié, ou les filtrer par pare-feu, avec journalisation des accès.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://lwn.net/Articles/1110634/" rel="noopener nofollow">Final 5.x stable kernels</a> <span class="feed">LWN</span></li>
+<li><a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" rel="noopener nofollow">HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="free-panne-1er-decembre" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Free : pic de signalements de panne mardi soir, cause non communiquée</h3>
+<article id="django4shell-geodjango-cve-2026-124827" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Django4Shell : CVE-2026-124827 (CVSS 9.0), RCE via RasterField, correctifs 6.1.4, 6.0.11 et 5.2.20</h3>
 
-<p>Free a connu mardi 1er décembre au soir un pic de signalements de panne. Vers 21 h 40, Downdetector affichait 600 signalements, nettement au-dessus du bruit habituel mais loin des grandes pannes nationales, qui se comptent en milliers, selon Frandroid. Des abonnés signalent des perturbations de box, de réseau mobile ou de télévision. À ce stade, Free n&#39;a communiqué ni cause ni zones touchées. Le site communautaire Free Réseau signale un switch optique injoignable à Paris depuis lundi après-midi, mais rien ne permet de le relier au pic. Des titres de presse relayés mercredi matin évoquent toujours des perturbations sans explication.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour un lecteur qui dépend d&#39;une connexion Free, prévoyez une liaison de secours. Le lien avec le switch parisien n&#39;est pas établi ; attendez la communication de l&#39;opérateur avant de tirer des conclusions.</p></div>
-<details class="sources">
-<summary>Sources (3)</summary>
-<ul>
-<li><a href="https://www.frandroid.com/marques/free/3349373_free-en-panne-ce-soir-les-signalements-grimpent-en-fleche" rel="noopener nofollow">Free en panne ce soir ? Les signalements grimpent en flèche</a> <span class="feed">Frandroid (pannes)</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQMW1MbTdqYU9HWmp6cFFtdFNnNm45TzFYcl9Xem8wWWthc3M0SFd0a0UzSXJjUXptNGQ5RHZxS1Axd1cybzFfYjBSWGRLSkFOTm50SFJ2OGl2bU9CRF9xVy1RMklyZnNqTGY1aGtCam0wRV9wZUw4M0hQSEpjMlZabWFaX2MzX2I1NUVxUTFR?oc=5" rel="noopener nofollow">Panne chez Free : d&#39;importantes perturbations touchent les réseaux Internet et mobile en France - French Breaches</a> <span class="feed">Google Actualités : pannes opérateurs</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQYTYwYlNyZkd2N2JmbWJaQm42d1NheERtMFhuaHE1WVE3NmNDMEVjbmxpZjZUMU5qRlZWSEdGVUVoV2NxRFhJQTc5ZWduMGdLRHRTQnROQUxmVE1yeVB3ejNqN25oMER0V0RId2JwN0FrYTRvb0syNGZ3b25LV244c0twTGVSX3h1WmZGRE5RVmFPZDZBbzRjUU5xdlhjdzVTUTNuSGdn?oc=5" rel="noopener nofollow">Panne Free : box et réseau mobile perturbés depuis mardi soir, sans explication - Stéphane Larue News</a> <span class="feed">Google Actualités : pannes opérateurs</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="cook-county-alabama-rsa-cyberattaques" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Cook County et Retirement Systems of Alabama : systèmes hors ligne après des cyberattaques</h3>
-
-<p>Le week-end de Thanksgiving, des plateformes publiques ont été mises hors ligne dans l&#39;Illinois et en Alabama. Dans le comté de Cook, une cyberattaque a perturbé le CCC Portal (consultation des dossiers) et la plateforme Enterprise Justice (Odyssey) des tribunaux. Depuis lundi, le greffe fonctionne sur papier ; les audiences restent maintenues. Lundi soir, les deux plateformes étaient toujours hors ligne et le comté disait n&#39;avoir aucun indice de vol de données personnelles. En Alabama, Retirement Systems of Alabama a signalé une tentative de cyberattaque et coupé son système par précaution. L&#39;organisme gère 42,3 milliards de dollars et près de 400 000 membres. Il demande de ne répondre à aucun e-mail de réinitialisation de mot de passe. L&#39;État n&#39;a pas précisé la nature de l&#39;incident.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ces cas rappellent l&#39;importance de procédures dégradées testées (mode papier, restauration) pour les services publics. Pour les équipes SRE, c&#39;est un rappel de prévoir la bascule manuelle de systèmes critiques.</p></div>
+<p>Les mainteneurs de Django ont publié les versions 6.1.4, 6.0.11 et 5.2.20, qui corrigent sept failles. La plus grave, CVE-2026-124827 (CVSS 9.0), est surnommée Django4shell par le chercheur Mohamed K. Fathy. C&#39;est un correctif incomplet de CVE-2026-87890, lui-même un correctif incomplet de CVE-2026-15307 (août 2026). Affecter une définition de raster à un RasterField de django.contrib.gis, avec un paramètre name contrôlé par l&#39;utilisateur et un pilote non par défaut, peut faire écrire un fichier par GDAL à un emplacement choisi par l&#39;attaquant. Selon le pilote, cela mène à une exécution de code à distance. RasterField se rabat sur le champ CharField des formulaires, donc la faille est atteignable par défaut dans l&#39;admin, les ModelForms ou les sérialiseurs en écriture. Selon Fathy, l&#39;exploitation exige une authentification de niveau staff, et les autres conditions sont presque toujours réunies par défaut si l&#39;application utilise RasterField.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Vous êtes concerné si vous utilisez GeoDjango avec RasterField, surtout avec l&#39;admin activé. Mettez à jour vers 6.1.4, 6.0.11 ou 5.2.20. Sinon, la mise à jour reste utile pour les six autres failles. Restreignez les comptes staff.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site" rel="noopener nofollow">Government systems in Illinois, Alabama taken down after cybersecurity incidents</a> <span class="feed">The Record</span></li>
+<li><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" rel="noopener nofollow">New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="shadow-pc-incident-securite" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Shadow : Shadow PC, le service en ligne et Shadow Drive suspendus après des attaques</h3>
+<article id="openssl-avis-cert-fr-1656" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>OpenSSL : le CERT-FR signale des vulnérabilités, correctifs en 3.5.10, 4.0.4 et 4.1.1</h3>
 
-<p>Selon Next, la plateforme de PC dans le nuage Shadow est touchée depuis dimanche 29 novembre par un incident de sécurité. Elle a dû suspendre temporairement Shadow PC, le service en ligne et Shadow Drive. Shadow indique que ses équipes se relaient jour et nuit pour contrer des tentatives de cyberattaque et sécuriser les systèmes. D&#39;après le titre de Next, le service restait à l&#39;arrêt mardi soir. Nous n&#39;avons qu&#39;un extrait : la cause et l&#39;éventuel vol de données ne sont pas précisés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les utilisateurs de Shadow Drive ou Shadow PC ne peuvent plus accéder à leurs données ou à leur poste. Surveillez les communications de Shadow, et méfiez-vous des e-mails de phishing qui exploiteraient l&#39;incident.</p></div>
+<p>Le CERT-FR a publié le 2 décembre l&#39;avis CERTFR-2026-AVI-1656, d&#39;après le bulletin de sécurité OpenSSL du 1er décembre. Il recense de multiples vulnérabilités : CVE-2026-120665, CVE-2026-120666, CVE-2026-120667 et CVE-2026-123780. Selon l&#39;avis, elles permettent un déni de service à distance, une atteinte à l&#39;intégrité des données et un contournement de la politique de sécurité. Les versions concernées sont les 3.5.x antérieures à 3.5.10, les 4.0.x antérieures à 4.0.4 et les 4.1.x antérieures à 4.1.1. L&#39;avis renvoie au bulletin de l&#39;éditeur pour les correctifs et ne détaille pas chaque faille.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>OpenSSL est lié dynamiquement ou embarqué dans une grande partie de la pile courante : serveurs web, proxys, conteneurs. Vérifiez les versions dans vos images et sur vos hôtes, puis mettez à jour vers 3.5.10, 4.0.4 ou 4.1.1. Pensez à reconstruire les images qui l&#39;embarquent.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/" rel="noopener nofollow">☕️ Shadow toujours à l’arrêt après des attaques</a> <span class="feed">Next</span></li>
+<li><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1656/" rel="noopener nofollow">Multiples vulnérabilités dans OpenSSL (02 décembre 2026)</a> <span class="feed">CERT-FR Avis</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="usb2shell-noyau-linux" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>USB2Shell : CVE-2026-98232, un périphérique USB piégé donne root sur un noyau Linux non corrigé</h3>
+<article id="cyberstrikeai-fai-linux-ia" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>CyberStrikeAI : Microsoft détaille l&#39;intrusion assistée par IA chez un FAI, 13 minutes pour trois serveurs</h3>
 
-<p>Des chercheurs de Drivesec ont montré qu&#39;un périphérique USB forgé peut faire exécuter une commande en root sur une machine Linux non corrigée, sans session ouverte, sans montage de disque et sans clic. La faille, nommée USB2Shell, est suivie sous CVE-2026-98232. Elle se trouve dans le cœur SCSI du noyau, dans la fonction qui active les Command Duration Limits. Un périphérique se faisant passer pour un disque ATA copie dans un petit tampon de pile des données dont il fournit lui-même les longueurs, sans vérification. Le défaut est introduit dans Linux 6.5 et corrigé dans le noyau en septembre. L&#39;exposition suppose les pilotes usb-storage ou uas et un port USB accessible. Les chercheurs ont réussi l&#39;attaque sur une machine de test Debian (noyau 6.12.22, KASLR actif) avec un outil Cynthion. L&#39;exploit est probabiliste mais un échec ne fait pas planter la machine. Aucune attaque réelle n&#39;est connue et la faille n&#39;est pas au catalogue KEV. Debian 12 n&#39;a jamais contenu le code fautif, selon son tracker, et Red Hat a rétroporté le correctif : il faut vérifier chez sa distribution. Sur Android, seule une fuite mémoire a été observée.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les postes et serveurs avec accès physique aux ports USB sont concernés, notamment en datacenter ou en kiosque. Mettez à jour vers un noyau contenant le correctif (vérifiez le rétroportage de votre distribution). En attendant, bloquez usb-storage et uas sur les machines qui n&#39;en ont pas besoin, ou utilisez USBGuard ou authorized_default=0.</p></div>
+<p>Microsoft Threat Intelligence décrit une intrusion rapide chez un fournisseur d&#39;accès non nommé, menée avec CyberStrikeAI, une plateforme de test d&#39;intrusion intégrant de l&#39;IA. L&#39;attaquant a utilisé une application PHP sur mesure sur un serveur Linux pour la reconnaissance. Il a récupéré des accès à la base de données, puis interrogé des fichiers d&#39;abonnés : noms, adresses, numéros de téléphone, identifiants de compte et identifiants réseau des équipements. Des web shells PHP ont été déposés sur trois serveurs voisins en 13 minutes. Un relais interne a été monté quand les connexions sortantes directes échouaient. Microsoft estime que l&#39;IA a aidé une partie de l&#39;opération mais que rien ne prouve une autonomie complète. Sept autres intrusions aux schémas similaires ont été identifiées, dont un organisme public où l&#39;accès est passé par WebLogic. Selon The Hacker News, ThreatBook, qui a racheté l&#39;outil, l&#39;arrête après son détournement.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les techniques restent classiques, mais le temps de réaction se réduit. Microsoft recommande de patcher les applications exposées, de limiter les privilèges des comptes de service et le trafic sortant, et de surveiller les relais et sondages internes inhabituels. En cas de compromission : isoler, faire tourner les identifiants et révoquer les jetons.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/" rel="noopener nofollow">AI pentest tool used to breach ISP’s Linux servers, steal customer data</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html" rel="noopener nofollow">Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-canada-nexcol-donnees-volees" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Canada, 125 000 documents touchés et 4 600 personnes notifiées après l&#39;attaque</h3>
+<p class="update"><a href="jours/2026-12-02/#canada-attaque-ia-nexcol">Mise à jour du 2 décembre</a> : Le nombre de documents touchés (125 000), la découverte le 25 novembre et la notification d&#39;environ 4 600 personnes sont désormais précisés. Le système d&#39;export a été rétabli samedi.</p>
+<p>Le gouvernement canadien a précisé la portée de l&#39;intrusion. La ministre des Affaires étrangères, Anita Anand, indique que 125 000 documents ont été touchés dans le système en ligne de permis d&#39;exportation. Environ 4 600 personnes et organisations identifiées ont été notifiées. Le ministère a découvert la brèche le 25 novembre. Le système a été coupé, puis rétabli samedi. Le ministre de la Défense dit que plusieurs sites ont été mis hors ligne temporairement, dont un site de recrutement militaire, sans dire si des données de recrutement ont été volées. Les attaquants ne sont pas identifiés. Selon Anand, l&#39;activité semble impliquer des outils d&#39;IA. Le premier ministre Carney a évoqué des correctifs de sécurité appliqués dans l&#39;urgence, qui peuvent causer des interruptions de service.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le dossier confirme une tendance déjà vue au Royaume-Uni et à la Commission européenne : des attaques assistées par IA et des fenêtres de correctifs très courtes. Vérifiez que votre processus de patch permet des mises à jour rapides sur les services exposés.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html" rel="noopener nofollow">USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/" rel="noopener nofollow">Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="canada-attaque-ia-nexcol" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Canada : le système d&#39;export NEXCOL piraté avec des outils d&#39;IA, 125 000 documents évoqués</h3>
+<article id="bred-fuite-donnees-banque-en-ligne" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>BRED Banque Populaire : fuite de données confirmée, accès en ligne suspendus</h3>
 
-<p>Le gouvernement canadien indique avoir détecté depuis plusieurs semaines des activités non autorisées dans ses réseaux, qui semblent venir d&#39;acteurs utilisant des outils d&#39;IA. Global Affairs Canada a découvert le 25 novembre une intrusion dans NEXCOL, le portail de demandes de permis d&#39;exportation, qui héberge des documents déposés par les demandeurs. Le système a été mis hors ligne puis rétabli le 28 novembre. La ministre Anita Anand a demandé le 30 novembre de prévenir les utilisateurs touchés. Selon le Toronto Star, la ministre a évoqué 4 600 personnes et organisations et 125 000 documents concernés ; ces chiffres ne figurent que dans un titre. Les premières déclarations ne précisaient ni les auteurs ni le vol éventuel de données. Le gouvernement prévient que d&#39;autres sites publics pourraient être coupés temporairement pendant l&#39;application de correctifs. Il ne relie pas l&#39;incident aux attaques visant la Commission européenne ou le DWP britannique. Le Premier ministre britannique a lui aussi attribué à l&#39;IA l&#39;attaque contre le DWP.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les États et agences décrivent des attaques où l&#39;IA accélère la recherche et l&#39;exploitation de failles connues. La fenêtre entre publication d&#39;un correctif et exploitation se réduit : il faut raccourcir les délais de patch sur les services exposés.</p></div>
+<p>La BRED a confirmé le 2 décembre avoir subi une cyberattaque la veille, avec vol de données. Par précaution, elle a suspendu l&#39;accès à son site, à son application et à certaines opérations. Numerama note que l&#39;interruption était loin d&#39;être générale mercredi après-midi. Selon un chiffre donné à l&#39;AFP et relayé par ZATAZ, la fuite concerne moins de 3 % des clients. ZATAZ calcule moins de 51 000 clients, sur la base d&#39;environ 1,7 million de clients. La nature des données n&#39;est pas connue, pas plus que le point d&#39;entrée. La banque dit n&#39;avoir identifié aucune opération frauduleuse ni perte financière à ce stade. Elle a informé la CNIL et déposé plainte. Elle recommande de changer le mot de passe de l&#39;espace bancaire et de se méfier des faux conseillers et des SMS frauduleux. Aucune date de rétablissement complet n&#39;est annoncée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous êtes client BRED, changez votre mot de passe via les accès officiels, et sur les autres services où il serait réutilisé. Méfiez-vous des appels et SMS qui demandent des codes. Rappelez ces consignes à vos proches, car l&#39;annonce publique de l&#39;attaque sert d&#39;appât aux escrocs.</p></div>
 <details class="sources">
-<summary>Sources (4)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/" rel="noopener nofollow">Canada says AI-driven attack breached its export permit system</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/" rel="noopener nofollow">Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline</a> <span class="feed">SecurityWeek</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxPRkphbnVYV244Z3ljSFFDYTJFNzYzUHlMMG9sWE5VZlBIYVc2N2M3WXgxdVFqblo2VHRyRWVleTQ3MjN2SDh5U0RlVEs4dmVsdF9ab2ZBTU5NbXBOakNNWFFvNjRuTXdxWnluc3lUb01lRkZJMUQ2aWRwUlg5MVdjdkJDdDB5NTJEWGMyeGd0X2gwc0oyNmhDTkZLbVM3eHF2b3hDSldZcmh3cHRrdHZERHJEaG5ocHZQSEFrdUZ0b2tjcHJMSGFqVnMtOTBxMHRBMk1hUTVDX25XVk96VTh2eGZfU080Z19Hb2Jqd0I0Yl8wbFY4Ymc?oc=5" rel="noopener nofollow">Export data breach affected 4,600 people, organizations and 125,000 documents: Anand - Toronto Star</a> <span class="feed">Google Actualités : breaches EN</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQQXJsX3d2eWJzQlc2MnF5OUFVSzlPLXI0bkFpQ1pvQnFKYXNpUFdBZVhkdlJYekVjNVZCN0d4ek5aZGVVLWlSSm9ocElFTVNMNDA5U0RWajZpX0xFelkwajdIbFd1VVlkV3huRWxQTTU5aTVCb1ozQTNsLURBd1BneGhFeDhZRkhZVXYzYk1qeThycU5hOEU4dzF3?oc=5" rel="noopener nofollow">Carney Confirms Data Breach: 125,000&#43; Canadian Gov Files - shattered.io</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/" rel="noopener nofollow">Cyberattaque à la BRED : une fuite de données confirmée</a> <span class="feed">ZATAZ</span></li>
+<li><a href="https://www.numerama.com/cyberguerre/2390289-cyberattaque-a-la-bred-banque-populaire-letablissement-coupe-lacces-a-ses-services-en-ligne.html" rel="noopener nofollow">Cyberattaque à la BRED Banque Populaire : l’établissement confirme une fuite de données et dit suspendre ses services en ligne</a> <span class="feed">Numerama (pannes)</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="docker-sandboxes-cle-api-cve-2026-136998" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Docker Sandboxes : CVE-2026-136998 peut divulguer des clés d&#39;API via une mise à jour de kit malveillante</h3>
+<article id="osaic-wealth-3-3-millions-personnes" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Osaic Wealth : données de 3,3 millions de personnes exposées, dont numéros de sécurité sociale</h3>
 
-<p>Endor Labs a découvert une faille dans Docker Sandboxes, outil d&#39;exécution d&#39;agents de code IA en environnement isolé. Quand un développeur approuve un kit tiers, Docker enregistre les domaines autorisés à recevoir la clé. Aux exécutions suivantes, il vérifie seulement que le service d&#39;IA a été approuvé. Si une mise à jour du kit change la destination vers un serveur de l&#39;attaquant, le proxy envoie la vraie clé sans invite. Le journal de politique montre une connexion autorisée ordinaire, sans mention de l&#39;injection d&#39;identifiant. La faille, suivie CVE-2026-136998, touche 13 services intégrés partageant le même code, dont Anthropic, GitHub, OpenAI, Google et Mistral. Le code fautif a été introduit en version 0.43.0. Le correctif est dans la version 0.55.0, publiée le 30 novembre : l&#39;injection respecte désormais les destinations approuvées séparément pour clés d&#39;API et OAuth, et un lien sans destination approuvée est traité comme absent.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez Docker Sandboxes avec des kits tiers, passez en 0.55.0 et relisez les approbations d&#39;identifiants accordées. Si un kit a changé de configuration ou de destination de façon suspecte, faites tourner la clé concernée, car les journaux ne révèlent pas la fuite.</p></div>
+<p>Le courtier américain Osaic Wealth notifie ses clients d&#39;une intrusion dans ses systèmes entre le 1er et le 9 novembre 2026. Les données potentiellement exposées sont le nom complet, le numéro de sécurité sociale, le numéro de compte, le téléphone, l&#39;e-mail et d&#39;autres informations transmises à Osaic. Selon le portail du procureur général du Texas, 3 336 120 personnes sont touchées. Ce portail mentionne aussi des numéros de cartes bancaires. L&#39;entreprise propose 12 mois de surveillance de crédit. Elle n&#39;a donné aucun détail sur la manière dont l&#39;intrusion s&#39;est produite, ni sur d&#39;éventuels contacts avec les attaquants. Aucun groupe de rançongiciel n&#39;a revendiqué l&#39;attaque au moment de la publication.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>L&#39;ampleur et la nature des données (numéros de sécurité sociale, comptes) exposent les personnes concernées au hameçonnage ciblé et à l&#39;usurpation d&#39;identité. Si vous êtes client, activez la surveillance proposée et vérifiez vos relevés.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/" rel="noopener nofollow">Docker Sandboxes bug could leak AI API keys via malicious updates</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/" rel="noopener nofollow">Osaic Wealth data breach impacts personal info of 3.3 million people</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="edk2-pxe-cve-2026-97631-secure-boot" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>EDK II : CVE-2026-97631, faille PXE vieille de 18 ans contournant Secure Boot, correctifs firmware en cours</h3>
+<article id="foxconn-accenture-revendications-rancongiciel" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Foxconn et Accenture confirment des intrusions après des revendications de groupes de rançongiciel</h3>
 
-<p>Des modèles d&#39;IA de Google et d&#39;Anthropic ont trouvé indépendamment une faille critique dans le code de démarrage réseau d&#39;EDK II, base UEFI de la plupart des constructeurs. Suivie CVE-2026-97631, elle est dans le pilote PXE. Un attaquant qui atteint la machine pendant le démarrage réseau peut, avec des messages d&#39;erreur surdimensionnés, déborder un tampon. Un plantage est garanti ; l&#39;exécution de code exige de connaître la version du firmware. Google a démontré en laboratoire le démarrage d&#39;une image non signée avec Secure Boot actif. TianoCore a publié son avis le 22 octobre avec une note de 9,5 sur 10. Le correctif de code a été fusionné le 15 octobre. Il reste à déployer firmware par firmware : HPE et Supermicro ont publié des BIOS corrigés (beaucoup de cartes Supermicro anciennes seulement sur demande), Microsoft Project Mu l&#39;a intégré, AMD renvoie vers les constructeurs. Selon Red Hat, les systèmes démarrant sur disque local ne sont pas exposés par ce chemin.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les parcs de serveurs réinstallés par PXE sont concernés. Consultez les bulletins de votre constructeur, installez les BIOS corrigés et isolez le réseau de provisionnement : il ne doit pas être joignable par des machines non fiables.</p></div>
+<p>Foxconn a confirmé une intrusion après que le groupe WhiteArmor a revendiqué le vol de données et exigé 15 millions de dollars en bitcoins, avec menace de publication le 19 décembre. Selon BleepingComputer, WhiteArmor parle de 55 Go et 30 120 fichiers (dossiers de recrutement et d&#39;employés, fournisseurs, accès aux usines). The Record cite 12 Go : les chiffres divergent. Foxconn affirme que les serveurs compromis ont été sécurisés et les failles corrigées, sans chiffrement malveillant ni impact matériel sur son activité. Il ne confirme pas le type ni le volume de données. Séparément, Accenture reconnaît des revendications du groupe INC, qui parle de 35 Go. L&#39;entreprise dit que l&#39;incident est limité à un seul environnement, sans preuve d&#39;impact plus large ni sur ses clients. Comparitech compte un record de 1 122 attaques de rançongiciel en novembre.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ce sont des prestataires de grandes chaînes d&#39;approvisionnement : si vous travaillez avec eux, surveillez les communications officielles et la rotation des accès partagés. La tendance des revendications reste à la hausse.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" rel="noopener nofollow">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="citrix-xenserver-cert-fr-1651" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Citrix XenServer 8.4 et 9 : le CERT-FR signale trois vulnérabilités</h3>
-
-<p>Le CERT-FR a publié le 1er décembre l&#39;avis CERTFR-2026-AVI-1651, d&#39;après le bulletin Citrix CTX697381 du 30 novembre. Il concerne CVE-2026-119781, CVE-2026-119782 et CVE-2026-137709. Elles permettent une élévation de privilèges et un contournement de la politique de sécurité. Sont affectés Citrix XenServer 8.4 et 9 sans le dernier correctif de sécurité. L&#39;avis ne détaille ni les scores ni les conditions d&#39;exploitation, et renvoie au bulletin de l&#39;éditeur pour les correctifs.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez des hôtes XenServer 8.4 ou 9, appliquez le correctif décrit dans CTX697381. Lisez le bulletin pour les conditions précises, absentes de l&#39;avis du CERT-FR.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1651/" rel="noopener nofollow">Multiples vulnérabilités dans Citrix XenServer (01 décembre 2026)</a> <span class="feed">CERT-FR Avis</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/" rel="noopener nofollow">Foxconn confirms security breach after hackers demand $15 million</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://therecord.media/accenture-foxconn-ransomware-cyber" rel="noopener nofollow">Accenture, Foxconn confirm breaches after ransomware groups claim attacks</a> <span class="feed">The Record</span></li>
 </ul>
 </details>
 
@@ -205,70 +209,68 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Salut et bienvenue dans La veille. On est le mercredi 2 décembre 2026. Au programme : une clé USB qui donne root, des attaques assistées par IA, des correctifs à passer, quelques pannes, et un peu de noyau Linux.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un programme chargé pour un mercredi. On commence par la clé USB ? Ça s&#39;appelle USB2Shell, et ça m&#39;a réveillé plus vite que le café.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Des chercheurs de Drivesec ont montré qu&#39;un périphérique USB forgé peut faire exécuter une commande en root sur une machine Linux non corrigée. Sans session ouverte, sans montage de disque, sans clic. C&#39;est la CVE 2026 tiret 98232.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Attends, sans rien du tout ? Il suffit de brancher ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : À peu près. Le bug est dans le cœur SCSI du noyau, dans la fonction qui active les Command Duration Limits. Un périphérique qui se fait passer pour un disque ATA fournit lui-même des longueurs, et le noyau copie ses données dans un petit tampon de pile sans vérifier.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Classique, donc, mais redoutable. Ça touche quelles versions ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Le défaut est apparu dans Linux 6.5 et il est corrigé dans le noyau depuis septembre. Il faut les pilotes usb-storage ou uas et un port USB accessible. Ils ont réussi l&#39;attaque sur une Debian avec un noyau 6.12.22, KASLR actif, avec un outil Cynthion. L&#39;exploit est probabiliste, mais un échec ne fait pas planter la machine.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Donc on peut réessayer tranquillement. Et dans la nature ?</p>
-<p><strong>Camille</strong> <em>(reassuring)</em> : Aucune attaque réelle connue, et ce n&#39;est pas au catalogue KEV. Attention aux distributions : Debian 12 n&#39;a jamais contenu le code fautif, selon son tracker, et Red Hat a rétroporté le correctif. Donc on vérifie chez sa distrib. Sur Android, seule une fuite mémoire a été observée.</p>
-<p><strong>Max</strong> <em>(relaxed, practical)</em> : Perso, pour les serveurs en datacenter ou les bornes en kiosque, je mettrais à jour vite. Et en attendant, on bloque usb-storage et uas si on n&#39;en a pas besoin, ou on passe par USBGuard ou authorized_default à zéro.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Parfait. On enchaîne avec le Canada. Le gouvernement dit avoir détecté depuis plusieurs semaines des activités non autorisées dans ses réseaux, qui semblent venir d&#39;acteurs utilisant des outils d&#39;IA.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Concrètement, ils ont été touchés où ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Global Affairs Canada a découvert le 25 novembre une intrusion dans NEXCOL, le portail de demandes de permis d&#39;exportation, qui héberge des documents déposés par les demandeurs. Système mis hors ligne, puis rétabli le 28 novembre. Le 30, la ministre Anita Anand a demandé de prévenir les utilisateurs touchés.</p>
-<p><strong>Max</strong> <em>(skeptical)</em> : Et les chiffres ?</p>
-<p><strong>Camille</strong> <em>(cautious)</em> : Selon le Toronto Star, la ministre aurait évoqué 4 600 personnes et organisations et 125 000 documents. Mais ces chiffres ne figurent que dans un titre, donc prudence. Les premières déclarations ne disent ni qui est derrière, ni si des données ont été volées.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et d&#39;autres sites pourraient être coupés, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui, temporairement, le temps d&#39;appliquer des correctifs. Le gouvernement ne relie pas l&#39;incident aux attaques contre la Commission européenne ou le DWP britannique. Le Premier ministre britannique a lui aussi attribué à l&#39;IA l&#39;attaque contre le DWP.</p>
-<p><strong>Max</strong> <em>(relaxed, reflective)</em> : Le message de fond, c&#39;est que l&#39;IA accélère la recherche et l&#39;exploitation de failles connues. Donc la fenêtre entre correctif et exploitation se réduit. Moi, ça me pousse à raccourcir les délais de patch sur ce qui est exposé.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Et justement, un patch à passer. Docker Sandboxes, l&#39;outil qui fait tourner des agents de code IA en environnement isolé. Endor Labs a trouvé une faille, la CVE 2026 tiret 136998.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Je sens la fuite de clés d&#39;API.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Gagné. Quand tu approuves un kit tiers, Docker enregistre les domaines autorisés à recevoir ta clé. Mais aux exécutions suivantes, il vérifie seulement que le service d&#39;IA a été approuvé. Si une mise à jour du kit change la destination vers un serveur de l&#39;attaquant, le proxy envoie la vraie clé, sans invite.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Et les logs ne disent rien ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Rien. Le journal montre une connexion autorisée ordinaire, sans mention de l&#39;injection d&#39;identifiant. Ça touche 13 services intégrés, dont Anthropic, GitHub, OpenAI, Google et Mistral. Le code fautif date de la version 0.43.0.</p>
-<p><strong>Max</strong> <em>(practical)</em> : Le correctif, c&#39;est quoi ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : La version 0.55.0, sortie le 30 novembre. L&#39;injection respecte désormais des destinations approuvées séparément pour les clés d&#39;API et l&#39;OAuth, et un lien sans destination approuvée est traité comme absent. Si tu utilises des kits tiers, tu mets à jour, tu relis tes approbations, et si un kit a changé de façon suspecte, tu fais tourner la clé.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Moi je ferais tourner la clé dans le doute, vu que les logs ne montrent rien. Autre correctif : EDK II, la base UEFI de la plupart des constructeurs.</p>
-<p><strong>Camille</strong> <em>(interested)</em> : Là, c&#39;est la CVE 2026 tiret 97631, dans le pilote PXE. Détail amusant : des modèles d&#39;IA de Google et d&#39;Anthropic l&#39;ont trouvée indépendamment. Elle a 18 ans, selon le titre.</p>
-<p><strong>Max</strong> <em>(amused, surprised)</em> : Dix-huit ans ! Et ça permet quoi ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un attaquant qui atteint la machine pendant le démarrage réseau peut déborder un tampon avec des messages d&#39;erreur surdimensionnés. Le plantage est garanti, l&#39;exécution de code demande de connaître la version du firmware. Google a démontré en labo le démarrage d&#39;une image non signée avec Secure Boot actif.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Et côté correctifs ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : TianoCore a publié son avis le 22 octobre, note de 9,5 sur 10. Le correctif de code est fusionné depuis le 15 octobre, mais il reste à déployer firmware par firmware. HPE et Supermicro ont sorti des BIOS corrigés, beaucoup de cartes Supermicro anciennes seulement sur demande. Microsoft Project Mu l&#39;a intégré, et AMD renvoie vers les constructeurs.</p>
-<p><strong>Max</strong> <em>(practical)</em> : Donc si tu réinstalles ton parc par PXE, tu regardes les bulletins de ton constructeur. Et tu isoles le réseau de provisionnement, pour qu&#39;aucune machine non fiable n&#39;y accède.</p>
-<p><strong>Camille</strong> <em>(reassuring)</em> : Selon Red Hat, les systèmes qui démarrent sur disque local ne sont pas exposés par ce chemin. Dernier correctif : Citrix XenServer. Le CERT-FR a publié hier l&#39;avis 1651, d&#39;après le bulletin Citrix CTX697381 du 30 novembre.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Trois CVE, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui : 2026 tiret 119781, 119782 et 137709. Élévation de privilèges et contournement de la politique de sécurité, sur XenServer 8.4 et 9 sans le dernier correctif. L&#39;avis ne détaille ni les scores ni les conditions d&#39;exploitation.</p>
-<p><strong>Max</strong> <em>(practical)</em> : Donc on file lire le bulletin Citrix et on applique. Passons aux pannes. Free, hier soir ?</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Oui, mardi soir, un pic de signalements. Vers 21 h 40, Downdetector affichait 600 signalements. C&#39;est nettement au-dessus du bruit habituel, mais loin des grandes pannes nationales, qui se comptent en milliers, selon Frandroid.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Des abonnés disent quoi ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Des perturbations de box, de réseau mobile ou de télévision. Free n&#39;a communiqué ni cause ni zones touchées. Le site Free Réseau signale un switch optique injoignable à Paris depuis lundi après-midi, mais rien ne permet de le relier au pic.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Donc on n&#39;extrapole pas. Si tu dépends de Free pour bosser, une liaison de secours, ça ne coûte pas cher.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Ensuite, des systèmes publics hors ligne aux États-Unis. Pendant le week-end de Thanksgiving, dans l&#39;Illinois, une cyberattaque a perturbé le CCC Portal du comté de Cook et la plateforme Enterprise Justice, Odyssey, des tribunaux.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et les tribunaux font comment ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Depuis lundi, le greffe fonctionne sur papier, et les audiences sont maintenues. Lundi soir, les deux plateformes étaient toujours hors ligne, et le comté disait n&#39;avoir aucun indice de vol de données personnelles.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Le mode papier, c&#39;est la procédure dégradée qui sauve la journée. Et en Alabama ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Retirement Systems of Alabama a signalé une tentative de cyberattaque et coupé son système par précaution. L&#39;organisme gère 42,3 milliards de dollars et près de 400 000 membres. Il demande de ne répondre à aucun e-mail de réinitialisation de mot de passe. L&#39;État n&#39;a pas précisé la nature de l&#39;incident.</p>
-<p><strong>Max</strong> <em>(relaxed, reflective)</em> : Pour les équipes SRE, c&#39;est le rappel de tester la bascule manuelle et la restauration avant d&#39;en avoir besoin.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Et côté français, Shadow. Selon Next, la plateforme de PC dans le nuage est touchée depuis dimanche 29 novembre par un incident de sécurité.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Ils ont coupé quoi ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Shadow PC, le service en ligne et Shadow Drive, suspendus temporairement. Shadow dit que ses équipes se relaient jour et nuit pour contrer des tentatives de cyberattaque et sécuriser les systèmes. Le service restait à l&#39;arrêt mardi soir, d&#39;après le titre de Next.</p>
-<p><strong>Max</strong> <em>(cautious)</em> : On n&#39;a qu&#39;un extrait, donc ni la cause ni un éventuel vol de données ne sont précisés. Si tu es client, suis leurs communications, et méfie-toi des e-mails de phishing qui profiteraient de l&#39;incident.</p>
-<p><strong>Camille</strong> <em>(upbeat)</em> : On termine côté noyau, plus léger. Une implémentation de QUIC dans le noyau a été placée lundi dans l&#39;arbre net-next, avant la fenêtre de fusion de Linux 7.5 fin décembre.</p>
-<p><strong>Max</strong> <em>(curious)</em> : QUIC dans le noyau, ça apporte quoi ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : L&#39;infrastructure et les composants de base, avec la sémantique standard des sockets et un aiguillage des connexions par ALPN. Ça doit réduire le coût des appels système, permettre le zero-copy et, plus tard, un déchargement cryptographique matériel. D&#39;autres sous-systèmes comme SMB et NFS pourront l&#39;utiliser.</p>
-<p><strong>Max</strong> <em>(interested)</em> : Et des usages concrets ?</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Samba, client et serveur, cURL pour HTTP/3, et un serveur HTTP/3 existant. La version stable de Linux 7.5 est attendue vers fin février. Rien à faire aujourd&#39;hui, mais à suivre si tu as du Samba ou des proxys HTTP/3.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Et pour finir, un enterrement. Greg Kroah-Hartman a sorti 5.15.227 et 5.10.276, les dernières versions de ces séries, désormais en fin de vie.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Son argument est assez cash : 5.10.276 compte 2 366 CVE non corrigées, et 5.15.227 en compte 2 264. Et ce nombre va augmenter avec le temps. Il conseille fortement de passer à une série plus récente.</p>
-<p><strong>Max</strong> <em>(practical)</em> : Donc si tu as encore du noyau amont 5.10 ou 5.15, tu planifies la migration. Ou tu vérifies que le noyau de ta distribution est maintenu par son éditeur.</p>
-<p><strong>Camille</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Mettez à jour ce qui doit l&#39;être, et faites tourner les clés au moindre doute.</p>
-<p><strong>Max</strong> <em>(relaxed, warm)</em> : Bonne journée à tous, et à demain pour La veille.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille, on est le jeudi 3 décembre 2026. Au programme : des correctifs à appliquer chez HPE, Django et OpenSSL, des attaques assistées par IA, des fuites de données, et un incident etcd chez Scaleway.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un jeudi bien chargé côté sécurité, donc. On commence par HPE ? Parce que là, deux failles à 10 sur 10, ça réveille mieux qu&#39;un café.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, c&#39;est Networking Central On-Premises. Deux failles avec un score CVSS de 10.0, la CVE 2026 tiret 137285 et la CVE 2026 tiret 137286. Dans les deux cas, ce sont des identifiants codés en dur.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, des identifiants codés en dur en 2026 ? Et ça donne quoi concrètement ?</p>
+<p><strong>Camille</strong> <em>(calm, serious)</em> : La première permet à quelqu&#39;un sans authentification, mais avec un accès réseau, de se connecter en SSH à l&#39;appliance et d&#39;en prendre le contrôle administratif complet. La seconde permet d&#39;obtenir ou de modifier des informations sensibles. Et neuf autres failles sont corrigées, avec des scores de 8.3 à 9.9 : contournements d&#39;authentification de l&#39;API, désérialisation non sûre, SSRF, CSRF, injections de commandes.</p>
+<p><strong>Max</strong> <em>(relaxed, reacting)</em> : Le catalogue complet, quoi. Ça touche quelles versions ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : La 2.5.8.12 et les précédentes, c&#39;est corrigé en 2.5.8.13. Toutes les failles ont été trouvées en interne et HPE n&#39;a pas connaissance d&#39;exploitation dans la nature. Mais ils demandent une mise à jour rapide. En attendant, ils conseillent de limiter les interfaces CLI et web à un VLAN dédié, ou de les filtrer par pare-feu, avec journalisation des accès.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Perso, je mettrais à jour tout de suite. Et on reste dans les correctifs avec Django, qui a un nom de faille que j&#39;adore : Django4Shell.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Le nom est signé du chercheur Mohamed K. Fathy. C&#39;est la CVE 2026 tiret 124827, score 9.0, corrigée dans les versions 6.1.4, 6.0.11 et 5.2.20, qui corrigent sept failles au total.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et c&#39;est quoi le mécanisme ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ça concerne GeoDjango. Si tu affectes une définition de raster à un RasterField, avec un paramètre name contrôlé par l&#39;utilisateur et un pilote non par défaut, GDAL peut écrire un fichier à un emplacement choisi par l&#39;attaquant. Selon le pilote, ça mène à de l&#39;exécution de code à distance.</p>
+<p><strong>Max</strong> <em>(skeptical, amused)</em> : Et le détail qui fait sourire, c&#39;est que c&#39;est un correctif incomplet d&#39;un correctif incomplet, non ?</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Exactement. Celle-ci corrige une CVE 2026 tiret 87890, elle-même un correctif incomplet d&#39;une CVE d&#39;août. Côté exposition, RasterField se rabat sur le CharField des formulaires, donc c&#39;est atteignable par défaut dans l&#39;admin, les ModelForms ou les sérialiseurs en écriture. Par contre, il faut une authentification de niveau staff.</p>
+<p><strong>Max</strong> <em>(relaxed, calm)</em> : Donc si t&#39;as pas de RasterField, tu es tranquille pour celle-là, mais la mise à jour vaut le coup pour les six autres. Et restreins tes comptes staff.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Troisième correctif : OpenSSL. Le CERT-FR a publié hier l&#39;avis CERTFR 2026 tiret AVI tiret 1656, d&#39;après le bulletin OpenSSL du 1er décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il y a quoi dedans ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Plusieurs vulnérabilités, dont les CVE 2026 tiret 120665, 120666, 120667 et 123780. Déni de service à distance, atteinte à l&#39;intégrité des données, contournement de la politique de sécurité. L&#39;avis ne détaille pas chaque faille. Les versions à viser : 3.5.10, 4.0.4 ou 4.1.1.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Le piège avec OpenSSL, c&#39;est qu&#39;il est partout : serveurs web, proxys, conteneurs. Donc pense à vérifier tes images et à les reconstruire.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Passons aux attaques avec IA. Microsoft décrit une intrusion chez un fournisseur d&#39;accès, menée avec CyberStrikeAI, une plateforme de test d&#39;intrusion qui intègre de l&#39;IA.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Ils ont fait quoi, ces attaquants ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Une application PHP sur mesure sur un serveur Linux pour la reconnaissance, puis des accès à la base de données, et des fichiers d&#39;abonnés : noms, adresses, téléphones, identifiants de compte. Ensuite des web shells PHP sur trois serveurs voisins, en 13 minutes. Et quand les connexions sortantes directes échouaient, ils ont monté un relais interne.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Treize minutes. Donc l&#39;IA fait tout toute seule ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Pas forcément. Microsoft estime que l&#39;IA a aidé une partie de l&#39;opération, mais rien ne prouve une autonomie complète. Sept autres intrusions similaires ont été identifiées, dont un organisme public passé par WebLogic. Et selon The Hacker News, ThreatBook, qui a racheté l&#39;outil, l&#39;arrête après son détournement.</p>
+<p><strong>Max</strong> <em>(relaxed, thoughtful)</em> : Les techniques restent classiques, c&#39;est le temps de réaction qui se réduit. Microsoft conseille de patcher les applis exposées, limiter les privilèges des comptes de service et le trafic sortant, et surveiller les relais internes inhabituels.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Et ça tombe bien, parce qu&#39;on a une suite : tu te souviens de l&#39;attaque au Canada, hier, sur le système d&#39;export NEXCOL ?</p>
+<p><strong>Max</strong> <em>(curious)</em> : Oui, celle avec les outils d&#39;IA. Il y a du nouveau ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des précisions. La ministre Anita Anand parle de 125 000 documents touchés dans le système de permis d&#39;exportation, et environ 4 600 personnes et organisations notifiées. La brèche a été découverte le 25 novembre, et le système a été rétabli samedi.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et côté attaquants ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Pas identifiés. Selon Anand, l&#39;activité semble impliquer des outils d&#39;IA. Le ministre de la Défense dit que plusieurs sites ont été mis hors ligne, dont un site de recrutement militaire, sans dire si des données de recrutement ont été volées. Et le premier ministre Carney évoque des correctifs appliqués dans l&#39;urgence, qui peuvent causer des interruptions.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Donc le message, c&#39;est : vérifie que ton processus de patch permet d&#39;aller vite sur les services exposés.</p>
+<p><strong>Camille</strong> <em>(serious, calm)</em> : Côté fuites, la BRED. Elle a confirmé le 2 décembre une cyberattaque la veille, avec vol de données. Par précaution, elle a suspendu l&#39;accès à son site, son appli et certaines opérations.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Ça touche beaucoup de monde ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un chiffre donné à l&#39;AFP parle de moins de 3 % des clients. ZATAZ calcule moins de 51 000 clients, sur environ 1,7 million. La nature des données et le point d&#39;entrée ne sont pas connus. Numerama note que l&#39;interruption était loin d&#39;être générale mercredi après-midi.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et côté fraude ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Aucune opération frauduleuse ni perte financière identifiée à ce stade. CNIL informée, plainte déposée. La banque recommande de changer le mot de passe et de se méfier des faux conseillers et des SMS frauduleux. Pas de date de rétablissement complet.</p>
+<p><strong>Max</strong> <em>(relaxed, serious)</em> : Et rappelle ça à tes proches : une annonce publique d&#39;attaque, c&#39;est un appât pour les escrocs. Changer le mot de passe via les accès officiels, et ailleurs s&#39;il est réutilisé.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Aux États-Unis, Osaic Wealth, un courtier, notifie une intrusion entre le 1er et le 9 novembre. Selon le portail du procureur général du Texas, 3 336 120 personnes sont touchées.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Plus de 3 millions. Quelles données ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Nom complet, numéro de sécurité sociale, numéro de compte, téléphone, e-mail. Le portail mentionne aussi des numéros de cartes bancaires. L&#39;entreprise propose 12 mois de surveillance de crédit, mais ne dit rien sur la manière dont c&#39;est arrivé, et aucun groupe de rançongiciel n&#39;a revendiqué.</p>
+<p><strong>Max</strong> <em>(relaxed, concerned)</em> : Avec ça, hameçonnage ciblé et usurpation d&#39;identité en vue. Si t&#39;es client, active la surveillance et regarde tes relevés.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Autre fil rançongiciel : Foxconn a confirmé une intrusion après que le groupe WhiteArmor a revendiqué un vol de données et exigé 15 millions de dollars en bitcoins, avec menace de publication le 19 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Ils ont volé quoi, selon eux ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Selon BleepingComputer, 55 Go et 30 120 fichiers : dossiers de recrutement et d&#39;employés, fournisseurs, accès aux usines. The Record cite 12 Go, donc les chiffres divergent. Foxconn dit que les serveurs ont été sécurisés, sans chiffrement malveillant ni impact matériel, mais ne confirme ni le type ni le volume de données.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et Accenture dans la foulée, c&#39;est ça ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui, le groupe INC parle de 35 Go. Accenture dit que l&#39;incident est limité à un seul environnement, sans preuve d&#39;impact plus large ni sur ses clients. Et Comparitech compte un record de 1 122 attaques de rançongiciel en novembre.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Si tu bosses avec eux, surveille les communications officielles et fais tourner les accès partagés.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Sujet plus prospectif : la NSA, la CISA et l&#39;ONCD disent que des entreprises d&#39;IA leur ont divulgué des découvertes touchant la sécurité de certains systèmes cryptographiques actuels. Elles précisent qu&#39;il n&#39;y a pas de menace immédiate et généralisée.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Donc pas de panique, mais quand même un signal ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. La NSA demande aux opérateurs de réseaux classifiés et militaires d&#39;accélérer immédiatement leur passage à une cryptographie résistante au quantique. Son guide demande de retirer des méthodes non approuvées, dont certaines très utilisées pour les sites web et la signature de logiciels. En transitoire, il suggère des RSA plus longs, comme 3 072 bits.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et les standards post-quantiques à base de réseaux euclidiens ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Inchangés. Ça arrive quelques jours après une recherche d&#39;Anthropic sur une attaque potentielle contre la cryptographie à réseaux, qui parle d&#39;une baisse de confiance à long terme. Le décret de juin fixe 2035 pour la migration.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Ça vise l&#39;État, mais ça donne le tempo. Moi je ferais l&#39;inventaire de mes usages crypto, TLS, signatures, PKI, et de leur agilité.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Dernier sujet, Scaleway. Le 2 décembre, incident dans la région NL-AMS sur Kubernetes, Registry et Observability.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Qu&#39;est-ce qui s&#39;est passé ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Après le remplacement d&#39;un nœud etcd pour un correctif de sécurité, plusieurs clusters ont perdu leur révision etcd. L&#39;ingestion de Cockpit a été partiellement indisponible, puis revenue à la normale à 10 h 14. À 14 h 35, tous les apiservers concernés étaient redéployés. Incident résolu, mais le nombre de clusters touchés n&#39;est pas précisé.</p>
+<p><strong>Max</strong> <em>(relaxed, thoughtful)</em> : Bon rappel : une maintenance sur etcd peut abîmer le plan de contrôle. Vérifie tes sauvegardes, teste leur restauration, et évite de remplacer plusieurs nœuds en parallèle.</p>
+<p><strong>Camille</strong> <em>(warm, relaxed)</em> : Voilà pour aujourd&#39;hui. Bonne journée, et patche bien.</p>
+<p><strong>Max</strong> <em>(warm, relaxed)</em> : À demain !</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-01/">← 1 décembre</a>
+<a class="prev" href="jours/2026-12-02/">← 2 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Wed, 02 Dec 2026 06:11:09 &#43;0000</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 06:10:14 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Identifiants codés en dur, Django4Shell et banques qui trinquent</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-03/</link>
+<guid isPermaLink="false">ep-2026-12-03</guid>
+<pubDate>Thu, 03 Dec 2026 06:10:14 &#43;0000</pubDate>
+<description>- HPE Networking Central On-Premises : deux failles CVSS 10.0 (identifiants codés en dur), correctif 2.5.8.13
+- Django4Shell : CVE-2026-124827 (CVSS 9.0), RCE via RasterField, correctifs 6.1.4, 6.0.11 et 5.2.20
+- OpenSSL : le CERT-FR signale des vulnérabilités, correctifs en 3.5.10, 4.0.4 et 4.1.1
+- CyberStrikeAI : Microsoft détaille l&#39;intrusion assistée par IA chez un FAI, 13 minutes pour trois serveurs
+- Mise à jour : Canada, 125 000 documents touchés et 4 600 personnes notifiées après l&#39;attaque
+- BRED Banque Populaire : fuite de données confirmée, accès en ligne suspendus
+- Osaic Wealth : données de 3,3 millions de personnes exposées, dont numéros de sécurité sociale
+- Foxconn et Accenture confirment des intrusions après des revendications de groupes de rançongiciel
+- NSA, CISA et ONCD : accélérer la transition vers la cryptographie post-quantique
+- Scaleway NL-AMS : perte de révision etcd sur plusieurs clusters Kubernetes après un correctif de sécurité
+https://elohyrr.github.io/veille/jours/2026-12-03/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-03/veille-2026-12-03.mp3" length="5016621" type="audio/mpeg"/>
+<itunes:duration>00:10:27</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Une clé USB, des clés d&#39;API et un noyau en fin de vie</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-02/</link>

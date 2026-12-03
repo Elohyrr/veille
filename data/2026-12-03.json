@@ -1,0 +1,528 @@
+{
+  "date": "2026-12-03",
+  "published_at": "2026-12-03T06:10:14Z",
+  "intro": "Journée chargée côté sécurité : HPE, Django et OpenSSL publient des correctifs à appliquer, et les attaques assistées par IA continuent de faire les titres. Côté fuites, la BRED et Osaic Wealth sont touchées.",
+  "topics": [
+    {
+      "id": "2026-12-03/hpe-networking-cop-failles-critiques",
+      "slug": "hpe-networking-cop-failles-critiques",
+      "theme": "breach",
+      "title": "HPE Networking Central On-Premises : deux failles CVSS 10.0 (identifiants codés en dur), correctif 2.5.8.13",
+      "summary": "HPE a publié des correctifs pour plusieurs failles critiques dans Networking Central On-Premises (COP). Deux d'entre elles, CVE-2026-137285 et CVE-2026-137286, ont un score CVSS de 10.0. Ce sont des identifiants codés en dur. La première permet à un attaquant non authentifié ayant un accès réseau de se connecter en SSH à l'appliance et d'en prendre le contrôle administratif complet. La seconde permet d'obtenir ou de modifier des informations sensibles. Neuf autres failles sont corrigées, de CVE-2026-137287 à CVE-2026-137297, avec des scores de 8.3 à 9.9. On y trouve des contournements d'authentification de l'API, de la désérialisation non sûre, une SSRF, une CSRF et des injections de commandes. Toutes les failles ont été découvertes en interne. Elles touchent les versions 2.5.8.12 et antérieures, corrigées dans la 2.5.8.13. HPE n'a pas connaissance d'exploitation dans la nature, mais demande une mise à jour rapide vu la complexité, l'étendue et l'impact des failles.",
+      "why_it_matters": "Si vous exploitez Networking Central On-Premises, passez en 2.5.8.13 sans attendre. En attendant, suivez la recommandation de HPE : limiter les interfaces CLI et web à un VLAN ou segment L2 dédié, ou les filtrer par pare-feu, avec journalisation des accès.",
+      "sources": [
+        {
+          "article_id": "c103",
+          "feed": "The Hacker News",
+          "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+          "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+          "key": "link:https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/django4shell-geodjango-cve-2026-124827",
+      "slug": "django4shell-geodjango-cve-2026-124827",
+      "theme": "breach",
+      "title": "Django4Shell : CVE-2026-124827 (CVSS 9.0), RCE via RasterField, correctifs 6.1.4, 6.0.11 et 5.2.20",
+      "summary": "Les mainteneurs de Django ont publié les versions 6.1.4, 6.0.11 et 5.2.20, qui corrigent sept failles. La plus grave, CVE-2026-124827 (CVSS 9.0), est surnommée Django4shell par le chercheur Mohamed K. Fathy. C'est un correctif incomplet de CVE-2026-87890, lui-même un correctif incomplet de CVE-2026-15307 (août 2026). Affecter une définition de raster à un RasterField de django.contrib.gis, avec un paramètre name contrôlé par l'utilisateur et un pilote non par défaut, peut faire écrire un fichier par GDAL à un emplacement choisi par l'attaquant. Selon le pilote, cela mène à une exécution de code à distance. RasterField se rabat sur le champ CharField des formulaires, donc la faille est atteignable par défaut dans l'admin, les ModelForms ou les sérialiseurs en écriture. Selon Fathy, l'exploitation exige une authentification de niveau staff, et les autres conditions sont presque toujours réunies par défaut si l'application utilise RasterField.",
+      "why_it_matters": "Vous êtes concerné si vous utilisez GeoDjango avec RasterField, surtout avec l'admin activé. Mettez à jour vers 6.1.4, 6.0.11 ou 5.2.20. Sinon, la mise à jour reste utile pour les six autres failles. Restreignez les comptes staff.",
+      "sources": [
+        {
+          "article_id": "c126",
+          "feed": "The Hacker News",
+          "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+          "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+          "key": "link:https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/openssl-avis-cert-fr-1656",
+      "slug": "openssl-avis-cert-fr-1656",
+      "theme": "breach",
+      "title": "OpenSSL : le CERT-FR signale des vulnérabilités, correctifs en 3.5.10, 4.0.4 et 4.1.1",
+      "summary": "Le CERT-FR a publié le 2 décembre l'avis CERTFR-2026-AVI-1656, d'après le bulletin de sécurité OpenSSL du 1er décembre. Il recense de multiples vulnérabilités : CVE-2026-120665, CVE-2026-120666, CVE-2026-120667 et CVE-2026-123780. Selon l'avis, elles permettent un déni de service à distance, une atteinte à l'intégrité des données et un contournement de la politique de sécurité. Les versions concernées sont les 3.5.x antérieures à 3.5.10, les 4.0.x antérieures à 4.0.4 et les 4.1.x antérieures à 4.1.1. L'avis renvoie au bulletin de l'éditeur pour les correctifs et ne détaille pas chaque faille.",
+      "why_it_matters": "OpenSSL est lié dynamiquement ou embarqué dans une grande partie de la pile courante : serveurs web, proxys, conteneurs. Vérifiez les versions dans vos images et sur vos hôtes, puis mettez à jour vers 3.5.10, 4.0.4 ou 4.1.1. Pensez à reconstruire les images qui l'embarquent.",
+      "sources": [
+        {
+          "article_id": "c171",
+          "feed": "CERT-FR Avis",
+          "title": "Multiples vulnérabilités dans OpenSSL (02 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1656/",
+          "key": "link:https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1656"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/cyberstrikeai-fai-linux-ia",
+      "slug": "cyberstrikeai-fai-linux-ia",
+      "theme": "breach",
+      "title": "CyberStrikeAI : Microsoft détaille l'intrusion assistée par IA chez un FAI, 13 minutes pour trois serveurs",
+      "summary": "Microsoft Threat Intelligence décrit une intrusion rapide chez un fournisseur d'accès non nommé, menée avec CyberStrikeAI, une plateforme de test d'intrusion intégrant de l'IA. L'attaquant a utilisé une application PHP sur mesure sur un serveur Linux pour la reconnaissance. Il a récupéré des accès à la base de données, puis interrogé des fichiers d'abonnés : noms, adresses, numéros de téléphone, identifiants de compte et identifiants réseau des équipements. Des web shells PHP ont été déposés sur trois serveurs voisins en 13 minutes. Un relais interne a été monté quand les connexions sortantes directes échouaient. Microsoft estime que l'IA a aidé une partie de l'opération mais que rien ne prouve une autonomie complète. Sept autres intrusions aux schémas similaires ont été identifiées, dont un organisme public où l'accès est passé par WebLogic. Selon The Hacker News, ThreatBook, qui a racheté l'outil, l'arrête après son détournement.",
+      "why_it_matters": "Les techniques restent classiques, mais le temps de réaction se réduit. Microsoft recommande de patcher les applications exposées, de limiter les privilèges des comptes de service et le trafic sortant, et de surveiller les relais et sondages internes inhabituels. En cas de compromission : isoler, faire tourner les identifiants et révoquer les jetons.",
+      "sources": [
+        {
+          "article_id": "c054",
+          "feed": "BleepingComputer",
+          "title": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+          "key": "link:https://bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data"
+        },
+        {
+          "article_id": "c165",
+          "feed": "The Hacker News",
+          "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+          "key": "link:https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/mise-a-jour-canada-nexcol-donnees-volees",
+      "slug": "mise-a-jour-canada-nexcol-donnees-volees",
+      "theme": "breach",
+      "title": "Mise à jour : Canada, 125 000 documents touchés et 4 600 personnes notifiées après l'attaque",
+      "summary": "Le gouvernement canadien a précisé la portée de l'intrusion. La ministre des Affaires étrangères, Anita Anand, indique que 125 000 documents ont été touchés dans le système en ligne de permis d'exportation. Environ 4 600 personnes et organisations identifiées ont été notifiées. Le ministère a découvert la brèche le 25 novembre. Le système a été coupé, puis rétabli samedi. Le ministre de la Défense dit que plusieurs sites ont été mis hors ligne temporairement, dont un site de recrutement militaire, sans dire si des données de recrutement ont été volées. Les attaquants ne sont pas identifiés. Selon Anand, l'activité semble impliquer des outils d'IA. Le premier ministre Carney a évoqué des correctifs de sécurité appliqués dans l'urgence, qui peuvent causer des interruptions de service.",
+      "why_it_matters": "Le dossier confirme une tendance déjà vue au Royaume-Uni et à la Commission européenne : des attaques assistées par IA et des fenêtres de correctifs très courtes. Vérifiez que votre processus de patch permet des mises à jour rapides sur les services exposés.",
+      "update_of": "2026-12-02/canada-attaque-ia-nexcol",
+      "what_is_new": "Le nombre de documents touchés (125 000), la découverte le 25 novembre et la notification d'environ 4 600 personnes sont désormais précisés. Le système d'export a été rétabli samedi.",
+      "sources": [
+        {
+          "article_id": "c139",
+          "feed": "SecurityWeek",
+          "title": "Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat",
+          "url": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+          "key": "link:https://securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/bred-fuite-donnees-banque-en-ligne",
+      "slug": "bred-fuite-donnees-banque-en-ligne",
+      "theme": "leak",
+      "title": "BRED Banque Populaire : fuite de données confirmée, accès en ligne suspendus",
+      "summary": "La BRED a confirmé le 2 décembre avoir subi une cyberattaque la veille, avec vol de données. Par précaution, elle a suspendu l'accès à son site, à son application et à certaines opérations. Numerama note que l'interruption était loin d'être générale mercredi après-midi. Selon un chiffre donné à l'AFP et relayé par ZATAZ, la fuite concerne moins de 3 % des clients. ZATAZ calcule moins de 51 000 clients, sur la base d'environ 1,7 million de clients. La nature des données n'est pas connue, pas plus que le point d'entrée. La banque dit n'avoir identifié aucune opération frauduleuse ni perte financière à ce stade. Elle a informé la CNIL et déposé plainte. Elle recommande de changer le mot de passe de l'espace bancaire et de se méfier des faux conseillers et des SMS frauduleux. Aucune date de rétablissement complet n'est annoncée.",
+      "why_it_matters": "Si vous êtes client BRED, changez votre mot de passe via les accès officiels, et sur les autres services où il serait réutilisé. Méfiez-vous des appels et SMS qui demandent des codes. Rappelez ces consignes à vos proches, car l'annonce publique de l'attaque sert d'appât aux escrocs.",
+      "sources": [
+        {
+          "article_id": "c005",
+          "feed": "ZATAZ",
+          "title": "Cyberattaque à la BRED : une fuite de données confirmée",
+          "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
+          "key": "link:https://zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee"
+        },
+        {
+          "article_id": "c109",
+          "feed": "Numerama (pannes)",
+          "title": "Cyberattaque à la BRED Banque Populaire : l’établissement confirme une fuite de données et dit suspendre ses services en ligne",
+          "url": "https://www.numerama.com/cyberguerre/2390289-cyberattaque-a-la-bred-banque-populaire-letablissement-coupe-lacces-a-ses-services-en-ligne.html",
+          "key": "link:https://numerama.com/cyberguerre/2390289-cyberattaque-a-la-bred-banque-populaire-letablissement-coupe-lacces-a-ses-services-en-ligne.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/osaic-wealth-3-3-millions-personnes",
+      "slug": "osaic-wealth-3-3-millions-personnes",
+      "theme": "leak",
+      "title": "Osaic Wealth : données de 3,3 millions de personnes exposées, dont numéros de sécurité sociale",
+      "summary": "Le courtier américain Osaic Wealth notifie ses clients d'une intrusion dans ses systèmes entre le 1er et le 9 novembre 2026. Les données potentiellement exposées sont le nom complet, le numéro de sécurité sociale, le numéro de compte, le téléphone, l'e-mail et d'autres informations transmises à Osaic. Selon le portail du procureur général du Texas, 3 336 120 personnes sont touchées. Ce portail mentionne aussi des numéros de cartes bancaires. L'entreprise propose 12 mois de surveillance de crédit. Elle n'a donné aucun détail sur la manière dont l'intrusion s'est produite, ni sur d'éventuels contacts avec les attaquants. Aucun groupe de rançongiciel n'a revendiqué l'attaque au moment de la publication.",
+      "why_it_matters": "L'ampleur et la nature des données (numéros de sécurité sociale, comptes) exposent les personnes concernées au hameçonnage ciblé et à l'usurpation d'identité. Si vous êtes client, activez la surveillance proposée et vérifiez vos relevés.",
+      "sources": [
+        {
+          "article_id": "c033",
+          "feed": "BleepingComputer",
+          "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
+          "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+          "key": "link:https://bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/foxconn-accenture-revendications-rancongiciel",
+      "slug": "foxconn-accenture-revendications-rancongiciel",
+      "theme": "leak",
+      "title": "Foxconn et Accenture confirment des intrusions après des revendications de groupes de rançongiciel",
+      "summary": "Foxconn a confirmé une intrusion après que le groupe WhiteArmor a revendiqué le vol de données et exigé 15 millions de dollars en bitcoins, avec menace de publication le 19 décembre. Selon BleepingComputer, WhiteArmor parle de 55 Go et 30 120 fichiers (dossiers de recrutement et d'employés, fournisseurs, accès aux usines). The Record cite 12 Go : les chiffres divergent. Foxconn affirme que les serveurs compromis ont été sécurisés et les failles corrigées, sans chiffrement malveillant ni impact matériel sur son activité. Il ne confirme pas le type ni le volume de données. Séparément, Accenture reconnaît des revendications du groupe INC, qui parle de 35 Go. L'entreprise dit que l'incident est limité à un seul environnement, sans preuve d'impact plus large ni sur ses clients. Comparitech compte un record de 1 122 attaques de rançongiciel en novembre.",
+      "why_it_matters": "Ce sont des prestataires de grandes chaînes d'approvisionnement : si vous travaillez avec eux, surveillez les communications officielles et la rotation des accès partagés. La tendance des revendications reste à la hausse.",
+      "sources": [
+        {
+          "article_id": "c055",
+          "feed": "BleepingComputer",
+          "title": "Foxconn confirms security breach after hackers demand $15 million",
+          "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+          "key": "link:https://bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million"
+        },
+        {
+          "article_id": "c064",
+          "feed": "The Record",
+          "title": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+          "key": "link:https://therecord.media/accenture-foxconn-ransomware-cyber"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/nsa-transition-post-quantique-ia",
+      "slug": "nsa-transition-post-quantique-ia",
+      "theme": "new_tech",
+      "title": "NSA, CISA et ONCD : accélérer la transition vers la cryptographie post-quantique",
+      "summary": "Les agences américaines NSA, CISA et ONCD indiquent que des entreprises d'IA leur ont divulgué des découvertes touchant la sécurité de certains systèmes cryptographiques actuels. Elles précisent que cela ne représente pas de menace immédiate et généralisée. La NSA demande séparément aux opérateurs de réseaux classifiés et militaires d'accélérer immédiatement leur passage à une cryptographie résistante au quantique. Son guide leur demande de retirer des méthodes de chiffrement non approuvées pour l'État, dont certaines très utilisées pour les sites web et la signature de logiciels. Il suggère de passer à des RSA plus longs, comme 3 072 bits, en solution transitoire. Les standards post-quantiques basés sur les réseaux euclidiens restent inchangés. Cela survient quelques jours après une recherche d'Anthropic sur une attaque potentielle contre la cryptographie à réseaux, qui parle d'une baisse de confiance à long terme. Le décret de juin fixe 2035 pour la migration.",
+      "why_it_matters": "Ce guide cible surtout les systèmes d'État, mais il oriente le calendrier. Faites l'inventaire de vos usages cryptographiques (TLS, signatures, PKI) et de leur agilité, avant que la migration ne devienne contrainte.",
+      "sources": [
+        {
+          "article_id": "c071",
+          "feed": "The Record",
+          "title": "Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance",
+          "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+          "key": "link:https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance"
+        },
+        {
+          "article_id": "c092",
+          "feed": "Hacker News (150+ pts)",
+          "title": "NSA advises immediate transition to post-quantum cryptography",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "key": "link:https://nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03/scaleway-nl-ams-etcd-clusters-kubernetes",
+      "slug": "scaleway-nl-ams-etcd-clusters-kubernetes",
+      "theme": "outage",
+      "title": "Scaleway NL-AMS : perte de révision etcd sur plusieurs clusters Kubernetes après un correctif de sécurité",
+      "summary": "Scaleway a signalé le 2 décembre un incident dans la région NL-AMS touchant Kubernetes, Registry et Observability. Selon le statut, après le remplacement d'un nœud etcd pour un correctif de sécurité, plusieurs clusters ont perdu leur révision etcd. L'ingestion de données de Cockpit dans NL-AMS a été partiellement indisponible, puis est revenue à un état nominal à 10 h 14 (CET). À 14 h 35, Scaleway indique que tous les apiservers des clusters concernés ont été redéployés et sont revenus à un état nominal. L'incident est résolu. Le nombre de clusters touchés n'est pas précisé.",
+      "why_it_matters": "Cet incident rappelle qu'une opération de maintenance sur etcd peut corrompre l'état d'un plan de contrôle. Sur vos clusters, vérifiez vos sauvegardes etcd, testez leur restauration et limitez les remplacements de nœuds en parallèle.",
+      "sources": [
+        {
+          "article_id": "c125",
+          "feed": "Scaleway Status",
+          "title": "[nl-ams] [Kubernetes , Registry, Observability] multiple cluster failed on NS-AMS",
+          "url": "https://status.scaleway.com/incidents/0b740t7vfcyh",
+          "key": "link:https://status.scaleway.com/incidents/0b740t7vfcyh"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Identifiants codés en dur, Django4Shell et banques qui trinquent",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le jeudi 3 décembre 2026. Au programme : des correctifs à appliquer chez HPE, Django et OpenSSL, des attaques assistées par IA, des fuites de données, et un incident etcd chez Scaleway.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un jeudi bien chargé côté sécurité, donc. On commence par HPE ? Parce que là, deux failles à 10 sur 10, ça réveille mieux qu'un café.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, c'est Networking Central On-Premises. Deux failles avec un score CVSS de 10.0, la CVE 2026 tiret 137285 et la CVE 2026 tiret 137286. Dans les deux cas, ce sont des identifiants codés en dur.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, des identifiants codés en dur en 2026 ? Et ça donne quoi concrètement ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La première permet à quelqu'un sans authentification, mais avec un accès réseau, de se connecter en SSH à l'appliance et d'en prendre le contrôle administratif complet. La seconde permet d'obtenir ou de modifier des informations sensibles. Et neuf autres failles sont corrigées, avec des scores de 8.3 à 9.9 : contournements d'authentification de l'API, désérialisation non sûre, SSRF, CSRF, injections de commandes.",
+      "style": "calm, serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le catalogue complet, quoi. Ça touche quelles versions ?",
+      "style": "relaxed, reacting"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La 2.5.8.12 et les précédentes, c'est corrigé en 2.5.8.13. Toutes les failles ont été trouvées en interne et HPE n'a pas connaissance d'exploitation dans la nature. Mais ils demandent une mise à jour rapide. En attendant, ils conseillent de limiter les interfaces CLI et web à un VLAN dédié, ou de les filtrer par pare-feu, avec journalisation des accès.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je mettrais à jour tout de suite. Et on reste dans les correctifs avec Django, qui a un nom de faille que j'adore : Django4Shell.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le nom est signé du chercheur Mohamed K. Fathy. C'est la CVE 2026 tiret 124827, score 9.0, corrigée dans les versions 6.1.4, 6.0.11 et 5.2.20, qui corrigent sept failles au total.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est quoi le mécanisme ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça concerne GeoDjango. Si tu affectes une définition de raster à un RasterField, avec un paramètre name contrôlé par l'utilisateur et un pilote non par défaut, GDAL peut écrire un fichier à un emplacement choisi par l'attaquant. Selon le pilote, ça mène à de l'exécution de code à distance.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le détail qui fait sourire, c'est que c'est un correctif incomplet d'un correctif incomplet, non ?",
+      "style": "skeptical, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Celle-ci corrige une CVE 2026 tiret 87890, elle-même un correctif incomplet d'une CVE d'août. Côté exposition, RasterField se rabat sur le CharField des formulaires, donc c'est atteignable par défaut dans l'admin, les ModelForms ou les sérialiseurs en écriture. Par contre, il faut une authentification de niveau staff.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si t'as pas de RasterField, tu es tranquille pour celle-là, mais la mise à jour vaut le coup pour les six autres. Et restreins tes comptes staff.",
+      "style": "relaxed, calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Troisième correctif : OpenSSL. Le CERT-FR a publié hier l'avis CERTFR 2026 tiret AVI tiret 1656, d'après le bulletin OpenSSL du 1er décembre.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il y a quoi dedans ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Plusieurs vulnérabilités, dont les CVE 2026 tiret 120665, 120666, 120667 et 123780. Déni de service à distance, atteinte à l'intégrité des données, contournement de la politique de sécurité. L'avis ne détaille pas chaque faille. Les versions à viser : 3.5.10, 4.0.4 ou 4.1.1.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le piège avec OpenSSL, c'est qu'il est partout : serveurs web, proxys, conteneurs. Donc pense à vérifier tes images et à les reconstruire.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons aux attaques avec IA. Microsoft décrit une intrusion chez un fournisseur d'accès, menée avec CyberStrikeAI, une plateforme de test d'intrusion qui intègre de l'IA.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils ont fait quoi, ces attaquants ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une application PHP sur mesure sur un serveur Linux pour la reconnaissance, puis des accès à la base de données, et des fichiers d'abonnés : noms, adresses, téléphones, identifiants de compte. Ensuite des web shells PHP sur trois serveurs voisins, en 13 minutes. Et quand les connexions sortantes directes échouaient, ils ont monté un relais interne.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Treize minutes. Donc l'IA fait tout toute seule ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas forcément. Microsoft estime que l'IA a aidé une partie de l'opération, mais rien ne prouve une autonomie complète. Sept autres intrusions similaires ont été identifiées, dont un organisme public passé par WebLogic. Et selon The Hacker News, ThreatBook, qui a racheté l'outil, l'arrête après son détournement.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les techniques restent classiques, c'est le temps de réaction qui se réduit. Microsoft conseille de patcher les applis exposées, limiter les privilèges des comptes de service et le trafic sortant, et surveiller les relais internes inhabituels.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et ça tombe bien, parce qu'on a une suite : tu te souviens de l'attaque au Canada, hier, sur le système d'export NEXCOL ?",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, celle avec les outils d'IA. Il y a du nouveau ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des précisions. La ministre Anita Anand parle de 125 000 documents touchés dans le système de permis d'exportation, et environ 4 600 personnes et organisations notifiées. La brèche a été découverte le 25 novembre, et le système a été rétabli samedi.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté attaquants ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas identifiés. Selon Anand, l'activité semble impliquer des outils d'IA. Le ministre de la Défense dit que plusieurs sites ont été mis hors ligne, dont un site de recrutement militaire, sans dire si des données de recrutement ont été volées. Et le premier ministre Carney évoque des correctifs appliqués dans l'urgence, qui peuvent causer des interruptions.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le message, c'est : vérifie que ton processus de patch permet d'aller vite sur les services exposés.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté fuites, la BRED. Elle a confirmé le 2 décembre une cyberattaque la veille, avec vol de données. Par précaution, elle a suspendu l'accès à son site, son appli et certaines opérations.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça touche beaucoup de monde ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un chiffre donné à l'AFP parle de moins de 3 % des clients. ZATAZ calcule moins de 51 000 clients, sur environ 1,7 million. La nature des données et le point d'entrée ne sont pas connus. Numerama note que l'interruption était loin d'être générale mercredi après-midi.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté fraude ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aucune opération frauduleuse ni perte financière identifiée à ce stade. CNIL informée, plainte déposée. La banque recommande de changer le mot de passe et de se méfier des faux conseillers et des SMS frauduleux. Pas de date de rétablissement complet.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et rappelle ça à tes proches : une annonce publique d'attaque, c'est un appât pour les escrocs. Changer le mot de passe via les accès officiels, et ailleurs s'il est réutilisé.",
+      "style": "relaxed, serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aux États-Unis, Osaic Wealth, un courtier, notifie une intrusion entre le 1er et le 9 novembre. Selon le portail du procureur général du Texas, 3 336 120 personnes sont touchées.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Plus de 3 millions. Quelles données ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Nom complet, numéro de sécurité sociale, numéro de compte, téléphone, e-mail. Le portail mentionne aussi des numéros de cartes bancaires. L'entreprise propose 12 mois de surveillance de crédit, mais ne dit rien sur la manière dont c'est arrivé, et aucun groupe de rançongiciel n'a revendiqué.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Avec ça, hameçonnage ciblé et usurpation d'identité en vue. Si t'es client, active la surveillance et regarde tes relevés.",
+      "style": "relaxed, concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre fil rançongiciel : Foxconn a confirmé une intrusion après que le groupe WhiteArmor a revendiqué un vol de données et exigé 15 millions de dollars en bitcoins, avec menace de publication le 19 décembre.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils ont volé quoi, selon eux ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon BleepingComputer, 55 Go et 30 120 fichiers : dossiers de recrutement et d'employés, fournisseurs, accès aux usines. The Record cite 12 Go, donc les chiffres divergent. Foxconn dit que les serveurs ont été sécurisés, sans chiffrement malveillant ni impact matériel, mais ne confirme ni le type ni le volume de données.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et Accenture dans la foulée, c'est ça ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, le groupe INC parle de 35 Go. Accenture dit que l'incident est limité à un seul environnement, sans preuve d'impact plus large ni sur ses clients. Et Comparitech compte un record de 1 122 attaques de rançongiciel en novembre.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si tu bosses avec eux, surveille les communications officielles et fais tourner les accès partagés.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Sujet plus prospectif : la NSA, la CISA et l'ONCD disent que des entreprises d'IA leur ont divulgué des découvertes touchant la sécurité de certains systèmes cryptographiques actuels. Elles précisent qu'il n'y a pas de menace immédiate et généralisée.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc pas de panique, mais quand même un signal ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. La NSA demande aux opérateurs de réseaux classifiés et militaires d'accélérer immédiatement leur passage à une cryptographie résistante au quantique. Son guide demande de retirer des méthodes non approuvées, dont certaines très utilisées pour les sites web et la signature de logiciels. En transitoire, il suggère des RSA plus longs, comme 3 072 bits.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les standards post-quantiques à base de réseaux euclidiens ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Inchangés. Ça arrive quelques jours après une recherche d'Anthropic sur une attaque potentielle contre la cryptographie à réseaux, qui parle d'une baisse de confiance à long terme. Le décret de juin fixe 2035 pour la migration.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça vise l'État, mais ça donne le tempo. Moi je ferais l'inventaire de mes usages crypto, TLS, signatures, PKI, et de leur agilité.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernier sujet, Scaleway. Le 2 décembre, incident dans la région NL-AMS sur Kubernetes, Registry et Observability.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qu'est-ce qui s'est passé ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Après le remplacement d'un nœud etcd pour un correctif de sécurité, plusieurs clusters ont perdu leur révision etcd. L'ingestion de Cockpit a été partiellement indisponible, puis revenue à la normale à 10 h 14. À 14 h 35, tous les apiservers concernés étaient redéployés. Incident résolu, mais le nombre de clusters touchés n'est pas précisé.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon rappel : une maintenance sur etcd peut abîmer le plan de contrôle. Vérifie tes sauvegardes, teste leur restauration, et évite de remplacer plusieurs nœuds en parallèle.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Bonne journée, et patche bien.",
+      "style": "warm, relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "Identifiants codés en dur, Django4Shell et banques qui trinquent",
+    "release_tag": "ep-2026-12-03",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-03/veille-2026-12-03.mp3",
+    "bytes": 5016621,
+    "duration_s": 627,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 89352,
+      "out": 12460,
+      "cost_usd": 0.3248729
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7476,
+      "out": 5802,
+      "cost_usd": 0.08792
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 44540,
+      "out": 4844,
+      "cost_usd": 0.011329800000000001
+    }
+  }
+}
