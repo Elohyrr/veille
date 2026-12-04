@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vendredi 4 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-04/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>vendredi 4 décembre 2026</h1>
+<p class="meta">9 sujets · lecture estimée : 8 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 10 min · Conntrack contourné, TeamCity et vBulletin dans le viseur</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-04/veille-2026-12-04.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-04/veille-2026-12-04.mp3" download>Télécharger le MP3</a> <span class="muted">(4,8 Mo)</span></p>
+</section>
+
+<p class="intro">Journée chargée côté failles : pare-feu IPv6 du noyau Linux contourné, TeamCity et vBulletin exposés, Acronis exploitée. Côté fuites, DoorDash et Woolworths ressortent.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#alpine-3-25-linux-7-3">Alpine Linux 3.25 : noyau Linux 7.3 et PostgreSQL 19 par défaut</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
+<ul>
+<li><a href="#digitalocean-kubernetes-workers-connectivite">DigitalOcean : nœuds workers Kubernetes managés injoignables, correctif appliqué</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
+<ul>
+<li><a href="#netfilter-conntrack-ipv6-cve-2026-139281">Noyau Linux : CVE-2026-139281 (CVSS 9.1) contourne les règles de pare-feu via des paquets IPv6</a></li>
+<li><a href="#teamcity-cve-2026-136858-agents">JetBrains TeamCity On-Premises : CVE-2026-136858 (CVSS 9.1), usurpation d&#39;agents de build</a></li>
+<li><a href="#vbulletin2shell-cve-2026-137330">vBulletin2Shell : CVE-2026-137330, RCE sans authentification, PoC public, correctif Patch Level 1</a></li>
+<li><a href="#codesys-control-cve-2026-127148">CODESYS Control : CVE-2026-127148 (CVSS 9.8), exécution de code sur automates sans mot de passe</a></li>
+<li><a href="#acronis-backup-cpanel-cve-2026-87887">Acronis Backup pour cPanel/WHM et Plesk : CVE-2026-87887 exploitée, ajoutée au KEV</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<ul>
+<li><a href="#doordash-fuite-attaque-ia">DoorDash : fuite de données après une attaque menée avec des outils d&#39;IA automatisés</a></li>
+<li><a href="#woolworths-14-millions-clients">Woolworths : des pirates auraient accédé à 14 millions de dossiers clients</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="alpine-3-25-linux-7-3" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Alpine Linux 3.25 : noyau Linux 7.3 et PostgreSQL 19 par défaut</h3>
+
+<p>Alpine Linux 3.25 est sortie. La distribution, populaire pour les conteneurs et l&#39;embarqué, passe du noyau LTS 6.18 au Linux 7.3. Selon Phoronix, 7.3 n&#39;est pas encore officiellement déclaré LTS sur kernel.org, mais il devrait être le LTS de l&#39;année, plutôt que 7.4 attendu avant la fin décembre. Alpine l&#39;appelle déjà son noyau linux-lts. PostgreSQL 19 devient la version par défaut. Parmi les autres mises à jour : GNOME 51, KDE Plasma 6.8, Ruby 4.0, Node.js 26.13, LLVM 23, GRUB 2.16, Go 1.27 et Qt 6.12. Par ailleurs, OpenZFS 2.4.5 ajoute la prise en charge du noyau 7.3 et corrige de nombreux bogues accumulés depuis août.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos images de base ou vos hôtes tournent sous Alpine, prévoyez des tests avant de passer à 3.25 : le changement de noyau et de PostgreSQL par défaut peut casser des builds. Pour ZFS sur Linux, la 2.4.5 est nécessaire pour utiliser le noyau 7.3.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.phoronix.com/news/Alpine-Linux-3.25" rel="noopener nofollow">Alpine Linux 3.25 Released With Linux 7.3 Kernel, PostgreSQL 19 Default</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://www.phoronix.com/news/OpenZFS-2.4.5-Released" rel="noopener nofollow">OpenZFS 2.4.5 Released With Support For Linux 7.3</a> <span class="feed">Phoronix</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="digitalocean-kubernetes-workers-connectivite" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>DigitalOcean : nœuds workers Kubernetes managés injoignables, correctif appliqué</h3>
+
+<p>DigitalOcean a signalé le 3 décembre un incident de connectivité touchant les nœuds workers nouvellement provisionnés de son Kubernetes managé. À 19 h 16 UTC, l&#39;équipe indique avoir déployé un correctif qui rétablit la connectivité. L&#39;enquête a montré que la perturbation touchait aussi l&#39;ajout de Droplets aux Cloud Firewalls par tags et les opérations de création d&#39;équipes. Selon le statut, les clients ne devraient plus rencontrer d&#39;échecs de connectivité ni d&#39;erreurs sur ces opérations. L&#39;incident était en phase de surveillance. Nous n&#39;avons qu&#39;un extrait de la page de statut : la cause racine et l&#39;heure de début ne figurent pas dans ce texte.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez créé des nœuds, ajouté des Droplets à des firewalls par tags ou créé des équipes le 3 décembre, vérifiez qu&#39;ils sont fonctionnels. Relancez ou reprovisionnez ceux qui ont échoué. Les autoscalers qui ajoutent des workers ont pu être affectés.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://status.digitalocean.com/incidents/xwt4pl9m092s" rel="noopener nofollow">Managed Kubernetes Worker Node Connectivity</a> <span class="feed">DigitalOcean Status</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="netfilter-conntrack-ipv6-cve-2026-139281" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Noyau Linux : CVE-2026-139281 (CVSS 9.1) contourne les règles de pare-feu via des paquets IPv6</h3>
+
+<p>Une faille du suivi de connexions Netfilter (conntrack) du noyau Linux, CVE-2026-139281, permet à un attaquant distant d&#39;envoyer des fragments IPv6 forgés avec de longues chaînes d&#39;en-têtes d&#39;extension. Un décalage d&#39;octets déborde dans nf_conntrack_reasm.c et corrompt l&#39;en-tête lors du réassemblage. Conntrack peut alors enregistrer un trafic vers le port UDP 53 alors que la charge utile est livrée au port 9999, ce qui contourne des règles iptables ou nftables fondées sur l&#39;état. Red Hat la note critique (9.1). Canonical la classe en priorité moyenne (6.9). La faille date de Linux 2.6.15 (janvier 2006). Elle a été divulguée par Jérémy Jean, de l&#39;ANSSI, et le correctif a été fusionné en amont le 19 octobre. Les versions corrigées sont 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 et 7.4-rc1. Debian 12 et 13 sont toujours listées comme vulnérables, et Ubuntu évalue encore ses noyaux. Un erratum RHEL 8 est sorti. Aucune attaque confirmée n&#39;est rapportée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos pare-feu d&#39;hôte reposent sur conntrack et que l&#39;IPv6 est joignable, vous êtes concerné. Installez les noyaux corrigés dès qu&#39;ils sont disponibles pour votre distribution. En attendant, Red Hat conseille de désactiver l&#39;IPv6 sur les machines qui n&#39;en ont pas besoin. Le risque est maximal quand le pare-feu local est la seule barrière.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" rel="noopener nofollow">Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" rel="noopener nofollow">Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="teamcity-cve-2026-136858-agents" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>JetBrains TeamCity On-Premises : CVE-2026-136858 (CVSS 9.1), usurpation d&#39;agents de build</h3>
+
+<p>JetBrains a divulgué mercredi une faille critique dans TeamCity On-Premises, CVE-2026-136858 (CVSS 9.1). Un attaquant non authentifié qui atteint le serveur en HTTP(S) peut se faire passer pour un agent de build autorisé. Il peut alors intercepter des builds, accéder aux secrets transmis à l&#39;agent, falsifier les résultats et publier des artefacts altérés. Les builds en aval qui consomment ces artefacts pourraient exécuter du code de l&#39;attaquant. Toutes les versions On-Premises sont touchées. Les correctifs sont dans les versions 2026.1.7, 2026.2.3 et 2026.3. Un plugin de correctif, utilisable sans redémarrage à partir de TeamCity 2021.2, est aussi proposé. TeamCity Cloud n&#39;est pas concerné. JetBrains recommande de limiter /app/agents et ses sous-chemins, au niveau du reverse proxy, aux adresses des agents légitimes. L&#39;éditeur ne disposait d&#39;aucune preuve d&#39;exploitation à la publication, mais watchTowr dit observer des tentatives, qui exigent de deviner un identifiant d&#39;agent. Ces identifiants commencent à 1.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un serveur TeamCity On-Premises est une cible directe pour la chaîne d&#39;approvisionnement : secrets de CI et artefacts publiés sont en jeu. Mettez à jour ou installez le plugin sans attendre. Restreignez dès maintenant /app/agents aux IP de vos agents, y compris celles des agents cloud et des passerelles NAT.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" rel="noopener nofollow">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="vbulletin2shell-cve-2026-137330" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>vBulletin2Shell : CVE-2026-137330, RCE sans authentification, PoC public, correctif Patch Level 1</h3>
+
+<p>Le chercheur Duarte Santos a publié une analyse et un PoC pour CVE-2026-137330, surnommée vBulletin2Shell. C&#39;est une injection d&#39;objets PHP via la désérialisation, dans le traitement des paramètres de pièces jointes BBCode. Une seule requête non authentifiée suffit pour exécuter des fonctions PHP ou des commandes système avec les droits du serveur web. Cela donne accès au fichier de configuration, donc à la base : messages privés, e-mails, hashes de mots de passe. Sont touchées les versions antérieures à 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 et 6.2.4 Patch Level 1. Ces correctifs sont sortis le 19 novembre. Le score est de 9.3 en CVSS 4.0 (9.8 en 3.1 selon The Hacker News). Les deux sources ne rapportent aucune exploitation confirmée, et la faille n&#39;est pas au KEV. Les mêmes mises à jour corrigent CVE-2026-137328 et CVE-2026-137329, deux fuites de messages privés. Le chercheur dit avoir signalé six autres failles. Selon The Hacker News, il en retient quatre jusqu&#39;à leur correction. Aucun contournement officiel n&#39;existe. Le chercheur suggère une règle WAF bloquant ajax/render/contententry_editor, non testée de façon indépendante. vBulletin Cloud est corrigé automatiquement.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez un forum vBulletin, appliquez le Patch Level 1 de votre branche : un PoC public réduit vite le délai avant l&#39;exploitation. Si vous ne pouvez pas patcher tout de suite, la règle WAF proposée est un palliatif provisoire non validé. Un numéro de version plus élevé sur une branche non patchée ne prouve pas que vous êtes à l&#39;abri.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" rel="noopener nofollow">Critical vBulletin flaw lets attackers run commands without logging in</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" rel="noopener nofollow">Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="codesys-control-cve-2026-127148" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>CODESYS Control : CVE-2026-127148 (CVSS 9.8), exécution de code sur automates sans mot de passe</h3>
+
+<p>CODESYS Control, le runtime embarqué dans des automates de nombreux fabricants, est touché par CVE-2026-127148 (CVSS 9.8). C&#39;est une écriture hors limites dans les deux composants qui traitent le trafic des services en ligne. Un attaquant qui accède au réseau de ces services peut exécuter du code sans mot de passe ni action utilisateur. Sur 26 produits touchés, 13 ont un correctif disponible, la version 3.5.22.50. Les 13 autres, dont les runtimes Linux, attendent la 4.24.0.0, prévue en décembre 2026. La faille est la plus grave de PLC2SHELL, un projet de Limes Security qui a trouvé environ 40 vulnérabilités, dont 11 ont reçu un CVE. Les chercheurs ont démontré l&#39;exécution de code en laboratoire sur des runtimes Windows, Linux et VxWorks, et sur un Schneider Electric Modicon M241. Aucune exploitation n&#39;était connue lors de l&#39;évaluation de la CISA. En attendant les correctifs, l&#39;avis recommande de restreindre les services en ligne par pare-feu et segmentation, et d&#39;utiliser un VPN avec authentification forte.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Concerne surtout l&#39;OT, mais aussi les postes d&#39;ingénierie et des runtimes Linux ou Raspberry Pi. Vérifiez si vos équipements embarquent CODESYS. N&#39;exposez jamais ces services à Internet. Pour les produits en attente de la 4.24.0.0, seul l&#39;isolement réseau protège d&#39;ici là.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" rel="noopener nofollow">Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="acronis-backup-cpanel-cve-2026-87887" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Acronis Backup pour cPanel/WHM et Plesk : CVE-2026-87887 exploitée, ajoutée au KEV</h3>
+
+<p>La CISA a ajouté jeudi au catalogue KEV CVE-2026-87887 (CVSS 7.5), une autorisation incorrecte qui permet la divulgation d&#39;informations sensibles. Elle touche le plugin Acronis Backup pour cPanel et WHM avant le build 1.9.3.1031, et l&#39;extension pour Plesk sous Linux avant le build 1.8.12.659. Acronis indique une exploitation dans la nature lors d&#39;attaques ciblées et limitées, sans fournir de détails. Un build corrigé est en préparation. D&#39;ici là, les clients en version 1.9.4 doivent rétrograder en 1.9.3 pour appliquer le correctif à chaud, avec une commande rpm --oldpackage fournie par l&#39;éditeur. Acronis demande aussi de vérifier les modifications inattendues des plans de protection et les commandes pre/post inconnues dans les options de sauvegarde. Les agences civiles fédérales américaines ont jusqu&#39;au 17 décembre 2026 pour corriger. C&#39;est la seconde faille de ce produit exploitée, après CVE-2026-87886, ajoutée au KEV le 16 septembre 2026.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous gérez des serveurs d&#39;hébergement avec cPanel/WHM ou Plesk et ce plugin, rétrogradez en 1.9.3 si vous êtes en 1.9.4. Auditez ensuite vos plans de sauvegarde pour y chercher des commandes pre/post inconnues, signe possible de compromission.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener nofollow">Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" rel="noopener nofollow">CVE-2026-87887 — Acronis Acronis Backup Incorrect Authorization Vulnerability</a> <span class="feed">CISA KEV</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="doordash-fuite-attaque-ia" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>DoorDash : fuite de données après une attaque menée avec des outils d&#39;IA automatisés</h3>
+
+<p>DoorDash notifie ses utilisateurs d&#39;une fuite de données. L&#39;entreprise a détecté l&#39;activité non autorisée en novembre. Selon son enquête, les attaquants ont sondé ses systèmes entre le 22 octobre et le 25 novembre 2026. Selon sa FAQ, ils ont utilisé des outils d&#39;IA automatisés pour exploiter une vulnérabilité. Les données exposées sont surtout des coordonnées : noms, e-mails, téléphones, adresses de livraison et lieux de dépose. Pour un petit nombre de livreurs (Dashers), s&#39;ajoutent le nombre de livraisons, la date de la première livraison et certains montants de primes de parrainage. DoorDash affirme que les mots de passe, les coordonnées bancaires complètes, les cartes de paiement, les pièces d&#39;identité et les permis des livreurs n&#39;ont pas été touchés. L&#39;entreprise a coupé l&#39;accès des attaquants, corrigé les systèmes, alerté les forces de l&#39;ordre et mandaté un cabinet indépendant. Elle ignore l&#39;identité et les motivations des attaquants. Elle n&#39;indique ni le nombre de personnes touchées, ni si clients et commerçants sont concernés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les données volées servent surtout au hameçonnage ciblé : méfiez-vous des messages liés à des livraisons. Le cas confirme une tendance : des attaques automatisées par IA qui exploitent des failles en quelques semaines. Réduire le délai d&#39;application des correctifs reste la défense la plus directe.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/" rel="noopener nofollow">DoorDash discloses data breach caused by AI-powered cyberattack</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNZUkzNUQ5RkxTbzNsY2g0WXJhQmFmcmJDYzVhdU1pZW1USUtidDZsdllXVkFZT2tVMm4yT1czaS01eW9vVkRFNkFFWkFYSFNJQloxeWtHLVVkRkI0dHlrWGRmazEtbmpmTndvVm9KOVQ1QmNEU3ZTYldzVGRGQnUxUEltM2l1U0RaOGFPRHBwSkxpcWoxWDJXLXBocS02WU92?oc=5" rel="noopener nofollow">DoorDash Confirms Data Breach: What Was Stolen, How Did DASH Stock React? - Coinpaper</a> <span class="feed">Google Actualités : breaches EN</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="woolworths-14-millions-clients" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Woolworths : des pirates auraient accédé à 14 millions de dossiers clients</h3>
+
+<p>Selon SmartCompany et News.com.au, des pirates ont accédé à environ 14 millions de dossiers de clients de Woolworths. Nous n&#39;avons que les titres de ces deux articles, sans texte complet. Ni la nature des données, ni la date, ni la cause de l&#39;intrusion, ni la position officielle de l&#39;enseigne ne figurent dans ce que nous avons. Le chiffre de 14 millions est repris par les deux médias. Il convient de le tenir pour non détaillé tant que Woolworths n&#39;a pas publié de précisions.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez un compte client Woolworths, surveillez les tentatives d&#39;hameçonnage et changez le mot de passe, surtout s&#39;il est réutilisé ailleurs. Pour les autres, c&#39;est un cas à suivre : l&#39;ampleur annoncée est élevée, mais les détails manquent encore.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxQMXJtYjJ0eGhHS1NuX1FRWmRYaTdVUkhMM1pBendRRTZoOWVpcFg2Ql93SGtrZ1RraFd0ZUs0U3Z0M0ZiTkMwOGFTVDFLUTg5aDJmNENnckNXRS1KWEc2RGRIb2lBd1JYdXl3a2RXY291dTc1Qlk3dGdTQnVWQTRqUWlGR0FDekhZT2pBRVNvLU5aczBUakl6bzdscG9IWlFnWDRxZkZ0aTlfVGRZbWhsaEwwR09MSGU4UXJNc19sbkRpbDdqNlE?oc=5" rel="noopener nofollow">Hackers access 14 million Woolworths customer records in major data breach - SmartCompany</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUXlxd1IzVENqM0FVZG5uSlRLc0N6SUdUaEFld0xDQUZlODZrLTRYV1RNNkw2cHlULWhhR1F4MnBFS1ZRVWpaRjVqMVFrcUVUaTlTQ2tTekdzY2w2U1Q4MDlFMXFKTTU4bC1ZQk9UcWZXc3lmT1BXMlBfcFFlbkZpcU1wenU4enBkdXphRUZCdG91TmlVelZKLWhvNHNpcWJIcUMtUHNDQmRTMEM5VXlheUtkaWJQb0xicExpUEV1OU8yeEVYNzg1VlNrR3gtMnNCSVBqSmpRYmV6bWxCeGVTamlFY0ZDQ254a3fSAe8BQVVfeXFMTWFnYURCSkxaOHd2VktIcGdoWlNLWkVZcGw3aVNTLWJvUzZ1dG9tNVlXOG56aW1YVFRvVHRxNFBXWUVPbGRENHQ5dDJLZ011YUkzd3Nha1owNnFCaFpSNEpCM2dGWV9aQ1R0ZGZSdkJOSXRLbklzN3ZqVW44STgzV3FrMmFCYzZ4bWtXOUJESk5tVHlwQXpwTlFGV0UxdjFzd296QUctUUsweFdNUTcycTE0R0hzZWNWdWUybFlWQUxPSFdtdVhfMGtfeWZvNDV6aE01WmNqaTQtWlh3ZE1pWEhCREpXNDFWdlpPUkVlZjA?oc=5" rel="noopener nofollow">YOUR DATA STOLEN: Private details of 14m Woolies shoppers hacked - News.com.au</a> <span class="feed">Google Actualités : breaches EN</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille, on est le vendredi 4 décembre 2026. Au programme aujourd&#39;hui : beaucoup de failles, deux fuites de données, un incident chez DigitalOcean et une nouvelle Alpine.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Ouais, une journée chargée côté sécu. Je prends mon café et on attaque ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Allez. On commence par le noyau Linux, la CVE 2026 tiret 139281. C&#39;est dans Netfilter, le suivi de connexions conntrack, côté IPv6. Un attaquant distant envoie des fragments forgés avec de longues chaînes d&#39;en-têtes d&#39;extension.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça fait quoi concrètement ? Parce que « fragments forgés », ça reste vague.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Il y a un décalage d&#39;octets qui déborde dans nf_conntrack_reasm.c et qui corrompt l&#39;en-tête au réassemblage. Résultat : conntrack peut enregistrer du trafic vers le port UDP 53, alors que la charge utile arrive en fait sur le port 9999.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, donc tes règles iptables ou nftables basées sur l&#39;état se font balader. Tu crois filtrer du DNS et en réalité ça passe ailleurs.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Exactement. Red Hat la note critique, 9.1, Canonical seulement priorité moyenne, 6.9. Et le bug date de Linux 2.6.15, en janvier 2006.</p>
+<p><strong>Max</strong> <em>(amused, impressed)</em> : Vingt ans de vie tranquille, quand même. Et côté correctifs ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Divulguée par Jérémy Jean, de l&#39;ANSSI, correctif fusionné en amont le 19 octobre. Il y a des versions corrigées sur toutes les branches, par exemple 6.12.119 ou 6.18.65. Mais Debian 12 et 13 sont encore listées comme vulnérables, et Ubuntu évalue ses noyaux. Un erratum RHEL 8 est sorti. Aucune attaque confirmée pour l&#39;instant.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Perso, si ton pare-feu d&#39;hôte est ta seule barrière et que l&#39;IPv6 est joignable, je me dépêcherais. Et Red Hat conseille de désactiver l&#39;IPv6 sur les machines qui n&#39;en ont pas besoin.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Bon plan. On enchaîne avec de la CI : JetBrains TeamCity On-Premises, CVE 2026 tiret 136858, CVSS 9.1.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Aïe. C&#39;est quoi le scénario ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un attaquant non authentifié qui atteint le serveur en HTTP ou HTTPS peut se faire passer pour un agent de build autorisé. Il intercepte des builds, accède aux secrets transmis à l&#39;agent, falsifie les résultats et publie des artefacts altérés.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Donc les builds en aval qui consomment ces artefacts pourraient exécuter du code de l&#39;attaquant. C&#39;est le cauchemar supply chain, ça.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui. Toutes les versions On-Premises sont touchées. Correctifs dans les versions 2026.1.7, 2026.2.3 et 2026.3, ou un plugin de correctif sans redémarrage à partir de TeamCity 2021.2. TeamCity Cloud n&#39;est pas concerné.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et si tu ne peux pas patcher tout de suite ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : JetBrains recommande de limiter /app/agents et ses sous-chemins, au niveau du reverse proxy, aux adresses des agents légitimes. Pas de preuve d&#39;exploitation à la publication, mais watchTowr dit observer des tentatives. Elles exigent de deviner un identifiant d&#39;agent.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Et ces identifiants commencent à 1. Donc pas franchement le mot de passe le plus dur à trouver.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Voilà. Pense aux IP des agents cloud et des passerelles NAT quand tu restreins.</p>
+<p><strong>Max</strong> <em>(relaxed, transitioning)</em> : Autre RCE sans authentification : vBulletin2Shell, la CVE 2026 tiret 137330. Le chercheur Duarte Santos a publié une analyse et un PoC.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Ça marche comment ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Injection d&#39;objets PHP via la désérialisation, dans le traitement des paramètres de pièces jointes BBCode. Une seule requête non authentifiée suffit pour exécuter des fonctions PHP ou des commandes système avec les droits du serveur web. Et de là tu accèdes au fichier de configuration, donc à la base : messages privés, e-mails, hashes de mots de passe.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Ouch. C&#39;est corrigé ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Oui, depuis le 19 novembre, avec les Patch Level 1 des branches 6.2.2, 6.2.3 et 6.2.4. Score de 9.3 en CVSS 4.0. Pas d&#39;exploitation confirmée et pas au KEV, mais le PoC est public. Les mêmes mises à jour corrigent aussi deux fuites de messages privés.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et le chercheur en garde sous le coude, non ?</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Il dit avoir signalé six autres failles, et selon The Hacker News il en retient quatre jusqu&#39;à leur correction. Pas de contournement officiel. Il suggère une règle WAF qui bloque ajax/render/contententry_editor, mais personne ne l&#39;a testée de façon indépendante. Donc palliatif, à prendre avec des pincettes. Et vBulletin Cloud est corrigé automatiquement.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : On passe à l&#39;industriel avec CODESYS Control, CVE 2026 tiret 127148, CVSS 9.8. C&#39;est le runtime embarqué dans les automates de plein de fabricants.</p>
+<p><strong>Max</strong> <em>(serious)</em> : 9.8, donc rien à faire côté attaquant ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Écriture hors limites dans les deux composants qui traitent le trafic des services en ligne. Un attaquant qui accède au réseau de ces services exécute du code sans mot de passe ni action utilisateur. C&#39;est la plus grave de PLC2SHELL, un projet de Limes Security qui a trouvé environ 40 vulnérabilités, dont 11 avec un CVE.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Démontré en vrai ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : En laboratoire, sur des runtimes Windows, Linux et VxWorks, et sur un Schneider Electric Modicon M241. Sur 26 produits touchés, 13 ont un correctif, la version 3.5.22.50. Les 13 autres, dont les runtimes Linux, attendent la 4.24.0.0, prévue en décembre.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc en attendant : pare-feu, segmentation, VPN avec authentification forte. Et surtout jamais ces services exposés sur Internet.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Dernière faille du jour, et celle-ci est exploitée : Acronis Backup pour cPanel, WHM et Plesk, CVE 2026 tiret 87887.</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Ajoutée jeudi au KEV par la CISA. C&#39;est une autorisation incorrecte qui permet de divulguer des informations sensibles, CVSS 7.5. Acronis parle d&#39;exploitation dans des attaques ciblées et limitées, sans plus de détails.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et le correctif ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Un build corrigé est en préparation. D&#39;ici là, si tu es en 1.9.4, tu rétrogrades en 1.9.3 pour avoir le correctif à chaud, avec une commande rpm --oldpackage fournie par l&#39;éditeur. Ensuite tu vérifies les modifications inattendues des plans de protection et les commandes pre ou post inconnues dans les options de sauvegarde.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Et c&#39;est la seconde faille exploitée de ce produit, après la CVE 2026 tiret 87886 de septembre. Les agences civiles américaines ont jusqu&#39;au 17 décembre.</p>
+<p><strong>Max</strong> <em>(relaxed, transitioning)</em> : Passons aux fuites. DoorDash notifie ses utilisateurs. Activité non autorisée détectée en novembre, et les attaquants auraient sondé les systèmes entre le 22 octobre et le 25 novembre.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Et le détail marrant, ou pas : selon leur FAQ, les attaquants ont utilisé des outils d&#39;IA automatisés pour exploiter une vulnérabilité.</p>
+<p><strong>Max</strong> <em>(calm)</em> : Les données exposées, c&#39;est surtout des coordonnées : noms, e-mails, téléphones, adresses de livraison. Pour un petit nombre de livreurs, s&#39;ajoutent le nombre de livraisons, la date de la première et certains montants de primes de parrainage. DoorDash dit que mots de passe, cartes, coordonnées bancaires complètes et pièces d&#39;identité n&#39;ont pas été touchés.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Ils ont coupé l&#39;accès, corrigé, prévenu les forces de l&#39;ordre, mandaté un cabinet indépendant. Mais pas de nombre de personnes touchées, ni de précision pour clients et commerçants.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Perso, méfie-toi des messages qui parlent de livraison, c&#39;est du hameçonnage tout trouvé. Et ça confirme que réduire le délai de patch reste la défense la plus directe.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Autre fuite, Woolworths. Selon SmartCompany et News.com.au, des pirates auraient accédé à environ 14 millions de dossiers clients.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Quelles données ? Quand ? Comment ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Là, on ne sait pas. On n&#39;a que les titres des deux articles. Ni la nature des données, ni la date, ni la cause, ni la position de l&#39;enseigne. Donc le chiffre est à prendre avec prudence.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Si tu as un compte client chez eux, change ton mot de passe, surtout s&#39;il est réutilisé, et reste vigilant sur le hameçonnage. Sinon on suit ça.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Côté panne maintenant : DigitalOcean a signalé le 3 décembre un incident de connectivité sur les nœuds workers nouvellement provisionnés de son Kubernetes managé.</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Un correctif a été déployé à 19 h 16 UTC et rétablit la connectivité. L&#39;enquête a montré que ça touchait aussi l&#39;ajout de Droplets aux Cloud Firewalls par tags, et la création d&#39;équipes. L&#39;incident était en phase de surveillance. On n&#39;a pas la cause racine.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Si tu as créé des nœuds ou des firewalls par tags hier, vérifie que tout marche, et reprovisionne ce qui a échoué. Les autoscalers ont pu être touchés aussi.</p>
+<p><strong>Max</strong> <em>(upbeat, transitioning)</em> : On finit avec du plus léger : Alpine Linux 3.25 est sortie, avec le noyau Linux 7.3 à la place du LTS 6.18.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : 7.3 est LTS, donc ?</p>
+<p><strong>Max</strong> <em>(relaxed, explaining)</em> : Pas encore officiellement sur kernel.org, d&#39;après Phoronix, mais il devrait être le LTS de l&#39;année, plutôt que 7.4 attendu avant la fin décembre. Alpine l&#39;appelle déjà linux-lts. PostgreSQL 19 devient la version par défaut, avec GNOME 51, KDE Plasma 6.8, Ruby 4.0, Node.js 26.13, LLVM 23, Go 1.27.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Donc teste avant de migrer tes images : noyau et PostgreSQL par défaut, ça peut casser des builds. Et pour ZFS, OpenZFS 2.4.5 ajoute la prise en charge du noyau 7.3 et corrige des bogues accumulés depuis août.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Voilà pour aujourd&#39;hui. Patchez vos noyaux, vos TeamCity et vos forums.</p>
+<p><strong>Camille</strong> <em>(warm, relaxed)</em> : Bon vendredi à tous, et à demain.</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-03/">← 3 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>

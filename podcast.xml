@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 03 Dec 2026 06:10:14 &#43;0000</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 06:08:19 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Conntrack contourné, TeamCity et vBulletin dans le viseur</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-04/</link>
+<guid isPermaLink="false">ep-2026-12-04</guid>
+<pubDate>Fri, 04 Dec 2026 06:08:19 &#43;0000</pubDate>
+<description>- Noyau Linux : CVE-2026-139281 (CVSS 9.1) contourne les règles de pare-feu via des paquets IPv6
+- JetBrains TeamCity On-Premises : CVE-2026-136858 (CVSS 9.1), usurpation d&#39;agents de build
+- vBulletin2Shell : CVE-2026-137330, RCE sans authentification, PoC public, correctif Patch Level 1
+- CODESYS Control : CVE-2026-127148 (CVSS 9.8), exécution de code sur automates sans mot de passe
+- Acronis Backup pour cPanel/WHM et Plesk : CVE-2026-87887 exploitée, ajoutée au KEV
+- DoorDash : fuite de données après une attaque menée avec des outils d&#39;IA automatisés
+- Woolworths : des pirates auraient accédé à 14 millions de dossiers clients
+- DigitalOcean : nœuds workers Kubernetes managés injoignables, correctif appliqué
+- Alpine Linux 3.25 : noyau Linux 7.3 et PostgreSQL 19 par défaut
+https://elohyrr.github.io/veille/jours/2026-12-04/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-04/veille-2026-12-04.mp3" length="4838061" type="audio/mpeg"/>
+<itunes:duration>00:10:05</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Identifiants codés en dur, Django4Shell et banques qui trinquent</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-03/</link>
