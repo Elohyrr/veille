@@ -1,0 +1,539 @@
+{
+  "date": "2026-12-05",
+  "published_at": "2026-12-05T06:11:29Z",
+  "intro": "Journée dominée par l'exploitation rapide de failles CI/CD et cloud (TeamCity, Azure APIM), des fuites de données de grande ampleur et le durcissement cryptographique annoncé par Chrome.",
+  "topics": [
+    {
+      "id": "2026-12-05/teamcity-exploitation-agents",
+      "slug": "teamcity-exploitation-agents",
+      "theme": "breach",
+      "title": "Mise à jour : TeamCity CVE-2026-136858 exploitée un jour après sa divulgation",
+      "summary": "Selon watchTowr, des attaquants exploitent CVE-2026-136858 (CVSS 9.1) dans JetBrains TeamCity On-Premises environ un jour après la publication de l'avis du 2 décembre. La faille est un contournement d'authentification qui permet d'usurper un agent de build déjà connu du serveur. L'attaquant doit deviner l'identifiant de l'agent, ce qui est facile puisque ces identifiants commencent souvent à 1. Il peut alors récupérer les jobs destinés à l'agent, donc les identifiants qui leur sont passés, ou renvoyer de faux résultats et des artefacts modifiés qui exécuteraient du code dans les builds suivants. Selon watchTowr, le même acteur avait réussi à exploiter PHP2Shell contre un PAN-OS dans son réseau de honeypots. Les correctifs sont 2026.1.7, 2026.2.3 et 2026.3. Un plugin de correctif, sans redémarrage, existe pour les versions 2021.2 et suivantes. TeamCity Cloud est déjà corrigé. JetBrains avait indiqué le 2 décembre ne pas observer d'exploitation.",
+      "why_it_matters": "Si vous exploitez TeamCity On-Premises, mettez à jour ou installez le plugin immédiatement, en priorité sur les serveurs exposés à Internet. Cherchez dans teamcity-server.log la ligne « of the existing agent, but different authorization token », restreignez /app/agents aux IP de vos agents et faites tourner les secrets des builds suspects.",
+      "update_of": "2026-12-04/teamcity-cve-2026-136858-agents",
+      "what_is_new": "watchTowr observe des tentatives d'exploitation réelles dès le lendemain de la divulgation, alors que JetBrains n'en signalait pas le 2 décembre.",
+      "sources": [
+        {
+          "article_id": "c048",
+          "feed": "BleepingComputer",
+          "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+          "key": "link:https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents"
+        },
+        {
+          "article_id": "c125",
+          "feed": "SecurityWeek",
+          "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+          "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+          "key": "link:https://securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/kev-pingidm-azure-apim",
+      "slug": "kev-pingidm-azure-apim",
+      "theme": "breach",
+      "title": "CISA KEV : PingIDM (CVE-2026-80325, -80326) et Azure APIM (CVE-2026-139934) exploitées",
+      "summary": "La CISA a ajouté vendredi trois failles à son catalogue KEV, avec une échéance au 7 décembre 2026 pour les agences fédérales. CVE-2026-80325 et CVE-2026-80326 (CVSS 9.3) touchent PingIDM, ex-ForgeRock Identity Management. La première permet à un utilisateur authentifié d'exécuter des scripts arbitraires sur le serveur via la validation d'objets de politique. La seconde permet à un utilisateur peu privilégié de contourner les contrôles d'accès par champ. CVE-2026-139934 (CVSS 9.8) concerne Azure API Management, niveau Classic uniquement : un attaquant distant non authentifié peut réaliser des opérations d'administration, dont la gestion des secrets. Microsoft indique avoir corrigé la plateforme le 19 novembre, mais le correctif n'invalide pas les identifiants déjà exposés. Le CERT-FR relaie l'avis. Ni la CISA ni Ping Identity n'ont publié d'indicateurs de compromission ni d'attribution.",
+      "why_it_matters": "Si vous utilisez APIM Classic, faites tourner les identifiants et secrets stockés dans APIM, ainsi que les secrets Key Vault qu'il référence, puis examinez les activités inattendues. Les utilisateurs de PingIDM doivent appliquer les correctifs de l'éditeur sans attendre.",
+      "sources": [
+        {
+          "article_id": "c001",
+          "feed": "The Hacker News",
+          "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+          "key": "link:https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+        },
+        {
+          "article_id": "c161",
+          "feed": "CERT-FR Avis",
+          "title": "Vulnérabilité dans Microsoft Azure (04 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1674/",
+          "key": "link:https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1674"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/acronis-backup-cpanel-correctifs",
+      "slug": "acronis-backup-cpanel-correctifs",
+      "theme": "breach",
+      "title": "Mise à jour : Acronis Backup, correctifs 1.9.3.1031 et 1.8.12.659, la 1.9.4 reste vulnérable",
+      "summary": "Acronis a publié des correctifs d'urgence pour CVE-2026-87887 (CVSS 7.5), faille d'autorisation incorrecte exploitée en zero-day dans le plugin Backup pour cPanel \u0026 WHM. L'éditeur parle d'attaques ciblées et limitées. Un attaquant distant sans privilèges peut exploiter la faille sans interaction, avec un impact sur la confidentialité seulement. Les correctifs sont le plugin 1.9.3.1031 et l'extension Plesk 1.8.12.659 pour Linux, à installer manuellement si elle n'apparaît pas encore dans le catalogue Plesk. Les versions 1.9.4 jusqu'au build 1.9.4.1022 sont aussi touchées et ne sont pas encore corrigées. Acronis conseille de rétrograder en 1.9.3 en attendant. Il demande aussi de vérifier les modifications inattendues des plans de protection et les commandes inconnues dans les Backup Options. La CISA fixe l'échéance au 17 décembre. C'est le deuxième zero-day du plugin en trois mois.",
+      "why_it_matters": "Si vous hébergez cPanel/WHM ou Plesk avec ce plugin et êtes en 1.9.4, rétrogradez en 1.9.3 puis appliquez le correctif. Contrôlez vos plans de protection et les commandes configurées, car elles peuvent trahir une compromission.",
+      "update_of": "2026-12-04/acronis-backup-cpanel-cve-2026-87887",
+      "what_is_new": "Détail des versions corrigées, des builds 1.9.4 encore vulnérables et des vérifications à faire.",
+      "sources": [
+        {
+          "article_id": "c143",
+          "feed": "SecurityWeek",
+          "title": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
+          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+          "key": "link:https://securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/chrome-distrust-p256-ca",
+      "slug": "chrome-distrust-p256-ca",
+      "theme": "new_tech",
+      "title": "Chrome cessera de faire confiance aux clés de CA ECDSA P-256 le 15 mars 2027",
+      "summary": "Google a annoncé que Chrome ne fera plus confiance aux clés d'autorités de certification utilisant ECDSA P-256 (secp256r1) à partir du 15 mars 2027. Les sites dont la chaîne contient une telle clé afficheront un avertissement pleine page. Le critère est la clé de la CA dans la chaîne, pas la clé du certificat du site. Google dit avoir contacté les CA concernées et recommande d'obtenir un certificat de remplacement, idéalement chez une CA suivant la suite CNSA 1.0. Il encourage aussi à abandonner P-256 pour les clés serveur et à activer l'échange hybride X25519MLKEM768. Selon l'analyse de ctlogs.dev, 27,5 % des certificats émis en novembre sont signés par des CA à clé P-256. Google Trust Services recommande de passer à GTS R1. L'annonce suit l'alerte de la NSA sur des découvertes cryptographiques communiquées par des entreprises d'IA. Une déclaration conjointe de la NSA, de la CISA et de l'ONCD juge qu'il n'y a pas de menace immédiate et généralisée.",
+      "why_it_matters": "Vérifiez la chaîne de certification de vos sites publics, y compris les intermédiaires, par exemple ceux de Google Trust Services, et planifiez un renouvellement avant mars 2027. Prévoyez aussi l'activation de X25519MLKEM768 sur vos terminaisons TLS.",
+      "sources": [
+        {
+          "article_id": "c055",
+          "feed": "BleepingComputer",
+          "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+          "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+          "key": "link:https://bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings"
+        },
+        {
+          "article_id": "c132",
+          "feed": "The Hacker News",
+          "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+          "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+          "key": "link:https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/chu-bordeaux-4-millions-patients",
+      "slug": "chu-bordeaux-4-millions-patients",
+      "theme": "leak",
+      "title": "CHU de Bordeaux, près de 4 millions de patients concernés",
+      "summary": "Le CHU de Bordeaux a revu à la hausse le bilan de la fuite détectée le 23 novembre. Selon son prestataire de réponse aux incidents, près de quatre millions de personnes sont concernées, avec des données d'identité et de santé. Un serveur hébergeant des documents administratifs, contractuels et juridiques est aussi touché. Le bilan n'est pas finalisé. Le 29 novembre, le CHU évoquait environ 30 Go exfiltrés, dont 28 Go sur ce serveur et 2 Go du dossier patient informatisé. Le groupe Scarlettgroup, qui avait revendiqué l'attaque dès le 22 novembre, annonce 747 Go. Le CHU affirme que la prise en charge des patients n'est pas affectée. L'ANSSI et la CNIL sont informées, une plainte est déposée et l'enquête se poursuit. Il appelle à la prudence face aux courriels, appels ou messages faisant référence à une hospitalisation.",
+      "why_it_matters": "L'ampleur en fait l'une des plus grosses fuites de santé en France. Les patients concernés s'exposent à l'hameçonnage ciblé. Les équipes IT d'établissements de santé peuvent y voir le risque lié aux serveurs de documents non segmentés.",
+      "sources": [
+        {
+          "article_id": "c052",
+          "feed": "Next",
+          "title": "☕️ [MàJ] 4 millions de patients concernés par une fuite de données au CHU de Bordeaux",
+          "url": "https://next.ink/brief-article/fuites-de-donnees-au-tour-du-chu-de-bordeaux/",
+          "key": "link:https://next.ink/brief-article/fuites-de-donnees-au-tour-du-chu-de-bordeaux"
+        },
+        {
+          "article_id": "c023",
+          "feed": "Google Actualités : fuites FR",
+          "title": "CHU de Bordeaux piraté : près de 4 millions de patients - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVnMtMEpndEdkanVwYWMtREFBaldmSmlIR19EX2VKejRhRTRmUDlNZFdmTHFrRVo5WjZBUHJyNzYtRDR2SFU5NWk0UFZQVnlIdzRjaWZ6VW41TXBlSzFzZEx1ZjBpRlVycFVENTN2MlFyWkI4YUhZNy03TXBhbHN0VllEM2FMTmwydHZtOE9ubUE?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMikAFBVV95cUxOVnMtMEpndEdkanVwYWMtREFBaldmSmlIR19EX2VKejRhRTRmUDlNZFdmTHFrRVo5WjZBUHJyNzYtRDR2SFU5NWk0UFZQVnlIdzRjaWZ6VW41TXBlSzFzZEx1ZjBpRlVycFVENTN2MlFyWkI4YUhZNy03TXBhbHN0VllEM2FMTmwydHZtOE9ubUE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/woolworths-14-millions-dossiers",
+      "slug": "woolworths-14-millions-dossiers",
+      "theme": "leak",
+      "title": "Mise à jour : Woolworths confirme jusqu'à 14 millions de dossiers clients australiens",
+      "summary": "Woolworths a publié vendredi un communiqué confirmant qu'une base de clients contenant environ 14 millions de dossiers de membres et clients australiens a été consultée. Les données exposées sont le prénom, le nom, la date de naissance, l'adresse, l'e-mail, le téléphone et le numéro de carte Everyday Rewards. Selon l'enseigne, les cartes bancaires, coordonnées bancaires et mots de passe ne sont pas touchés, ni les clients néo-zélandais. Le nombre de personnes réellement touchées est en cours d'évaluation. Woolworths a restreint temporairement l'accès à son site et à l'application Everyday Rewards, et la base reste hors ligne. L'ACSC et l'OAIC sont notifiés. L'enseigne n'a pas dit quand elle a découvert l'intrusion ni si une rançon a été demandée. Coles, second distributeur du pays, traite un incident distinct, sans lien établi.",
+      "why_it_matters": "Les données sont exploitables pour de l'hameçonnage ciblé. Si vous avez des clients ou des collègues en Australie, rappelez que Woolworths ne demande jamais de mot de passe par message.",
+      "update_of": "2026-12-04/woolworths-14-millions-clients",
+      "what_is_new": "Woolworths confirme officiellement le périmètre d'environ 14 millions de dossiers, les données concernées et la mise hors ligne de la base.",
+      "sources": [
+        {
+          "article_id": "c139",
+          "feed": "BleepingComputer",
+          "title": "Woolworths discloses data breach affecting up to 14 million Australians",
+          "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+          "key": "link:https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/acquia-fuite-identifiants",
+      "slug": "acquia-fuite-identifiants",
+      "theme": "leak",
+      "title": "Acquia : données de configuration possiblement volées, rotation des identifiants demandée",
+      "summary": "Acquia, qui fournit une plateforme cloud pour sites Drupal, appelle ses clients à renouveler leurs identifiants. L'intrusion a été découverte le 21 novembre, mais l'activité malveillante a probablement débuté le 19. Acquia a coupé temporairement plusieurs services à partir du 22 novembre : Cloud UI, Acquia AI, Acquia Source, Code Studio, Content Hub et Web Governance. Les sites clients sont restés en ligne. Une activité suspecte renouvelée le 27 novembre a suspendu la remise en service, reprise le 28. Les attaquants ont pu copier des données de configuration des environnements clients, dont des variables d'environnement. Ils visaient la collecte d'identifiants dans des fichiers comme secrets.settings.php et le répertoire nobackup, ainsi que dans les configurations et bases de données. Des clés privées SAML ont pu être touchées. Acquia a renouvelé ses propres identifiants, révoqué les clés de Code Studio et publié une liste d'actions, dont la mise à jour du module Acquia DAM en 1.1.21.",
+      "why_it_matters": "Si vous hébergez sur Acquia, révoquez et réémettez tous les secrets stockés dans vos environnements, y compris SAML avec une nouvelle clé. Bloquez les IP indiquées, réinitialisez les identifiants des services tiers connectés et examinez les journaux depuis le 19 novembre.",
+      "sources": [
+        {
+          "article_id": "c117",
+          "feed": "SecurityWeek",
+          "title": "Acquia Data Breach Puts Customer Credentials at Risk",
+          "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+          "key": "link:https://securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/scaleway-dc2-switch-terraform",
+      "slug": "scaleway-dc2-switch-terraform",
+      "theme": "outage",
+      "title": "Scaleway : switch public DC2 en panne et régression Terraform sur les Placement Groups",
+      "summary": "Scaleway a signalé deux incidents le 4 décembre. À 11 h 35 CET, un switch réseau public de la salle S101, rack K31 du DC2, causait une perte de connectivité publique. Les équipes cherchaient la cause et l'incident était en investigation dans la source disponible, sans état de résolution indiqué. Plus tard, à 15 h 18, Scaleway a identifié une régression entre l'API Instance v2alpha1 et le provider Terraform en version 2.80.0 ou supérieure. L'état Terraform des Placement Groups max_availability créés avec l'API v1 en mode enforced ne pouvait pas être réconcilié, ce qui bloquait certains workflows. Un correctif a été déployé dans le monde entier et l'incident a été marqué résolu à 16 h 24 CET.",
+      "why_it_matters": "Si vous utilisez le provider Terraform Scaleway en 2.80.0 ou plus avec des Placement Groups, vérifiez que vos plans et applies passent désormais. Pour le DC2, contrôlez si vos ressources du rack concerné étaient touchées.",
+      "sources": [
+        {
+          "article_id": "c131",
+          "feed": "Scaleway Status",
+          "title": "[DC2] Public switch down in room S101, rack K31",
+          "url": "https://status.scaleway.com/incidents/2fh5yy8rs6l8",
+          "key": "link:https://status.scaleway.com/incidents/2fh5yy8rs6l8"
+        },
+        {
+          "article_id": "c078",
+          "feed": "Scaleway Status",
+          "title": "[Instance Orchestration] Terraform state reconciliation issue with Placement Groups",
+          "url": "https://status.scaleway.com/incidents/6ztwb40r5tgc",
+          "key": "link:https://status.scaleway.com/incidents/6ztwb40r5tgc"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/crio-fin-restore-conteneur",
+      "slug": "crio-fin-restore-conteneur",
+      "theme": "new_tech",
+      "title": "CRI-O abandonne le support de la restauration au niveau conteneur",
+      "summary": "Les mainteneurs de CRI-O indiquent que la restauration d'un conteneur individuel à partir d'un checkpoint n'est plus supportée sur toutes les versions supportées. La création de checkpoints reste supportée. Selon eux, le chemin existant ne peut imposer ni que l'entrée du checkpoint soit de confiance, ni la politique de sécurité de la destination. Un checkpoint contient l'état d'exécution (mémoire, registres, credentials, capabilities Linux, seccomp). La restauration peut donc recréer des privilèges que la configuration Kubernetes n'a pas autorisés. Les mainteneurs précisent qu'il ne s'agit pas d'une faille de CRIU, dont le modèle suppose des images de confiance. Les problèmes limités à cette fonction ne seront plus traités comme des vulnérabilités CRI-O. Ceux qui contournent la désactivation de la restauration restent dans le périmètre. Un travail est en cours sur un checkpoint et restore au niveau du Pod, avec autorisations explicites, mais il n'est pas encore supporté.",
+      "why_it_matters": "Si vous utilisez la restauration de conteneurs depuis des images de checkpoint sur CRI-O, planifiez d'y renoncer. Désactivez-la sur les clusters où elle n'est pas nécessaire. Le checkpoint pour l'analyse forensique reste possible.",
+      "sources": [
+        {
+          "article_id": "c109",
+          "feed": "CNCF",
+          "title": "CRI-O ended support for container-level restore",
+          "url": "https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/",
+          "key": "link:https://cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05/nixos-26-11-zokor",
+      "slug": "nixos-26-11-zokor",
+      "theme": "new_tech",
+      "title": "NixOS 26.11 « Zokor » : GNOME 51, GCC 16, support jusqu'au 30 juin 2027",
+      "summary": "NixOS 26.11 « Zokor » est disponible. La version recevra des correctifs et mises à jour de sécurité jusqu'au 30 juin 2027. La 26.05 « Yarara » est dépréciée et arrivera en fin de vie après le 31 décembre 2026. Nixpkgs ajoute 8 486 paquets, en met à jour 23 965 et en retire 3 098. NixOS ajoute 135 modules et 2 276 options, et en retire 36 modules et 759 options. GNOME passe en version 51 et GCC en 16, tandis que LLVM reste en 21. Le cycle a mobilisé 3 348 contributeurs pour 73 910 commits.",
+      "why_it_matters": "Si vous êtes en 26.05, prévoyez la montée de version avant le 31 décembre pour continuer à recevoir les correctifs de sécurité. Lisez les notes sur les incompatibilités avant de migrer.",
+      "sources": [
+        {
+          "article_id": "c170",
+          "feed": "Lobsters",
+          "title": "NixOS 26.11 released",
+          "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+          "key": "link:https://nixos.org/blog/announcements/2026/nixos-2611"
+        }
+      ]
+    }
+  ],
+  "episode_title": "TeamCity attaqué, Bordeaux 4 millions, Chrome et P-256",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le samedi 5 décembre 2026, et c'est La veille. Au programme : des failles exploitées très vite, de grosses fuites de données, Chrome qui durcit sa crypto, et un peu de NixOS pour finir.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Salut tout le monde. Allez, on commence par une suite : tu te souviens de la faille TeamCity de jeudi, la CVE 2026 tiret 136858 ?",
+      "style": "relaxed, friendly"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, le contournement d'authentification sur TeamCity On-Premises, score 9,1. JetBrains disait le 2 décembre qu'il n'observait pas d'exploitation. Eh ben selon watchTowr, des attaquants l'exploitent environ un jour après l'avis.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un jour ! Et concrètement, ils font quoi ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils usurpent un agent de build déjà connu du serveur. Il faut deviner son identifiant, et c'est facile parce que ces identifiants commencent souvent à 1. Ensuite, l'attaquant récupère les jobs destinés à l'agent, donc les identifiants qui leur sont passés. Ou il renvoie de faux résultats et des artefacts modifiés, qui exécuteraient du code dans les builds suivants.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe, c'est la chaîne d'approvisionnement sur un plateau. Et watchTowr dit que c'est le même acteur qui avait exploité PHP2Shell contre un PAN-OS dans son réseau de honeypots.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà. Côté correctifs : 2026.1.7, 2026.2.3 et 2026.3. Il y a aussi un plugin de correctif sans redémarrage pour les versions 2021.2 et suivantes. TeamCity Cloud est déjà corrigé.",
+      "style": "matter-of-fact"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pour vérifier si on s'est fait toucher : cherche dans teamcity-server.log la ligne qui contient « of the existing agent, but different authorization token ». Restreins aussi /app/agents aux IP de tes agents, et perso, je ferais tourner les secrets des builds suspects.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Bien vu. Autre registre d'exploitation : la CISA a ajouté trois failles à son catalogue KEV vendredi, avec une échéance au 7 décembre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Lesquelles ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deux sur PingIDM, l'ex-ForgeRock : la CVE 2026 tiret 80325, qui permet à un utilisateur authentifié d'exécuter des scripts arbitraires sur le serveur, et la CVE 2026 tiret 80326, qui contourne les contrôles d'accès par champ. Les deux sont à 9,3. Et la troisième, c'est Azure API Management.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Là, c'est la CVE 2026 tiret 139934, à 9,8, non ? Niveau Classic uniquement.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Un attaquant distant, sans authentification, peut faire des opérations d'administration, dont la gestion des secrets. Microsoft a corrigé la plateforme le 19 novembre, mais le correctif n'invalide pas les identifiants déjà exposés.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le patch côté Microsoft ne suffit pas. Si tu es en APIM Classic, fais tourner les identifiants et secrets stockés dans APIM, et les secrets Key Vault qu'il référence. Puis regarde les activités inattendues. Pas d'indicateurs de compromission publiés, ni d'attribution, à ce stade.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Troisième histoire d'exploitation, et c'est aussi une suite : Acronis Backup pour cPanel et WHM, la CVE 2026 tiret 87887.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le zero-day, c'est ça ? Qu'est-ce qu'on a de nouveau ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le détail des versions. Les correctifs sont le plugin 1.9.3.1031 et l'extension Plesk 1.8.12.659 pour Linux, à installer à la main si elle n'apparaît pas dans le catalogue Plesk. Mais attention : la 1.9.4, jusqu'au build 1.9.4.1022, est touchée et pas encore corrigée.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu es en 1.9.4, il faut revenir en arrière ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, Acronis conseille de rétrograder en 1.9.3 en attendant. Et de vérifier les modifications inattendues des plans de protection et les commandes inconnues dans les Backup Options. La CISA fixe l'échéance au 17 décembre.",
+      "style": "matter-of-fact"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est le deuxième zero-day du plugin en trois mois. Ça commence à faire beaucoup.",
+      "style": "dry, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons à Chrome. Google annonce qu'à partir du 15 mars 2027, Chrome ne fera plus confiance aux clés d'autorités de certification en ECDSA P-256.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, P-256 ? Mais c'est partout, ça !",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon ctlogs.dev, 27,5 pour cent des certificats émis en novembre sont signés par des CA à clé P-256. Le critère, c'est la clé de la CA dans la chaîne, pas la clé du certificat du site. Les sites concernés auraient un avertissement pleine page.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc il faut regarder toute la chaîne, intermédiaires compris. Google dit avoir contacté les CA et recommande un certificat de remplacement, idéalement chez une CA qui suit la suite CNSA 1.0. Google Trust Services recommande de passer à GTS R1.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Google encourage aussi à abandonner P-256 pour les clés serveur, et à activer l'échange hybride X25519MLKEM768. Le contexte, c'est l'alerte de la NSA sur des découvertes cryptographiques communiquées par des entreprises d'IA.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Mais une déclaration conjointe de la NSA, de la CISA et de l'ONCD juge qu'il n'y a pas de menace immédiate et généralisée. Donc pas de panique, mais on a jusqu'en mars pour planifier.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On passe aux fuites. D'abord le CHU de Bordeaux, avec un bilan revu à la hausse. La fuite a été détectée le 23 novembre, et selon le prestataire de réponse aux incidents, près de quatre millions de personnes sont concernées, avec des données d'identité et de santé.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Quatre millions... Et le 29 novembre, on parlait d'environ 30 Go exfiltrés, non ?",
+      "style": "shocked"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, dont 28 Go sur un serveur de documents administratifs, contractuels et juridiques, et 2 Go du dossier patient informatisé. Le groupe Scarlettgroup, qui avait revendiqué l'attaque dès le 22 novembre, annonce lui 747 Go. Le bilan n'est pas finalisé.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le CHU affirme que la prise en charge des patients n'est pas affectée. L'ANSSI et la CNIL sont informées, une plainte est déposée. Et il appelle à la prudence face aux courriels, appels ou messages qui font référence à une hospitalisation.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça en fait l'une des plus grosses fuites de santé en France. Pour les équipes IT d'hôpitaux, c'est le rappel du risque des serveurs de documents non segmentés.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Direction l'Australie, avec une suite : Woolworths. L'enseigne a confirmé vendredi qu'une base d'environ 14 millions de dossiers de membres et clients australiens a été consultée.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Quelles données ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Prénom, nom, date de naissance, adresse, e-mail, téléphone et numéro de carte Everyday Rewards. Pas de cartes bancaires, de coordonnées bancaires ni de mots de passe, et pas les clients néo-zélandais. Le nombre de personnes réellement touchées est en cours d'évaluation.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils ont restreint l'accès au site et à l'application, et la base reste hors ligne. L'ACSC et l'OAIC sont notifiés. Par contre, ils n'ont pas dit quand ils ont découvert l'intrusion, ni si une rançon a été demandée.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et Coles, l'autre grand distributeur, traite un incident distinct, sans lien établi. Les données sont idéales pour de l'hameçonnage ciblé, donc si tu as des collègues en Australie, rappelle-leur que Woolworths ne demande jamais de mot de passe par message.",
+      "style": "matter-of-fact"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernière fuite : Acquia, la plateforme cloud pour sites Drupal. Elle demande à ses clients de renouveler leurs identifiants.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça s'est passé quand ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'intrusion a été découverte le 21 novembre, mais l'activité malveillante a probablement débuté le 19. Acquia a coupé plusieurs services à partir du 22 : Cloud UI, Acquia AI, Acquia Source, Code Studio, Content Hub et Web Governance. Les sites clients sont restés en ligne.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et une activité suspecte est revenue le 27, ce qui a suspendu la remise en service, reprise le 28. Les attaquants ont pu copier des données de configuration, dont des variables d'environnement.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils visaient les identifiants dans des fichiers comme secrets.settings.php et le répertoire nobackup, ainsi que dans les configurations et bases de données. Des clés privées SAML ont pu être touchées. Acquia a renouvelé ses propres identifiants, révoqué les clés de Code Studio, et publié une liste d'actions, dont la mise à jour du module Acquia DAM en 1.1.21.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si tu es chez eux, révoque et réémets tous les secrets de tes environnements, SAML avec une nouvelle clé. Bloque les IP indiquées, réinitialise les identifiants des services tiers connectés, et épluche les journaux depuis le 19 novembre.",
+      "style": "matter-of-fact"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un peu d'infra maintenant. Scaleway a signalé deux incidents le 4 décembre. À 11 h 35, un switch réseau public de la salle S101, rack K31 du DC2, a causé une perte de connectivité publique.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est résolu ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans la source dispo, il était en investigation, sans état de résolution indiqué. Donc regarde si tes ressources étaient dans ce rack.",
+      "style": "hesitant"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le second est plus tordu : à 15 h 18, une régression entre l'API Instance v2alpha1 et le provider Terraform en 2.80.0 ou plus. L'état Terraform des Placement Groups max_availability créés avec l'API v1 en mode enforced ne pouvait pas être réconcilié, ce qui bloquait certains workflows.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Correctif déployé dans le monde entier, résolu à 16 h 24. Vérifie quand même que tes plans et applies passent.",
+      "style": "relieved"
+    },
+    {
+      "speaker": "Max",
+      "text": "Sujet Kubernetes : les mainteneurs de CRI-O n'acceptent plus la restauration d'un conteneur individuel à partir d'un checkpoint, sur toutes les versions supportées. La création de checkpoints reste supportée.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pourquoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le chemin existant ne peut imposer ni que le checkpoint soit de confiance, ni la politique de sécurité de la destination. Or un checkpoint contient l'état d'exécution : mémoire, registres, credentials, capabilities Linux, seccomp. Donc la restauration peut recréer des privilèges que la config Kubernetes n'a pas autorisés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ce n'est pas une faille de CRIU, dont le modèle suppose des images de confiance. Les problèmes limités à cette fonction ne seront plus traités comme des vulnérabilités CRI-O. Ceux qui contournent la désactivation restent dans le périmètre.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un travail est en cours sur un checkpoint et restore au niveau du Pod, avec autorisations explicites, mais pas encore supporté. En attendant, désactive la restauration si tu n'en as pas besoin. Le checkpoint pour la forensique reste possible.",
+      "style": "matter-of-fact"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On finit en douceur avec NixOS 26.11 « Zokor ». Support de sécurité jusqu'au 30 juin 2027.",
+      "style": "cheerful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et la 26.05 « Yarara » est en fin de vie après le 31 décembre 2026, donc il faut migrer d'ici là. Lis les notes sur les incompatibilités avant.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les chiffres sont costauds : 8 486 paquets ajoutés, 23 965 mis à jour, 3 098 retirés. GNOME passe en 51, GCC en 16, LLVM reste en 21.",
+      "style": "impressed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et 3 348 contributeurs pour 73 910 commits. Bravo à tous.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Bon week-end, et pense à patcher TeamCity avant le café.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "TeamCity attaqué, Bordeaux 4 millions, Chrome et P-256",
+    "release_tag": "ep-2026-12-05",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-05/veille-2026-12-05.mp3",
+    "bytes": 5405229,
+    "duration_s": 676,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 38424,
+      "out": 6058,
+      "cost_usd": 0.214272
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7775,
+      "out": 5918,
+      "cost_usd": 0.090276
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 42912,
+      "out": 5863,
+      "cost_usd": 0.0115137
+    }
+  }
+}

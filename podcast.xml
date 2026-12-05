@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Fri, 04 Dec 2026 06:08:19 &#43;0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 06:11:29 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>TeamCity attaqué, Bordeaux 4 millions, Chrome et P-256</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-05/</link>
+<guid isPermaLink="false">ep-2026-12-05</guid>
+<pubDate>Sat, 05 Dec 2026 06:11:29 &#43;0000</pubDate>
+<description>- Mise à jour : TeamCity CVE-2026-136858 exploitée un jour après sa divulgation
+- CISA KEV : PingIDM (CVE-2026-80325, -80326) et Azure APIM (CVE-2026-139934) exploitées
+- Mise à jour : Acronis Backup, correctifs 1.9.3.1031 et 1.8.12.659, la 1.9.4 reste vulnérable
+- Chrome cessera de faire confiance aux clés de CA ECDSA P-256 le 15 mars 2027
+- CHU de Bordeaux, près de 4 millions de patients concernés
+- Mise à jour : Woolworths confirme jusqu&#39;à 14 millions de dossiers clients australiens
+- Acquia : données de configuration possiblement volées, rotation des identifiants demandée
+- Scaleway : switch public DC2 en panne et régression Terraform sur les Placement Groups
+- CRI-O abandonne le support de la restauration au niveau conteneur
+- NixOS 26.11 « Zokor » : GNOME 51, GCC 16, support jusqu&#39;au 30 juin 2027
+https://elohyrr.github.io/veille/jours/2026-12-05/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-05/veille-2026-12-05.mp3" length="5405229" type="audio/mpeg"/>
+<itunes:duration>00:11:16</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Conntrack contourné, TeamCity et vBulletin dans le viseur</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-04/</link>
