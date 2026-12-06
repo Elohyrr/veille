@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sat, 05 Dec 2026 06:11:29 &#43;0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 06:10:50 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Cryptographie fragile, failles à 10 sur 10 et FreeBSD en retard</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-06/</link>
+<guid isPermaLink="false">ep-2026-12-06</guid>
+<pubDate>Sun, 06 Dec 2026 06:10:50 &#43;0000</pubDate>
+<description>- Mise à jour : Anthropic et OpenAI confirment des faiblesses dans la cryptographie actuelle
+- Veeam Service Provider Console et OpenEMR : failles exploitées dans la nature
+- LiteLLM : CVE-2026-145672 (CVSS 10.0), lecture de fichiers sans authentification
+- pnpm : CVE-2026-145650 (CVSS 10.0), traversée de répertoires via une dépendance malveillante
+- FBI et CISA : des frameworks d&#39;attaque IA autonomes visent États et infrastructures critiques
+- Mixpanel : nouvelle intrusion via un logiciel open source tiers vulnérable
+- Mise à jour : GL.iNet reconnaît avoir ouvert des reverse shells sur des routeurs clients
+- FreeBSD 15.2 : RC2 et retard d&#39;une semaine à cause de correctifs de sécurité
+- OpenSSH : ssh-keygen passe par défaut à ECDSA NISTP384 dans le dépôt
+- Fuites revendiquées en France : ADEENA, D-EDGE et Hotelnet
+https://elohyrr.github.io/veille/jours/2026-12-06/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-06/veille-2026-12-06.mp3" length="5220141" type="audio/mpeg"/>
+<itunes:duration>00:10:52</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>TeamCity attaqué, Bordeaux 4 millions, Chrome et P-256</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-05/</link>

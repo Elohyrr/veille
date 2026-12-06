@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-06",
+  "published_at": "2026-12-06T06:10:50Z",
+  "intro": "Journée marquée par l'aveu d'Anthropic et d'OpenAI sur des faiblesses cryptographiques, par des exploitations actives (Veeam, OpenEMR) et par deux failles CVSS 10.0 dans des outils de développement : LiteLLM et pnpm.",
+  "topics": [
+    {
+      "id": "2026-12-06/anthropic-openai-faiblesses-cryptographie",
+      "slug": "anthropic-openai-faiblesses-cryptographie",
+      "theme": "breach",
+      "title": "Mise à jour : Anthropic et OpenAI confirment des faiblesses dans la cryptographie actuelle",
+      "summary": "Dans une déclaration commune publiée samedi, Anthropic et OpenAI indiquent que leurs chercheurs ont trouvé séparément, ces derniers mois et avec des modèles non publiés, des faiblesses dans une partie de la cryptographie qui protège Internet. Elles correspondent à celles que la NSA citait dans son avertissement du 2 décembre. Les entreprises affirment que ces faiblesses tiennent aux mathématiques sous-jacentes, qu'elles ont toujours existé et qu'elles ne touchent pas les standards post-quantiques du NIST. Elles ne sont pas, selon elles, une menace immédiate pour le public. Les algorithmes concernés ne sont pas nommés. Les deux sociétés avancent leur propre migration post-quantique au premier semestre 2027, plus tôt pour les systèmes critiques. Elles retiennent les détails techniques et renforcent les garde-fous de leurs modèles. BleepingComputer rappelle que Google a annoncé que Chrome cessera de faire confiance aux CA utilisant des clés ECDSA P-256 dès le 15 mars 2027. Bruce Schneier dit avoir été informé par une source fiable que P-256 aurait été cassé, mais il ignore les détails. Aucun lien n'est confirmé avec la décision de Google.",
+      "why_it_matters": "Les algorithmes visés restent inconnus, donc rien d'actionnable avec certitude. Il est raisonnable d'inventorier vos usages de P-256, de suivre le calendrier de Chrome pour mars 2027 et de préparer une migration post-quantique, que les agences américaines et les deux laboratoires jugent désormais à accélérer.",
+      "update_of": "2026-12-03/nsa-transition-post-quantique-ia",
+      "what_is_new": "Anthropic et OpenAI confirment que leurs découvertes sont celles visées par la NSA, sans nommer les algorithmes, et avancent leur migration post-quantique à mi-2027.",
+      "sources": [
+        {
+          "article_id": "c037",
+          "feed": "BleepingComputer",
+          "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+          "key": "link:https://bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet"
+        },
+        {
+          "article_id": "c054",
+          "feed": "Hacker News (150+ pts)",
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "key": "link:https://anthropic.com/news/joint-statement-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/veeam-spc-openemr-exploitation",
+      "slug": "veeam-spc-openemr-exploitation",
+      "theme": "breach",
+      "title": "Veeam Service Provider Console et OpenEMR : failles exploitées dans la nature",
+      "summary": "Le Centre canadien pour la cybersécurité avertit que deux failles de Veeam Service Provider Console sont exploitées : CVE-2026-58072 (CVSS 9.0), écriture arbitraire de fichiers pouvant mener à une exécution de code, et CVE-2026-58073 (CVSS 9.5), usurpation d'un agent géré sans authentification pour obtenir ses identifiants. Veeam les a corrigées en août 2026 dans la version 9.3.0.35057. Les deux figurent au catalogue KEV de l'UE depuis le 23 novembre. On ignore comment elles sont exploitées et avec quel succès. Par ailleurs, VulnCheck observe l'exploitation de huit failles d'OpenEMR, un jour après la divulgation de plus de 100 failles. Son réseau de honeypots a enregistré plus de 1 000 attaques depuis le 9 novembre, depuis 12 adresses IP. Les attaquants ont volé des identifiants de base de données, déployé des web shells et un implant multi-architecture avec porte dérobée SSH. Dans un cas, le passage du vol d'identifiants au web shell a pris moins de quatre minutes. La mise à jour vers OpenEMR 8.5.0, sortie le 26 octobre 2026, est recommandée.",
+      "why_it_matters": "Si vous exploitez Veeam SPC, vérifiez que vous êtes au moins en 9.3.0.35057. Pour OpenEMR, passez en 8.5.0, retirez l'accès direct depuis Internet et, sur une instance exposée, cherchez des web shells et des clés SSH inconnues. Pensez à renouveler les identifiants de base de données.",
+      "sources": [
+        {
+          "article_id": "c081",
+          "feed": "The Hacker News",
+          "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+          "key": "link:https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/litellm-lecture-fichiers-cve-2026-145672",
+      "slug": "litellm-lecture-fichiers-cve-2026-145672",
+      "theme": "breach",
+      "title": "LiteLLM : CVE-2026-145672 (CVSS 10.0), lecture de fichiers sans authentification",
+      "summary": "La NVD publie CVE-2026-145672, de score CVSS 10.0, pour BerriAI LiteLLM. Sont touchées les versions antérieures à 1.103.10, les 1.104.x avant 1.104.8, les 1.105.x avant 1.105.6 et les 1.106.x avant 1.106.5. La faille concerne les proxys disposant d'une licence Enterprise. Des paramètres de callback, comme gcs_path_service_account, envoyés dans des requêtes vers les routes LLM, contrôlent un chemin de fichier local que le proxy lit puis envoie vers une URL choisie par l'attaquant. Un attaquant distant peut ainsi exfiltrer /proc/self/environ et obtenir LITELLM_MASTER_KEY, entre autres. Nous n'avons que l'extrait de la notice NVD, sans détail sur une exploitation éventuelle.",
+      "why_it_matters": "Si vous exposez un proxy LiteLLM Enterprise, mettez-le à jour vers l'une des versions corrigées. Considérez la clé maître et les secrets présents dans l'environnement du processus comme potentiellement compromis si l'instance était joignable : renouvelez-les après correction.",
+      "sources": [
+        {
+          "article_id": "c014",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-145672 (CVSS 10.0) — BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 co…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-145672"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/pnpm-traversee-repertoires-cve-2026-145650",
+      "slug": "pnpm-traversee-repertoires-cve-2026-145650",
+      "theme": "breach",
+      "title": "pnpm : CVE-2026-145650 (CVSS 10.0), traversée de répertoires via une dépendance malveillante",
+      "summary": "La NVD publie CVE-2026-145650 (CVSS 10.0) pour pnpm, de la version 12.0.0 jusqu'à la 12.10.0 exclue. Une dépendance malveillante peut écrire des fichiers hors du store grâce à une chaîne de version forgée dans son manifeste. Quand enable-global-virtual-store est activé, les installations construisent les chemins d'emplacement à partir de cette version non validée. L'attaquant peut alors écraser des fichiers comme les hooks git et obtenir une exécution de code. Seul un extrait de la notice est disponible, sans information sur une exploitation.",
+      "why_it_matters": "Les pipelines CI qui lancent pnpm 12.x installent des dépendances tierces : passez en 12.10.0 ou plus. En attendant, vérifiez si enable-global-virtual-store est activé et désactivez-le si possible. Soyez vigilant sur les dépendances nouvelles ou inhabituelles.",
+      "sources": [
+        {
+          "article_id": "c017",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-145650 (CVSS 10.0) — pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to …",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-145650"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/fbi-cisa-frameworks-offensifs-ia",
+      "slug": "fbi-cisa-frameworks-offensifs-ia",
+      "theme": "breach",
+      "title": "FBI et CISA : des frameworks d'attaque IA autonomes visent États et infrastructures critiques",
+      "summary": "Le FBI avertit que des attaquants utilisent des frameworks d'IA agentique pour viser administrations, forces de l'ordre et infrastructures critiques, depuis au moins octobre. Les outils automatisent les étapes, de la reconnaissance au vol de données, mais des humains choisissent les cibles et supervisent. L'alerte vise surtout ARTEX, outil open source de test d'intrusion retiré de GitHub le 8 octobre mais toujours copié : 8 427 consoles exposées comptées entre le 1er juin et le 24 novembre, dont 7 596 apparues après le retrait, certaines pouvant être légitimes. La CISA nomme cinq outils : ARTEX, Cairn, PentAGI, HexStrike et Cyber Strike AI, et dit avoir répondu à de nombreux incidents, sans chiffre. Selon Microsoft, le groupe Storm-0940 a utilisé ARTEX lors de la compromission de la chaîne d'approvisionnement ConnectWise ; CrowdStrike relie à l'outil une campagne de Vapor Panda. Le centre suisse NCSC rapporte cinq attaques confirmées. Les conseils : réduire la surface exposée, durcir l'identité, corriger en priorité, segmenter.",
+      "why_it_matters": "Ces outils changent la vitesse, pas les techniques : les failles connues sur des services exposés seront exploitées plus vite. Réduisez la surface exposée, activez une MFA résistante au phishing, révisez les connexions des comptes de service et mettez des limites de débit et des alertes sur vos API sensibles.",
+      "sources": [
+        {
+          "article_id": "c053",
+          "feed": "The Hacker News",
+          "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+          "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+          "key": "link:https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/mixpanel-nouvelle-intrusion",
+      "slug": "mixpanel-nouvelle-intrusion",
+      "theme": "breach",
+      "title": "Mixpanel : nouvelle intrusion via un logiciel open source tiers vulnérable",
+      "summary": "Mixpanel a publié vendredi une mise à jour de sécurité : des attaquants ont exploité une vulnérabilité d'un logiciel open source tiers utilisé par son application web pour accéder à ses systèmes. L'incident a commencé cette semaine et touche une partie de ses clients. L'entreprise a corrigé la faille, bloqué les accès, déconnecté tous les utilisateurs et renouvelé ses identifiants internes. Elle a désactivé l'authentification par secret de projet pour ses API d'export et de requête, qui n'acceptent plus que des comptes de service, et révoqué l'accès des applications tierces connectées par OAuth. Les contenus en cache ont été purgés. Mixpanel n'a pas dit quelle faille a été exploitée, combien de clients sont touchés ni quelles données sont exposées, et a refusé de répondre à BleepingComputer. Les clients concernés sont prévenus directement. Un précédent incident datait de novembre 2025.",
+      "why_it_matters": "Si vous utilisez Mixpanel, vos intégrations basées sur des secrets de projet vers les API d'export et de requête ont cessé de fonctionner : passez aux comptes de service et reconnectez vos applications OAuth. Méfiez-vous des courriels de phishing qui demandent identifiants ou paiement.",
+      "sources": [
+        {
+          "article_id": "c032",
+          "feed": "BleepingComputer",
+          "title": "Mixpanel discloses new security breach impacting customers",
+          "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+          "key": "link:https://bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/gl-inet-reverse-shells-remediation",
+      "slug": "gl-inet-reverse-shells-remediation",
+      "theme": "breach",
+      "title": "Mise à jour : GL.iNet reconnaît avoir ouvert des reverse shells sur des routeurs clients",
+      "summary": "Dans un point du 4 décembre, GL.iNet admet que les connexions vers 170.39.226.219 observées entre le 20 novembre à 19 h 13 UTC et le 21 novembre à 12 h 57 UTC, reverse shells compris, relevaient de sa propre enquête et de sa remédiation. Chercheurs et clients les avaient attribuées aux attaquants. Le port 5088 a servi à la réparation. GL.iNet précise que l'intrusion initiale exploitait une erreur de permissions dans le service de messagerie de GoodCloud, qui permettait d'envoyer des commandes non autorisées, corrigée le 20 novembre à 05 h 44 UTC. RemoteToHome Consulting affirme que GL.iNet a utilisé la même injection de commande AstroWarp/SD-WAN que les attaquants, via des connexions non chiffrées, et que des routeurs ont continué de tenter ces connexions des jours après. Il n'a trouvé aucune preuve d'interception par des tiers. GL.iNet n'a pas dit quelles commandes ont été exécutées, sur combien d'appareils, ni si les propriétaires avaient autorisé l'accès. Certains KVM avaient GoodCloud activé par défaut.",
+      "why_it_matters": "Si vous avez des routeurs ou KVM GL.iNet, les alertes sur cette IP ne prouvent plus à elles seules une compromission par l'attaquant, mais restent à examiner. Vérifiez le firmware, les connexions sortantes et la présence de portes dérobées, et désactivez GoodCloud si vous n'en avez pas l'usage.",
+      "update_of": "2026-11-23/gl-inet-goodcloud-malware-routeurs-kvm",
+      "what_is_new": "GL.iNet reconnaît être à l'origine des reverse shells attribués aux attaquants et détaille la faille de permissions de GoodCloud, tandis que RemoteToHome conteste la méthode employée.",
+      "sources": [
+        {
+          "article_id": "c070",
+          "feed": "BleepingComputer",
+          "title": "GL.iNet admits using reverse shells on routers during breach response",
+          "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+          "key": "link:https://bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/freebsd-15-2-rc2-retard",
+      "slug": "freebsd-15-2-rc2-retard",
+      "theme": "new_tech",
+      "title": "FreeBSD 15.2 : RC2 et retard d'une semaine à cause de correctifs de sécurité",
+      "summary": "FreeBSD 15.2-RC1 devait être le dernier candidat avant la version finale du 8 décembre. Des avis de sécurité de dernière minute, largement issus de recherches assistées par IA selon Phoronix, et d'autres correctifs ont conduit à publier une RC2 pour une semaine de test supplémentaire. Les avis concernent notamment une élévation de privilèges via d'anciennes pages mémoire arm64, une course de symlink dans pam_xdg(8), un déni de service distant sans authentification dans bsnmpd(1), plusieurs use-after-free et une élévation de privilèges via une course sur listen(2) pour TCP. Beaucoup touchent toutes les versions supportées, deux seulement la 15.x. La RC2 corrige aussi une corruption de données dans virtio_net et un bogue d'OpenZFS pouvant corrompre des pools avec déduplication. Elle passe à Zstd 1.6 et Zlib 1.4. Si tout va bien, la 15.2-RELEASE sortira avec une semaine de retard.",
+      "why_it_matters": "Si vous faites tourner FreeBSD, notamment avec ZFS et déduplication ou des invités VirtIO, attendez la version finale plutôt que de déployer la RC1. Les failles touchant les versions supportées justifient de surveiller les avis de sécurité et de planifier les mises à jour.",
+      "sources": [
+        {
+          "article_id": "c012",
+          "feed": "Phoronix",
+          "title": "FreeBSD 15.2 Release Delayed Due To AI-Driven Security Advisories \u0026 Other Fixes",
+          "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2",
+          "key": "link:https://phoronix.com/news/FreeBSD-15.2-RC2"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/openssh-cle-par-defaut-ecdsa-p384",
+      "slug": "openssh-cle-par-defaut-ecdsa-p384",
+      "theme": "new_tech",
+      "title": "OpenSSH : ssh-keygen passe par défaut à ECDSA NISTP384 dans le dépôt",
+      "summary": "Un commit du dépôt OpenSSH, daté du 3 décembre, change le type de clé généré par défaut par ssh-keygen : ed25519 devient ecdsa, et la taille ECDSA par défaut passe de 256 à 384 bits. Le diff est visible sur Hacker News. Il ne contient aucune explication. Le commit ne dit pas non plus s'il est lié aux discussions en cours sur la cryptographie et sur P-256. Il ne s'agit à ce stade que d'un changement de code, sans annonce de version.",
+      "why_it_matters": "Aucune action immédiate : vos clés existantes ne changent pas. Si vous scriptez ssh-keygen sans préciser -t, précisez le type de clé pour éviter un changement de comportement lors d'une future version.",
+      "sources": [
+        {
+          "article_id": "c075",
+          "feed": "Hacker News (150+ pts)",
+          "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+          "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+          "key": "link:https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06/fuites-france-adeena-d-edge-hotelnet",
+      "slug": "fuites-france-adeena-d-edge-hotelnet",
+      "theme": "leak",
+      "title": "Fuites revendiquées en France : ADEENA, D-EDGE et Hotelnet",
+      "summary": "Trois nouveaux cas de piratage visant des organisations françaises ont été signalés le 5 décembre par French Breaches, d'après des titres seulement. ADEENA aurait été piratée, avec des dossiers de primes énergie menacés. D-EDGE aurait vu des données de clients d'hôtels compromises. Hotelnet aurait subi une fuite de données de réservations d'hôtels. Nous n'avons ni l'ampleur, ni la nature des données, ni la confirmation des organisations concernées. Ces informations restent à prendre avec prudence tant qu'elles ne sont pas confirmées.",
+      "why_it_matters": "Si vous avez fait une demande de prime énergie ou réservé un hôtel via ces services, restez vigilant face au phishing qui reprendrait des détails de dossier ou de réservation. Si votre organisation est cliente de ces prestataires, demandez-leur une confirmation et le périmètre exact.",
+      "sources": [
+        {
+          "article_id": "c019",
+          "feed": "Google Actualités : fuites FR",
+          "title": "ADEENA piraté : les dossiers de primes énergie menacés - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQR0Z0enFYVGZyTVkzTzhPcVRFYVgzcUZmZ20tb2FXXzg2V1ZkZGh0b3BxVXpjVnpnMXFiMFVXVmdseUJDTmZ2N0p5a1lYNGM1QmYtYm4zMGJvYXRuWmlYVzF6Y25GRTRsV3hlQXBJbDJJU0FnMFpZMU01Z3BWUVFyUnBTX0J3NGdCWEhZcDRGY2ZZX0dMdHFINlV4OGNzZTNVX1dranZEVVNHMnhKUGZz?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMirwFBVV95cUxQR0Z0enFYVGZyTVkzTzhPcVRFYVgzcUZmZ20tb2FXXzg2V1ZkZGh0b3BxVXpjVnpnMXFiMFVXVmdseUJDTmZ2N0p5a1lYNGM1QmYtYm4zMGJvYXRuWmlYVzF6Y25GRTRsV3hlQXBJbDJJU0FnMFpZMU01Z3BWUVFyUnBTX0J3NGdCWEhZcDRGY2ZZX0dMdHFINlV4OGNzZTNVX1dranZEVVNHMnhKUGZz?oc=5"
+        },
+        {
+          "article_id": "c028",
+          "feed": "Google Actualités : fuites FR",
+          "title": "D-EDGE piraté : les données de clients d'hôtels compromises - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanhPQ1RCTXcyaDBBVTY2VEcyYTJIeThlM21XNHNxM3RMRmVkVnZ0cnFRTnpRUGtjUXRkZ1cyTDQya3lZRGI5QXpqUklwVEFkMlE1RGc4OHRsM3NhZHRrNzByZHNENDZxeVN4VXBYUXRpWFk1RVZMX0pfeVRtbm05eVdNekZuOENxNUhVZVZVeHhrdjB0OG9hcElCbjIxLVZnMUVQMnEzTTI2RkU2?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMirAFBVV95cUxPanhPQ1RCTXcyaDBBVTY2VEcyYTJIeThlM21XNHNxM3RMRmVkVnZ0cnFRTnpRUGtjUXRkZ1cyTDQya3lZRGI5QXpqUklwVEFkMlE1RGc4OHRsM3NhZHRrNzByZHNENDZxeVN4VXBYUXRpWFk1RVZMX0pfeVRtbm05eVdNekZuOENxNUhVZVZVeHhrdjB0OG9hcElCbjIxLVZnMUVQMnEzTTI2RkU2?oc=5"
+        },
+        {
+          "article_id": "c026",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Hotelnet piraté : fuite de données de réservations d'hôtels - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYnJNaHhyMWVieUFXcUM0TWZYV0E2TFMySDU5dUprRlltMVBpdDFqN0llMkxULURoUDJvS3VETW13Y0ZFR0l4cE5mdGNvMUlUVWhtMkxNYWVadVpRUjduUEhIR0tJUmRwdmlKTjFSNy1VNkZoYVREWWczV09ybkFTMU93ZEtZTWRWTWtLYlVPLVM2YUgzMzBxNGl5QWIxOVlRLTg1algxdEJoNHNrM3c?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMirgFBVV95cUxNYnJNaHhyMWVieUFXcUM0TWZYV0E2TFMySDU5dUprRlltMVBpdDFqN0llMkxULURoUDJvS3VETW13Y0ZFR0l4cE5mdGNvMUlUVWhtMkxNYWVadVpRUjduUEhIR0tJUmRwdmlKTjFSNy1VNkZoYVREWWczV09ybkFTMU93ZEtZTWRWTWtLYlVPLVM2YUgzMzBxNGl5QWIxOVlRLTg1algxdEJoNHNrM3c?oc=5"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Cryptographie fragile, failles à 10 sur 10 et FreeBSD en retard",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le dimanche 6 décembre 2026, et ça, c'est La veille. Au programme aujourd'hui : de la cryptographie qui tangue, deux failles à 10 sur 10, des exploitations en cours, et FreeBSD qui prend son temps.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un dimanche bien chargé, dis donc. Allez, on commence par la suite d'une histoire de la semaine : tu te souviens de l'avertissement de la NSA du 2 décembre sur la transition post-quantique ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Eh bien, samedi, Anthropic et OpenAI ont publié une déclaration commune. Leurs chercheurs ont trouvé, chacun de leur côté et avec des modèles non publiés, des faiblesses dans une partie de la cryptographie qui protège Internet. Et ça correspond à ce que citait la NSA.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, sérieux ? Et ils disent lesquelles ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, justement. Les algorithmes ne sont pas nommés. Ils disent que ça tient aux mathématiques sous-jacentes, que ça a toujours existé, que les standards post-quantiques du NIST ne sont pas touchés, et que ce n'est pas une menace immédiate pour le public.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc rien d'actionnable avec certitude. Mais il y a des indices, non ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Google a annoncé que Chrome cessera de faire confiance aux autorités de certification qui utilisent des clés ECDSA P-256 dès le 15 mars 2027. Et Bruce Schneier dit avoir été informé par une source fiable que P-256 aurait été cassé, mais il ignore les détails. Aucun lien n'est confirmé avec la décision de Google, attention.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça fait beaucoup de coïncidences quand même. Perso, je ferais l'inventaire de mes usages de P-256 dès maintenant. Et les deux labos avancent leur propre migration post-quantique au premier semestre 2027, plus tôt pour les systèmes critiques.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et là, tu vas rire, parce que ça tombe bien avec notre sujet OpenSSH. Un commit du 3 décembre change le type de clé par défaut de ssh-keygen : ed25519 laisse la place à ECDSA, avec une taille qui passe de 256 à 384 bits.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Hein ? Ils abandonnent ed25519 ? Il y a une explication ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aucune dans le diff, et rien ne dit que c'est lié aux discussions sur P-256. C'est juste un changement de code, sans annonce de version. Vos clés existantes ne bougent pas. Le conseil, c'est de préciser le type de clé dans vos scripts avec l'option moins t, pour ne pas avoir de surprise plus tard.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon réflexe de toute façon. Passons aux exploitations actives. Veeam Service Provider Console : deux failles exploitées, d'après le Centre canadien pour la cybersécurité.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La CVE 2026 tiret 58072, score 9.0, c'est une écriture arbitraire de fichiers qui peut mener à de l'exécution de code. Et la CVE 2026 tiret 58073, score 9.5, c'est l'usurpation d'un agent géré, sans authentification, pour récupérer ses identifiants. Corrigées en août dans la 9.3.0.35057, et au catalogue KEV de l'UE depuis le 23 novembre.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "On sait comment c'est exploité ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, ni avec quel succès. Donc si tu as du Veeam SPC, vérifie que tu es au moins sur cette version.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Autre exploitation : OpenEMR. VulnCheck observe l'exploitation de huit failles, un jour après la divulgation de plus de 100 failles. Leurs honeypots ont enregistré plus de 1 000 attaques depuis le 9 novembre, depuis 12 adresses IP.",
+      "style": "energetic"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le détail qui pique : dans un cas, il a fallu moins de quatre minutes pour passer du vol d'identifiants au web shell. Ils ont volé des identifiants de base de données, déployé des web shells et un implant multi-architecture avec une porte dérobée SSH.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc : mise à jour vers OpenEMR 8.5.0, sortie le 26 octobre, plus retirer l'accès direct depuis Internet. Et si l'instance était exposée, cherche des web shells, des clés SSH inconnues, et renouvelle les identifiants de base de données.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Parlons des deux failles à 10 sur 10. D'abord LiteLLM, la CVE 2026 tiret 145672. Ça touche les proxys avec une licence Enterprise.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le principe : des paramètres de callback, comme gcs_path_service_account, envoyés dans des requêtes vers les routes LLM, contrôlent un chemin de fichier local. Le proxy le lit, puis l'envoie vers une URL choisie par l'attaquant.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc un attaquant distant peut exfiltrer le fichier d'environnement du processus, et récupérer la clé maître LITELLM_MASTER_KEY, entre autres. Aïe.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui. Les versions corrigées sont la 1.103.10, la 1.104.8, la 1.105.6 et la 1.106.5. On n'a que l'extrait de la notice, pas d'info sur une exploitation. Mais si ton proxy était joignable, considère la clé maître et les secrets comme compromis, et renouvelle-les après la mise à jour.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et l'autre 10 sur 10, c'est pnpm, la CVE 2026 tiret 145650, de la version 12.0.0 jusqu'à la 12.10.0 exclue.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Une dépendance malveillante peut écrire des fichiers hors du store, grâce à une chaîne de version forgée dans son manifeste. Quand enable-global-virtual-store est activé, les chemins sont construits à partir de cette version non validée.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et avec ça, l'attaquant peut écraser par exemple des hooks git, donc exécuter du code. Sur une CI, ça fait peur.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passe en 12.10.0 ou plus. En attendant, désactive ce réglage si tu peux, et méfie-toi des dépendances nouvelles ou inhabituelles. Là aussi, pas d'info sur une exploitation.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans le même esprit côté attaque : le FBI avertit que des attaquants utilisent des frameworks d'IA agentique contre des administrations, des forces de l'ordre et des infrastructures critiques, depuis au moins octobre.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc l'IA fait tout toute seule ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas vraiment. Les outils automatisent les étapes, de la reconnaissance au vol de données, mais des humains choisissent les cibles et supervisent. L'alerte vise surtout ARTEX, un outil open source de test d'intrusion retiré de GitHub le 8 octobre mais toujours copié.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Retiré, mais copié. Classique. Combien d'instances ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "8 427 consoles exposées comptées entre le 1er juin et le 24 novembre, dont 7 596 apparues après le retrait. Certaines peuvent être légitimes. La CISA nomme cinq outils : ARTEX, Cairn, PentAGI, HexStrike et Cyber Strike AI. Microsoft relie Storm-0940 à ARTEX pour la compromission de la chaîne d'approvisionnement ConnectWise, et CrowdStrike lui associe une campagne de Vapor Panda.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moi, ça me parle : ça ne change pas les techniques, ça change la vitesse. Donc les failles connues sur des services exposés seront exploitées plus vite. Réduire la surface exposée, MFA résistante au phishing, limites de débit sur les API sensibles.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Changement d'ambiance, mais toujours des intrusions : Mixpanel a publié vendredi une mise à jour de sécurité. Des attaquants ont exploité une vulnérabilité d'un logiciel open source tiers utilisé par leur application web.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils ont dit laquelle ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non. Ni combien de clients sont touchés, ni quelles données sont exposées, et ils n'ont pas répondu à BleepingComputer. L'incident a commencé cette semaine. Ils ont déconnecté tous les utilisateurs, renouvelé leurs identifiants internes, purgé les caches.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça a un impact concret pour les clients : l'authentification par secret de projet est désactivée pour les API d'export et de requête, il ne reste que les comptes de service. Les applications OAuth tierces ont été révoquées. Donc tes intégrations ont sûrement cessé de marcher : passe aux comptes de service, reconnecte l'OAuth. Et méfie-toi du phishing. Il y avait déjà eu un incident en novembre 2025.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et maintenant, un rebondissement : GL.iNet. Tu te souviens de l'histoire de GoodCloud, les routeurs et KVM infectés, fin novembre ?",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, avec ces reverse shells vers une IP qu'on attribuait aux attaquants.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Eh bien, dans un point du 4 décembre, GL.iNet admet que ces connexions, entre le 20 novembre et le 21 novembre, relevaient de sa propre enquête et de sa remédiation. Le port 5088 a servi à la réparation.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc c'est eux qui ouvraient des reverse shells sur les routeurs de leurs clients ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est ça. Ils précisent que l'intrusion initiale exploitait une erreur de permissions dans le service de messagerie de GoodCloud, qui permettait d'envoyer des commandes non autorisées, corrigée le 20 novembre. Et RemoteToHome Consulting affirme que GL.iNet a utilisé la même injection de commande que les attaquants, via des connexions non chiffrées.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et on ne sait pas quelles commandes, sur combien d'appareils, ni si les propriétaires étaient d'accord. Pas terrible comme communication. Pour les utilisateurs : une alerte sur cette IP ne prouve plus à elle seule une compromission par l'attaquant, mais ça reste à examiner. Firmware, connexions sortantes, portes dérobées, et désactive GoodCloud si tu n'en as pas besoin.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté système, FreeBSD 15.2 prend une semaine de retard. La RC1 devait être la dernière avant la version du 8 décembre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qu'est-ce qui s'est passé ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des avis de sécurité de dernière minute, largement issus de recherches assistées par IA selon Phoronix. Une élévation de privilèges via d'anciennes pages mémoire arm64, une course de symlink dans pam_xdg, un déni de service distant dans bsnmpd, des use-after-free, et une élévation de privilèges via une course sur listen pour TCP. Beaucoup touchent toutes les versions supportées, deux seulement la 15.x.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et la RC2 corrige aussi une corruption de données dans virtio_net et un bogue OpenZFS qui peut corrompre des pools avec déduplication. Elle passe à Zstd 1.6 et Zlib 1.4.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc si tu es sur ZFS avec dédup, ou avec des invités VirtIO, attends la version finale plutôt que de déployer la RC1. Si tout va bien, elle sort avec une semaine de retard.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernier sujet, en France. Trois fuites signalées le 5 décembre par French Breaches, d'après des titres seulement : ADEENA, avec des dossiers de primes énergie menacés, D-EDGE, avec des données de clients d'hôtels, et Hotelnet, avec des données de réservations d'hôtels.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On n'a ni l'ampleur, ni la nature des données, ni la confirmation des organisations. Donc prudence. Mais si tu as fait une demande de prime énergie ou réservé un hôtel, sois attentif au phishing qui reprendrait des détails de dossier. Et si tu es client de ces prestataires, demande-leur le périmètre exact.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Bon dimanche, et pense à mettre à jour ce qui doit l'être.",
+      "style": "relaxed, friendly"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Merci d'avoir écouté. À demain !",
+      "style": "warm"
+    }
+  ],
+  "episode": {
+    "title": "Cryptographie fragile, failles à 10 sur 10 et FreeBSD en retard",
+    "release_tag": "ep-2026-12-06",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-06/veille-2026-12-06.mp3",
+    "bytes": 5220141,
+    "duration_s": 652,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 32514,
+      "out": 6008,
+      "cost_usd": 0.190132
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7703,
+      "out": 5705,
+      "cost_usd": 0.087858
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 32774,
+      "out": 3848,
+      "cost_usd": 0.008478600000000001
+    }
+  }
+}
