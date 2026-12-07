@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sun, 06 Dec 2026 06:10:50 &#43;0000</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 06:08:22 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Principal coupe tout, un routeur d&#39;occasion trop bavard et Wireshark 5.0</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-07/</link>
+<guid isPermaLink="false">ep-2026-12-07</guid>
+<pubDate>Mon, 07 Dec 2026 06:08:22 &#43;0000</pubDate>
+<description>- Principal Financial Group met tous ses systèmes hors ligne après une cyberattaque
+- Monash IVF : données de santé et de fertilité copiées après une intrusion
+- Un routeur 5G Telstra d&#39;occasion rejoint le Tailscale d&#39;un inconnu et ouvre un telnet root
+- Wireshark 5.0 associe chaque paquet au programme qui l&#39;a émis
+- Fuites revendiquées en France : Université de Brest, Educagri et un éditeur de logiciels
+- Mise à jour : Woolworths, 10,3 millions de dossiers clients proposés à la vente
+- Sonnen-Gesundheitszentrum : rançongiciel, jusqu&#39;à 225 000 patients concernés
+- Edimax BR-6288ACL : trois failles critiques dont deux CVSS 10.0, exploits publics
+- NebulaGraph jusqu&#39;à 3.8.0 : CVE-2026-145810 (CVSS 9.8), metad sans authentification
+https://elohyrr.github.io/veille/jours/2026-12-07/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-07/veille-2026-12-07.mp3" length="4368813" type="audio/mpeg"/>
+<itunes:duration>00:09:06</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Cryptographie fragile, failles à 10 sur 10 et FreeBSD en retard</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-06/</link>

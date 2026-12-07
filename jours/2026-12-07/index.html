@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lundi 7 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-07/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>lundi 7 décembre 2026</h1>
+<p class="meta">9 sujets · lecture estimée : 7 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 9 min · Principal coupe tout, un routeur d&#39;occasion trop bavard et Wireshark 5.0</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-07/veille-2026-12-07.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-07/veille-2026-12-07.mp3" download>Télécharger le MP3</a> <span class="muted">(4,4 Mo)</span></p>
+</section>
+
+<p class="intro">Journée dominée par les incidents chez des assureurs et prestataires de santé, avec la panne de Principal Financial. Côté outils, Wireshark 5.0 sait enfin nommer le programme derrière chaque paquet.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#wireshark-5-0-nom-du-programme">Wireshark 5.0 associe chaque paquet au programme qui l&#39;a émis</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
+<ul>
+<li><a href="#principal-financial-cyberattaque">Principal Financial Group met tous ses systèmes hors ligne après une cyberattaque</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">3</span></h2>
+<ul>
+<li><a href="#routeur-5g-telstra-occasion-tailscale-telnet">Un routeur 5G Telstra d&#39;occasion rejoint le Tailscale d&#39;un inconnu et ouvre un telnet root</a></li>
+<li><a href="#edimax-br6288acl-failles-cvss-10">Edimax BR-6288ACL : trois failles critiques dont deux CVSS 10.0, exploits publics</a></li>
+<li><a href="#nebulagraph-metad-sans-authentification">NebulaGraph jusqu&#39;à 3.8.0 : CVE-2026-145810 (CVSS 9.8), metad sans authentification</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">4</span></h2>
+<ul>
+<li><a href="#monash-ivf-fuite-donnees-sante">Monash IVF : données de santé et de fertilité copiées après une intrusion</a></li>
+<li><a href="#fuites-france-brest-educagri-logiciels">Fuites revendiquées en France : Université de Brest, Educagri et un éditeur de logiciels</a></li>
+<li><a href="#woolworths-donnees-vente-dark-web">Mise à jour : Woolworths, 10,3 millions de dossiers clients proposés à la vente</a></li>
+<li><a href="#sonnen-gesundheitszentrum-rancongiciel">Sonnen-Gesundheitszentrum : rançongiciel, jusqu&#39;à 225 000 patients concernés</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="wireshark-5-0-nom-du-programme" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Wireshark 5.0 associe chaque paquet au programme qui l&#39;a émis</h3>
+
+<p>Wireshark 5.0, sorti le 2 décembre 2026, ajoute l&#39;attribution des paquets aux processus. Avec l&#39;option --process-info, la capture enregistre le PID, le nom du programme et son heure de démarrage. Le profil Processes livré avec la version affiche les colonnes PID et Proc Name. Le champ se filtre, par exemple avec frame.process.name == &#34;wget&#34;. Cela fonctionne sous Windows, macOS et Linux, avec dumpcap, TShark ou Wireshark. L&#39;auteur de l&#39;article, qui a testé la fonction, relève des limites. Wireshark interroge le système et relit la liste des connexions au plus une fois par quart de seconde, donc une connexion très brève reste anonyme. Sans réglage, seuls les programmes de son propre compte sont vus. Sur son banc, même un dumpcap en root n&#39;a rien attribué aux autres comptes. Les interpréteurs masquent le script, vu comme python3. Seule la machine qui capture est concernée. Le mode complet ajoute des informations sur la machine, à considérer avant de partager une capture.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Utile pour trouver quel processus appelle un serveur inconnu en diagnostic réseau ou en réponse à incident. Ne comptez pas sur la colonne pour les connexions éphémères, et relisez ce qu&#39;embarque une capture avant de la partager.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://jurojin.net/wireshark-5/" rel="noopener nofollow">Wireshark 5.0 : la capture associe enfin chaque paquet au programme qui l&#39;a envoyé</a> <span class="feed">Journal du Hacker</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="principal-financial-cyberattaque" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Principal Financial Group met tous ses systèmes hors ligne après une cyberattaque</h3>
+
+<p>L&#39;assureur américain Principal Financial Group, qui revendique environ 83 millions de clients dans le monde, a subi une intrusion qui l&#39;a poussé à couper tous ses systèmes. Site web, portails clients, application mobile et centres d&#39;appels ont été touchés pendant plusieurs jours. Principal a confirmé dimanche à BleepingComputer avoir repéré une activité suspecte tard le 2 décembre, puis lancé une enquête et mis l&#39;ensemble des systèmes hors ligne par précaution. L&#39;entreprise affirme avoir neutralisé l&#39;activité suspecte et n&#39;avoir constaté aucun impact sur les données ou comptes clients. Elle remet progressivement les systèmes en service, avec des retards possibles pour certains clients. Le type d&#39;attaque, le mode d&#39;intrusion et un éventuel vol de données ne sont pas précisés. Le même jour, Liberty Mutual a confirmé enquêter sur une fuite via un prestataire tiers, après des courriels de pirates à ses clients. Elle affirme n&#39;avoir subi aucun impact opérationnel.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous gérez des plans de continuité, c&#39;est un exemple de coupure volontaire totale qui dure plusieurs jours. Les déclarations de l&#39;entreprise sur l&#39;absence d&#39;impact sur les données restent à confirmer : l&#39;enquête est en cours et aucune revendication n&#39;a été citée.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" rel="noopener nofollow">Principal Financial Group hit by cyberattack, takes systems offline</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="routeur-5g-telstra-occasion-tailscale-telnet" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Un routeur 5G Telstra d&#39;occasion rejoint le Tailscale d&#39;un inconnu et ouvre un telnet root</h3>
+
+<p>Un acheteur a reçu fin novembre un Telstra 5G Modem 2 d&#39;occasion, acheté 160 euros auprès d&#39;un vendeur slovaque. En s&#39;y connectant en SSH, il a constaté que l&#39;appareil appartenait au réseau Tailscale d&#39;un tiers. D&#39;après les horodatages, le nœud avait rejoint ce réseau le 25 novembre, jour où l&#39;acheteur a contacté le vendeur. Le routeur annonçait le réseau local de l&#39;acheteur, servait de nœud de sortie et utilisait une clé sans expiration. Le firmware lançait aussi au démarrage un serveur telnet avec l&#39;option -l /bin/ash, qui donne un accès root sans mot de passe sur le port 23. Ce telnet est dans la partie en lecture seule du système : une réinitialisation efface la connexion Tailscale mais pas le telnet. Selon les logs de l&#39;acheteur, aucun trafic n&#39;a transité vers son réseau local. Il ignore si le telnet vient du vendeur ou du firmware débloqué. Le vendeur nie.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez acheté un routeur ou un équipement réseau d&#39;occasion, lancez tailscale status et vérifiez ce qui écoute sur le port 23. Le plus sûr est de remplacer le firmware, par exemple par OpenWrt, plutôt que de se fier à une simple réinitialisation.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://korben.info/routeur-5g-occasion-porte-derobee-tailscale.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal" rel="noopener nofollow">Il achète un routeur 5G d&#39;occasion qui ouvre son réseau sur le Tailscale d&#39;un inconnu</a> <span class="feed">Korben</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="edimax-br6288acl-failles-cvss-10" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Edimax BR-6288ACL : trois failles critiques dont deux CVSS 10.0, exploits publics</h3>
+
+<p>La NVD publie trois vulnérabilités visant le routeur Edimax BR-6288ACL, version 1.12. CVE-2026-145858 (CVSS 10.0) est une injection de commandes système via l&#39;argument command du fichier /goform/mp. CVE-2026-145771 (CVSS 10.0) est une injection de commandes via l&#39;argument repeaterSSID, dans la fonction wlgetHiddenSSIDinfo5g de /goform/formWlbasic5G. CVE-2026-145861 (CVSS 9.9) est un débordement de tampon via l&#39;argument ifname de /goform/formWlSiteSurvey5G. Les trois attaques peuvent être lancées à distance et, selon les descriptions, les exploits sont publics. Nous n&#39;avons que des extraits, sans information sur un correctif.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si un BR-6288ACL est exposé chez vous ou chez un client, retirez l&#39;accès à son interface d&#39;administration depuis Internet. Les extraits ne mentionnent aucun correctif : envisagez un remplacement.</p></div>
+<details class="sources">
+<summary>Sources (3)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145858" rel="noopener nofollow">CVE-2026-145858 (CVSS 10.0) — A flaw has been found in Edimax BR-6288ACL 1.12. Affected by this issue is the function mp of the file /goform…</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145771" rel="noopener nofollow">CVE-2026-145771 (CVSS 10.0) — A security flaw has been discovered in Edimax BR-6288ACL up to 1.12. This impacts the function wlgetHiddenSSID…</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145861" rel="noopener nofollow">CVE-2026-145861 (CVSS 9.9) — A vulnerability was determined in Edimax BR-6288ACL 1.12. This issue affects some unknown processing of the fi…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="nebulagraph-metad-sans-authentification" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>NebulaGraph jusqu&#39;à 3.8.0 : CVE-2026-145810 (CVSS 9.8), metad sans authentification</h3>
+
+<p>La NVD publie CVE-2026-145810 (CVSS 9.8) pour NebulaGraph, jusqu&#39;à la version 3.8.0. Le service Thrift MetaService de metad n&#39;exige pas d&#39;authentification pour les appels de gestion des utilisateurs et des rôles. Un attaquant ayant un accès réseau au port de metad peut lister les hashes de mots de passe MD5 non salés, créer des comptes, attribuer des rôles GOD et réinitialiser des mots de passe. Il prend ainsi le contrôle de tous les espaces de graphes. L&#39;extrait ne mentionne pas de version corrigée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez NebulaGraph, vérifiez que le port de metad n&#39;est joignable que par les nœuds du cluster, via pare-feu ou NetworkPolicy. Surveillez les comptes et rôles créés récemment, et suivez les avis du projet pour un correctif.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145810" rel="noopener nofollow">CVE-2026-145810 (CVSS 9.8) — NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="monash-ivf-fuite-donnees-sante" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Monash IVF : données de santé et de fertilité copiées après une intrusion</h3>
+
+<p>Le groupe australien Monash IVF, l&#39;un des plus grands prestataires de fertilité du pays, indique que des pirates ont pénétré son réseau et copié des informations sur certains patients. L&#39;incident a été identifié entre le 1er et le 2 décembre. Selon l&#39;entreprise, l&#39;attaquant a exploité une vulnérabilité d&#39;un site web et utilisé de l&#39;ingénierie sociale. Les données copiées incluent, selon les cas, noms, coordonnées, dates de naissance, pièces d&#39;identité officielles, numéros Medicare, données bancaires et financières, ainsi que des informations de santé et de traitement. Le nombre de personnes touchées n&#39;est pas déterminé. L&#39;enquête est à un stade précoce, avec des experts externes. Le régulateur australien de l&#39;information et l&#39;Australian Cyber Security Centre ont été prévenus, et une ligne d&#39;assistance est ouverte. Les cliniques fonctionnent normalement et les embryons, ovocytes et spermatozoïdes stockés ne sont pas touchés. Aucun groupe de rançongiciel n&#39;a revendiqué l&#39;attaque.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le schéma combine faille web et ingénierie sociale, deux vecteurs que les équipes sécurité doivent couvrir ensemble. Pour les personnes concernées, les pièces d&#39;identité et données bancaires imposent de la vigilance, même si l&#39;entreprise dit qu&#39;aucune action n&#39;est requise pour l&#39;instant.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/" rel="noopener nofollow">Monash IVF data breach exposes fertility, patient data</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="fuites-france-brest-educagri-logiciels" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Fuites revendiquées en France : Université de Brest, Educagri et un éditeur de logiciels</h3>
+
+<p>Trois cas visant des organisations françaises ont été signalés dans la nuit par des sites de suivi, d&#39;après des titres seulement. French Breaches indique que l&#39;Université de Brest a été piratée et que 30 000 étudiants seraient exposés. Concernant Educagri, Fuites Infos évoque une fuite revendiquée visant 95 080 personnes, tandis que Cyberattaque.org parle des données de 100 000 personnes après une cyberattaque. Les deux chiffres diffèrent, sans précision sur leur origine. Enfin, French Breaches signale qu&#39;un géant mondial des logiciels de gestion, non nommé dans le titre, est ciblé, avec 703 Go de données revendiqués par des pirates. Nous n&#39;avons ni confirmation des organisations, ni détail sur les données concernées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ces informations reposent sur des revendications relayées par des sites de suivi, non confirmées par les victimes dans les extraits. Si vous travaillez dans l&#39;enseignement supérieur ou l&#39;enseignement agricole, ou si vous utilisez des logiciels de gestion, surveillez les communications officielles avant d&#39;agir.</p></div>
+<details class="sources">
+<summary>Sources (4)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Ca2VERDFxR21MQVVwZXZmcDQ4Y3FTOWwxQXhJNXVlYjM3R3NaNzVaODZ4c1VUZElIVE41Y3VIYzFSdTF6V1VUMG1NWQ?oc=5" rel="noopener nofollow">Université de Brest piratée : 30 000 étudiants exposés - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1YME5paU5hT2EwaURHZ3I0ekpQMi1NQkJxZVU1VEJTMzNURUdjdmpCZlZNZ3NSemZhOXJJWnd5QkRGQ2haZ0lJSlpLYnVwazBCYTJjbWZZYzBPeDRmY3Uw?oc=5" rel="noopener nofollow">Educagri : fuite revendiquée visant 95 080 personnes - Fuites Infos</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOdzVGemFRX1BzNC1lVG1sTUcwQUNqSEZta0FhMG1pQ0hsN09SekFDRUZ6UnhCZHJQcnVZYVF0MzZrc1VneW8zRjhrbVZaSHJwQ05WOGVyWVQtNl81UUs1UEh2d25TckE1X1V2dmR6Zl9TVXVYMjhkYTdnNC1iRGNoOU5pS1pOVHljdG01Zk5fSnE0djBJMEVUUFk0TWp4MDNJbGpSMTVR?oc=5" rel="noopener nofollow">Educagri : les données de 100 000 personnes en fuite après une cyberattaque - Cyberattaque.org</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNQlpfMlBKT2ZPaTR3VkFqa0JNSlVIRFdpb0NmVXBqQ01LZ3NmM2VBRTJkYnFMaDlpb0hoLU5CTFZYVllZNDRkMVRNS01KVXJtMVlFRWtnQWM3UEpqZF90aHdJd1FPNjAycnV6X3J6ZDlQUmU2SWgtR0F2ZnJmemNYX0tCZW9QRTM4STFJdQ?oc=5" rel="noopener nofollow">Cyberattaque : un géant mondial des logiciels de gestion ciblé, 703 Go de données revendiqués par des pirates - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="woolworths-donnees-vente-dark-web" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Woolworths, 10,3 millions de dossiers clients proposés à la vente</h3>
+<p class="update"><a href="../2026-12-05/#woolworths-14-millions-dossiers">Mise à jour du 5 décembre</a> : Des pirates proposeraient désormais 10,3 millions de dossiers clients à la vente sur le dark web, selon deux titres d&#39;articles.</p>
+<p>Deux articles, dont nous n&#39;avons que les titres, indiquent que des pirates proposent à la vente sur le dark web des données de 10,3 millions de clients de Woolworths. Ce chiffre diffère des 14 millions de dossiers confirmés par l&#39;entreprise vendredi. Les extraits ne précisent ni la nature des données, ni le prix demandé, ni si l&#39;offre correspond à la totalité de la base consultée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La mise en vente rend la réutilisation des données plus probable. Si vous êtes client Woolworths, restez vigilant face au hameçonnage et surveillez les communications officielles de l&#39;entreprise, car le périmètre exact des données n&#39;est pas établi dans ces sources.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1BSE9RRnRURzFfZWpCSldQcV8tQldvdVo5RzBYZlpQN2JhTGhHTUhaQ3VERVhWUFozRVNjQUlxUWFsYVFVMVQ2MFNQMS1yZFNsZXdSN2EwY2UyX0pQUUpXZ2EtTG9kNlNJdFE?oc=5" rel="noopener nofollow">Hackers Offer Data of 10.3 Million Woolworths Customers - Limapagi</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5sR3JWankxT2N6Q2NQdU9ZZDBPZVdZQzZBWGR5dURXc2xybzdlMDFpV0c0ejFGbTFic2Vld3VvZlgtZUFxVGtXVlF4dW0zOGtaVExETE4zOF8zUVR5UEpmbk0zd3Ywd0kxeDltOUNGLVpmUEtmc3c?oc=5" rel="noopener nofollow">Woolworths Data Breach: 10.3 Million Customer Records Listed for Sale on Dark Web - BigGo Finance</a> <span class="feed">Google Actualités : breaches EN</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="sonnen-gesundheitszentrum-rancongiciel" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Sonnen-Gesundheitszentrum : rançongiciel, jusqu&#39;à 225 000 patients concernés</h3>
+
+<p>Selon un article repris par DataBreaches.net, les données de jusqu&#39;à 225 000 patients du réseau de cabinets médicaux Sonnen-Gesundheitszentrum sont concernées par une attaque par rançongiciel. Les procureurs bavarois spécialisés en cybercriminalité l&#39;ont indiqué le 4 décembre. Les enquêteurs font état de tentatives d&#39;extorsion. Ils ne savent pas encore qui est responsable ni si des données de patients ont été publiées. Nous n&#39;avons qu&#39;un extrait de l&#39;article.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les données de santé sont parmi les plus sensibles. Le chiffre est un maximum et la publication des données n&#39;est pas établie. Pour les équipes IT de santé, c&#39;est un rappel de la pression d&#39;extorsion visant les réseaux de cabinets.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://databreaches.net/2026/12/06/medical-practice-network-hit-by-ransomware-data-of-up-to-225000-patients-affected/" rel="noopener nofollow">Medical Practice Network Hit by Ransomware: Data of Up to 225,000 Patients Affected</a> <span class="feed">DataBreaches.net</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille. On est le lundi 7 décembre 2026. Au programme aujourd&#39;hui : plein de fuites de données, un routeur d&#39;occasion qui a une drôle de surprise, des failles critiques, et Wireshark 5.0.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Bon, un lundi matin, ça commence fort. Je prends mon café et on y va ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : On y va. D&#39;abord Principal Financial Group, un assureur américain qui revendique environ 83 millions de clients dans le monde. Ils ont repéré une activité suspecte tard le 2 décembre, et ils ont mis tous leurs systèmes hors ligne par précaution.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, tous les systèmes ? Genre vraiment tout ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Site web, portails clients, application mobile, centres d&#39;appels, tout a été touché pendant plusieurs jours. Ils disent avoir neutralisé l&#39;activité suspecte et n&#39;avoir vu aucun impact sur les données ou les comptes clients. Ils remettent les systèmes en service progressivement, avec des retards possibles.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Perso, je garde un peu de recul sur le « aucun impact sur les données ». L&#39;enquête est en cours, personne n&#39;a revendiqué, et on ne sait ni le type d&#39;attaque ni comment ils sont entrés. Mais comme exemple de coupure volontaire totale qui dure plusieurs jours, c&#39;est parlant pour ceux qui écrivent des plans de continuité.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Et toujours dans l&#39;assurance, Liberty Mutual a confirmé enquêter sur une fuite via un prestataire tiers, après des courriels de pirates envoyés à ses clients. Ils disent n&#39;avoir subi aucun impact opérationnel.</p>
+<p><strong>Max</strong> <em>(amused, wry)</em> : Le prestataire tiers, le classique. Ton niveau de sécurité, c&#39;est celui de ton maillon le plus faible.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Dans la santé maintenant. Monash IVF, un des plus grands prestataires de fertilité d&#39;Australie, dit que des pirates ont pénétré son réseau et copié des informations sur certains patients. Ça a été identifié entre le 1er et le 2 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ils sont entrés comment ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Selon l&#39;entreprise, via une vulnérabilité sur un site web, combinée à de l&#39;ingénierie sociale. Les données copiées, selon les cas, vont des noms et coordonnées aux pièces d&#39;identité, numéros Medicare, données bancaires, et informations de santé et de traitement.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Le nombre de personnes touchées, on le sait ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, pas encore. L&#39;enquête est à un stade précoce, avec des experts externes. Le régulateur et l&#39;Australian Cyber Security Centre sont prévenus, une ligne d&#39;assistance est ouverte. Les cliniques fonctionnent normalement, et les embryons, ovocytes et spermatozoïdes stockés ne sont pas touchés. Aucun groupe de rançongiciel n&#39;a revendiqué.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Faille web plus ingénierie sociale, c&#39;est bien deux fronts qu&#39;il faut couvrir ensemble. Et pour les patients, avec des pièces d&#39;identité et des données bancaires dans la nature, de la vigilance s&#39;impose, même si l&#39;entreprise dit qu&#39;aucune action n&#39;est requise pour l&#39;instant.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Même registre en Allemagne : Sonnen-Gesundheitszentrum, un réseau de cabinets médicaux. Selon un article repris par DataBreaches.net, jusqu&#39;à 225 000 patients sont concernés par une attaque par rançongiciel. Les procureurs bavarois spécialisés en cybercriminalité l&#39;ont indiqué le 4 décembre.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Jusqu&#39;à 225 000, donc c&#39;est un maximum. Et on sait qui ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non. Les enquêteurs font état de tentatives d&#39;extorsion, mais ne savent ni qui est responsable, ni si des données de patients ont été publiées. Et on n&#39;a qu&#39;un extrait de l&#39;article, donc prudence.</p>
+<p><strong>Max</strong> <em>(relaxed, engaged)</em> : Passons à Woolworths, c&#39;est une suite. Tu te souviens, le 5 décembre, l&#39;entreprise avait confirmé 14 millions de dossiers clients australiens ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Eh ben, deux articles, dont on n&#39;a que les titres, disent que des pirates proposent à la vente sur le dark web des données de 10,3 millions de clients.</p>
+<p><strong>Max</strong> <em>(puzzled)</em> : Mais 10,3 et 14, ça ne colle pas.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, et rien ne dit si l&#39;offre couvre toute la base consultée. On ignore aussi la nature des données et le prix. Mais une mise en vente, ça rend la réutilisation plus probable. Donc si tu es client, méfie-toi du hameçonnage et surveille les communications officielles.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et en France, trois cas signalés dans la nuit par des sites de suivi, d&#39;après des titres seulement. French Breaches dit que l&#39;Université de Brest a été piratée, avec 30 000 étudiants exposés, ce serait.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Pour Educagri, c&#39;est flou : Fuites Infos parle d&#39;une fuite revendiquée visant 95 080 personnes, Cyberattaque.org de 100 000 personnes. On ne sait pas d&#39;où viennent ces chiffres.</p>
+<p><strong>Max</strong> <em>(wry)</em> : Et le troisième, c&#39;est un géant mondial des logiciels de gestion, non nommé, avec 703 Go de données revendiqués par des pirates.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Voilà, que des revendications, aucune confirmation des victimes. Donc si tu bosses dans l&#39;enseignement supérieur ou agricole, ou si tu utilises des logiciels de gestion, attends les communications officielles avant d&#39;agir.</p>
+<p><strong>Max</strong> <em>(amused, curious)</em> : Bon, une histoire que j&#39;adore. Un type reçoit un Telstra 5G Modem 2 d&#39;occasion, acheté 160 euros à un vendeur slovaque. Il se connecte en SSH et là, surprise : l&#39;appareil est dans le réseau Tailscale de quelqu&#39;un d&#39;autre.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Non ! Le routeur était déjà dans le Tailscale d&#39;un inconnu ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Oui. D&#39;après les horodatages, le nœud avait rejoint ce réseau le 25 novembre, le jour où l&#39;acheteur a contacté le vendeur. Le routeur annonçait le réseau local de l&#39;acheteur, servait de nœud de sortie, avec une clé sans expiration.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Franchement, ça fait peur. Et il y a pire, non ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Le firmware lançait aussi au démarrage un serveur telnet avec l&#39;option moins l, /bin/ash, donc un accès root sans mot de passe sur le port 23. Et c&#39;est dans la partie en lecture seule : une réinitialisation efface la connexion Tailscale, mais pas le telnet.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Du trafic est passé vers son réseau local ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : D&#39;après ses logs, aucun. Il ne sait pas si le telnet vient du vendeur ou du firmware débloqué, et le vendeur nie. Mon conseil : si tu as acheté du matériel réseau d&#39;occasion, lance tailscale status, regarde ce qui écoute sur le port 23, et plutôt que de te fier à un reset, remplace le firmware, par exemple par OpenWrt.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Restons dans les routeurs : l&#39;Edimax BR-6288ACL, version 1.12, avec trois vulnérabilités publiées par la NVD. La CVE 2026 tiret 145858, CVSS 10, une injection de commandes via l&#39;argument command de /goform/mp.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Un 10 sur 10. Et les autres ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : La CVE 2026 tiret 145771, aussi 10, une injection de commandes via repeaterSSID dans /goform/formWlbasic5G. Et la CVE 2026 tiret 145861, 9,9, un débordement de tampon via ifname dans formWlSiteSurvey5G. Tout est exploitable à distance, et selon les descriptions, les exploits sont publics.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et un correctif ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Les extraits n&#39;en mentionnent aucun. Donc si tu as un de ces routeurs, retire l&#39;accès à l&#39;interface d&#39;administration depuis Internet, et envisage un remplacement.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Autre critique : NebulaGraph, jusqu&#39;à la version 3.8.0, la CVE 2026 tiret 145810, CVSS 9,8. Le service Thrift MetaService de metad n&#39;exige aucune authentification pour les appels de gestion des utilisateurs et des rôles.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Concrètement, un attaquant fait quoi ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Avec un accès réseau au port de metad, il liste les hashes de mots de passe MD5 non salés, crée des comptes, attribue des rôles GOD et réinitialise des mots de passe. Il prend le contrôle de tous les espaces de graphes. Pas de version corrigée dans l&#39;extrait.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Donc : port de metad joignable seulement par les nœuds du cluster, via pare-feu ou NetworkPolicy, et un œil sur les comptes et rôles créés récemment.</p>
+<p><strong>Max</strong> <em>(upbeat)</em> : Allez, une bonne nouvelle pour finir. Wireshark 5.0 est sorti le 2 décembre, et il sait enfin dire quel programme a émis chaque paquet.</p>
+<p><strong>Camille</strong> <em>(excited)</em> : Ah oui, ça, j&#39;en rêvais ! Comment ça marche ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Avec l&#39;option moins moins process moins info, la capture enregistre le PID, le nom du programme et son heure de démarrage. Le profil Processes affiche les colonnes PID et Proc Name, et tu peux filtrer, par exemple frame.process.name égale wget. Ça marche sous Windows, macOS et Linux, avec dumpcap, TShark ou Wireshark.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Il y a des limites, j&#39;imagine.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Oui, l&#39;auteur de l&#39;article les a testées. Wireshark relit la liste des connexions au plus une fois par quart de seconde, donc une connexion très brève reste anonyme. Sans réglage, seuls les programmes de ton propre compte sont vus, même un dumpcap en root n&#39;a rien attribué aux autres comptes sur son banc. Les interpréteurs masquent le script, tu vois python3. Et seule la machine qui capture est concernée.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Et attention au partage : le mode complet ajoute des informations sur la machine, donc on relit ce qu&#39;embarque la capture avant de l&#39;envoyer.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Exactement. Utile pour trouver qui appelle un serveur inconnu en diagnostic ou en réponse à incident.</p>
+<p><strong>Camille</strong> <em>(warm, wrapping up)</em> : Voilà pour aujourd&#39;hui. Bonne semaine, patche tes trucs, et à demain !</p>
+<p><strong>Max</strong> <em>(warm, relaxed)</em> : À demain tout le monde !</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-06/">← 6 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>
