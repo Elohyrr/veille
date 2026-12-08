@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lundi 7 décembre 2026 — La veille</title>
+<title>mardi 8 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,176 +18,188 @@
 <main>
 
 
-<h1>lundi 7 décembre 2026</h1>
-<p class="meta">9 sujets · lecture estimée : 7 min</p>
+<h1>mardi 8 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 9 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 9 min · Principal coupe tout, un routeur d&#39;occasion trop bavard et Wireshark 5.0</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-07/veille-2026-12-07.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-07/veille-2026-12-07.mp3" download>Télécharger le MP3</a> <span class="muted">(4,4 Mo)</span></p>
+<p><strong>Écouter</strong> · 11 min · Exchange sans correctif, TeamViewer à 10 et HashiCorp piraté</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-08/veille-2026-12-08.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-08/veille-2026-12-08.mp3" download>Télécharger le MP3</a> <span class="muted">(5,4 Mo)</span></p>
 </section>
 
-<p class="intro">Journée dominée par les incidents chez des assureurs et prestataires de santé, avec la panne de Principal Financial. Côté outils, Wireshark 5.0 sait enfin nommer le programme derrière chaque paquet.</p>
+<p class="intro">Journée chargée côté exploitation : un zero-day Exchange sans correctif, une faille TeamViewer notée CVSS 10.0 et une compromission de comptes GitHub chez HashiCorp. Côté pannes, LG Energy Solution redémarre ses usines par étapes.</p>
 
 <nav class="toc" aria-label="Sommaire">
 <section class="toc-group t-new_tech">
 <h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
 <ul>
-<li><a href="#wireshark-5-0-nom-du-programme">Wireshark 5.0 associe chaque paquet au programme qui l&#39;a émis</a></li>
+<li><a href="#freebsd-16-pkgbase-seule-methode">FreeBSD 16.0 : pkgbase deviendra la seule méthode d&#39;installation du système de base</a></li>
 </ul>
 </section>
 <section class="toc-group t-outage">
 <h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
 <ul>
-<li><a href="#principal-financial-cyberattaque">Principal Financial Group met tous ses systèmes hors ligne après une cyberattaque</a></li>
+<li><a href="#lg-energy-solution-cyberattaque-production">LG Energy Solution : production suspendue dans le monde après une cyberattaque, reprise par étapes</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">3</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
 <ul>
-<li><a href="#routeur-5g-telstra-occasion-tailscale-telnet">Un routeur 5G Telstra d&#39;occasion rejoint le Tailscale d&#39;un inconnu et ouvre un telnet root</a></li>
-<li><a href="#edimax-br6288acl-failles-cvss-10">Edimax BR-6288ACL : trois failles critiques dont deux CVSS 10.0, exploits publics</a></li>
-<li><a href="#nebulagraph-metad-sans-authentification">NebulaGraph jusqu&#39;à 3.8.0 : CVE-2026-145810 (CVSS 9.8), metad sans authentification</a></li>
+<li><a href="#hashicorp-github-comptes-bots-compromis">HashiCorp : deux comptes bots GitHub compromis, clés de signature de releases probablement volées</a></li>
+<li><a href="#exchange-owa-zero-day-cve-2026-145693">Exchange Server : zero-day CVE-2026-145693 (CVSS 9.3) exploité dans OWA, pas de correctif</a></li>
+<li><a href="#teamviewer-cve-2026-125690-cvss-10">TeamViewer : chaîne de failles CVE-2026-125690 (CVSS 10.0), exécution de code à distance</a></li>
+<li><a href="#apereo-cas-attaque-assistee-ia-crowdstrike">Apereo CAS : intrusions assistées par IA, environ 9 000 secrets TOTP exfiltrés</a></li>
+<li><a href="#mise-a-jour-netfilter-conntrack-ipv6-correctifs">Mise à jour : Netfilter CVE-2026-139281, détails des correctifs noyau et état Debian et Ubuntu</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">4</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
 <ul>
-<li><a href="#monash-ivf-fuite-donnees-sante">Monash IVF : données de santé et de fertilité copiées après une intrusion</a></li>
-<li><a href="#fuites-france-brest-educagri-logiciels">Fuites revendiquées en France : Université de Brest, Educagri et un éditeur de logiciels</a></li>
-<li><a href="#woolworths-donnees-vente-dark-web">Mise à jour : Woolworths, 10,3 millions de dossiers clients proposés à la vente</a></li>
-<li><a href="#sonnen-gesundheitszentrum-rancongiciel">Sonnen-Gesundheitszentrum : rançongiciel, jusqu&#39;à 225 000 patients concernés</a></li>
+<li><a href="#unhcr-irhis-fuite-660000">UNHCR : 660 000 personnes touchées par la brèche de la plateforme iRHIS</a></li>
+<li><a href="#nrg-energy-fuite-clients">NRG Energy : fuite de données clients déclarée à la SEC</a></li>
+<li><a href="#gironde-numerique-operation-gironde">Gironde Numérique : des pirates revendiquent 211 949 fichiers et des phishing ANTAI</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="wireshark-5-0-nom-du-programme" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Wireshark 5.0 associe chaque paquet au programme qui l&#39;a émis</h3>
+<article id="freebsd-16-pkgbase-seule-methode" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>FreeBSD 16.0 : pkgbase deviendra la seule méthode d&#39;installation du système de base</h3>
 
-<p>Wireshark 5.0, sorti le 2 décembre 2026, ajoute l&#39;attribution des paquets aux processus. Avec l&#39;option --process-info, la capture enregistre le PID, le nom du programme et son heure de démarrage. Le profil Processes livré avec la version affiche les colonnes PID et Proc Name. Le champ se filtre, par exemple avec frame.process.name == &#34;wget&#34;. Cela fonctionne sous Windows, macOS et Linux, avec dumpcap, TShark ou Wireshark. L&#39;auteur de l&#39;article, qui a testé la fonction, relève des limites. Wireshark interroge le système et relit la liste des connexions au plus une fois par quart de seconde, donc une connexion très brève reste anonyme. Sans réglage, seuls les programmes de son propre compte sont vus. Sur son banc, même un dumpcap en root n&#39;a rien attribué aux autres comptes. Les interpréteurs masquent le script, vu comme python3. Seule la machine qui capture est concernée. Le mode complet ajoute des informations sur la machine, à considérer avant de partager une capture.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Utile pour trouver quel processus appelle un serveur inconnu en diagnostic réseau ou en réponse à incident. Ne comptez pas sur la colonne pour les connexions éphémères, et relisez ce qu&#39;embarque une capture avant de la partager.</p></div>
+<p>La FreeBSD Foundation a publié un billet confirmant qu&#39;avec FreeBSD 16.0, attendue en décembre 2027, pkgbase sera la seule méthode supportée pour installer le système de base, à la place des distribution sets. pkgbase est disponible en préversion technique depuis FreeBSD 15.0. Le système de base est alors fourni sous forme de paquets gérés par pkg, comme les ports. La fondation met en avant la souplesse (ne pas installer le support 32 bits sans besoin), la simplification du travail des équipes de publication et de sécurité, qui n&#39;ont plus à produire des diffs binaires pour freebsd-update, et la possibilité pour les dérivés de créer leurs propres paquets. Les mises à jour de sécurité de composants individuels deviennent plus simples à déployer.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez des serveurs ou appliances FreeBSD, préparez le passage à pkg pour le système de base : tests de pkgbase possibles dès la 15.x, et fin de freebsd-update comme méthode principale à terme. Les images et automatisations basées sur les distribution sets seront à revoir.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://jurojin.net/wireshark-5/" rel="noopener nofollow">Wireshark 5.0 : la capture associe enfin chaque paquet au programme qui l&#39;a envoyé</a> <span class="feed">Journal du Hacker</span></li>
+<li><a href="https://www.phoronix.com/news/FreeBSD-16-pkgbase" rel="noopener nofollow">FreeBSD 16.0 Prepares For A Packaged Base System With pkgbase</a> <span class="feed">Phoronix</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="principal-financial-cyberattaque" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Principal Financial Group met tous ses systèmes hors ligne après une cyberattaque</h3>
+<article id="lg-energy-solution-cyberattaque-production" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>LG Energy Solution : production suspendue dans le monde après une cyberattaque, reprise par étapes</h3>
 
-<p>L&#39;assureur américain Principal Financial Group, qui revendique environ 83 millions de clients dans le monde, a subi une intrusion qui l&#39;a poussé à couper tous ses systèmes. Site web, portails clients, application mobile et centres d&#39;appels ont été touchés pendant plusieurs jours. Principal a confirmé dimanche à BleepingComputer avoir repéré une activité suspecte tard le 2 décembre, puis lancé une enquête et mis l&#39;ensemble des systèmes hors ligne par précaution. L&#39;entreprise affirme avoir neutralisé l&#39;activité suspecte et n&#39;avoir constaté aucun impact sur les données ou comptes clients. Elle remet progressivement les systèmes en service, avec des retards possibles pour certains clients. Le type d&#39;attaque, le mode d&#39;intrusion et un éventuel vol de données ne sont pas précisés. Le même jour, Liberty Mutual a confirmé enquêter sur une fuite via un prestataire tiers, après des courriels de pirates à ses clients. Elle affirme n&#39;avoir subi aucun impact opérationnel.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous gérez des plans de continuité, c&#39;est un exemple de coupure volontaire totale qui dure plusieurs jours. Les déclarations de l&#39;entreprise sur l&#39;absence d&#39;impact sur les données restent à confirmer : l&#39;enquête est en cours et aucune revendication n&#39;a été citée.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/" rel="noopener nofollow">Principal Financial Group hit by cyberattack, takes systems offline</a> <span class="feed">BleepingComputer</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="routeur-5g-telstra-occasion-tailscale-telnet" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Un routeur 5G Telstra d&#39;occasion rejoint le Tailscale d&#39;un inconnu et ouvre un telnet root</h3>
-
-<p>Un acheteur a reçu fin novembre un Telstra 5G Modem 2 d&#39;occasion, acheté 160 euros auprès d&#39;un vendeur slovaque. En s&#39;y connectant en SSH, il a constaté que l&#39;appareil appartenait au réseau Tailscale d&#39;un tiers. D&#39;après les horodatages, le nœud avait rejoint ce réseau le 25 novembre, jour où l&#39;acheteur a contacté le vendeur. Le routeur annonçait le réseau local de l&#39;acheteur, servait de nœud de sortie et utilisait une clé sans expiration. Le firmware lançait aussi au démarrage un serveur telnet avec l&#39;option -l /bin/ash, qui donne un accès root sans mot de passe sur le port 23. Ce telnet est dans la partie en lecture seule du système : une réinitialisation efface la connexion Tailscale mais pas le telnet. Selon les logs de l&#39;acheteur, aucun trafic n&#39;a transité vers son réseau local. Il ignore si le telnet vient du vendeur ou du firmware débloqué. Le vendeur nie.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez acheté un routeur ou un équipement réseau d&#39;occasion, lancez tailscale status et vérifiez ce qui écoute sur le port 23. Le plus sûr est de remplacer le firmware, par exemple par OpenWrt, plutôt que de se fier à une simple réinitialisation.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://korben.info/routeur-5g-occasion-porte-derobee-tailscale.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal" rel="noopener nofollow">Il achète un routeur 5G d&#39;occasion qui ouvre son réseau sur le Tailscale d&#39;un inconnu</a> <span class="feed">Korben</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="edimax-br6288acl-failles-cvss-10" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Edimax BR-6288ACL : trois failles critiques dont deux CVSS 10.0, exploits publics</h3>
-
-<p>La NVD publie trois vulnérabilités visant le routeur Edimax BR-6288ACL, version 1.12. CVE-2026-145858 (CVSS 10.0) est une injection de commandes système via l&#39;argument command du fichier /goform/mp. CVE-2026-145771 (CVSS 10.0) est une injection de commandes via l&#39;argument repeaterSSID, dans la fonction wlgetHiddenSSIDinfo5g de /goform/formWlbasic5G. CVE-2026-145861 (CVSS 9.9) est un débordement de tampon via l&#39;argument ifname de /goform/formWlSiteSurvey5G. Les trois attaques peuvent être lancées à distance et, selon les descriptions, les exploits sont publics. Nous n&#39;avons que des extraits, sans information sur un correctif.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si un BR-6288ACL est exposé chez vous ou chez un client, retirez l&#39;accès à son interface d&#39;administration depuis Internet. Les extraits ne mentionnent aucun correctif : envisagez un remplacement.</p></div>
-<details class="sources">
-<summary>Sources (3)</summary>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145858" rel="noopener nofollow">CVE-2026-145858 (CVSS 10.0) — A flaw has been found in Edimax BR-6288ACL 1.12. Affected by this issue is the function mp of the file /goform…</a> <span class="feed">NVD critiques</span></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145771" rel="noopener nofollow">CVE-2026-145771 (CVSS 10.0) — A security flaw has been discovered in Edimax BR-6288ACL up to 1.12. This impacts the function wlgetHiddenSSID…</a> <span class="feed">NVD critiques</span></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145861" rel="noopener nofollow">CVE-2026-145861 (CVSS 9.9) — A vulnerability was determined in Edimax BR-6288ACL 1.12. This issue affects some unknown processing of the fi…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="nebulagraph-metad-sans-authentification" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>NebulaGraph jusqu&#39;à 3.8.0 : CVE-2026-145810 (CVSS 9.8), metad sans authentification</h3>
-
-<p>La NVD publie CVE-2026-145810 (CVSS 9.8) pour NebulaGraph, jusqu&#39;à la version 3.8.0. Le service Thrift MetaService de metad n&#39;exige pas d&#39;authentification pour les appels de gestion des utilisateurs et des rôles. Un attaquant ayant un accès réseau au port de metad peut lister les hashes de mots de passe MD5 non salés, créer des comptes, attribuer des rôles GOD et réinitialiser des mots de passe. Il prend ainsi le contrôle de tous les espaces de graphes. L&#39;extrait ne mentionne pas de version corrigée.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez NebulaGraph, vérifiez que le port de metad n&#39;est joignable que par les nœuds du cluster, via pare-feu ou NetworkPolicy. Surveillez les comptes et rôles créés récemment, et suivez les avis du projet pour un correctif.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145810" rel="noopener nofollow">CVE-2026-145810 (CVSS 9.8) — NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="monash-ivf-fuite-donnees-sante" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Monash IVF : données de santé et de fertilité copiées après une intrusion</h3>
-
-<p>Le groupe australien Monash IVF, l&#39;un des plus grands prestataires de fertilité du pays, indique que des pirates ont pénétré son réseau et copié des informations sur certains patients. L&#39;incident a été identifié entre le 1er et le 2 décembre. Selon l&#39;entreprise, l&#39;attaquant a exploité une vulnérabilité d&#39;un site web et utilisé de l&#39;ingénierie sociale. Les données copiées incluent, selon les cas, noms, coordonnées, dates de naissance, pièces d&#39;identité officielles, numéros Medicare, données bancaires et financières, ainsi que des informations de santé et de traitement. Le nombre de personnes touchées n&#39;est pas déterminé. L&#39;enquête est à un stade précoce, avec des experts externes. Le régulateur australien de l&#39;information et l&#39;Australian Cyber Security Centre ont été prévenus, et une ligne d&#39;assistance est ouverte. Les cliniques fonctionnent normalement et les embryons, ovocytes et spermatozoïdes stockés ne sont pas touchés. Aucun groupe de rançongiciel n&#39;a revendiqué l&#39;attaque.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le schéma combine faille web et ingénierie sociale, deux vecteurs que les équipes sécurité doivent couvrir ensemble. Pour les personnes concernées, les pièces d&#39;identité et données bancaires imposent de la vigilance, même si l&#39;entreprise dit qu&#39;aucune action n&#39;est requise pour l&#39;instant.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/" rel="noopener nofollow">Monash IVF data breach exposes fertility, patient data</a> <span class="feed">BleepingComputer</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="fuites-france-brest-educagri-logiciels" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Fuites revendiquées en France : Université de Brest, Educagri et un éditeur de logiciels</h3>
-
-<p>Trois cas visant des organisations françaises ont été signalés dans la nuit par des sites de suivi, d&#39;après des titres seulement. French Breaches indique que l&#39;Université de Brest a été piratée et que 30 000 étudiants seraient exposés. Concernant Educagri, Fuites Infos évoque une fuite revendiquée visant 95 080 personnes, tandis que Cyberattaque.org parle des données de 100 000 personnes après une cyberattaque. Les deux chiffres diffèrent, sans précision sur leur origine. Enfin, French Breaches signale qu&#39;un géant mondial des logiciels de gestion, non nommé dans le titre, est ciblé, avec 703 Go de données revendiqués par des pirates. Nous n&#39;avons ni confirmation des organisations, ni détail sur les données concernées.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ces informations reposent sur des revendications relayées par des sites de suivi, non confirmées par les victimes dans les extraits. Si vous travaillez dans l&#39;enseignement supérieur ou l&#39;enseignement agricole, ou si vous utilisez des logiciels de gestion, surveillez les communications officielles avant d&#39;agir.</p></div>
-<details class="sources">
-<summary>Sources (4)</summary>
-<ul>
-<li><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Ca2VERDFxR21MQVVwZXZmcDQ4Y3FTOWwxQXhJNXVlYjM3R3NaNzVaODZ4c1VUZElIVE41Y3VIYzFSdTF6V1VUMG1NWQ?oc=5" rel="noopener nofollow">Université de Brest piratée : 30 000 étudiants exposés - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE1YME5paU5hT2EwaURHZ3I0ekpQMi1NQkJxZVU1VEJTMzNURUdjdmpCZlZNZ3NSemZhOXJJWnd5QkRGQ2haZ0lJSlpLYnVwazBCYTJjbWZZYzBPeDRmY3Uw?oc=5" rel="noopener nofollow">Educagri : fuite revendiquée visant 95 080 personnes - Fuites Infos</a> <span class="feed">Google Actualités : fuites FR</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOdzVGemFRX1BzNC1lVG1sTUcwQUNqSEZta0FhMG1pQ0hsN09SekFDRUZ6UnhCZHJQcnVZYVF0MzZrc1VneW8zRjhrbVZaSHJwQ05WOGVyWVQtNl81UUs1UEh2d25TckE1X1V2dmR6Zl9TVXVYMjhkYTdnNC1iRGNoOU5pS1pOVHljdG01Zk5fSnE0djBJMEVUUFk0TWp4MDNJbGpSMTVR?oc=5" rel="noopener nofollow">Educagri : les données de 100 000 personnes en fuite après une cyberattaque - Cyberattaque.org</a> <span class="feed">Google Actualités : fuites FR</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNQlpfMlBKT2ZPaTR3VkFqa0JNSlVIRFdpb0NmVXBqQ01LZ3NmM2VBRTJkYnFMaDlpb0hoLU5CTFZYVllZNDRkMVRNS01KVXJtMVlFRWtnQWM3UEpqZF90aHdJd1FPNjAycnV6X3J6ZDlQUmU2SWgtR0F2ZnJmemNYX0tCZW9QRTM4STFJdQ?oc=5" rel="noopener nofollow">Cyberattaque : un géant mondial des logiciels de gestion ciblé, 703 Go de données revendiqués par des pirates - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="woolworths-donnees-vente-dark-web" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Woolworths, 10,3 millions de dossiers clients proposés à la vente</h3>
-<p class="update"><a href="jours/2026-12-05/#woolworths-14-millions-dossiers">Mise à jour du 5 décembre</a> : Des pirates proposeraient désormais 10,3 millions de dossiers clients à la vente sur le dark web, selon deux titres d&#39;articles.</p>
-<p>Deux articles, dont nous n&#39;avons que les titres, indiquent que des pirates proposent à la vente sur le dark web des données de 10,3 millions de clients de Woolworths. Ce chiffre diffère des 14 millions de dossiers confirmés par l&#39;entreprise vendredi. Les extraits ne précisent ni la nature des données, ni le prix demandé, ni si l&#39;offre correspond à la totalité de la base consultée.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La mise en vente rend la réutilisation des données plus probable. Si vous êtes client Woolworths, restez vigilant face au hameçonnage et surveillez les communications officielles de l&#39;entreprise, car le périmètre exact des données n&#39;est pas établi dans ces sources.</p></div>
+<p>LG Energy Solution, fabricant sud-coréen de batteries pour véhicules électriques, a suspendu la production sur tous ses sites après une cyberattaque détectée aux premières heures du 6 décembre. Il a coupé ses réseaux par précaution. Selon son dépôt réglementaire DART, l&#39;incident touche 32,4 % de son chiffre d&#39;affaires, un chiffre limité aux activités en Corée du Sud. Lundi soir, l&#39;entreprise indiquait que 10 de ses 15 sites avaient terminé la récupération et repris la production ; les autres suivront après des contrôles. Des médias sud-coréens évoquent un rançongiciel, que l&#39;entreprise n&#39;a pas confirmé, et aucun groupe n&#39;a revendiqué l&#39;attaque. Selon ces médias, l&#39;enquête n&#39;a trouvé ni vol de technologie ou de données ni prise de contrôle des usines. Dans le même temps, LG CNS, la filiale informatique du groupe, a détecté une activité suspecte dans une infrastructure de postes virtuels utilisée par plusieurs sociétés LG. Le lien entre les deux incidents reste inconnu.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>L&#39;arrêt préventif de tout un réseau industriel montre le coût d&#39;une segmentation insuffisante. Pour qui travaille avec un prestataire ou une filiale informatique partagée, le cas pose la question de la compromission par ce maillon, hypothèse non confirmée ici. À suivre : l&#39;éventuelle revendication et la cause.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1BSE9RRnRURzFfZWpCSldQcV8tQldvdVo5RzBYZlpQN2JhTGhHTUhaQ3VERVhWUFozRVNjQUlxUWFsYVFVMVQ2MFNQMS1yZFNsZXdSN2EwY2UyX0pQUUpXZ2EtTG9kNlNJdFE?oc=5" rel="noopener nofollow">Hackers Offer Data of 10.3 Million Woolworths Customers - Limapagi</a> <span class="feed">Google Actualités : breaches EN</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5sR3JWankxT2N6Q2NQdU9ZZDBPZVdZQzZBWGR5dURXc2xybzdlMDFpV0c0ejFGbTFic2Vld3VvZlgtZUFxVGtXVlF4dW0zOGtaVExETE4zOF8zUVR5UEpmbk0zd3Ywd0kxeDltOUNGLVpmUEtmc3c?oc=5" rel="noopener nofollow">Woolworths Data Breach: 10.3 Million Customer Records Listed for Sale on Dark Web - BigGo Finance</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" rel="noopener nofollow">LG Energy Solution cyberattack disrupts global production</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://therecord.media/lg-energy-cyberattack-factories" rel="noopener nofollow">Battery giant LG Energy Solution restarts some factories after cyberattack halts production</a> <span class="feed">The Record</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="sonnen-gesundheitszentrum-rancongiciel" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Sonnen-Gesundheitszentrum : rançongiciel, jusqu&#39;à 225 000 patients concernés</h3>
+<article id="hashicorp-github-comptes-bots-compromis" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>HashiCorp : deux comptes bots GitHub compromis, clés de signature de releases probablement volées</h3>
 
-<p>Selon un article repris par DataBreaches.net, les données de jusqu&#39;à 225 000 patients du réseau de cabinets médicaux Sonnen-Gesundheitszentrum sont concernées par une attaque par rançongiciel. Les procureurs bavarois spécialisés en cybercriminalité l&#39;ont indiqué le 4 décembre. Les enquêteurs font état de tentatives d&#39;extorsion. Ils ne savent pas encore qui est responsable ni si des données de patients ont été publiées. Nous n&#39;avons qu&#39;un extrait de l&#39;article.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les données de santé sont parmi les plus sensibles. Le chiffre est un maximum et la publication des données n&#39;est pas établie. Pour les équipes IT de santé, c&#39;est un rappel de la pression d&#39;extorsion visant les réseaux de cabinets.</p></div>
+<p>Selon Aikido, le 5 décembre, deux comptes bots de HashiCorp (hc-github-team-secure-vault-core et hashibot-web) ont poussé des branches dans 12 dépôts, avec des workflows GitHub Actions et des tests Go qui volent des secrets de CI/CD et des jetons d&#39;identité cloud. Les dépôts cités incluent Vault, Packer, les providers Terraform AWS, Google et Azure, et le portail développeur. Les identifiants ont été exfiltrés d&#39;au moins six dépôts. Aikido affirme que l&#39;attaquant a obtenu des clés de release de production et de staging, des identifiants du service de signature, un jeton Artifactory, un jeton de synchronisation du Terraform Registry, plusieurs jetons GitHub et un jeton API Vercel. Les branches temporaires ont été supprimées et les pull requests fermées peu après. Les secrets étaient encodés en Base64 ou en hexadécimal dans les journaux publics pour contourner le masquage de GitHub. Aikido n&#39;a trouvé aucun code malveillant dans les branches par défaut, les branches de release, les versions publiées ou le site en production. À la date de l&#39;article, ni HashiCorp ni IBM n&#39;avait publié de déclaration.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous consommez Terraform, Vault ou Packer, une signature valide ne suffit plus à prouver l&#39;authenticité d&#39;une future release. Aikido recommande de figer les versions, de suspendre les mises à jour automatiques, de conserver les fichiers de lock Terraform et d&#39;attendre la confirmation de la rotation des identifiants par HashiCorp.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://databreaches.net/2026/12/06/medical-practice-network-hit-by-ransomware-data-of-up-to-225000-patients-affected/" rel="noopener nofollow">Medical Practice Network Hit by Ransomware: Data of Up to 225,000 Patients Affected</a> <span class="feed">DataBreaches.net</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" rel="noopener nofollow">HashiCorp GitHub breach exposes keys used to publish software</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="exchange-owa-zero-day-cve-2026-145693" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Exchange Server : zero-day CVE-2026-145693 (CVSS 9.3) exploité dans OWA, pas de correctif</h3>
+
+<p>Microsoft a averti dimanche qu&#39;une faille d&#39;usurpation dans Exchange Server, CVE-2026-145693 (CVSS 9.3), est exploitée dans la nature. Un e-mail forgé contenant du JavaScript s&#39;exécute dans le navigateur de la victime lorsqu&#39;elle l&#39;ouvre dans Outlook Web Access et que certaines conditions d&#39;interaction sont réunies. Aucune authentification n&#39;est requise. Toutes les installations Exchange Server Subscription Edition sont touchées, ainsi que Exchange 2016 et 2019, hors support et considérés comme durablement vulnérables. Exchange Online n&#39;est pas concerné. Aucun correctif n&#39;existe : Microsoft promet une mise à jour pour SE, sans date. La mesure d&#39;atténuation est identique à celle de CVE-2026-42897 (mai) : les serveurs qui l&#39;ont conservée sont déjà protégés. Sur les serveurs en mise à jour de juin 2026 ou plus récente, l&#39;Exchange Emergency Mitigation Service l&#39;applique ; sinon, le script EOMT permet de l&#39;appliquer à la main. Elle ne protège pas Internet Explorer ni le mode IE d&#39;Edge et provoque des effets de bord, comme l&#39;impression des calendriers OWA. Le chercheur Gregory Lesnewich de Proofpoint a signalé la faille. Aucun auteur d&#39;attaque n&#39;est nommé.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez Exchange sur site, vérifiez dès maintenant l&#39;état de la mitigation. Microsoft avait demandé de la retirer après la mise à jour de juillet, et une mitigation bloquée ne se réapplique pas seule. La commande Get-ExchangeServer avec MitigationsApplied et MitigationsBlocked liste l&#39;état de chaque serveur.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/" rel="noopener nofollow">Microsoft Warns of Exploited Exchange Zero-Day</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener nofollow">New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="teamviewer-cve-2026-125690-cvss-10" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>TeamViewer : chaîne de failles CVE-2026-125690 (CVSS 10.0), exécution de code à distance</h3>
+
+<p>TeamViewer a publié lundi des mises à jour pour toutes les plateformes supportées, qui corrigent CVE-2026-125690 (CVSS 10.0), une chaîne de vulnérabilités permettant d&#39;exécuter du code à distance par le réseau. Sont concernés TeamViewer Remote, Tensor et ONE ; DEX, Frontline et Engage ne le sont pas. Selon BleepingComputer, la faille est exploitable sans authentification ni interaction. Un chercheur indépendant l&#39;a signalée via le programme de bug bounty le 4 décembre. L&#39;éditeur affirme n&#39;avoir aucun indice d&#39;exploitation et garde les détails techniques secrets jusqu&#39;à ce que les clients aient mis à jour. Par précaution, une protection côté serveur fait que les clients vulnérables n&#39;acceptent que les connexions de partenaires déjà connectés. Cette mesure ne remplace pas la mise à jour. Si la mise à jour est impossible, TeamViewer conseille d&#39;arrêter les applications et services. watchTowr dit avoir reproduit la faille, avec certaines préconditions.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les outils d&#39;accès distant sont des cibles de choix. Inventoriez les postes avec TeamViewer, mettez à jour sans attendre et activez les mises à jour automatiques. Sur les machines où l&#39;outil n&#39;a pas lieu d&#39;être, watchTowr suggère de bloquer la résolution DNS des sous-domaines TeamViewer et le trafic sur le port 5938.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener nofollow">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener nofollow">TeamViewer urges customers to patch max severity RCE chain</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="apereo-cas-attaque-assistee-ia-crowdstrike" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Apereo CAS : intrusions assistées par IA, environ 9 000 secrets TOTP exfiltrés</h3>
+
+<p>Selon CrowdStrike, un acteur inconnu a mené entre le 4 et le 9 octobre 2026 trois intrusions guidées par un humain et assistées par un agent LLM contre des serveurs Apereo CAS, solution SSO open source. Les cibles sont une société logistique américaine, un assureur multinational et un assureur américain. Le vecteur initial n&#39;a pas été observé directement, mais les indices pointent vers une injection SpEL corrigée en septembre 2026, sans identifiant CVE. Elle permet l&#39;exécution de commandes sans authentification via un en-tête de thème envoyé à la page de connexion. L&#39;attaquant a exfiltré environ 9 000 graines TOTP d&#39;une base MFA Oracle, des keytabs Kerberos, des clés de signature SAML et du matériel OAuth/JWT. Il a aussi tenté sans succès une élévation de privilèges Linux via CVE-2026-52910. Lors de la troisième intrusion, il a analysé une classe de chiffrement propriétaire en moins de six minutes. CrowdStrike y voit une activité de courtier d&#39;accès initial, précurseur possible de rançongiciels.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez CAS, vérifiez que la version corrigée de septembre est installée : l&#39;absence de CVE a pu gêner le suivi. En cas de doute, renouvelez les graines TOTP, les clés de signature SAML et les secrets OAuth/JWT. Cela illustre aussi la rapidité des attaques assistées par IA.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" rel="noopener nofollow">AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-netfilter-conntrack-ipv6-correctifs" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Netfilter CVE-2026-139281, détails des correctifs noyau et état Debian et Ubuntu</h3>
+<p class="update"><a href="jours/2026-12-04/#netfilter-conntrack-ipv6-cve-2026-139281">Mise à jour du 4 décembre</a> : Détail du mécanisme, liste des noyaux corrigés et état par distribution : Debian Trixie corrigée, Bookworm et Ubuntu LTS encore signalées vulnérables.</p>
+<p>ZATAZ détaille la faille CVE-2026-139281 du suivi de connexions Netfilter, présente depuis Linux 2.6.15 (2006). Lors du réassemblage de paquets IPv6 fragmentés, une troncature d&#39;une valeur de position peut faire attribuer au trafic une destination différente de celle du noyau, ce qui contourne des règles iptables ou nftables. Red Hat la classe critique (9,1), alors que Canonical lui donne une priorité moyenne (6,9 en CVSS 4.0). Les correctifs sont dans les noyaux stables 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 et 7.3.6. Au 7 décembre, Debian Trixie propose le paquet 6.12.121-1 (DSA-6688-1), mais Bookworm reste signalée vulnérable. Chez Ubuntu, le paquet linux reste touché sur 22.04, 24.04 et 26.04 LTS selon l&#39;état du 3 décembre. RHEL 8 et AlmaLinux 8 ont des mises à jour. Aucune exploitation confirmée n&#39;est signalée. Red Hat suggère, en attendant, de désactiver temporairement IPv6 sur les machines qui peuvent s&#39;en passer.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Vérifiez le noyau de vos hôtes et nœuds Kubernetes, surtout derrière un pare-feu à état. Appliquez le paquet de votre distribution puis redémarrez. Sur Debian Bookworm et Ubuntu LTS, aucun correctif n&#39;est encore indiqué : surveillez les avis, ou coupez IPv6 si possible.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.zataz.com/linux-corrige-une-faille-de-pare-feu-vieille-de-20-ans/" rel="noopener nofollow">Linux corrige une faille de pare-feu vieille de 20 ans</a> <span class="feed">ZATAZ</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="unhcr-irhis-fuite-660000" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>UNHCR : 660 000 personnes touchées par la brèche de la plateforme iRHIS</h3>
+
+<p>Selon un article relayé par DataBreaches.net, le Haut-Commissariat des Nations unies pour les réfugiés (UNHCR) indique qu&#39;une cyberattaque récente a exposé les informations personnelles de 660 000 personnes dans au moins 11 pays. Dans une déclaration publiée vendredi, l&#39;agence explique que sa plateforme Integrated Refugee Health Information System (iRHIS) a été compromise par une vulnérabilité. La plateforme est utilisée par des agents de l&#39;UNHCR. Nous n&#39;avons que l&#39;extrait de l&#39;article, sans détail sur la nature des données, la faille exploitée ni les mesures prises.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les personnes concernées sont des réfugiés, un public particulièrement exposé en cas de fuite de données de santé. Le cas rappelle l&#39;importance de corriger vite les applications web exposées. Les détails sont à confirmer dans la déclaration de l&#39;UNHCR.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://databreaches.net/2026/12/07/un-refugee-agency-says-660000-impacted-by-data-breach/" rel="noopener nofollow">UN Refugee Agency says 660,000 impacted by data breach</a> <span class="feed">DataBreaches.net</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="nrg-energy-fuite-clients" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>NRG Energy : fuite de données clients déclarée à la SEC</h3>
+
+<p>NRG Energy, entreprise du Fortune 500 qui vend de l&#39;électricité et du gaz à huit millions de clients aux États-Unis et au Canada, a déclaré une fuite de données dans un dépôt auprès de la SEC vendredi. Un tiers non autorisé a obtenu des données de l&#39;entreprise, dont des noms, adresses et dates de naissance d&#39;un nombre limité de clients actuels et potentiels. NRG affirme que les centrales et le service client ne sont pas touchés et qu&#39;aucune information financière n&#39;a été compromise. L&#39;enquête, menée avec des experts externes, se poursuit et l&#39;ampleur n&#39;est pas établie. NRG n&#39;a pas indiqué la date de détection ni si une rançon a été demandée. Aucun groupe n&#39;a revendiqué l&#39;attaque. L&#39;entreprise ne s&#39;attend pas à un impact significatif sur son activité.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Des noms, adresses et dates de naissance suffisent à alimenter du phishing ciblé. Si vous êtes client de NRG, soyez vigilant face aux messages se présentant comme l&#39;entreprise. Aucun mot de passe n&#39;est mentionné. Le bilan définitif reste à venir.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/" rel="noopener nofollow">NRG Energy discloses data breach exposing customer information</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="gironde-numerique-operation-gironde" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Gironde Numérique : des pirates revendiquent 211 949 fichiers et des phishing ANTAI</h3>
+
+<p>Selon ZATAZ, des pirates (BlackHatSect0r, ElPr0fesor999, BabidiGhost, GhostHunters, BrokenHunters) revendiquent l&#39;« Opération Gironde » contre Gironde Numérique et sa plateforme documentaire PODOC. Ils annoncent 211 949 fichiers et une base d&#39;environ 210 000 enregistrements, avec 2 623 comptes utilisateurs, 10 561 dossiers de visa, 46 871 adresses e-mail uniques et 61 054 abonnés à une lettre d&#39;information. ZATAZ a repéré plusieurs centaines de fichiers diffusés, dont des pièces d&#39;identité d&#39;élus, des billets d&#39;avion et des documents marqués « Confidentiel ». Les pirates disent aussi détenir des pièces d&#39;identité, des coordonnées bancaires, des extraits de casiers judiciaires et des décisions du tribunal judiciaire de Bordeaux. Ils affirment avoir utilisé une API de l&#39;organisation pour envoyer de faux messages d&#39;amende de 35 euros aux couleurs de l&#39;ANTAI. Ces chiffres sont des revendications non vérifiées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous dépendez d&#39;une collectivité de Gironde ou d&#39;un service lié, attendez-vous à du phishing crédible, à base de fausses amendes. Pour les équipes, l&#39;abus d&#39;une API interne pour envoyer des messages frauduleux plaide pour surveiller l&#39;usage sortant des API.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.zataz.com/gironde-numerique-les-pirates-revendiquent-le-vol-de-milliers-de-documents/" rel="noopener nofollow">Gironde numérique : les pirates revendiquent le vol de milliers de docs et lancent des phishing</a> <span class="feed">ZATAZ</span></li>
 </ul>
 </details>
 
@@ -196,60 +208,61 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille. On est le lundi 7 décembre 2026. Au programme aujourd&#39;hui : plein de fuites de données, un routeur d&#39;occasion qui a une drôle de surprise, des failles critiques, et Wireshark 5.0.</p>
-<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Bon, un lundi matin, ça commence fort. Je prends mon café et on y va ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : On y va. D&#39;abord Principal Financial Group, un assureur américain qui revendique environ 83 millions de clients dans le monde. Ils ont repéré une activité suspecte tard le 2 décembre, et ils ont mis tous leurs systèmes hors ligne par précaution.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Attends, tous les systèmes ? Genre vraiment tout ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Site web, portails clients, application mobile, centres d&#39;appels, tout a été touché pendant plusieurs jours. Ils disent avoir neutralisé l&#39;activité suspecte et n&#39;avoir vu aucun impact sur les données ou les comptes clients. Ils remettent les systèmes en service progressivement, avec des retards possibles.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Perso, je garde un peu de recul sur le « aucun impact sur les données ». L&#39;enquête est en cours, personne n&#39;a revendiqué, et on ne sait ni le type d&#39;attaque ni comment ils sont entrés. Mais comme exemple de coupure volontaire totale qui dure plusieurs jours, c&#39;est parlant pour ceux qui écrivent des plans de continuité.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Et toujours dans l&#39;assurance, Liberty Mutual a confirmé enquêter sur une fuite via un prestataire tiers, après des courriels de pirates envoyés à ses clients. Ils disent n&#39;avoir subi aucun impact opérationnel.</p>
-<p><strong>Max</strong> <em>(amused, wry)</em> : Le prestataire tiers, le classique. Ton niveau de sécurité, c&#39;est celui de ton maillon le plus faible.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Dans la santé maintenant. Monash IVF, un des plus grands prestataires de fertilité d&#39;Australie, dit que des pirates ont pénétré son réseau et copié des informations sur certains patients. Ça a été identifié entre le 1er et le 2 décembre.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et ils sont entrés comment ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Selon l&#39;entreprise, via une vulnérabilité sur un site web, combinée à de l&#39;ingénierie sociale. Les données copiées, selon les cas, vont des noms et coordonnées aux pièces d&#39;identité, numéros Medicare, données bancaires, et informations de santé et de traitement.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Le nombre de personnes touchées, on le sait ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non, pas encore. L&#39;enquête est à un stade précoce, avec des experts externes. Le régulateur et l&#39;Australian Cyber Security Centre sont prévenus, une ligne d&#39;assistance est ouverte. Les cliniques fonctionnent normalement, et les embryons, ovocytes et spermatozoïdes stockés ne sont pas touchés. Aucun groupe de rançongiciel n&#39;a revendiqué.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Faille web plus ingénierie sociale, c&#39;est bien deux fronts qu&#39;il faut couvrir ensemble. Et pour les patients, avec des pièces d&#39;identité et des données bancaires dans la nature, de la vigilance s&#39;impose, même si l&#39;entreprise dit qu&#39;aucune action n&#39;est requise pour l&#39;instant.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Même registre en Allemagne : Sonnen-Gesundheitszentrum, un réseau de cabinets médicaux. Selon un article repris par DataBreaches.net, jusqu&#39;à 225 000 patients sont concernés par une attaque par rançongiciel. Les procureurs bavarois spécialisés en cybercriminalité l&#39;ont indiqué le 4 décembre.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Jusqu&#39;à 225 000, donc c&#39;est un maximum. Et on sait qui ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non. Les enquêteurs font état de tentatives d&#39;extorsion, mais ne savent ni qui est responsable, ni si des données de patients ont été publiées. Et on n&#39;a qu&#39;un extrait de l&#39;article, donc prudence.</p>
-<p><strong>Max</strong> <em>(relaxed, engaged)</em> : Passons à Woolworths, c&#39;est une suite. Tu te souviens, le 5 décembre, l&#39;entreprise avait confirmé 14 millions de dossiers clients australiens ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Eh ben, deux articles, dont on n&#39;a que les titres, disent que des pirates proposent à la vente sur le dark web des données de 10,3 millions de clients.</p>
-<p><strong>Max</strong> <em>(puzzled)</em> : Mais 10,3 et 14, ça ne colle pas.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non, et rien ne dit si l&#39;offre couvre toute la base consultée. On ignore aussi la nature des données et le prix. Mais une mise en vente, ça rend la réutilisation plus probable. Donc si tu es client, méfie-toi du hameçonnage et surveille les communications officielles.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Et en France, trois cas signalés dans la nuit par des sites de suivi, d&#39;après des titres seulement. French Breaches dit que l&#39;Université de Brest a été piratée, avec 30 000 étudiants exposés, ce serait.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Pour Educagri, c&#39;est flou : Fuites Infos parle d&#39;une fuite revendiquée visant 95 080 personnes, Cyberattaque.org de 100 000 personnes. On ne sait pas d&#39;où viennent ces chiffres.</p>
-<p><strong>Max</strong> <em>(wry)</em> : Et le troisième, c&#39;est un géant mondial des logiciels de gestion, non nommé, avec 703 Go de données revendiqués par des pirates.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Voilà, que des revendications, aucune confirmation des victimes. Donc si tu bosses dans l&#39;enseignement supérieur ou agricole, ou si tu utilises des logiciels de gestion, attends les communications officielles avant d&#39;agir.</p>
-<p><strong>Max</strong> <em>(amused, curious)</em> : Bon, une histoire que j&#39;adore. Un type reçoit un Telstra 5G Modem 2 d&#39;occasion, acheté 160 euros à un vendeur slovaque. Il se connecte en SSH et là, surprise : l&#39;appareil est dans le réseau Tailscale de quelqu&#39;un d&#39;autre.</p>
-<p><strong>Camille</strong> <em>(surprised)</em> : Non ! Le routeur était déjà dans le Tailscale d&#39;un inconnu ?</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Oui. D&#39;après les horodatages, le nœud avait rejoint ce réseau le 25 novembre, le jour où l&#39;acheteur a contacté le vendeur. Le routeur annonçait le réseau local de l&#39;acheteur, servait de nœud de sortie, avec une clé sans expiration.</p>
-<p><strong>Camille</strong> <em>(concerned)</em> : Franchement, ça fait peur. Et il y a pire, non ?</p>
-<p><strong>Max</strong> <em>(serious)</em> : Le firmware lançait aussi au démarrage un serveur telnet avec l&#39;option moins l, /bin/ash, donc un accès root sans mot de passe sur le port 23. Et c&#39;est dans la partie en lecture seule : une réinitialisation efface la connexion Tailscale, mais pas le telnet.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Du trafic est passé vers son réseau local ?</p>
-<p><strong>Max</strong> <em>(calm)</em> : D&#39;après ses logs, aucun. Il ne sait pas si le telnet vient du vendeur ou du firmware débloqué, et le vendeur nie. Mon conseil : si tu as acheté du matériel réseau d&#39;occasion, lance tailscale status, regarde ce qui écoute sur le port 23, et plutôt que de te fier à un reset, remplace le firmware, par exemple par OpenWrt.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Restons dans les routeurs : l&#39;Edimax BR-6288ACL, version 1.12, avec trois vulnérabilités publiées par la NVD. La CVE 2026 tiret 145858, CVSS 10, une injection de commandes via l&#39;argument command de /goform/mp.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Un 10 sur 10. Et les autres ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : La CVE 2026 tiret 145771, aussi 10, une injection de commandes via repeaterSSID dans /goform/formWlbasic5G. Et la CVE 2026 tiret 145861, 9,9, un débordement de tampon via ifname dans formWlSiteSurvey5G. Tout est exploitable à distance, et selon les descriptions, les exploits sont publics.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et un correctif ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Les extraits n&#39;en mentionnent aucun. Donc si tu as un de ces routeurs, retire l&#39;accès à l&#39;interface d&#39;administration depuis Internet, et envisage un remplacement.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Autre critique : NebulaGraph, jusqu&#39;à la version 3.8.0, la CVE 2026 tiret 145810, CVSS 9,8. Le service Thrift MetaService de metad n&#39;exige aucune authentification pour les appels de gestion des utilisateurs et des rôles.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Concrètement, un attaquant fait quoi ?</p>
-<p><strong>Max</strong> <em>(serious)</em> : Avec un accès réseau au port de metad, il liste les hashes de mots de passe MD5 non salés, crée des comptes, attribue des rôles GOD et réinitialise des mots de passe. Il prend le contrôle de tous les espaces de graphes. Pas de version corrigée dans l&#39;extrait.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Donc : port de metad joignable seulement par les nœuds du cluster, via pare-feu ou NetworkPolicy, et un œil sur les comptes et rôles créés récemment.</p>
-<p><strong>Max</strong> <em>(upbeat)</em> : Allez, une bonne nouvelle pour finir. Wireshark 5.0 est sorti le 2 décembre, et il sait enfin dire quel programme a émis chaque paquet.</p>
-<p><strong>Camille</strong> <em>(excited)</em> : Ah oui, ça, j&#39;en rêvais ! Comment ça marche ?</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Avec l&#39;option moins moins process moins info, la capture enregistre le PID, le nom du programme et son heure de démarrage. Le profil Processes affiche les colonnes PID et Proc Name, et tu peux filtrer, par exemple frame.process.name égale wget. Ça marche sous Windows, macOS et Linux, avec dumpcap, TShark ou Wireshark.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Il y a des limites, j&#39;imagine.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Oui, l&#39;auteur de l&#39;article les a testées. Wireshark relit la liste des connexions au plus une fois par quart de seconde, donc une connexion très brève reste anonyme. Sans réglage, seuls les programmes de ton propre compte sont vus, même un dumpcap en root n&#39;a rien attribué aux autres comptes sur son banc. Les interpréteurs masquent le script, tu vois python3. Et seule la machine qui capture est concernée.</p>
-<p><strong>Camille</strong> <em>(thoughtful)</em> : Et attention au partage : le mode complet ajoute des informations sur la machine, donc on relit ce qu&#39;embarque la capture avant de l&#39;envoyer.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Exactement. Utile pour trouver qui appelle un serveur inconnu en diagnostic ou en réponse à incident.</p>
-<p><strong>Camille</strong> <em>(warm, wrapping up)</em> : Voilà pour aujourd&#39;hui. Bonne semaine, patche tes trucs, et à demain !</p>
-<p><strong>Max</strong> <em>(warm, relaxed)</em> : À demain tout le monde !</p>
+<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Bonjour à toutes et à tous, on est le mardi 8 décembre 2026, et c&#39;est La veille. Max, bonjour.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Au programme aujourd&#39;hui : un zero-day Exchange sans correctif, une faille TeamViewer notée 10, HashiCorp qui se fait piquer des accès, et puis des fuites, une usine de batteries à l&#39;arrêt, et FreeBSD pour finir en douceur.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Commençons par Exchange. Microsoft a averti dimanche qu&#39;une faille, la CVE 2026 tiret 145693, notée 9,3, est exploitée dans la nature. C&#39;est dans Outlook Web Access.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Ça marche comment ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un e-mail forgé contient du JavaScript, qui s&#39;exécute dans le navigateur de la victime quand elle l&#39;ouvre dans OWA, si certaines conditions d&#39;interaction sont réunies. Aucune authentification requise. Ça touche Exchange Subscription Edition, mais aussi 2016 et 2019, hors support, donc durablement vulnérables. Exchange Online n&#39;est pas concerné.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et pas de correctif ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non. Microsoft promet une mise à jour pour la SE, sans date. Il y a une mitigation, la même que pour la CVE 2026 tiret 42897 de mai. Si tu l&#39;avais gardée, tu es déjà protégé. Sur une mise à jour de juin 2026 ou plus récente, le service de mitigation d&#39;urgence l&#39;applique. Sinon, il y a le script EOMT pour le faire à la main.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Le piège, c&#39;est que Microsoft avait demandé de la retirer après la mise à jour de juillet. Et une mitigation bloquée ne se réapplique pas toute seule. Donc perso, je lancerais Get-ExchangeServer avec MitigationsApplied et MitigationsBlocked dès ce matin.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et elle a des effets de bord : elle ne protège pas Internet Explorer ni le mode IE d&#39;Edge, et l&#39;impression des calendriers OWA est cassée. Le chercheur Gregory Lesnewich de Proofpoint a signalé la faille, et aucun auteur d&#39;attaque n&#39;est nommé.</p>
+<p><strong>Max</strong> <em>(energetic)</em> : Deuxième gros morceau : TeamViewer, CVE 2026 tiret 125690, CVSS 10,0. Une chaîne de vulnérabilités qui permet d&#39;exécuter du code à distance par le réseau.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Un 10, sérieux ? Sans authentification ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Oui, sans authentification ni interaction, selon BleepingComputer. Sont concernés TeamViewer Remote, Tensor et ONE. DEX, Frontline et Engage ne le sont pas. Un chercheur indépendant l&#39;a signalée le 4 décembre via le bug bounty, et les mises à jour sont sorties lundi.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Exploitée ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : L&#39;éditeur dit n&#39;avoir aucun indice d&#39;exploitation et garde les détails secrets. Par précaution, une protection côté serveur fait que les clients vulnérables n&#39;acceptent que les partenaires déjà connectés. Mais ça ne remplace pas la mise à jour. Et watchTowr dit avoir reproduit la faille, avec certaines préconditions.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Donc on inventorie les postes, on met à jour, on active l&#39;auto-update. Et là où l&#39;outil ne sert à rien, watchTowr suggère de bloquer le DNS des sous-domaines TeamViewer et le trafic sur le port 5938.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Passons à HashiCorp, pas très rassurant. Selon Aikido, le 5 décembre, deux comptes bots de HashiCorp ont poussé des branches dans 12 dépôts, avec des workflows GitHub Actions et des tests Go qui volent des secrets de CI/CD et des jetons d&#39;identité cloud.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Quels dépôts ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Vault, Packer, les providers Terraform AWS, Google et Azure, et le portail développeur. Les identifiants ont été exfiltrés d&#39;au moins six dépôts. Aikido affirme que l&#39;attaquant a obtenu des clés de release de production et de staging, des identifiants du service de signature, un jeton Artifactory, un jeton du Terraform Registry, plusieurs jetons GitHub et un jeton Vercel.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Aïe. Et ils ont fait ça discrètement ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Les branches ont été supprimées et les pull requests fermées peu après. Les secrets étaient encodés en Base64 ou en hexadécimal dans les logs publics, pour contourner le masquage de GitHub. Bonne nouvelle : Aikido n&#39;a trouvé aucun code malveillant dans les branches par défaut, les releases, les versions publiées ou le site. Mais ni HashiCorp ni IBM n&#39;avaient fait de déclaration à la date de l&#39;article.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Le vrai sujet, c&#39;est qu&#39;une signature valide ne prouve plus l&#39;authenticité d&#39;une future release. Aikido recommande de figer les versions, de suspendre les mises à jour automatiques, de garder les fichiers de lock Terraform et d&#39;attendre la confirmation de la rotation des identifiants.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Bien d&#39;accord. Dans le même genre, CrowdStrike raconte des intrusions contre Apereo CAS, le SSO open source. Entre le 4 et le 9 octobre 2026, trois intrusions guidées par un humain mais assistées par un agent LLM.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Contre qui ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Une société logistique américaine, un assureur multinational et un assureur américain. Le vecteur initial n&#39;a pas été observé, mais ça pointe vers une injection SpEL corrigée en septembre, sans CVE. Elle permet d&#39;exécuter des commandes sans authentification via un en-tête de thème envoyé à la page de connexion.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Et ils ont pris quoi ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Environ 9 000 graines TOTP d&#39;une base MFA Oracle, des keytabs Kerberos, des clés de signature SAML et du matériel OAuth et JWT. Ils ont aussi tenté une élévation de privilèges Linux via la CVE 2026 tiret 52910, sans succès. Et à la troisième intrusion, ils ont analysé une classe de chiffrement propriétaire en moins de six minutes.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Six minutes, ça illustre bien la vitesse de l&#39;IA. CrowdStrike y voit un courtier d&#39;accès initial, donc possible précurseur de rançongiciels. Si tu exploites CAS, vérifie la version de septembre, car l&#39;absence de CVE a pu gêner le suivi. Dans le doute, tu renouvelles graines TOTP, clés SAML et secrets OAuth.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté noyau, tu te souviens de la faille Netfilter sur IPv6, la CVE 2026 tiret 139281, qu&#39;on avait vue vendredi ? Il y a du détail.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Elle est présente depuis Linux 2.6.15, en 2006. Au réassemblage de paquets IPv6 fragmentés, une troncature de valeur de position peut faire attribuer au trafic une destination différente de celle du noyau. Résultat, des règles iptables ou nftables contournées.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et les correctifs ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Dans les noyaux stables 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 et 7.3.6. Côté distributions : Debian Trixie a le paquet 6.12.121-1, mais Bookworm reste vulnérable. Ubuntu 22.04, 24.04 et 26.04 LTS aussi, selon l&#39;état du 3 décembre. RHEL 8 et AlmaLinux 8 ont leurs mises à jour.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Red Hat la classe critique à 9,1, Canonical en priorité moyenne. Pas d&#39;exploitation confirmée. En attendant, Red Hat suggère de couper IPv6 là où on peut s&#39;en passer. Et n&#39;oublie pas les nœuds Kubernetes.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Côté pannes maintenant : LG Energy Solution, fabricant sud-coréen de batteries, a suspendu la production sur tous ses sites après une cyberattaque détectée aux premières heures du 6 décembre. Réseaux coupés par précaution.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça repart ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Lundi soir, 10 sites sur 15 avaient fini la récupération et repris. Les autres suivront après des contrôles. L&#39;incident touche 32,4 % du chiffre d&#39;affaires, limité aux activités en Corée du Sud. Des médias évoquent un rançongiciel, non confirmé, et personne n&#39;a revendiqué.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et en parallèle, LG CNS, la filiale informatique, a détecté une activité suspecte dans une infrastructure de postes virtuels utilisée par plusieurs sociétés LG. Le lien entre les deux reste inconnu, donc prudence.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Selon ces médias, pas de vol de technologie ni de données, ni de prise de contrôle des usines. Mais couper tout un réseau industriel, ça pose la question de la segmentation, à mon avis.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Passons aux fuites. L&#39;UNHCR indique qu&#39;une cyberattaque récente a exposé les informations personnelles de 660 000 personnes dans au moins 11 pays, via sa plateforme de santé iRHIS, compromise par une vulnérabilité.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : On a très peu de détails, juste un extrait d&#39;article relayé par DataBreaches.net. Ni la nature des données, ni la faille, ni les mesures. Mais des réfugiés et de la santé, c&#39;est un public particulièrement exposé. À confirmer dans la déclaration.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Autre fuite : NRG Energy, qui vend électricité et gaz à huit millions de clients aux États-Unis et au Canada, a déclaré ça à la SEC vendredi. Un tiers non autorisé a obtenu des noms, adresses et dates de naissance d&#39;un nombre limité de clients actuels et potentiels.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : NRG dit que les centrales et le service client ne sont pas touchés, et qu&#39;aucune info financière n&#39;est compromise. L&#39;enquête continue, l&#39;ampleur n&#39;est pas établie, pas de date de détection, pas de revendication. Pas de mot de passe mentionné, mais ces données suffisent pour du phishing ciblé.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et chez nous, en France, ZATAZ parle de Gironde Numérique.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des pirates revendiquent l&#39;Opération Gironde contre Gironde Numérique et sa plateforme documentaire PODOC. Ils annoncent 211 949 fichiers, 2 623 comptes utilisateurs, 10 561 dossiers de visa, 46 871 adresses e-mail uniques. ZATAZ a repéré plusieurs centaines de fichiers diffusés, dont des pièces d&#39;identité d&#39;élus et des documents marqués confidentiel.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et le coup des amendes ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Ils disent avoir utilisé une API de l&#39;organisation pour envoyer de faux messages d&#39;amende de 35 euros aux couleurs de l&#39;ANTAI. Attention, ces chiffres sont des revendications non vérifiées. Mais côté équipes, ça plaide pour surveiller l&#39;usage sortant des API, et côté citoyens, méfiance avec les fausses amendes.</p>
+<p><strong>Max</strong> <em>(relaxed, upbeat)</em> : On finit avec FreeBSD. La Fondation confirme qu&#39;avec FreeBSD 16.0, attendue en décembre 2027, pkgbase sera la seule méthode supportée pour installer le système de base, à la place des distribution sets.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Concrètement, ça change quoi ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Le système de base arrive sous forme de paquets gérés par pkg, comme les ports. Tu peux par exemple ne pas installer le support 32 bits. Les équipes de publication et de sécurité n&#39;ont plus à produire des diffs binaires pour freebsd-update, et les dérivés peuvent faire leurs propres paquets. Les mises à jour de sécurité de composants individuels sont aussi plus simples à déployer.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et pkgbase est en préversion technique depuis la 15.0, donc tu peux déjà tester. Les images et automatisations basées sur les distribution sets seront à revoir.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Voilà pour aujourd&#39;hui. Si tu as du Exchange, du TeamViewer ou du Terraform, ça commence par là.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Bonne journée à tous, et à demain.</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-06/">← 6 décembre</a>
+<a class="prev" href="jours/2026-12-07/">← 7 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

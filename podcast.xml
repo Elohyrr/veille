@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Mon, 07 Dec 2026 06:08:22 &#43;0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 06:10:44 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Exchange sans correctif, TeamViewer à 10 et HashiCorp piraté</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-08/</link>
+<guid isPermaLink="false">ep-2026-12-08</guid>
+<pubDate>Tue, 08 Dec 2026 06:10:44 &#43;0000</pubDate>
+<description>- HashiCorp : deux comptes bots GitHub compromis, clés de signature de releases probablement volées
+- Exchange Server : zero-day CVE-2026-145693 (CVSS 9.3) exploité dans OWA, pas de correctif
+- TeamViewer : chaîne de failles CVE-2026-125690 (CVSS 10.0), exécution de code à distance
+- LG Energy Solution : production suspendue dans le monde après une cyberattaque, reprise par étapes
+- Apereo CAS : intrusions assistées par IA, environ 9 000 secrets TOTP exfiltrés
+- Mise à jour : Netfilter CVE-2026-139281, détails des correctifs noyau et état Debian et Ubuntu
+- UNHCR : 660 000 personnes touchées par la brèche de la plateforme iRHIS
+- NRG Energy : fuite de données clients déclarée à la SEC
+- Gironde Numérique : des pirates revendiquent 211 949 fichiers et des phishing ANTAI
+- FreeBSD 16.0 : pkgbase deviendra la seule méthode d&#39;installation du système de base
+https://elohyrr.github.io/veille/jours/2026-12-08/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-08/veille-2026-12-08.mp3" length="5420973" type="audio/mpeg"/>
+<itunes:duration>00:11:18</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Principal coupe tout, un routeur d&#39;occasion trop bavard et Wireshark 5.0</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-07/</link>

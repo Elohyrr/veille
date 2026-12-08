@@ -1,0 +1,486 @@
+{
+  "date": "2026-12-08",
+  "published_at": "2026-12-08T06:10:44Z",
+  "intro": "Journée chargée côté exploitation : un zero-day Exchange sans correctif, une faille TeamViewer notée CVSS 10.0 et une compromission de comptes GitHub chez HashiCorp. Côté pannes, LG Energy Solution redémarre ses usines par étapes.",
+  "topics": [
+    {
+      "id": "2026-12-08/hashicorp-github-comptes-bots-compromis",
+      "slug": "hashicorp-github-comptes-bots-compromis",
+      "theme": "breach",
+      "title": "HashiCorp : deux comptes bots GitHub compromis, clés de signature de releases probablement volées",
+      "summary": "Selon Aikido, le 5 décembre, deux comptes bots de HashiCorp (hc-github-team-secure-vault-core et hashibot-web) ont poussé des branches dans 12 dépôts, avec des workflows GitHub Actions et des tests Go qui volent des secrets de CI/CD et des jetons d'identité cloud. Les dépôts cités incluent Vault, Packer, les providers Terraform AWS, Google et Azure, et le portail développeur. Les identifiants ont été exfiltrés d'au moins six dépôts. Aikido affirme que l'attaquant a obtenu des clés de release de production et de staging, des identifiants du service de signature, un jeton Artifactory, un jeton de synchronisation du Terraform Registry, plusieurs jetons GitHub et un jeton API Vercel. Les branches temporaires ont été supprimées et les pull requests fermées peu après. Les secrets étaient encodés en Base64 ou en hexadécimal dans les journaux publics pour contourner le masquage de GitHub. Aikido n'a trouvé aucun code malveillant dans les branches par défaut, les branches de release, les versions publiées ou le site en production. À la date de l'article, ni HashiCorp ni IBM n'avait publié de déclaration.",
+      "why_it_matters": "Si vous consommez Terraform, Vault ou Packer, une signature valide ne suffit plus à prouver l'authenticité d'une future release. Aikido recommande de figer les versions, de suspendre les mises à jour automatiques, de conserver les fichiers de lock Terraform et d'attendre la confirmation de la rotation des identifiants par HashiCorp.",
+      "sources": [
+        {
+          "article_id": "c056",
+          "feed": "BleepingComputer",
+          "title": "HashiCorp GitHub breach exposes keys used to publish software",
+          "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+          "key": "link:https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/exchange-owa-zero-day-cve-2026-145693",
+      "slug": "exchange-owa-zero-day-cve-2026-145693",
+      "theme": "breach",
+      "title": "Exchange Server : zero-day CVE-2026-145693 (CVSS 9.3) exploité dans OWA, pas de correctif",
+      "summary": "Microsoft a averti dimanche qu'une faille d'usurpation dans Exchange Server, CVE-2026-145693 (CVSS 9.3), est exploitée dans la nature. Un e-mail forgé contenant du JavaScript s'exécute dans le navigateur de la victime lorsqu'elle l'ouvre dans Outlook Web Access et que certaines conditions d'interaction sont réunies. Aucune authentification n'est requise. Toutes les installations Exchange Server Subscription Edition sont touchées, ainsi que Exchange 2016 et 2019, hors support et considérés comme durablement vulnérables. Exchange Online n'est pas concerné. Aucun correctif n'existe : Microsoft promet une mise à jour pour SE, sans date. La mesure d'atténuation est identique à celle de CVE-2026-42897 (mai) : les serveurs qui l'ont conservée sont déjà protégés. Sur les serveurs en mise à jour de juin 2026 ou plus récente, l'Exchange Emergency Mitigation Service l'applique ; sinon, le script EOMT permet de l'appliquer à la main. Elle ne protège pas Internet Explorer ni le mode IE d'Edge et provoque des effets de bord, comme l'impression des calendriers OWA. Le chercheur Gregory Lesnewich de Proofpoint a signalé la faille. Aucun auteur d'attaque n'est nommé.",
+      "why_it_matters": "Si vous exploitez Exchange sur site, vérifiez dès maintenant l'état de la mitigation. Microsoft avait demandé de la retirer après la mise à jour de juillet, et une mitigation bloquée ne se réapplique pas seule. La commande Get-ExchangeServer avec MitigationsApplied et MitigationsBlocked liste l'état de chaque serveur.",
+      "sources": [
+        {
+          "article_id": "c138",
+          "feed": "SecurityWeek",
+          "title": "Microsoft Warns of Exploited Exchange Zero-Day",
+          "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+          "key": "link:https://securityweek.com/microsoft-warns-of-exploited-exchange-zero-day"
+        },
+        {
+          "article_id": "c142",
+          "feed": "The Hacker News",
+          "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+          "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+          "key": "link:https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/teamviewer-cve-2026-125690-cvss-10",
+      "slug": "teamviewer-cve-2026-125690-cvss-10",
+      "theme": "breach",
+      "title": "TeamViewer : chaîne de failles CVE-2026-125690 (CVSS 10.0), exécution de code à distance",
+      "summary": "TeamViewer a publié lundi des mises à jour pour toutes les plateformes supportées, qui corrigent CVE-2026-125690 (CVSS 10.0), une chaîne de vulnérabilités permettant d'exécuter du code à distance par le réseau. Sont concernés TeamViewer Remote, Tensor et ONE ; DEX, Frontline et Engage ne le sont pas. Selon BleepingComputer, la faille est exploitable sans authentification ni interaction. Un chercheur indépendant l'a signalée via le programme de bug bounty le 4 décembre. L'éditeur affirme n'avoir aucun indice d'exploitation et garde les détails techniques secrets jusqu'à ce que les clients aient mis à jour. Par précaution, une protection côté serveur fait que les clients vulnérables n'acceptent que les connexions de partenaires déjà connectés. Cette mesure ne remplace pas la mise à jour. Si la mise à jour est impossible, TeamViewer conseille d'arrêter les applications et services. watchTowr dit avoir reproduit la faille, avec certaines préconditions.",
+      "why_it_matters": "Les outils d'accès distant sont des cibles de choix. Inventoriez les postes avec TeamViewer, mettez à jour sans attendre et activez les mises à jour automatiques. Sur les machines où l'outil n'a pas lieu d'être, watchTowr suggère de bloquer la résolution DNS des sous-domaines TeamViewer et le trafic sur le port 5938.",
+      "sources": [
+        {
+          "article_id": "c099",
+          "feed": "The Hacker News",
+          "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+          "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+          "key": "link:https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+        },
+        {
+          "article_id": "c105",
+          "feed": "BleepingComputer",
+          "title": "TeamViewer urges customers to patch max severity RCE chain",
+          "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+          "key": "link:https://bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/lg-energy-solution-cyberattaque-production",
+      "slug": "lg-energy-solution-cyberattaque-production",
+      "theme": "outage",
+      "title": "LG Energy Solution : production suspendue dans le monde après une cyberattaque, reprise par étapes",
+      "summary": "LG Energy Solution, fabricant sud-coréen de batteries pour véhicules électriques, a suspendu la production sur tous ses sites après une cyberattaque détectée aux premières heures du 6 décembre. Il a coupé ses réseaux par précaution. Selon son dépôt réglementaire DART, l'incident touche 32,4 % de son chiffre d'affaires, un chiffre limité aux activités en Corée du Sud. Lundi soir, l'entreprise indiquait que 10 de ses 15 sites avaient terminé la récupération et repris la production ; les autres suivront après des contrôles. Des médias sud-coréens évoquent un rançongiciel, que l'entreprise n'a pas confirmé, et aucun groupe n'a revendiqué l'attaque. Selon ces médias, l'enquête n'a trouvé ni vol de technologie ou de données ni prise de contrôle des usines. Dans le même temps, LG CNS, la filiale informatique du groupe, a détecté une activité suspecte dans une infrastructure de postes virtuels utilisée par plusieurs sociétés LG. Le lien entre les deux incidents reste inconnu.",
+      "why_it_matters": "L'arrêt préventif de tout un réseau industriel montre le coût d'une segmentation insuffisante. Pour qui travaille avec un prestataire ou une filiale informatique partagée, le cas pose la question de la compromission par ce maillon, hypothèse non confirmée ici. À suivre : l'éventuelle revendication et la cause.",
+      "sources": [
+        {
+          "article_id": "c043",
+          "feed": "BleepingComputer",
+          "title": "LG Energy Solution cyberattack disrupts global production",
+          "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+          "key": "link:https://bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production"
+        },
+        {
+          "article_id": "c096",
+          "feed": "The Record",
+          "title": "Battery giant LG Energy Solution restarts some factories after cyberattack halts production",
+          "url": "https://therecord.media/lg-energy-cyberattack-factories",
+          "key": "link:https://therecord.media/lg-energy-cyberattack-factories"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/apereo-cas-attaque-assistee-ia-crowdstrike",
+      "slug": "apereo-cas-attaque-assistee-ia-crowdstrike",
+      "theme": "breach",
+      "title": "Apereo CAS : intrusions assistées par IA, environ 9 000 secrets TOTP exfiltrés",
+      "summary": "Selon CrowdStrike, un acteur inconnu a mené entre le 4 et le 9 octobre 2026 trois intrusions guidées par un humain et assistées par un agent LLM contre des serveurs Apereo CAS, solution SSO open source. Les cibles sont une société logistique américaine, un assureur multinational et un assureur américain. Le vecteur initial n'a pas été observé directement, mais les indices pointent vers une injection SpEL corrigée en septembre 2026, sans identifiant CVE. Elle permet l'exécution de commandes sans authentification via un en-tête de thème envoyé à la page de connexion. L'attaquant a exfiltré environ 9 000 graines TOTP d'une base MFA Oracle, des keytabs Kerberos, des clés de signature SAML et du matériel OAuth/JWT. Il a aussi tenté sans succès une élévation de privilèges Linux via CVE-2026-52910. Lors de la troisième intrusion, il a analysé une classe de chiffrement propriétaire en moins de six minutes. CrowdStrike y voit une activité de courtier d'accès initial, précurseur possible de rançongiciels.",
+      "why_it_matters": "Si vous exploitez CAS, vérifiez que la version corrigée de septembre est installée : l'absence de CVE a pu gêner le suivi. En cas de doute, renouvelez les graines TOTP, les clés de signature SAML et les secrets OAuth/JWT. Cela illustre aussi la rapidité des attaques assistées par IA.",
+      "sources": [
+        {
+          "article_id": "c058",
+          "feed": "The Hacker News",
+          "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+          "key": "link:https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/mise-a-jour-netfilter-conntrack-ipv6-correctifs",
+      "slug": "mise-a-jour-netfilter-conntrack-ipv6-correctifs",
+      "theme": "breach",
+      "title": "Mise à jour : Netfilter CVE-2026-139281, détails des correctifs noyau et état Debian et Ubuntu",
+      "summary": "ZATAZ détaille la faille CVE-2026-139281 du suivi de connexions Netfilter, présente depuis Linux 2.6.15 (2006). Lors du réassemblage de paquets IPv6 fragmentés, une troncature d'une valeur de position peut faire attribuer au trafic une destination différente de celle du noyau, ce qui contourne des règles iptables ou nftables. Red Hat la classe critique (9,1), alors que Canonical lui donne une priorité moyenne (6,9 en CVSS 4.0). Les correctifs sont dans les noyaux stables 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 et 7.3.6. Au 7 décembre, Debian Trixie propose le paquet 6.12.121-1 (DSA-6688-1), mais Bookworm reste signalée vulnérable. Chez Ubuntu, le paquet linux reste touché sur 22.04, 24.04 et 26.04 LTS selon l'état du 3 décembre. RHEL 8 et AlmaLinux 8 ont des mises à jour. Aucune exploitation confirmée n'est signalée. Red Hat suggère, en attendant, de désactiver temporairement IPv6 sur les machines qui peuvent s'en passer.",
+      "why_it_matters": "Vérifiez le noyau de vos hôtes et nœuds Kubernetes, surtout derrière un pare-feu à état. Appliquez le paquet de votre distribution puis redémarrez. Sur Debian Bookworm et Ubuntu LTS, aucun correctif n'est encore indiqué : surveillez les avis, ou coupez IPv6 si possible.",
+      "update_of": "2026-12-04/netfilter-conntrack-ipv6-cve-2026-139281",
+      "what_is_new": "Détail du mécanisme, liste des noyaux corrigés et état par distribution : Debian Trixie corrigée, Bookworm et Ubuntu LTS encore signalées vulnérables.",
+      "sources": [
+        {
+          "article_id": "c097",
+          "feed": "ZATAZ",
+          "title": "Linux corrige une faille de pare-feu vieille de 20 ans",
+          "url": "https://www.zataz.com/linux-corrige-une-faille-de-pare-feu-vieille-de-20-ans/",
+          "key": "link:https://zataz.com/linux-corrige-une-faille-de-pare-feu-vieille-de-20-ans"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/unhcr-irhis-fuite-660000",
+      "slug": "unhcr-irhis-fuite-660000",
+      "theme": "leak",
+      "title": "UNHCR : 660 000 personnes touchées par la brèche de la plateforme iRHIS",
+      "summary": "Selon un article relayé par DataBreaches.net, le Haut-Commissariat des Nations unies pour les réfugiés (UNHCR) indique qu'une cyberattaque récente a exposé les informations personnelles de 660 000 personnes dans au moins 11 pays. Dans une déclaration publiée vendredi, l'agence explique que sa plateforme Integrated Refugee Health Information System (iRHIS) a été compromise par une vulnérabilité. La plateforme est utilisée par des agents de l'UNHCR. Nous n'avons que l'extrait de l'article, sans détail sur la nature des données, la faille exploitée ni les mesures prises.",
+      "why_it_matters": "Les personnes concernées sont des réfugiés, un public particulièrement exposé en cas de fuite de données de santé. Le cas rappelle l'importance de corriger vite les applications web exposées. Les détails sont à confirmer dans la déclaration de l'UNHCR.",
+      "sources": [
+        {
+          "article_id": "c049",
+          "feed": "DataBreaches.net",
+          "title": "UN Refugee Agency says 660,000 impacted by data breach",
+          "url": "https://databreaches.net/2026/12/07/un-refugee-agency-says-660000-impacted-by-data-breach/",
+          "key": "link:https://databreaches.net/2026/12/07/un-refugee-agency-says-660000-impacted-by-data-breach"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/nrg-energy-fuite-clients",
+      "slug": "nrg-energy-fuite-clients",
+      "theme": "leak",
+      "title": "NRG Energy : fuite de données clients déclarée à la SEC",
+      "summary": "NRG Energy, entreprise du Fortune 500 qui vend de l'électricité et du gaz à huit millions de clients aux États-Unis et au Canada, a déclaré une fuite de données dans un dépôt auprès de la SEC vendredi. Un tiers non autorisé a obtenu des données de l'entreprise, dont des noms, adresses et dates de naissance d'un nombre limité de clients actuels et potentiels. NRG affirme que les centrales et le service client ne sont pas touchés et qu'aucune information financière n'a été compromise. L'enquête, menée avec des experts externes, se poursuit et l'ampleur n'est pas établie. NRG n'a pas indiqué la date de détection ni si une rançon a été demandée. Aucun groupe n'a revendiqué l'attaque. L'entreprise ne s'attend pas à un impact significatif sur son activité.",
+      "why_it_matters": "Des noms, adresses et dates de naissance suffisent à alimenter du phishing ciblé. Si vous êtes client de NRG, soyez vigilant face aux messages se présentant comme l'entreprise. Aucun mot de passe n'est mentionné. Le bilan définitif reste à venir.",
+      "sources": [
+        {
+          "article_id": "c115",
+          "feed": "BleepingComputer",
+          "title": "NRG Energy discloses data breach exposing customer information",
+          "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+          "key": "link:https://bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/gironde-numerique-operation-gironde",
+      "slug": "gironde-numerique-operation-gironde",
+      "theme": "leak",
+      "title": "Gironde Numérique : des pirates revendiquent 211 949 fichiers et des phishing ANTAI",
+      "summary": "Selon ZATAZ, des pirates (BlackHatSect0r, ElPr0fesor999, BabidiGhost, GhostHunters, BrokenHunters) revendiquent l'« Opération Gironde » contre Gironde Numérique et sa plateforme documentaire PODOC. Ils annoncent 211 949 fichiers et une base d'environ 210 000 enregistrements, avec 2 623 comptes utilisateurs, 10 561 dossiers de visa, 46 871 adresses e-mail uniques et 61 054 abonnés à une lettre d'information. ZATAZ a repéré plusieurs centaines de fichiers diffusés, dont des pièces d'identité d'élus, des billets d'avion et des documents marqués « Confidentiel ». Les pirates disent aussi détenir des pièces d'identité, des coordonnées bancaires, des extraits de casiers judiciaires et des décisions du tribunal judiciaire de Bordeaux. Ils affirment avoir utilisé une API de l'organisation pour envoyer de faux messages d'amende de 35 euros aux couleurs de l'ANTAI. Ces chiffres sont des revendications non vérifiées.",
+      "why_it_matters": "Si vous dépendez d'une collectivité de Gironde ou d'un service lié, attendez-vous à du phishing crédible, à base de fausses amendes. Pour les équipes, l'abus d'une API interne pour envoyer des messages frauduleux plaide pour surveiller l'usage sortant des API.",
+      "sources": [
+        {
+          "article_id": "c127",
+          "feed": "ZATAZ",
+          "title": "Gironde numérique : les pirates revendiquent le vol de milliers de docs et lancent des phishing",
+          "url": "https://www.zataz.com/gironde-numerique-les-pirates-revendiquent-le-vol-de-milliers-de-documents/",
+          "key": "link:https://zataz.com/gironde-numerique-les-pirates-revendiquent-le-vol-de-milliers-de-documents"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08/freebsd-16-pkgbase-seule-methode",
+      "slug": "freebsd-16-pkgbase-seule-methode",
+      "theme": "new_tech",
+      "title": "FreeBSD 16.0 : pkgbase deviendra la seule méthode d'installation du système de base",
+      "summary": "La FreeBSD Foundation a publié un billet confirmant qu'avec FreeBSD 16.0, attendue en décembre 2027, pkgbase sera la seule méthode supportée pour installer le système de base, à la place des distribution sets. pkgbase est disponible en préversion technique depuis FreeBSD 15.0. Le système de base est alors fourni sous forme de paquets gérés par pkg, comme les ports. La fondation met en avant la souplesse (ne pas installer le support 32 bits sans besoin), la simplification du travail des équipes de publication et de sécurité, qui n'ont plus à produire des diffs binaires pour freebsd-update, et la possibilité pour les dérivés de créer leurs propres paquets. Les mises à jour de sécurité de composants individuels deviennent plus simples à déployer.",
+      "why_it_matters": "Si vous exploitez des serveurs ou appliances FreeBSD, préparez le passage à pkg pour le système de base : tests de pkgbase possibles dès la 15.x, et fin de freebsd-update comme méthode principale à terme. Les images et automatisations basées sur les distribution sets seront à revoir.",
+      "sources": [
+        {
+          "article_id": "c009",
+          "feed": "Phoronix",
+          "title": "FreeBSD 16.0 Prepares For A Packaged Base System With pkgbase",
+          "url": "https://www.phoronix.com/news/FreeBSD-16-pkgbase",
+          "key": "link:https://phoronix.com/news/FreeBSD-16-pkgbase"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Exchange sans correctif, TeamViewer à 10 et HashiCorp piraté",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le mardi 8 décembre 2026, et c'est La veille. Max, bonjour.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Au programme aujourd'hui : un zero-day Exchange sans correctif, une faille TeamViewer notée 10, HashiCorp qui se fait piquer des accès, et puis des fuites, une usine de batteries à l'arrêt, et FreeBSD pour finir en douceur.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Commençons par Exchange. Microsoft a averti dimanche qu'une faille, la CVE 2026 tiret 145693, notée 9,3, est exploitée dans la nature. C'est dans Outlook Web Access.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça marche comment ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un e-mail forgé contient du JavaScript, qui s'exécute dans le navigateur de la victime quand elle l'ouvre dans OWA, si certaines conditions d'interaction sont réunies. Aucune authentification requise. Ça touche Exchange Subscription Edition, mais aussi 2016 et 2019, hors support, donc durablement vulnérables. Exchange Online n'est pas concerné.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pas de correctif ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non. Microsoft promet une mise à jour pour la SE, sans date. Il y a une mitigation, la même que pour la CVE 2026 tiret 42897 de mai. Si tu l'avais gardée, tu es déjà protégé. Sur une mise à jour de juin 2026 ou plus récente, le service de mitigation d'urgence l'applique. Sinon, il y a le script EOMT pour le faire à la main.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le piège, c'est que Microsoft avait demandé de la retirer après la mise à jour de juillet. Et une mitigation bloquée ne se réapplique pas toute seule. Donc perso, je lancerais Get-ExchangeServer avec MitigationsApplied et MitigationsBlocked dès ce matin.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et elle a des effets de bord : elle ne protège pas Internet Explorer ni le mode IE d'Edge, et l'impression des calendriers OWA est cassée. Le chercheur Gregory Lesnewich de Proofpoint a signalé la faille, et aucun auteur d'attaque n'est nommé.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Deuxième gros morceau : TeamViewer, CVE 2026 tiret 125690, CVSS 10,0. Une chaîne de vulnérabilités qui permet d'exécuter du code à distance par le réseau.",
+      "style": "energetic"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un 10, sérieux ? Sans authentification ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, sans authentification ni interaction, selon BleepingComputer. Sont concernés TeamViewer Remote, Tensor et ONE. DEX, Frontline et Engage ne le sont pas. Un chercheur indépendant l'a signalée le 4 décembre via le bug bounty, et les mises à jour sont sorties lundi.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exploitée ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "L'éditeur dit n'avoir aucun indice d'exploitation et garde les détails secrets. Par précaution, une protection côté serveur fait que les clients vulnérables n'acceptent que les partenaires déjà connectés. Mais ça ne remplace pas la mise à jour. Et watchTowr dit avoir reproduit la faille, avec certaines préconditions.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc on inventorie les postes, on met à jour, on active l'auto-update. Et là où l'outil ne sert à rien, watchTowr suggère de bloquer le DNS des sous-domaines TeamViewer et le trafic sur le port 5938.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons à HashiCorp, pas très rassurant. Selon Aikido, le 5 décembre, deux comptes bots de HashiCorp ont poussé des branches dans 12 dépôts, avec des workflows GitHub Actions et des tests Go qui volent des secrets de CI/CD et des jetons d'identité cloud.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Quels dépôts ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Vault, Packer, les providers Terraform AWS, Google et Azure, et le portail développeur. Les identifiants ont été exfiltrés d'au moins six dépôts. Aikido affirme que l'attaquant a obtenu des clés de release de production et de staging, des identifiants du service de signature, un jeton Artifactory, un jeton du Terraform Registry, plusieurs jetons GitHub et un jeton Vercel.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aïe. Et ils ont fait ça discrètement ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les branches ont été supprimées et les pull requests fermées peu après. Les secrets étaient encodés en Base64 ou en hexadécimal dans les logs publics, pour contourner le masquage de GitHub. Bonne nouvelle : Aikido n'a trouvé aucun code malveillant dans les branches par défaut, les releases, les versions publiées ou le site. Mais ni HashiCorp ni IBM n'avaient fait de déclaration à la date de l'article.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le vrai sujet, c'est qu'une signature valide ne prouve plus l'authenticité d'une future release. Aikido recommande de figer les versions, de suspendre les mises à jour automatiques, de garder les fichiers de lock Terraform et d'attendre la confirmation de la rotation des identifiants.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bien d'accord. Dans le même genre, CrowdStrike raconte des intrusions contre Apereo CAS, le SSO open source. Entre le 4 et le 9 octobre 2026, trois intrusions guidées par un humain mais assistées par un agent LLM.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Contre qui ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Une société logistique américaine, un assureur multinational et un assureur américain. Le vecteur initial n'a pas été observé, mais ça pointe vers une injection SpEL corrigée en septembre, sans CVE. Elle permet d'exécuter des commandes sans authentification via un en-tête de thème envoyé à la page de connexion.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et ils ont pris quoi ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Environ 9 000 graines TOTP d'une base MFA Oracle, des keytabs Kerberos, des clés de signature SAML et du matériel OAuth et JWT. Ils ont aussi tenté une élévation de privilèges Linux via la CVE 2026 tiret 52910, sans succès. Et à la troisième intrusion, ils ont analysé une classe de chiffrement propriétaire en moins de six minutes.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Six minutes, ça illustre bien la vitesse de l'IA. CrowdStrike y voit un courtier d'accès initial, donc possible précurseur de rançongiciels. Si tu exploites CAS, vérifie la version de septembre, car l'absence de CVE a pu gêner le suivi. Dans le doute, tu renouvelles graines TOTP, clés SAML et secrets OAuth.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Côté noyau, tu te souviens de la faille Netfilter sur IPv6, la CVE 2026 tiret 139281, qu'on avait vue vendredi ? Il y a du détail.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Elle est présente depuis Linux 2.6.15, en 2006. Au réassemblage de paquets IPv6 fragmentés, une troncature de valeur de position peut faire attribuer au trafic une destination différente de celle du noyau. Résultat, des règles iptables ou nftables contournées.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les correctifs ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans les noyaux stables 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 et 7.3.6. Côté distributions : Debian Trixie a le paquet 6.12.121-1, mais Bookworm reste vulnérable. Ubuntu 22.04, 24.04 et 26.04 LTS aussi, selon l'état du 3 décembre. RHEL 8 et AlmaLinux 8 ont leurs mises à jour.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Red Hat la classe critique à 9,1, Canonical en priorité moyenne. Pas d'exploitation confirmée. En attendant, Red Hat suggère de couper IPv6 là où on peut s'en passer. Et n'oublie pas les nœuds Kubernetes.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté pannes maintenant : LG Energy Solution, fabricant sud-coréen de batteries, a suspendu la production sur tous ses sites après une cyberattaque détectée aux premières heures du 6 décembre. Réseaux coupés par précaution.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça repart ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Lundi soir, 10 sites sur 15 avaient fini la récupération et repris. Les autres suivront après des contrôles. L'incident touche 32,4 % du chiffre d'affaires, limité aux activités en Corée du Sud. Des médias évoquent un rançongiciel, non confirmé, et personne n'a revendiqué.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et en parallèle, LG CNS, la filiale informatique, a détecté une activité suspecte dans une infrastructure de postes virtuels utilisée par plusieurs sociétés LG. Le lien entre les deux reste inconnu, donc prudence.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon ces médias, pas de vol de technologie ni de données, ni de prise de contrôle des usines. Mais couper tout un réseau industriel, ça pose la question de la segmentation, à mon avis.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons aux fuites. L'UNHCR indique qu'une cyberattaque récente a exposé les informations personnelles de 660 000 personnes dans au moins 11 pays, via sa plateforme de santé iRHIS, compromise par une vulnérabilité.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On a très peu de détails, juste un extrait d'article relayé par DataBreaches.net. Ni la nature des données, ni la faille, ni les mesures. Mais des réfugiés et de la santé, c'est un public particulièrement exposé. À confirmer dans la déclaration.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Autre fuite : NRG Energy, qui vend électricité et gaz à huit millions de clients aux États-Unis et au Canada, a déclaré ça à la SEC vendredi. Un tiers non autorisé a obtenu des noms, adresses et dates de naissance d'un nombre limité de clients actuels et potentiels.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "NRG dit que les centrales et le service client ne sont pas touchés, et qu'aucune info financière n'est compromise. L'enquête continue, l'ampleur n'est pas établie, pas de date de détection, pas de revendication. Pas de mot de passe mentionné, mais ces données suffisent pour du phishing ciblé.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et chez nous, en France, ZATAZ parle de Gironde Numérique.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des pirates revendiquent l'Opération Gironde contre Gironde Numérique et sa plateforme documentaire PODOC. Ils annoncent 211 949 fichiers, 2 623 comptes utilisateurs, 10 561 dossiers de visa, 46 871 adresses e-mail uniques. ZATAZ a repéré plusieurs centaines de fichiers diffusés, dont des pièces d'identité d'élus et des documents marqués confidentiel.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le coup des amendes ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils disent avoir utilisé une API de l'organisation pour envoyer de faux messages d'amende de 35 euros aux couleurs de l'ANTAI. Attention, ces chiffres sont des revendications non vérifiées. Mais côté équipes, ça plaide pour surveiller l'usage sortant des API, et côté citoyens, méfiance avec les fausses amendes.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "On finit avec FreeBSD. La Fondation confirme qu'avec FreeBSD 16.0, attendue en décembre 2027, pkgbase sera la seule méthode supportée pour installer le système de base, à la place des distribution sets.",
+      "style": "relaxed, upbeat"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Concrètement, ça change quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le système de base arrive sous forme de paquets gérés par pkg, comme les ports. Tu peux par exemple ne pas installer le support 32 bits. Les équipes de publication et de sécurité n'ont plus à produire des diffs binaires pour freebsd-update, et les dérivés peuvent faire leurs propres paquets. Les mises à jour de sécurité de composants individuels sont aussi plus simples à déployer.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et pkgbase est en préversion technique depuis la 15.0, donc tu peux déjà tester. Les images et automatisations basées sur les distribution sets seront à revoir.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Si tu as du Exchange, du TeamViewer ou du Terraform, ça commence par là.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Bonne journée à tous, et à demain.",
+      "style": "warm"
+    }
+  ],
+  "episode": {
+    "title": "Exchange sans correctif, TeamViewer à 10 et HashiCorp piraté",
+    "release_tag": "ep-2026-12-08",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-08/veille-2026-12-08.mp3",
+    "bytes": 5420973,
+    "duration_s": 678,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 45557,
+      "out": 6377,
+      "cost_usd": 0.245994
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 8027,
+      "out": 5701,
+      "cost_usd": 0.089114
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 42080,
+      "out": 6655,
+      "cost_usd": 0.011743300000000002
+    }
+  }
+}
