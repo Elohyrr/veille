@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-09",
+  "published_at": "2026-12-09T06:12:06Z",
+  "intro": "Journée chargée côté correctifs : un Patch Tuesday record chez Microsoft, deux failles Kubernetes et une chaîne CI HashiCorp qui impose de suspendre les mises à jour automatiques. Côté pannes, Latitude.sh coupe ses VM.",
+  "topics": [
+    {
+      "id": "2026-12-09/hashicorp-pause-mises-a-jour-automatiques",
+      "slug": "hashicorp-pause-mises-a-jour-automatiques",
+      "theme": "breach",
+      "title": "Mise à jour : HashiCorp demande de suspendre les mises à jour automatiques après l'attaque CI",
+      "summary": "HashiCorp a restreint la publication de nouvelles versions et conseille d'éviter temporairement les mises à jour automatiques de Terraform, Vault et de ses autres produits. Son bulletin indique avoir identifié une activité potentiellement malveillante dans ses systèmes d'intégration continue et enquêter sur un accès possible aux identifiants servant à construire, signer et distribuer ses logiciels. L'éditeur dit n'avoir trouvé aucune preuve de compromission des versions publiées. Selon SafeDep, un job malveillant dans le dépôt du fournisseur Google Cloud a écrit des identifiants de signature et de publication dans des artefacts de workflow, dont des identifiants du service Signore, des clés de release de production et de staging, et un jeton de synchronisation vers le Terraform Registry. Aikido compte au moins six dépôts où des identifiants semblent avoir quitté la CI. Les artefacts ont expiré et GitHub n'indique pas qui les a téléchargés : un usage malveillant ne peut pas être exclu. Aucun jeton volé n'avait été vu en usage au moment des analyses, et StepSecurity n'a constaté aucun nouveau tag ni release. Les secrets stockés dans les serveurs Vault des clients ne sont pas concernés par les constats publics.",
+      "why_it_matters": "Si vos pipelines mettent à jour Terraform, ses providers ou Vault automatiquement, suspendez-les jusqu'à la fin de l'enquête et la rotation des identifiants de signature. Épinglez les versions de providers avec un fichier de verrouillage, installez uniquement par les canaux officiels et relisez vos journaux d'activité.",
+      "update_of": "2026-12-08/hashicorp-github-comptes-bots-compromis",
+      "what_is_new": "HashiCorp a publié un bulletin demandant de suspendre les mises à jour automatiques et a restreint ses releases. Des analyses de SafeDep, Aikido et StepSecurity détaillent les identifiants de signature exposés.",
+      "sources": [
+        {
+          "article_id": "c148",
+          "feed": "The Hacker News",
+          "title": "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack",
+          "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
+          "key": "link:https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/patch-tuesday-decembre-2026-record",
+      "slug": "patch-tuesday-decembre-2026-record",
+      "theme": "breach",
+      "title": "Patch Tuesday de décembre 2026 : 1 541 failles corrigées, dont NemesIIS sur IIS",
+      "summary": "Microsoft a publié le Patch Tuesday de décembre 2026, qualifié de plus important de son histoire : 1 541 vulnérabilités corrigées, dont 105 classées critiques (78 exécutions de code à distance, 26 élévations de privilèges). BleepingComputer compte deux failles divulguées publiquement et deux zero-days exploités. 736 failles concernent Windows. Microsoft s'appuie de plus en plus sur l'IA pour découvrir et corriger des vulnérabilités. Le décompte exclut 548 failles corrigées plus tôt dans le mois, dont 546 dans Mariner. La faille à prioriser selon BleepingComputer est CVE-2026-142748, surnommée NemesIIS, une exécution de code à distance critique dans .NET Framework. Elle permet à un attaquant non authentifié d'exécuter du code sur un serveur IIS avec ASP.NET par une seule requête HTTP, sans application personnalisée ni configuration non standard. Elle touche Windows Server 2012 à 2025. OpenAI indique qu'elle permet aussi une exécution de code non authentifiée sur un Exchange Server testé. Searchlight Cyber retient les détails techniques. Microsoft a publié des mesures d'atténuation pour Azure WAF.",
+      "why_it_matters": "Si vous exploitez des serveurs IIS avec ASP.NET Framework, ou Exchange, installez les mises à jour en priorité : la faille est exploitable sans authentification, à distance. Avec ce volume, prévoyez un cycle de tests plus long et une priorisation par exposition Internet.",
+      "sources": [
+        {
+          "article_id": "c051",
+          "feed": "BleepingComputer",
+          "title": "Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/",
+          "key": "link:https://bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/kubernetes-cve-2026-124275-et-126533",
+      "slug": "kubernetes-cve-2026-124275-et-126533",
+      "theme": "breach",
+      "title": "Kubernetes : CVE-2026-124275 et CVE-2026-126533 (CVSS 8.0 et 8.8), correctifs 1.35.12, 1.36.8, 1.37.4",
+      "summary": "Le projet Kubernetes publie deux failles notées High. CVE-2026-124275 (CVSS 8.0) : un utilisateur authentifié pouvant créer ou modifier une CustomResourceDefinition et lire ses ressources peut exécuter du code avec les droits du processus kube-apiserver. L'exécution de code est confirmée, selon le binaire et l'architecture CPU. Un déni de service est possible sur toute build. Le chemin vulnérable passe par un additionalPrinterColumns[].jsonPath utilisant le mot-clé range. Correctifs : kube-apiserver v1.37.4, v1.36.8, v1.35.12 et client-go v0.37.4, v0.36.8, v0.35.12. CVE-2026-126533 (CVSS 8.8) : un utilisateur pouvant créer des ressources et contrôler Services, Pods ou Nodes peut obtenir le jeton du compte de service du garbage collector de kube-controller-manager, qui peut lire et modifier toute ressource, Secrets compris. Une référence de propriétaire forgée suffit. Les clusters kubeadm sont concernés, car --use-service-account-credentials=true y est activé. Dans les deux cas, du code présent depuis plusieurs années touche aussi des versions non supportées. Des ValidatingAdmissionPolicy d'atténuation sont fournies.",
+      "why_it_matters": "Tout cluster Kubernetes en 1.35 à 1.37 est probablement concerné. Planifiez la montée de version, et d'ici là déployez les politiques d'admission proposées. Pour la première faille, listez vos CRD avec jsonPath contenant range grâce à la commande de l'avis. Mettez aussi à jour client-go dans vos composants.",
+      "sources": [
+        {
+          "article_id": "c084",
+          "feed": "Kubernetes CVE",
+          "title": "CVE-2026-124275",
+          "url": "https://github.com/kubernetes/kubernetes/issues/144789",
+          "key": "link:https://github.com/kubernetes/kubernetes/issues/144789"
+        },
+        {
+          "article_id": "c083",
+          "feed": "Kubernetes CVE",
+          "title": "CVE-2026-126533",
+          "url": "https://github.com/kubernetes/kubernetes/issues/144790",
+          "key": "link:https://github.com/kubernetes/kubernetes/issues/144790"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/latitude-sh-vm-suspendues-incident",
+      "slug": "latitude-sh-vm-suspendues-incident",
+      "theme": "outage",
+      "title": "Latitude.sh suspend ses VM et coupe son API après un incident de sécurité",
+      "summary": "Le fournisseur Latitude.sh, filiale de l'australien Megaport, a suspendu l'accès à ses machines virtuelles et mis hors ligne ses services de gestion pendant une enquête sur un incident de sécurité. L'API de gestion a été coupée lundi, avec le tableau de bord, la CLI et le provider Terraform ; les VM ont été éteintes plus tard. Les serveurs dédiés déjà en fonctionnement restent en ligne. Latitude.sh demande à tous ses clients de changer les mots de passe root, de vérifier les clés SSH, de renouveler les secrets stockés sur les serveurs et de surveiller toute activité suspecte. À 10 h 17 UTC mardi, l'entreprise n'avait indiqué ni la cause, ni l'éventuelle compromission de systèmes clients, ni la date de reprise. Un cabinet externe assiste les investigations. Megaport indique que son réseau cœur est séparé et opérationnel, et a obtenu une suspension de cotation à l'ASX. Fly.io, qui loue des serveurs dédiés chez Latitude.sh, vérifie ses machines et ne confirme aucun impact.",
+      "why_it_matters": "Si vous hébergez des VM ou des serveurs chez Latitude.sh, appliquez sans attendre la rotation demandée : mots de passe root, clés SSH et secrets. Vérifiez aussi vos dépendances indirectes, comme les fournisseurs qui louent du bare metal chez eux. Prévoyez une procédure de reprise qui ne dépende pas de l'API du fournisseur.",
+      "sources": [
+        {
+          "article_id": "c118",
+          "feed": "The Hacker News",
+          "title": "Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident",
+          "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+          "key": "link:https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/exchange-owa-ajoute-au-kev",
+      "slug": "exchange-owa-ajoute-au-kev",
+      "theme": "breach",
+      "title": "Mise à jour : Exchange CVE-2026-145693 ajoutée au KEV, atténuation d'urgence seulement",
+      "summary": "La CISA a ajouté lundi CVE-2026-145693 (CVSS 9.3) à son catalogue KEV. Il s'agit d'une neutralisation incorrecte des entrées dans Outlook sur le web : un attaquant non authentifié envoie un e-mail forgé qui, lorsqu'un utilisateur l'ouvre dans OWA, exécute un script dans sa session et permet de lire ou d'envoyer du courrier en son nom. Microsoft confirme une exploitation dans la nature. L'atténuation est la même que pour CVE-2026-42897, une faille XSS exploitée en zero-day et corrigée en juin. Microsoft précise que c'est une mesure d'urgence, pas une mise à jour permanente, et qu'elle ne protège pas les sessions OWA ouvertes avec Internet Explorer ou Edge en mode IE, faute de support de la Content Security Policy. Selon Shadowserver, plus de 5 400 instances Exchange exposées restent vulnérables à CVE-2026-42897, sur environ 78 500 accessibles publiquement. Les agences fédérales américaines ont jusqu'au 10 décembre 2026. Proofpoint, qui a signalé la faille, ne donne pas de détails supplémentaires.",
+      "why_it_matters": "Si vous exposez OWA, appliquez l'atténuation d'urgence maintenant et bloquez l'accès depuis des navigateurs en mode IE. Surveillez la publication du correctif définitif, et regardez dans les boîtes de vos utilisateurs les envois inhabituels.",
+      "update_of": "2026-12-08/exchange-owa-zero-day-cve-2026-145693",
+      "what_is_new": "La CISA a inscrit la faille au KEV avec une échéance au 10 décembre. Microsoft précise que l'atténuation est celle de CVE-2026-42897 et ne couvre pas les sessions OWA via IE ou Edge en mode IE.",
+      "sources": [
+        {
+          "article_id": "c161",
+          "feed": "The Hacker News",
+          "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+          "key": "link:https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/woolworths-second-incident-boutique-en-ligne",
+      "slug": "woolworths-second-incident-boutique-en-ligne",
+      "theme": "outage",
+      "title": "Mise à jour : Woolworths coupe sa boutique en ligne après un nouvel incident",
+      "summary": "Après la fuite annoncée la semaine dernière, Woolworths a indiqué dans une notification à l'ASX avoir détecté un second incident de cybersécurité. Le groupe a coupé temporairement ses achats en ligne et son programme Everyday Rewards pour Woolworths Supermarkets en Australie et Nouvelle-Zélande, BIG W et Milkrun, afin d'isoler les systèmes touchés. Les magasins restent ouverts. Woolworths travaille avec l'Australian Signals Directorate, le National Office of Cyber Security et des experts externes. L'entreprise n'a pas dit quand elle a découvert la brèche ni si une rançon est demandée. Selon BleepingComputer, un acteur sous le pseudonyme KrimCo a revendiqué l'attaque lundi sur le forum Exploit. Il propose pour 100 000 à 200 000 dollars une archive de 90 Go qu'il dit volée, avec des noms, e-mails, téléphones, dates de naissance et adresses de plus de 10 millions de personnes. Rien ne confirme à ce stade le lien entre les deux incidents.",
+      "why_it_matters": "Pour un lecteur ayant un compte Woolworths, la prudence face au phishing s'impose, sachant que le groupe affirme que mots de passe et données financières ne sont pas touchés. Pour les équipes SRE, c'est un exemple de coupure volontaire de services pour isoler un incident, avec des conséquences métier immédiates.",
+      "update_of": "2026-12-05/woolworths-14-millions-dossiers",
+      "what_is_new": "Woolworths a détecté un second incident et coupé ses achats en ligne et Everyday Rewards. Un acteur nommé KrimCo revendique la vente des données sur un forum.",
+      "sources": [
+        {
+          "article_id": "c149",
+          "feed": "BleepingComputer",
+          "title": "Woolworths shuts down website, online shopping after new breach",
+          "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+          "key": "link:https://bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/transnet-ports-durban-cyberattaque",
+      "slug": "transnet-ports-durban-cyberattaque",
+      "theme": "outage",
+      "title": "Transnet : cinq terminaux à conteneurs de Durban paralysés par une cyberattaque",
+      "summary": "L'opérateur portuaire public sud-africain Transnet Port Terminals a commencé lundi à remettre en service cinq terminaux à conteneurs de Durban, arrêtés ce week-end après ce qu'il décrit comme une cyberattaque. Le logiciel d'exploitation Navis, mis hors ligne, est de nouveau accessible au personnel. Les terminaux restants doivent revenir par phases, deux à la fois. Transnet dit avoir détecté un logiciel malveillant vendredi après-midi et isolé aussitôt les serveurs touchés. La menace serait contenue et il n'y aurait pas d'indice initial de données compromises. L'entreprise a invoqué la force majeure. Le terminal indépendant Durban Gateway Terminal, non touché, traitait encore un arriéré de navires estimé à 17,2 jours. Une chercheuse de l'université de Stellenbosch juge qu'il est trop tôt pour savoir si les attaquants visaient des données ou une perturbation. Une attaque par rançongiciel avait déjà perturbé les terminaux de Transnet en juillet 2021.",
+      "why_it_matters": "L'incident montre qu'une panne logicielle de gestion (ici Navis) paralyse une infrastructure physique. Pour vos propres systèmes critiques, testez la reprise par étapes et le fonctionnement dégradé manuel. La cause technique n'est pas connue à ce stade.",
+      "sources": [
+        {
+          "article_id": "c125",
+          "feed": "SecurityWeek",
+          "title": "South Africa’s Ports Operator Races to Restore Container Terminal Operations After Cyberattack",
+          "url": "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/",
+          "key": "link:https://securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/australia-post-5-millions-clients",
+      "slug": "australia-post-5-millions-clients",
+      "theme": "leak",
+      "title": "Australia Post : données de 5 millions de clients et 335 000 employés volées",
+      "summary": "Australia Post a annoncé une fuite de données détectée vendredi. Les attaquants ont volé des informations sur environ 5 millions de clients et 335 000 employés actuels et anciens. Pour les clients, il s'agit uniquement de noms, adresses postales et e-mails. Pour les employés, les données comprennent aussi téléphone, date de naissance, informations d'emploi, salaire et nom du fonds de retraite. L'entreprise affirme qu'aucune donnée bancaire, carte de paiement ou pièce d'identité n'est concernée et que l'incident est contenu, sans impact sur les opérations. Elle a notifié l'Office of the Australian Information Commissioner et prévient les personnes touchées. Elle n'a pas précisé quels systèmes ont été atteints, si une rançon est demandée, ni comment les pirates sont entrés. Un expert cité par The Record estime que les données des employés permettent de se faire passer pour un collègue auprès d'un support technique.",
+      "why_it_matters": "Pas de mot de passe exposé, mais les données de salaire et de naissance facilitent l'ingénierie sociale. Si vous gérez un support informatique, renforcez la vérification d'identité pour les réinitialisations de mot de passe et de MFA. Les personnes concernées doivent surveiller le phishing.",
+      "sources": [
+        {
+          "article_id": "c140",
+          "feed": "BleepingComputer",
+          "title": "Australia Post discloses data breach affecting 5 million customers",
+          "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+          "key": "link:https://bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers"
+        },
+        {
+          "article_id": "c064",
+          "feed": "The Record",
+          "title": "Australian postal service hack impacts 5 million, exposes employee salary and investment data",
+          "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached",
+          "key": "link:https://therecord.media/australia-post-hacked-employee-customer-data-breached"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/nestle-revendications-emperador-cabal",
+      "slug": "nestle-revendications-emperador-cabal",
+      "theme": "leak",
+      "title": "Nestlé enquête sur un incident revendiqué par deux groupes, dont des annuaires Entra ID",
+      "summary": "Nestlé indique enquêter sur des indications d'incident de cybersécurité, avec l'aide d'experts externes, sans impact sur ses opérations à ce stade. Dimanche soir, le groupe Emperador a revendiqué une intrusion, publié 218,4 Ko de données et exigé 80 millions de dollars. Il affirme détenir 51 Go, soit 360 000 fichiers : enregistrements Microsoft Entra ID, photos d'identité d'employés, journaux de paiement, données financières, données clients et tâches SAP. Lundi, The CABAL a revendiqué à son tour et publié une archive de 62 Mo avec 987 400 enregistrements de l'annuaire Entra ID. Emperador annonce 987 909 enregistrements. BleepingComputer a vérifié que les échantillons des deux groupes contiennent les mêmes comptes d'employés et d'invités. Il ne sait pas si les groupes sont liés, ni s'ils ont une source commune. Les journaux de NestPay datés du 8 octobre 2026 ne contenaient pas de données personnelles ni de cartes. Nestlé n'a confirmé ni vol ni méthode d'intrusion.",
+      "why_it_matters": "Un annuaire Entra ID exposé donne la liste des comptes, titres et départements, utile pour du phishing ciblé ou du vishing sur SSO. Si vous gérez un annuaire d'entreprise, vérifiez les comptes invités, imposez le MFA résistant au phishing et sensibilisez le support.",
+      "sources": [
+        {
+          "article_id": "c077",
+          "feed": "BleepingComputer",
+          "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+          "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+          "key": "link:https://bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09/matrix-recommande-par-esam-suede",
+      "slug": "matrix-recommande-par-esam-suede",
+      "theme": "new_tech",
+      "title": "Matrix : la Suède recommande le protocole pour la fédération de messagerie publique",
+      "summary": "Le 4 décembre 2026, le comité de pilotage d'eSam, programme de collaboration numérique du secteur public suédois, a recommandé à ses membres d'utiliser et de promouvoir Matrix comme standard ouvert de fédération entre solutions de chat. eSam réunit 41 agences, dont Försäkringskassan, Trafikverket et MSB. Il ne recommande aucun logiciel précis : chaque agence garde son outil s'il gère Matrix. En mai, Försäkringskassan et Trafikverket avaient mis en service une fédération Matrix entre elles. Selon It's FOSS, d'autres acteurs européens l'utilisent : la Commission européenne (plus de 40 000 agents), Tchap en France (plus de 650 000 utilisateurs), BwMessenger et TI-Messenger en Allemagne, Luxchat au Luxembourg, et l'OTAN. Element, éditeur lié au projet, dit que plus de 35 gouvernements utilisent des systèmes Matrix ; ces chiffres viennent d'Element. Une démonstration de fédération transfrontalière a eu lieu à Malmö, avec des implémentations différentes.",
+      "why_it_matters": "Si vous auto-hébergez Matrix, ou envisagez de le faire, ce soutien institutionnel renforce la pérennité du protocole et l'interopérabilité entre implémentations. À suivre pour un choix de messagerie interne souveraine. Les chiffres d'adoption sont publiés par Element, il faut les lire avec ce recul.",
+      "sources": [
+        {
+          "article_id": "c089",
+          "feed": "It's FOSS",
+          "title": "Open Protocol Matrix Is Winning European Governments",
+          "url": "https://feed.itsfoss.com/link/24361/17562327/matrix-winning-european-governments",
+          "key": "link:https://feed.itsfoss.com/link/24361/17562327/matrix-winning-european-governments"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Patch Tuesday record, HashiCorp en pause et Kubernetes à patcher",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le mercredi 9 décembre 2026, et c'est La veille. Au programme aujourd'hui : un Patch Tuesday monstre, HashiCorp qui demande de freiner, Kubernetes, et pas mal de fuites de données.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Une journée de patchs, donc. Café en main, on attaque ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On attaque. Tu te souviens de HashiCorp, l'histoire des comptes bots GitHub compromis, qu'on a vue hier ? Il y a une suite. Ils ont publié un bulletin pour demander d'éviter les mises à jour automatiques de Terraform, Vault et de leurs autres produits, et ils ont restreint la publication de nouvelles versions.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe. Et c'est quoi le risque exactement ? Ils disent que les versions publiées sont touchées ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, ils n'ont trouvé aucune preuve de compromission des versions publiées. Mais ils enquêtent sur un accès possible aux identifiants qui servent à construire, signer et distribuer leurs logiciels. Selon SafeDep, un job malveillant dans le dépôt du fournisseur Google Cloud a écrit des identifiants de signature et de publication dans des artefacts de workflow. Y compris des clés de release de production et de staging, et un jeton de synchronisation vers le Terraform Registry.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, des clés de signature dans des artefacts de workflow ? Et les artefacts ont expiré, donc on ne sait pas qui les a téléchargés ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. GitHub n'indique pas qui les a récupérés, donc un usage malveillant ne peut pas être exclu. Aikido compte au moins six dépôts où des identifiants semblent avoir quitté la CI. Côté rassurant : aucun jeton volé n'a été vu en usage, StepSecurity n'a vu aucun nouveau tag ni release, et les secrets dans les serveurs Vault des clients ne sont pas concernés par les constats publics.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc en pratique : on suspend les mises à jour automatiques, on épingle les versions de providers avec un fichier de verrouillage, on installe par les canaux officiels et on relit ses journaux. Perso, c'est le genre de jour où je suis content d'avoir du lock file.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà. Bon, et comme on parlait de patchs, passons au Patch Tuesday de Microsoft. Il est qualifié de plus gros de leur histoire : 1 541 vulnérabilités corrigées.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Mille cinq cent quarante et une ? Sérieux ? C'est un autre sport, là.",
+      "style": "astonished"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dont 105 critiques, avec 78 exécutions de code à distance et 26 élévations de privilèges. 736 failles touchent Windows. BleepingComputer compte deux failles divulguées publiquement et deux zero-days exploités. Microsoft s'appuie de plus en plus sur l'IA pour découvrir et corriger les failles. Et le décompte exclut 548 failles corrigées plus tôt dans le mois, dont 546 dans Mariner.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et dans tout ça, il y en a une à regarder en premier, j'imagine ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, la CVE 2026 tiret 142748, surnommée NemesIIS. Une exécution de code à distance critique dans .NET Framework. Un attaquant non authentifié peut exécuter du code sur un serveur IIS avec ASP.NET avec une seule requête HTTP, sans application personnalisée ni configuration non standard. Ça touche Windows Server 2012 à 2025.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Une seule requête, sans rien de spécial... Ça ne pardonne pas.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "OpenAI indique que ça permet aussi une exécution de code non authentifiée sur un Exchange Server testé. Searchlight Cyber garde les détails techniques pour l'instant, et Microsoft a publié des mesures d'atténuation pour Azure WAF. Mon conseil : priorité aux serveurs IIS et Exchange, puis tri par exposition Internet, avec un cycle de tests plus long vu le volume.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et justement, Exchange, on a une suite aussi. Hier on parlait du zero-day CVE 2026 tiret 145693 dans Outlook sur le web. La CISA l'a ajouté à son catalogue KEV, avec une échéance au 10 décembre pour les agences fédérales américaines, donc demain.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Rappelle-moi le principe ?",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un attaquant non authentifié envoie un e-mail forgé. Quand l'utilisateur l'ouvre dans OWA, un script s'exécute dans sa session, et l'attaquant peut lire ou envoyer du courrier en son nom. Microsoft confirme l'exploitation dans la nature. Et il n'y a pas de correctif : seulement une atténuation d'urgence, la même que pour la CVE 2026 tiret 42897, un XSS corrigé en juin.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc pas un correctif permanent.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Non, Microsoft le dit clairement. Et elle ne protège pas les sessions OWA ouvertes avec Internet Explorer ou Edge en mode IE, faute de support de la Content Security Policy. Donc il faut bloquer l'accès depuis ces navigateurs. Pour l'ampleur : selon Shadowserver, plus de 5 400 instances restent vulnérables à l'ancienne faille, sur environ 78 500 accessibles publiquement.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc on applique l'atténuation, on guette le vrai correctif, et on regarde dans les boîtes des utilisateurs s'il y a des envois inhabituels. Allez, Kubernetes maintenant, avec deux failles notées High.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Je suis tout ouïe. Elles se passent comment ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La première, CVE 2026 tiret 124275, CVSS 8.0. Un utilisateur authentifié qui peut créer ou modifier une CustomResourceDefinition et lire ses ressources peut exécuter du code avec les droits du processus kube-apiserver. L'exécution est confirmée selon le binaire et l'architecture CPU, et un déni de service est possible sur toute build. Le chemin passe par un additionalPrinterColumns jsonPath qui utilise le mot-clé range.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc tu peux lister tes CRD avec un jsonPath contenant range, avec la commande de l'avis, pour voir si tu as des trucs louches.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est ça. La seconde, CVE 2026 tiret 126533, CVSS 8.8. Un utilisateur qui peut créer des ressources et contrôler des Services, Pods ou Nodes peut obtenir le jeton du compte de service du garbage collector de kube-controller-manager. Or ce compte peut lire et modifier toute ressource, Secrets compris. Une référence de propriétaire forgée suffit.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les clusters kubeadm sont concernés, je suppose ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, parce que l'option use-service-account-credentials y est activée. Pour les deux failles, du code présent depuis plusieurs années touche aussi des versions non supportées. Les correctifs : kube-apiserver 1.37.4, 1.36.8 et 1.35.12, et client-go 0.37.4, 0.36.8 et 0.35.12. En attendant, il y a des ValidatingAdmissionPolicy d'atténuation à déployer.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc tout cluster en 1.35 à 1.37 est probablement concerné. On planifie la montée de version et on met à jour client-go dans ses composants aussi. Bon, changement d'ambiance, on passe aux pannes.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Latitude.sh, filiale de l'australien Megaport, a suspendu l'accès à ses machines virtuelles et mis hors ligne ses services de gestion pendant une enquête sur un incident de sécurité.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça a coupé quoi, concrètement ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'API de gestion lundi, avec le tableau de bord, la CLI et le provider Terraform. Les VM ont été éteintes plus tard. Les serveurs dédiés déjà en fonctionnement restent en ligne. Ils demandent à tous leurs clients de changer les mots de passe root, vérifier les clés SSH, renouveler les secrets stockés sur les serveurs et surveiller toute activité suspecte.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et on sait ce qui s'est passé ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas vraiment. Mardi à 10 h 17 UTC, ni la cause, ni une éventuelle compromission de systèmes clients, ni la date de reprise n'étaient donnés. Un cabinet externe aide à l'enquête. Megaport dit que son réseau cœur est séparé et opérationnel, et a obtenu une suspension de cotation à l'ASX. Fly.io, qui loue des serveurs dédiés chez eux, vérifie ses machines et ne confirme aucun impact.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça rappelle l'intérêt d'avoir une procédure de reprise qui ne dépend pas de l'API du fournisseur. Et de regarder ses dépendances indirectes, comme ceux qui louent du bare metal chez eux.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Tout à fait. Restons en Australie, avec Woolworths. Tu te souviens de la fuite annoncée la semaine dernière, jusqu'à 14 millions de dossiers clients ?",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui. Il y a du nouveau ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans une notification à l'ASX, Woolworths dit avoir détecté un second incident de cybersécurité. Le groupe a coupé temporairement ses achats en ligne et son programme Everyday Rewards pour Woolworths Supermarkets en Australie et en Nouvelle-Zélande, BIG W et Milkrun, pour isoler les systèmes touchés. Les magasins restent ouverts.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté pirates ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon BleepingComputer, un acteur nommé KrimCo a revendiqué l'attaque lundi sur le forum Exploit. Il propose, pour 100 000 à 200 000 dollars, une archive de 90 Go avec noms, e-mails, téléphones, dates de naissance et adresses de plus de 10 millions de personnes. Mais rien ne confirme le lien entre les deux incidents. Le groupe affirme que mots de passe et données financières ne sont pas touchés, mais méfiance quand même face au phishing.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pour les SRE, c'est un bel exemple de coupure volontaire pour isoler un incident, avec des conséquences métier immédiates. Pas simple à décider.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas du tout. Et toujours dans les perturbations, Transnet en Afrique du Sud. Cinq terminaux à conteneurs du port de Durban ont été arrêtés ce week-end après ce que l'opérateur décrit comme une cyberattaque.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un port entier à l'arrêt à cause d'un logiciel...",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Le logiciel d'exploitation Navis a été mis hors ligne. Transnet dit avoir détecté un logiciel malveillant vendredi après-midi et isolé aussitôt les serveurs touchés. Lundi, la remise en service a commencé, avec Navis de nouveau accessible au personnel, et les autres terminaux doivent revenir par phases, deux à la fois. La menace serait contenue, sans indice initial de données compromises, et l'entreprise a invoqué la force majeure.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le reste du port ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le terminal indépendant Durban Gateway Terminal, non touché, traitait encore un arriéré de navires estimé à 17,2 jours. Une chercheuse de Stellenbosch juge qu'il est trop tôt pour savoir si les attaquants visaient des données ou la perturbation. Il y avait déjà eu une attaque par rançongiciel sur les terminaux de Transnet en juillet 2021.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "La leçon pour nous : tester la reprise par étapes et le fonctionnement dégradé manuel. La cause technique, elle, n'est pas connue. Passons aux fuites. Australia Post, d'abord.",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Fuite détectée vendredi : environ 5 millions de clients et 335 000 employés actuels et anciens. Pour les clients, seulement noms, adresses postales et e-mails. Pour les employés, il y a aussi téléphone, date de naissance, informations d'emploi, salaire et nom du fonds de retraite.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pas de données bancaires, du coup ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'entreprise affirme qu'aucune donnée bancaire, carte de paiement ou pièce d'identité n'est concernée, et que l'incident est contenu, sans impact sur les opérations. Elle a notifié l'Office of the Australian Information Commissioner. Elle n'a pas dit quels systèmes ont été atteints, ni si une rançon est demandée, ni comment les pirates sont entrés.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un expert cité par The Record explique que les données des employés permettent de se faire passer pour un collègue auprès d'un support technique. Donc si tu gères un support, renforce la vérification d'identité pour les réinitialisations de mot de passe et de MFA.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Bien vu. Et ça colle avec Nestlé. Le groupe enquête sur des indications d'incident de cybersécurité, avec des experts externes, sans impact sur ses opérations à ce stade.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et là, deux groupes revendiquent, c'est ça ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dimanche soir, Emperador a revendiqué une intrusion, publié 218,4 Ko de données et exigé 80 millions de dollars. Ils disent détenir 51 Go, soit 360 000 fichiers : enregistrements Microsoft Entra ID, photos d'identité d'employés, journaux de paiement, données financières, données clients et tâches SAP. Lundi, The CABAL a revendiqué à son tour, avec une archive de 62 Mo et 987 400 enregistrements de l'annuaire Entra ID. Emperador annonce 987 909 enregistrements.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les chiffres sont presque les mêmes, c'est bizarre.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "BleepingComputer a vérifié que les échantillons des deux groupes contiennent les mêmes comptes d'employés et d'invités. Il ne sait pas si les groupes sont liés ni s'ils ont une source commune. Les journaux de NestPay datés du 8 octobre 2026 ne contenaient ni données personnelles ni cartes. Nestlé n'a confirmé ni vol ni méthode d'intrusion.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un annuaire Entra ID, ça donne la liste des comptes, titres et départements. Parfait pour du phishing ciblé ou du vishing sur SSO. Donc on vérifie les comptes invités, on impose du MFA résistant au phishing et on sensibilise le support.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On finit sur une note plus positive, Max.",
+      "style": "warm, upbeat"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui ! Le 4 décembre, le comité de pilotage d'eSam, le programme de collaboration numérique du secteur public suédois, a recommandé à ses membres d'utiliser et de promouvoir Matrix comme standard ouvert de fédération entre solutions de chat. eSam réunit 41 agences, dont Försäkringskassan, Trafikverket et MSB.",
+      "style": "upbeat, interested"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils imposent un logiciel précis ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Non, aucun. Chaque agence garde son outil s'il gère Matrix. En mai, Försäkringskassan et Trafikverket avaient déjà mis en service une fédération Matrix entre elles. Selon It's FOSS, d'autres acteurs européens l'utilisent : la Commission européenne avec plus de 40 000 agents, Tchap en France avec plus de 650 000 utilisateurs, BwMessenger et TI-Messenger en Allemagne, Luxchat au Luxembourg, et l'OTAN.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et Element ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Element, éditeur lié au projet, dit que plus de 35 gouvernements utilisent des systèmes Matrix, mais ce sont leurs chiffres, donc à lire avec du recul. Il y a eu aussi une démonstration de fédération transfrontalière à Malmö, avec des implémentations différentes. Pour qui auto-héberge Matrix, ça renforce la pérennité du protocole.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Pensez à suspendre vos mises à jour HashiCorp, à patcher IIS, Exchange et Kubernetes, et à faire tourner vos secrets si vous êtes chez Latitude.sh.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon courage avec la pile de correctifs. Merci d'avoir écouté, et à demain !",
+      "style": "relaxed, friendly"
+    }
+  ],
+  "episode": {
+    "title": "Patch Tuesday record, HashiCorp en pause et Kubernetes à patcher",
+    "release_tag": "ep-2026-12-09",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-09/veille-2026-12-09.mp3",
+    "bytes": 6900141,
+    "duration_s": 862,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 97659,
+      "out": 15431,
+      "cost_usd": 0.37578720000000004
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 8669,
+      "out": 7417,
+      "cost_usd": 0.108842
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 47402,
+      "out": 8161,
+      "cost_usd": 0.0135607
+    }
+  }
+}

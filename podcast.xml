@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Tue, 08 Dec 2026 06:10:44 &#43;0000</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 06:12:06 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Patch Tuesday record, HashiCorp en pause et Kubernetes à patcher</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-09/</link>
+<guid isPermaLink="false">ep-2026-12-09</guid>
+<pubDate>Wed, 09 Dec 2026 06:12:06 &#43;0000</pubDate>
+<description>- Mise à jour : HashiCorp demande de suspendre les mises à jour automatiques après l&#39;attaque CI
+- Patch Tuesday de décembre 2026 : 1 541 failles corrigées, dont NemesIIS sur IIS
+- Kubernetes : CVE-2026-124275 et CVE-2026-126533 (CVSS 8.0 et 8.8), correctifs 1.35.12, 1.36.8, 1.37.4
+- Latitude.sh suspend ses VM et coupe son API après un incident de sécurité
+- Mise à jour : Exchange CVE-2026-145693 ajoutée au KEV, atténuation d&#39;urgence seulement
+- Mise à jour : Woolworths coupe sa boutique en ligne après un nouvel incident
+- Transnet : cinq terminaux à conteneurs de Durban paralysés par une cyberattaque
+- Australia Post : données de 5 millions de clients et 335 000 employés volées
+- Nestlé enquête sur un incident revendiqué par deux groupes, dont des annuaires Entra ID
+- Matrix : la Suède recommande le protocole pour la fédération de messagerie publique
+https://elohyrr.github.io/veille/jours/2026-12-09/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-09/veille-2026-12-09.mp3" length="6900141" type="audio/mpeg"/>
+<itunes:duration>00:14:22</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Exchange sans correctif, TeamViewer à 10 et HashiCorp piraté</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-08/</link>
