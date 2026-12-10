@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jeudi 10 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-10/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>jeudi 10 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 10 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 11 min · HashiCorp, NemesIIS et une évasion de gVisor</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-10/veille-2026-12-10.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-10/veille-2026-12-10.mp3" download>Télécharger le MP3</a> <span class="muted">(5,5 Mo)</span></p>
+</section>
+
+<p class="intro">HashiCorp voit son incident s&#39;étendre au cloud HCP Terraform, et NemesIIS est exploitée dès le Patch Tuesday. Côté Linux, une faille glibc et une évasion gVisor demandent des mises à jour.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#open-iov-vgpu-nvidia-pilote-standard">Open-IOV : une couche de virtualisation libre pour faire tourner le pilote NVIDIA standard dans des VM</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">3</span></h2>
+<ul>
+<li><a href="#latitude-sh-serveurs-clients-compromis">Mise à jour : Latitude.sh confirme cinq serveurs clients compromis, VM toujours suspendues</a></li>
+<li><a href="#chomage-etats-unis-cyberattaques">États-Unis : systèmes d&#39;assurance chômage visés dans au moins 17 États, sept portails hors ligne</a></li>
+<li><a href="#munich-re-systemes-hors-ligne">Munich Re coupe ses systèmes exposés à Internet après des cyberattaques</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
+<ul>
+<li><a href="#hashicorp-hcp-terraform-suspendu">Mise à jour : HashiCorp suspend HCP Terraform après un accès non autorisé au cloud</a></li>
+<li><a href="#nemesiis-exploitee-net-framework">Mise à jour : NemesIIS (CVE-2026-142748, CVSS 9.8) exploitée quelques heures après le correctif</a></li>
+<li><a href="#glibc-output-charset-cve-2026-136270">glibc : CVE-2026-136270 (CVSS 7.8), escalade locale via OUTPUT_CHARSET, correctifs Ubuntu et Debian</a></li>
+<li><a href="#gvisor-evasion-conteneur-root-hote">gVisor : quatre failles chaînées permettent de sortir du bac à sable et d&#39;obtenir root sur l&#39;hôte</a></li>
+<li><a href="#cisa-kev-bpf-reuseport-bigip-cisco">CISA KEV : noyau Linux BPF reuseport, F5 BIG-IP APM et Cisco Secure Email Gateway exploitées</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">1</span></h2>
+<ul>
+<li><a href="#international-bank-of-commerce-fuite">International Bank of Commerce : numéros de sécurité sociale volés après une ingénierie sociale</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="open-iov-vgpu-nvidia-pilote-standard" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Open-IOV : une couche de virtualisation libre pour faire tourner le pilote NVIDIA standard dans des VM</h3>
+
+<p>Open-IOV est un projet open source qui propose une couche de virtualisation GPU NVIDIA développée sans reprise de code propriétaire. Il permet de faire tourner les pilotes Linux NVIDIA non modifiés dans des machines virtuelles, avec CUDA, OpenGL, Vulkan et d&#39;autres accélérations, sans licence vGPU NVIDIA ni restriction GeForce. Le principe consiste à implémenter les interfaces GSP et GSP-RM du firmware NVIDIA au-dessus des périphériques médiatisés VFIO. Le module noyau vgsp.ko fournit le GSP virtuel, gère l&#39;état de contrôle et la traduction d&#39;adresses, et exécute le travail des invités sur le GPU physique. Les invités peuvent être sous Windows ou Linux. La préversion d&#39;Open-IOV 1.0 est sortie cette semaine. Le code utilisateur est sous licence BSD 3 clauses et le module noyau sous GPLv2. Le projet se décrit lui-même comme sans patch du pilote invité ni hôte, ni du firmware, ni de l&#39;hyperviseur.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous partagez des GPU entre VM (CI, inférence, laboratoire), c&#39;est une piste à suivre pour éviter les licences vGPU. Il s&#39;agit d&#39;une préversion : à tester hors production, et avec prudence, car les affirmations de compatibilité et de performance sont celles du projet.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.phoronix.com/news/Open-IOV-1.0-Pre-Release" rel="noopener nofollow">Open-IOV Enabling NVIDIA vGPU Support With Unmodified NVIDIA Linux Driver Stack</a> <span class="feed">Phoronix</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="latitude-sh-serveurs-clients-compromis" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Latitude.sh confirme cinq serveurs clients compromis, VM toujours suspendues</h3>
+<p class="update"><a href="../2026-12-09/#latitude-sh-vm-suspendues-incident">Mise à jour du 9 décembre</a> : L&#39;enquête confirme l&#39;accès à une base interne de données clients et cinq serveurs clients compromis sur 20 touchés. 3 000 serveurs restent à analyser.</p>
+<p>L&#39;enquête de Latitude.sh, filiale de Megaport, confirme que l&#39;attaquant a accédé à une base de données interne contenant des données clients. Sur environ 13 000 serveurs clients examinés, un accès non autorisé a été relevé sur 20 serveurs physiques, dont cinq compromis. L&#39;analyse de 3 000 autres serveurs n&#39;est pas terminée. Megaport, dans une communication à l&#39;ASX, dit avoir notifié directement les clients jugés touchés, prévenu le centre australien de cybersécurité (ACSC) et réinitialisé toutes les clés d&#39;authentification et identifiants par précaution. Au 9 décembre à 05:47 UTC, l&#39;API et le portail client étaient revenus avec des fonctions limitées, mais la restauration des machines virtuelles n&#39;avait pas commencé. Megaport précise que ces VM représentent environ 0,3 % de son chiffre d&#39;affaires de calcul, que son réseau n&#39;est pas touché et qu&#39;il n&#39;attend pas d&#39;impact significatif. Aucun groupe n&#39;a revendiqué l&#39;attaque. Latitude.sh recommande de changer les mots de passe root, de vérifier les clés SSH ajoutées, de renouveler les secrets stockés sur les serveurs et de surveiller toute activité suspecte.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez des serveurs chez Latitude.sh, appliquez sans attendre les consignes : mots de passe root, clés SSH autorisées, rotation des secrets présents sur les machines. L&#39;incident montre qu&#39;une base d&#39;administration compromise chez un hébergeur peut mener jusqu&#39;à vos serveurs dédiés.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/" rel="noopener nofollow">Bare metal host Latitude.sh breach led to customer server hacks</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="chomage-etats-unis-cyberattaques" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>États-Unis : systèmes d&#39;assurance chômage visés dans au moins 17 États, sept portails hors ligne</h3>
+
+<p>Des cyberattaques ont touché les systèmes d&#39;assurance chômage d&#39;au moins 17 États américains ces six derniers jours, et au moins sept ont mis leur portail hors ligne, selon un responsable d&#39;un État touché cité par l&#39;Associated Press, repris par DataBreaches.net. Ce responsable n&#39;était pas autorisé à s&#39;exprimer publiquement. Reuters évoque des sites d&#39;assurance chômage hors service dans plusieurs États après une cyberattaque suspectée. Nous n&#39;avons que des extraits : la nature des attaques, l&#39;éventuelle vulnérabilité exploitée, un vol de données ou l&#39;identité des auteurs ne sont pas précisés. Le ministère du Travail est mentionné par la source, sans détail dans l&#39;extrait. L&#39;ampleur exacte et la durée des interruptions restent à confirmer.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour l&#39;instant, c&#39;est une information à suivre : si vous opérez ou intégrez des portails d&#39;État, des fournisseurs communs ou des plateformes d&#39;identité, surveillez les communiqués officiels. L&#39;attaque simultanée de nombreux États laisse penser à une cause commune, mais les sources ne l&#39;établissent pas.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVFZJNjQwWjE0V2lQYTkwenhISjNtdXNhSTkxc2dMRVdJYnd3SURQcDdzUUt4bEItN0RGN0tTOXZUejJsLU1lTVJ0NHZvdU9Lei1qdlhaYzV2VVF0OWs0MnhGYVBBeVViZTV5VEZlRmptZW5BbTdFSDNpVEwxQ3pWTFBCSUVRclZrczNLMUlLR25RQVRmYW92Y2hzbS0xZm0yNS1MMkpyUjlfWVBZUTcxSHh5U29rVXdyenVIbnJ5R1Y?oc=5" rel="noopener nofollow">Unemployment insurance websites down in several US states after suspected cyberattack - Reuters</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://databreaches.net/2026/12/09/cyberattacks-hit-at-least-17-states-unemployment-systems-7-take-portals-offline-reports-say/" rel="noopener nofollow">Cyberattacks hit at least 17 states’ unemployment systems, 7 take portals offline, reports say</a> <span class="feed">DataBreaches.net</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="munich-re-systemes-hors-ligne" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Munich Re coupe ses systèmes exposés à Internet après des cyberattaques</h3>
+
+<p>Le réassureur allemand Munich Re remet progressivement en service ses services en ligne, après avoir mis hors ligne tous ses systèmes connectés à Internet dans le monde. Dans un communiqué du 7 décembre, le groupe dit avoir détecté la semaine précédente des cyberattaques visant plusieurs de ses entités, sans les nommer. Munich Re, ERGO (son activité d&#39;assurance) et MEAG (gestion d&#39;actifs) sont touchés. La reprise se fait par phases selon la criticité et pourrait être longue. Mardi, un porte-parole a indiqué à l&#39;agence DPA que le téléphone et le courriel fonctionnaient et que l&#39;activité continuait en grande partie. Le groupe n&#39;a pas confirmé de vol de données ; selon Bloomberg, il vérifie si les attaquants ont accédé à des informations clients. Aucun détail technique n&#39;a été publié et aucun groupe n&#39;avait revendiqué l&#39;attaque mercredi matin. L&#39;enquête est en cours.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le cas illustre une réponse courante : couper tout l&#39;exposé Internet, puis redémarrer par ordre de criticité. Si vous échangez avec Munich Re, ERGO ou MEAG, attendez-vous à des canaux dégradés et vérifiez toute demande inhabituelle par un second canal.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/" rel="noopener nofollow">Cyberattacks Hit Several Munich Re Group Companies</a> <span class="feed">SecurityWeek</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="hashicorp-hcp-terraform-suspendu" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : HashiCorp suspend HCP Terraform après un accès non autorisé au cloud</h3>
+<p class="update"><a href="../2026-12-09/#hashicorp-pause-mises-a-jour-automatiques">Mise à jour du 9 décembre</a> : HashiCorp a confirmé un accès non autorisé à son cloud et suspendu HCP Terraform. Il dit n&#39;avoir trouvé aucune compromission de sa clé de signature Signore1.</p>
+<p>HashiCorp, filiale d&#39;IBM, a suspendu ses services HCP Terraform, la version hébergée de Terraform, après avoir découvert un accès non autorisé à son environnement cloud. L&#39;information figure dans la mise à jour de son bulletin de sécurité, qui couvre déjà la compromission de ses systèmes CI détectée le 5 décembre. L&#39;éditeur n&#39;a pas dit quand les attaquants sont entrés, si des données clients ont été consultées, ni combien de clients sont concernés. Il préviendra les clients touchés si l&#39;enquête le confirme. Les déploiements autogérés et on-premises ne sont pas affectés. HashiCorp n&#39;a pas confirmé de lien entre les deux incidents ni l&#39;usage d&#39;identifiants volés dans la CI. Mardi, il indiquait n&#39;avoir trouvé aucune preuve de vol de sa clé de signature Signore1, ni de signature non autorisée entre le 4 et le 8 décembre. Il dit avoir vérifié les versions de Vault, Terraform, Packer, Boundary, Consul et Nomad, ainsi que les providers et plugins qu&#39;il maintient. Ses recommandations restent : examiner les journaux, figer les dépendances Terraform avec des lock files, passer par les canaux officiels et éviter temporairement les mises à jour automatiques.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez HCP Terraform, vos exécutions sont à l&#39;arrêt et vos secrets stockés côté HashiCorp sont à considérer avec prudence : surveillez les communications de l&#39;éditeur et auditez les journaux. Les utilisateurs de Terraform autogéré restent hors périmètre, mais devraient appliquer les consignes de verrouillage des dépendances.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/" rel="noopener nofollow">HashiCorp confirms Terraform cloud breach, suspends services</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="nemesiis-exploitee-net-framework" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : NemesIIS (CVE-2026-142748, CVSS 9.8) exploitée quelques heures après le correctif</h3>
+<p class="update"><a href="../2026-12-09/#patch-tuesday-decembre-2026-record">Mise à jour du 9 décembre</a> : La faille NemesIIS (CVE-2026-142748) est exploitée dans la nature quelques heures après le correctif, selon WatchTowr, et figure au KEV de la CISA.</p>
+<p>La faille NemesIIS, corrigée au Patch Tuesday de décembre, est exploitée dans la nature. Selon WatchTowr, les attaques ont commencé quelques heures après la publication des avis Microsoft, et GreyNoise aurait aussi observé des exploitations. La CISA l&#39;a inscrite à son catalogue KEV. CVE-2026-142748 est une injection de code dans le pipeline de compilation à l&#39;exécution d&#39;ASP.NET sur .NET Framework. Une requête HTTP forgée suffit, sans authentification, pour exécuter du code avec les droits de l&#39;application web. ASP.NET Core et .NET 5 et suivants ne sont pas touchés. Le chercheur Adam Kues, de Searchlight Cyber, affirme l&#39;avoir confirmée sur une installation Windows neuve avec IIS et ASP.NET activés, site par défaut inchangé. Il a trouvé la faille avec des modèles d&#39;OpenAI. Selon OpenAI, la chaîne touche du code partagé par Exchange Server et SharePoint Server : RCE sans authentification sur Exchange, mais compte et droit d&#39;édition requis sur SharePoint. Microsoft recommande de redémarrer les serveurs après correctif et fournit des règles Azure WAF provisoires.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Tout serveur IIS exposé avec .NET Framework est concerné, même sans application personnalisée. Appliquez le correctif de décembre en priorité sur les serveurs exposés à Internet, redémarrez-les, et inventoriez les applications tierces qui embarquent ASP.NET. Les règles Azure WAF servent de palliatif si le redémarrage est impossible.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/" rel="noopener nofollow">Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" rel="noopener nofollow">CVE-2026-142748 — Microsoft .NET Framework Code Injection Vulnerability</a> <span class="feed">CISA KEV</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="glibc-output-charset-cve-2026-136270" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>glibc : CVE-2026-136270 (CVSS 7.8), escalade locale via OUTPUT_CHARSET, correctifs Ubuntu et Debian</h3>
+
+<p>Les mainteneurs de la GNU C Library ont publié quatre avis de sécurité. Le plus sévère, CVE-2026-136270 (CVSS 7.8), touche glibc 2.2 à 2.44, soit du code présent depuis novembre 2000. La bibliothèque ne retire pas la variable d&#39;environnement OUTPUT_CHARSET pour les programmes lancés en mode d&#39;exécution sécurisée (AT_SECURE), comme les binaires setuid. Un attaquant local qui contrôle l&#39;environnement d&#39;un programme peut s&#39;en servir. Corgea, qui a publié une analyse, a pu injecter des arguments dans un printf lors de tests, mais n&#39;a pas ciblé de programme setuid, ne trouve pas d&#39;exploit public et note que la technique exige un message traduit utilisé comme chaîne de format. Aucune exploitation n&#39;est signalée et la faille n&#39;est pas au KEV. Les correctifs sont disponibles : libc6 2.44-1ubuntu2.2 (26.10), 2.43-2ubuntu2.8 (26.04), 2.39-0ubuntu8.13 (24.04), 2.35-0ubuntu3.19 (22.04), et glibc 2.41-12&#43;deb13u6 (Debian 13) et 2.36-9&#43;deb12u15 (Debian 12). Debian forky restait vulnérable, et Ubuntu 20.04 et 18.04 en cours d&#39;évaluation. Trois autres failles glibc, non corrigées par ces mises à jour, sont décrites. Alpine avec musl n&#39;est pas concernée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour libc6 sur vos hôtes Ubuntu et Debian, puis redémarrez les services : les processus gardent l&#39;ancienne bibliothèque en mémoire. Le risque concerne surtout les machines partagées et les runners CI exécutant du code non fiable ; sans correctif, isolez ces jobs dans des conteneurs ou VM sans binaire setuid.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" rel="noopener nofollow">26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="gvisor-evasion-conteneur-root-hote" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>gVisor : quatre failles chaînées permettent de sortir du bac à sable et d&#39;obtenir root sur l&#39;hôte</h3>
+
+<p>Des chercheurs de la plateforme Xint (Theori) ont enchaîné quatre vulnérabilités de gVisor, le bac à sable open source de Google, pour qu&#39;une image de conteneur malveillante exécute du code root sur l&#39;hôte. L&#39;évasion fonctionne en configuration par défaut. Trois bugs sont dans systrap, le composant d&#39;interception des appels système, et un dans DirectFS. Selon l&#39;analyse, la chaîne donne un accès en lecture et écriture au disque racine de l&#39;hôte lors du test. Les versions release-20261019.0 à release-20261109.0 sont affectées. Le premier correctif, release-20261116.0, traite DirectFS. release-20261130.0 corrige les trois bugs systrap et bloque la chaîne selon les chercheurs. Ils ont aussi signalé un contournement du premier correctif, dont l&#39;état n&#39;est pas établi. Aucune attaque n&#39;est signalée et aucun CVE n&#39;était public. Il faut mettre à jour toute l&#39;installation : runsc, son shim containerd et les binaires associés. Les chercheurs ne proposent ni contournement ni guide de détection. GKE Sandbox s&#39;appuie sur gVisor, mais l&#39;exposition des services Google n&#39;est pas établie.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exécutez des conteneurs non fiables sous gVisor (plateformes multi-locataires, code généré par des agents IA), passez à release-20261130.0 ou plus récent et vérifiez que shim et binaires suivent. Évitez de figer une version datée sans rétroportages de sécurité.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" rel="noopener nofollow">Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="cisa-kev-bpf-reuseport-bigip-cisco" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>CISA KEV : noyau Linux BPF reuseport, F5 BIG-IP APM et Cisco Secure Email Gateway exploitées</h3>
+
+<p>La CISA a ajouté trois failles à son catalogue des vulnérabilités exploitées, d&#39;après de courts descriptifs seulement. CVE-2026-52910 touche le noyau Linux : une situation de concurrence dans le mécanisme BPF reuseport, quand un programme cBPF est détaché alors que des lecteurs y accèdent encore. Elle peut provoquer un use-after-free et une corruption mémoire, et permet à un attaquant local d&#39;élever ses privilèges, potentiellement jusqu&#39;à root. CVE-2026-145717 concerne F5 BIG-IP APM, quand APM est provisionné avec un profil VDI : un attaquant distant non authentifié peut envoyer des requêtes forgées qui font exécuter du code à TMM. CVE-2026-131530 touche Cisco AsyncOS de Secure Email Gateway : le moteur antispam analyse mal certains en-têtes SMTP, et un e-mail forgé peut provoquer l&#39;exécution de commandes en root sur le système sous-jacent, sans authentification. Les sources fournies ne donnent ni score CVSS ni versions corrigées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Consultez les avis éditeurs pour vos versions de noyau, BIG-IP APM (surtout avec un profil VDI) et Secure Email Gateway. Les deux dernières sont exposées sans authentification, donc à traiter en priorité. L&#39;inscription au KEV signifie qu&#39;une exploitation réelle est documentée.</p></div>
+<details class="sources">
+<summary>Sources (3)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910" rel="noopener nofollow">CVE-2026-52910 — Linux Kernel BPF Reuseport Race Condition Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" rel="noopener nofollow">CVE-2026-145717 — F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#39;Eval Injection&#39;) Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" rel="noopener nofollow">CVE-2026-131530 — Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</a> <span class="feed">CISA KEV</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="international-bank-of-commerce-fuite" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>International Bank of Commerce : numéros de sécurité sociale volés après une ingénierie sociale</h3>
+
+<p>International Bancshares Corporation (IBC), maison mère de l&#39;International Bank of Commerce au Texas, a déposé mardi un avis auprès de la SEC sur une fuite de données découverte le 26 novembre. L&#39;entreprise l&#39;a découverte en recevant des messages d&#39;un attaquant affirmant détenir des données clients et exigeant de l&#39;argent pour ne pas les divulguer. Selon IBC, l&#39;attaquant a usurpé l&#39;identité de membres du personnel face à un employé pour tenter d&#39;obtenir un accès. Il a trouvé un accès à un compte cloud externe contenant des dossiers bancaires et a exfiltré les données les 25 et 26 novembre : noms, numéros de compte, adresses, numéros de sécurité sociale et pièces d&#39;identité officielles. Les fonds des clients n&#39;ont pas été accessibles. IBC pense que l&#39;attaquant n&#39;a plus accès à ce compte et a contacté les forces de l&#39;ordre fédérales. Aucun groupe n&#39;a revendiqué l&#39;attaque, et IBC n&#39;a pas précisé le nombre de clients touchés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>L&#39;entrée s&#39;est faite par ingénierie sociale vers un employé, puis par un compte cloud hors du cœur du système. Vérifiez que vos comptes cloud d&#39;archivage ou de sauvegarde sont soumis à une authentification forte résistante à l&#39;hameçonnage et à un contrôle d&#39;accès strict, et formez les équipes à l&#39;usurpation interne.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://therecord.media/texas-bank-cyberattack-ransomware" rel="noopener nofollow">International Bank of Commerce says hackers stole customer data before extortion threat</a> <span class="feed">The Record</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Bonjour à toutes et à tous, on est le jeudi 10 décembre 2026, et c&#39;est La veille. Au programme aujourd&#39;hui : la suite de HashiCorp, une faille IIS déjà exploitée, des failles Linux et conteneurs, quelques incidents, et un projet GPU sympa pour finir.</p>
+<p><strong>Max</strong> <em>(relaxed, cheerful)</em> : Salut Camille. Salut tout le monde. Bon, on commence par les mauvaises nouvelles, parce qu&#39;il y en a pas mal.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Tu te souviens de HashiCorp, hier, avec la compromission de leurs systèmes CI détectée le 5 décembre ? Eh ben ça s&#39;étend. Ils ont confirmé un accès non autorisé à leur environnement cloud, et ils ont suspendu HCP Terraform, la version hébergée de Terraform.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Donc pour ceux qui l&#39;utilisent, les exécutions sont à l&#39;arrêt. On sait si c&#39;est lié à l&#39;incident CI ?</p>
+<p><strong>Camille</strong> <em>(measured)</em> : Justement non, ils n&#39;ont pas confirmé de lien, ni l&#39;usage d&#39;identifiants volés dans la CI. Ils n&#39;ont pas dit non plus quand les attaquants sont entrés, ni si des données clients ont été consultées, ni combien de clients sont touchés. Ils préviendront les clients concernés si l&#39;enquête le confirme.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et la clé de signature, c&#39;est le gros point d&#39;inquiétude, non ? Parce que si elle sort, tout ce qu&#39;ils publient devient suspect.</p>
+<p><strong>Camille</strong> <em>(reassuring)</em> : Oui. Pour l&#39;instant ils disent n&#39;avoir trouvé aucune preuve de vol de la clé Signore1, ni de signature non autorisée entre le 4 et le 8 décembre. Ils ont vérifié Vault, Terraform, Packer, Boundary, Consul, Nomad, plus les providers et plugins qu&#39;ils maintiennent. Les déploiements autogérés et on-premises ne sont pas affectés.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Les recommandations restent les mêmes : regarder les journaux, figer les dépendances Terraform avec des lock files, passer par les canaux officiels, et éviter les mises à jour automatiques pour le moment. Perso, si j&#39;ai du HCP Terraform, je surveille leurs communications de près et je considère mes secrets stockés chez eux avec prudence.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Passons à NemesIIS. C&#39;est la faille corrigée au Patch Tuesday de décembre, la CVE 2026 tiret 142748, CVSS 9.8. Elle est exploitée dans la nature. Selon WatchTowr, les attaques ont commencé quelques heures après la publication des avis Microsoft, et la CISA l&#39;a mise à son catalogue KEV.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Quelques heures, donc. C&#39;est quoi le mécanisme ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Une injection de code dans le pipeline de compilation à l&#39;exécution d&#39;ASP.NET, sur .NET Framework. Une requête HTTP forgée suffit, sans authentification, pour exécuter du code avec les droits de l&#39;application web. ASP.NET Core et .NET 5 et suivants ne sont pas touchés.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, et il faut une appli particulière ?</p>
+<p><strong>Camille</strong> <em>(matter-of-fact)</em> : Non. Le chercheur Adam Kues, de Searchlight Cyber, dit l&#39;avoir confirmée sur une installation Windows neuve avec IIS et ASP.NET activés, site par défaut inchangé. Il l&#39;a trouvée avec des modèles d&#39;OpenAI. Et selon OpenAI, la chaîne touche du code partagé par Exchange et SharePoint : exécution sans authentification sur Exchange, mais sur SharePoint il faut un compte et le droit d&#39;édition.</p>
+<p><strong>Max</strong> <em>(firm)</em> : Donc patch en priorité sur les serveurs exposés, et redémarrage, Microsoft le recommande. Si tu ne peux pas redémarrer tout de suite, il y a des règles Azure WAF provisoires. Et pense à inventorier les applications tierces qui embarquent ASP.NET.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Autre suite d&#39;hier : Latitude.sh, l&#39;hébergeur filiale de Megaport. L&#39;enquête confirme que l&#39;attaquant a accédé à une base interne contenant des données clients.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et côté serveurs ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Sur environ 13 000 serveurs examinés, un accès non autorisé sur 20 serveurs physiques, dont cinq compromis. Et 3 000 autres restent à analyser. Megaport a notifié les clients jugés touchés, prévenu le centre australien de cybersécurité et réinitialisé toutes les clés et identifiants.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Au 9 décembre à 05:47 UTC, l&#39;API et le portail étaient revenus en fonctions limitées, mais les VM, la restauration n&#39;avait pas commencé. Megaport dit que ça pèse environ 0,3 % de son chiffre d&#39;affaires de calcul et que son réseau n&#39;est pas touché. Pour les clients : changer les mots de passe root, vérifier les clés SSH ajoutées, renouveler les secrets sur les serveurs.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Ça montre bien qu&#39;une base d&#39;administration compromise chez un hébergeur peut mener jusqu&#39;à tes serveurs dédiés. Aucun groupe n&#39;a revendiqué, d&#39;ailleurs.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté Linux maintenant. Les mainteneurs de glibc ont publié quatre avis. Le plus sévère, la CVE 2026 tiret 136270, CVSS 7.8, touche glibc 2.2 à 2.44, donc du code présent depuis novembre 2000.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Vingt-six ans de bonheur. C&#39;est quoi le problème ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : La bibliothèque ne retire pas la variable d&#39;environnement OUTPUT_CHARSET pour les programmes en mode d&#39;exécution sécurisée, comme les binaires setuid. Donc un attaquant local qui contrôle l&#39;environnement peut s&#39;en servir. Corgea a réussi à injecter des arguments dans un printf lors de ses tests, mais sans cibler de programme setuid, et sans exploit public. Il faut aussi un message traduit utilisé comme chaîne de format.</p>
+<p><strong>Camille</strong> <em>(matter-of-fact)</em> : Donc pas d&#39;exploitation signalée, pas au KEV. Mais les correctifs sont là pour Ubuntu 26.10, 26.04, 24.04 et 22.04, et pour Debian 13 et 12. Debian forky restait vulnérable, et Ubuntu 20.04 et 18.04 sont en cours d&#39;évaluation. Alpine avec musl n&#39;est pas concernée.</p>
+<p><strong>Max</strong> <em>(firm)</em> : Mets à jour libc6, puis redémarre les services, parce que les processus gardent l&#39;ancienne bibliothèque en mémoire. Ça concerne surtout les machines partagées et les runners CI avec du code non fiable : sinon, isole ces jobs dans des conteneurs ou VM sans binaire setuid.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et en parlant d&#39;isolation, gVisor. Des chercheurs de Xint, chez Theori, ont enchaîné quatre vulnérabilités pour qu&#39;une image de conteneur malveillante exécute du code root sur l&#39;hôte.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Sérieux ? En configuration par défaut ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Trois bugs dans systrap, qui intercepte les appels système, un dans DirectFS. Lors du test, ils obtiennent un accès en lecture et écriture au disque racine de l&#39;hôte. Les versions release-20261019.0 à release-20261109.0 sont affectées.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et les correctifs ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Release-20261116.0 traite DirectFS, et release-20261130.0 corrige les trois bugs systrap et bloque la chaîne selon les chercheurs. Ils ont signalé un contournement du premier correctif, dont l&#39;état n&#39;est pas établi. Aucune attaque signalée, pas de CVE public.</p>
+<p><strong>Max</strong> <em>(firm)</em> : Il faut mettre à jour toute l&#39;installation : runsc, le shim containerd, les binaires associés. Pas de contournement ni de guide de détection. Si tu fais du multi-locataire ou du code généré par des agents IA, c&#39;est à faire vite. GKE Sandbox s&#39;appuie sur gVisor, mais l&#39;exposition des services Google n&#39;est pas établie.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Toujours dans les vulnérabilités, la CISA a ajouté trois failles au KEV, donc exploitées. D&#39;abord la CVE 2026 tiret 52910 dans le noyau Linux : une situation de concurrence dans BPF reuseport, qui peut donner un use-after-free et une élévation de privilèges locale, potentiellement jusqu&#39;à root.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Ensuite F5 BIG-IP APM, la CVE 2026 tiret 145717, quand APM est provisionné avec un profil VDI : un attaquant distant non authentifié envoie des requêtes forgées et fait exécuter du code à TMM. Et Cisco Secure Email Gateway, la CVE 2026 tiret 131530 : un e-mail forgé avec des en-têtes SMTP mal analysés par l&#39;antispam, et c&#39;est exécution de commandes en root, sans authentification.</p>
+<p><strong>Camille</strong> <em>(matter-of-fact)</em> : Les sources n&#39;ont ni score CVSS ni versions corrigées, donc regarde les avis éditeurs. Les deux dernières sont exposées sans authentification, donc en priorité.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Côté incidents, aux États-Unis, des cyberattaques ont touché les systèmes d&#39;assurance chômage d&#39;au moins 17 États ces six derniers jours, et au moins sept ont mis leur portail hors ligne. Selon un responsable cité par l&#39;Associated Press.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : On n&#39;a que des extraits : ni la nature des attaques, ni la vulnérabilité, ni un éventuel vol de données, ni les auteurs. Perso, tant d&#39;États en même temps, ça me fait penser à une cause commune, mais les sources ne l&#39;établissent pas. À suivre.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : En Allemagne, Munich Re a mis hors ligne tous ses systèmes connectés à Internet dans le monde après des cyberattaques détectées la semaine dernière. Munich Re, ERGO et MEAG sont touchés.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : La reprise se fait par phases, selon la criticité, et ça pourrait être long. Téléphone et courriel fonctionnent, et l&#39;activité continue en grande partie. Pas de vol de données confirmé, mais selon Bloomberg ils vérifient si des informations clients ont été consultées. Aucune revendication pour l&#39;instant.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Si tu travailles avec eux, vérifie toute demande inhabituelle par un second canal.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Dernière affaire : International Bancshares, la maison mère de l&#39;International Bank of Commerce, au Texas. Fuite découverte le 26 novembre, quand ils ont reçu des messages d&#39;un attaquant qui exigeait de l&#39;argent.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Comment il est entré ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Il a usurpé l&#39;identité de membres du personnel face à un employé, puis trouvé l&#39;accès à un compte cloud externe avec des dossiers bancaires. Il a exfiltré les données les 25 et 26 novembre : noms, numéros de compte, adresses, numéros de sécurité sociale et pièces d&#39;identité. Les fonds des clients n&#39;ont pas été accessibles. Le nombre de clients touchés n&#39;est pas précisé.</p>
+<p><strong>Max</strong> <em>(firm)</em> : Leçon : authentification forte résistante à l&#39;hameçonnage et contrôle d&#39;accès strict sur les comptes cloud d&#39;archivage ou de sauvegarde, et on forme les équipes à l&#39;usurpation interne.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : On finit sur du positif avec Open-IOV, un projet open source de virtualisation GPU NVIDIA, développé sans reprise de code propriétaire.</p>
+<p><strong>Max</strong> <em>(intrigued)</em> : Ah, intéressant. Ça fait quoi concrètement ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ça permet de faire tourner les pilotes Linux NVIDIA non modifiés dans des VM, avec CUDA, OpenGL, Vulkan, sans licence vGPU NVIDIA ni restriction GeForce. Le principe : implémenter les interfaces GSP et GSP-RM du firmware au-dessus des périphériques médiatisés VFIO. Un module noyau, vgsp.ko, fournit le GSP virtuel. Les invités peuvent être sous Windows ou Linux.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Le code utilisateur est en BSD 3 clauses, le module noyau en GPLv2, et la préversion 1.0 est sortie cette semaine. Pour partager des GPU entre VM, en CI, inférence ou labo, c&#39;est à suivre. Mais c&#39;est une préversion : on teste hors production, et la compatibilité et les performances, ce sont les affirmations du projet.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Patchez IIS, glibc et gVisor, et gardez un œil sur HashiCorp.</p>
+<p><strong>Max</strong> <em>(relaxed, cheerful)</em> : Bonne journée à tous, et à demain.</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-09/">← 9 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>

@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Wed, 09 Dec 2026 06:12:06 &#43;0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 06:09:43 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>HashiCorp, NemesIIS et une évasion de gVisor</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-10/</link>
+<guid isPermaLink="false">ep-2026-12-10</guid>
+<pubDate>Thu, 10 Dec 2026 06:09:43 &#43;0000</pubDate>
+<description>- Mise à jour : HashiCorp suspend HCP Terraform après un accès non autorisé au cloud
+- Mise à jour : NemesIIS (CVE-2026-142748, CVSS 9.8) exploitée quelques heures après le correctif
+- Mise à jour : Latitude.sh confirme cinq serveurs clients compromis, VM toujours suspendues
+- glibc : CVE-2026-136270 (CVSS 7.8), escalade locale via OUTPUT_CHARSET, correctifs Ubuntu et Debian
+- gVisor : quatre failles chaînées permettent de sortir du bac à sable et d&#39;obtenir root sur l&#39;hôte
+- CISA KEV : noyau Linux BPF reuseport, F5 BIG-IP APM et Cisco Secure Email Gateway exploitées
+- États-Unis : systèmes d&#39;assurance chômage visés dans au moins 17 États, sept portails hors ligne
+- Munich Re coupe ses systèmes exposés à Internet après des cyberattaques
+- International Bank of Commerce : numéros de sécurité sociale volés après une ingénierie sociale
+- Open-IOV : une couche de virtualisation libre pour faire tourner le pilote NVIDIA standard dans des VM
+https://elohyrr.github.io/veille/jours/2026-12-10/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-10/veille-2026-12-10.mp3" length="5501421" type="audio/mpeg"/>
+<itunes:duration>00:11:28</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Patch Tuesday record, HashiCorp en pause et Kubernetes à patcher</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-09/</link>
