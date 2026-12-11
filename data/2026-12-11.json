@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-11",
+  "published_at": "2026-12-11T06:10:57Z",
+  "intro": "Journée dominée par les failles exploitées sur des équipements d'infrastructure : IIS, FortiManager, PAN-OS et Apache. Côté pannes, les portails chômage américains et ChatGPT. Peu de nouveautés techniques.",
+  "topics": [
+    {
+      "id": "2026-12-11/iis-cve-2026-105519-correctif-urgence",
+      "slug": "iis-cve-2026-105519-correctif-urgence",
+      "theme": "breach",
+      "title": "IIS : correctif d'urgence pour CVE-2026-105519 (CVSS 8.1), exploitée dans la nature",
+      "summary": "Microsoft a publié des mises à jour hors cycle pour CVE-2026-105519 (CVSS 8.1), une exécution de code à distance dans IIS liée à une résolution incorrecte d'équivalence de chemins. Un attaquant non authentifié peut agir par une requête réseau forgée. L'exploitation exige qu'une application utilise l'authentification ASP.NET Forms avec des restrictions d'accès par configuration sur un point protégé. Selon la configuration, les effets vont du contournement d'accès à la divulgation d'informations, au déni de service ou à l'exécution de code. Microsoft confirme une exploitation active, sans détails. Selon Microsoft, la faille a été découverte pendant l'enquête sur NemesIIS (CVE-2026-142748), mais les deux sont distinctes. Les mises à jour sont cumulatives et incluent le correctif NemesIIS. Selon Censys, environ 72 000 hôtes IIS présentent un login compatible avec Forms. La CISA l'a ajoutée au KEV, échéance au 13 décembre. Pour NemesIIS, Huntress compte 3 247 serveurs touchés au 10 décembre.",
+      "why_it_matters": "Si vous exploitez IIS avec ASP.NET Forms, installez la mise à jour en priorité sur les serveurs exposés et redémarrez : sans redémarrage, vous n'êtes pas protégé. Microsoft recommande d'enquêter sur un vol possible des machine keys ASP.NET et de les renouveler si besoin, ce qui ne remplace pas l'investigation.",
+      "sources": [
+        {
+          "article_id": "c004",
+          "feed": "The Hacker News",
+          "title": "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
+          "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+          "key": "link:https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+        },
+        {
+          "article_id": "c046",
+          "feed": "BleepingComputer",
+          "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/nemesiis-exploitation-massive-machine-keys",
+      "slug": "nemesiis-exploitation-massive-machine-keys",
+      "theme": "breach",
+      "title": "Mise à jour : NemesIIS, plus de 2 200 serveurs touchés, vols de machine keys ASP.NET",
+      "summary": "L'exploitation de NemesIIS (CVE-2026-142748, CVSS 9.8) s'est amplifiée. Selon Huntress, au moins 2 261 hôtes dans 2 064 organisations étaient touchés au 10 décembre. Les attaquants exécutent des commandes, volent des identifiants et déploient des webshells et des mineurs. Bitdefender a vu des tentatives de rançongiciel. Rapid7 rapporte aussi des balises Cobalt Strike. CrowdStrike signale le vol de machine keys ASP.NET, qui permet de conserver un accès même après correctif. Des PoC publics circulent. Par ailleurs, IIS2Bleed (CVE-2026-145705, CVSS 7.5), une lecture hors limites dans HTTP.sys corrigée le 8 décembre, pourrait exposer web.config et ses machineKey. Aucune exploitation n'est signalée pour l'instant.",
+      "why_it_matters": "Appliquer le correctif ne suffit pas sur un serveur déjà compromis ou suspect : CrowdStrike recommande de renouveler les machine keys. Corrigez aussi IIS2Bleed, qui pourrait exposer ces mêmes clés, et redémarrez les serveurs.",
+      "update_of": "2026-12-10/nemesiis-exploitee-net-framework",
+      "what_is_new": "Le nombre de serveurs touchés dépasse 2 200 selon Huntress, avec vols de machine keys, et IIS2Bleed est à corriger aussi.",
+      "sources": [
+        {
+          "article_id": "c098",
+          "feed": "SecurityWeek",
+          "title": "Exploitation of NemesIIS .NET Framework Flaw Surges",
+          "url": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/",
+          "key": "link:https://securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/fortimanager-cve-2026-147577-exploitee",
+      "slug": "fortimanager-cve-2026-147577-exploitee",
+      "theme": "breach",
+      "title": "FortiManager et FortiAnalyzer : CVE-2026-147577 (CVSS 9.6) exploitée, contournement d'authentification",
+      "summary": "Fortinet indique que CVE-2026-147577 (CVSS 9.6), un défaut d'authentification dans l'interface d'administration de FortiManager et FortiAnalyzer, est exploité. Un attaquant non authentifié peut exécuter du code ou des commandes via des requêtes HTTP ou HTTPS forgées. Sont touchées les versions 8.0.1 à 8.0.2 (corrigées en 8.0.3) et 7.6.8 (corrigée en 7.6.9), y compris les variantes Cloud. Fortinet publie quatre adresses IP sources et un indicateur de compromission : la présence du fichier /tmp/a_auth_keys.bak, vérifiable avec « diagnose system filesystem list tmp ». Contournements : limiter par local-in policies les IP d'administration, définir des trusted hosts pour tous les administrateurs, ou désactiver l'interface HTTP/HTTPS. La CISA l'a ajoutée au KEV, échéance au 13 décembre. Fortinet a aussi corrigé CVE-2026-149137 (CVSS 9.8) sur les mêmes produits, et CVE-2026-142383 (CVSS 9.8) dans FortiWeb.",
+      "why_it_matters": "FortiManager centralise la gestion des pare-feu : une compromission est grave. Mettez à jour vers 8.0.3 ou 7.6.9, cherchez le fichier indicateur et restreignez l'accès d'administration. Appliquez aussi les correctifs de CVE-2026-149137 et de FortiWeb.",
+      "sources": [
+        {
+          "article_id": "c063",
+          "feed": "The Hacker News",
+          "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+          "key": "link:https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/panos-saml-cve-2026-0342-exploitee",
+      "slug": "panos-saml-cve-2026-0342-exploitee",
+      "theme": "breach",
+      "title": "PAN-OS : CVE-2026-0342 (CVSS 8.3), faille SAML exploitée, risque de redémarrages en boucle",
+      "summary": "Palo Alto Networks a publié CVE-2026-0342 (CVSS 8.3), une validation de signature incorrecte dans l'authentification SAML de PAN-OS. Un attaquant non authentifié peut provoquer un déni de service avec une réponse SAML forgée, ou émettre des requêtes non autorisées du pare-feu vers des services internes. Des tentatives répétées font redémarrer le pare-feu et le placent en mode maintenance. Sont concernés les PA-Series, VM-Series et Panorama avec un profil d'authentification SAML actif, ainsi que Prisma Access ; Cloud NGFW ne l'est pas. L'éditeur a constaté des tentatives d'exploitation sur des appareils non corrigés et sans mesures d'atténuation. Il indique que le risque est partiellement réduit si l'accès à l'interface de gestion est sécurisé et le portail captif limité à des IP internes de confiance. La CISA l'a ajoutée au KEV, échéance au 24 décembre.",
+      "why_it_matters": "Si vous utilisez SAML sur PAN-OS, mettez à jour vers la version corrigée de votre branche (par exemple 12.2.4-h5 ou 11.2.16-h4). En attendant, limitez l'accès à l'interface de gestion et au portail captif aux réseaux internes de confiance.",
+      "sources": [
+        {
+          "article_id": "c067",
+          "feed": "The Hacker News",
+          "title": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+          "key": "link:https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/apache-http2-cve-2026-137827",
+      "slug": "apache-http2-cve-2026-137827",
+      "theme": "breach",
+      "title": "Apache httpd 2.4.72 : CVE-2026-137827, corruption mémoire dans mod_http2 avec DNS inverse",
+      "summary": "Apache HTTP Server 2.4.72 corrige 14 failles, dont CVE-2026-137827 dans mod_http2, critique. Elle touche les versions 2.4.17 à 2.4.71 et peut corrompre la mémoire, faire planter un processus enfant et potentiellement mener à une exécution de code. Seuls les serveurs avec HTTP/2 activé et effectuant des résolutions DNS inverses sont concernés, par exemple avec « Require host » ou « HostnameLookups On ». Ces réglages ne sont pas actifs par défaut. Aucun contournement n'est indiqué. Désactiver HTTP/2 évite cette faille mais ne remplace pas la mise à jour. CVE-2026-130807, un use-after-free dans mod_ssl sur connexion HTTP/2, est aussi corrigée. Selon la source, Debian 12 dispose d'un paquet corrigé, tandis que Debian 13 était encore vulnérable. Aucun exploit public ni attaque n'était signalé. C'est la deuxième faille critique HTTP/2 d'Apache en quatre semaines.",
+      "why_it_matters": "Vérifiez si vos configurations activent HTTP/2 et utilisent « Require host ». Mettez à jour vers 2.4.72 ou attendez l'avis de votre distribution. Les modules mod_http2 autonomes sont aussi touchés, sans version corrigée annoncée.",
+      "sources": [
+        {
+          "article_id": "c171",
+          "feed": "The Hacker News",
+          "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+          "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+          "key": "link:https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/cisco-seg-cve-2026-131530-details",
+      "slug": "cisco-seg-cve-2026-131530-details",
+      "theme": "breach",
+      "title": "Mise à jour : Cisco Secure Email Gateway, CVE-2026-131530 exploitée, indicateurs et correctif",
+      "summary": "Cisco confirme l'exploitation de CVE-2026-131530, un zero-day d'AsyncOS sur les Secure Email Gateway. Un e-mail forgé dont les en-têtes SMTP cachent du code permet à un attaquant non authentifié d'exécuter des commandes en root. Cisco décrit une chaîne de faiblesses notées Medium individuellement. Sont touchés les déploiements avec un moteur Anti-Spam antérieur à 3.13.3-118. Les journaux de l'appareil affichent un message « Suspected compromise indicator was found » en cas de compromission. Cisco a déployé des mesures sur ses instances cloud et contacté les clients concernés. Il recommande de renouveler identifiants et éléments cryptographiques, et de restreindre l'accès. Il conseille aussi de vérifier les journaux réseau, car les attaquants peuvent effacer leurs traces. Shadowserver compte plus de 270 instances exposées. La CISA exige un correctif avant samedi.",
+      "why_it_matters": "Si vous exploitez un Secure Email Gateway sur site, mettez à jour le moteur Anti-Spam vers 3.13.3-118 ou plus, consultez les journaux pour l'indicateur de compromission et renouvelez les secrets en cas de doute.",
+      "update_of": "2026-12-10/cisa-kev-bpf-reuseport-bigip-cisco",
+      "what_is_new": "Cisco publie le détail de la faille, la version corrigée du moteur Anti-Spam et les messages de journal indiquant une compromission.",
+      "sources": [
+        {
+          "article_id": "c160",
+          "feed": "BleepingComputer",
+          "title": "Cisco warns of new Secure Email Gateway zero-day exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/linux-bpf-reuseport-cve-2026-52910",
+      "slug": "linux-bpf-reuseport-cve-2026-52910",
+      "theme": "breach",
+      "title": "Mise à jour : noyau Linux, CVE-2026-52910 (CVSS 7.8) liée à des attaques assistées par LLM",
+      "summary": "La CISA a ajouté au KEV CVE-2026-52910, une condition de concurrence dans le mécanisme BPF reuseport du noyau Linux. Un programme cBPF détaché sans attendre la période de grâce RCU peut provoquer un use-after-free. Un attaquant local peut causer un déni de service, élever ses privilèges ou exécuter du code en root. La faille est publique depuis juin et des correctifs existent dans les arbres stables. Selon l'entrée NVD, un rapport CrowdStrike du 7 décembre décrit des tentatives d'exploitation en octobre contre des systèmes Ubuntu 24.04, dans la campagne assistée par LLM visant Apereo CAS. CrowdStrike estime qu'elles ont probablement échoué. La CISA exige un correctif sous trois jours et une analyse forensique. Elle a aussi ajouté des failles WhatsApp, F5 et Cisco.",
+      "why_it_matters": "Vérifiez que vos noyaux contiennent les correctifs stables, notamment sur Ubuntu 24.04, et priorisez les machines où des utilisateurs non fiables ont un accès local, comme les hôtes de conteneurs ou les runners CI.",
+      "update_of": "2026-12-10/cisa-kev-bpf-reuseport-bigip-cisco",
+      "what_is_new": "Le contexte d'exploitation apparaît : tentatives d'octobre dans la campagne CrowdStrike contre Apereo CAS, qui auraient probablement échoué.",
+      "sources": [
+        {
+          "article_id": "c114",
+          "feed": "SecurityWeek",
+          "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
+          "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+          "key": "link:https://securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/chomage-us-texas-maryland",
+      "slug": "chomage-us-texas-maryland",
+      "theme": "outage",
+      "title": "Mise à jour : portails chômage américains, Texas et Maryland confirment un incident",
+      "summary": "La Texas Workforce Commission confirme à BleepingComputer répondre à un « cyber incident » qui garde hors ligne depuis plusieurs jours son portail d'allocations chômage et d'autres systèmes. Elle affirme que les paiements aux ayants droit continuent. Des habitants disent que leurs comptes ont été détournés. Le Maryland attribue aussi la panne de son système à un incident de cybersécurité. Le Département du Travail a ouvert une enquête criminelle, selon le Washington Post, avec au moins 17 États touchés dont sept hors ligne. BleepingComputer a constaté des sites hors ligne ou limités au Kansas, Missouri, New Jersey, Pennsylvanie, Caroline du Sud, Dakota du Sud et Wisconsin, sans certitude d'un lien entre eux. Un responsable d'un État dit à l'AP que les attaques ont commencé vendredi, impliquent de l'IA et modifient les e-mails et coordonnées bancaires des demandeurs.",
+      "why_it_matters": "Cela confirme une tendance : des attaques à grande échelle contre des services publics, avec prise de contrôle de comptes. Surveillez les changements anormaux de coordonnées sur vos propres portails et renforcez l'authentification sur les actions sensibles.",
+      "update_of": "2026-12-10/chomage-etats-unis-cyberattaques",
+      "what_is_new": "Le Texas et le Maryland confirment un incident, une enquête criminelle est ouverte, et des prises de contrôle de comptes sont rapportées.",
+      "sources": [
+        {
+          "article_id": "c167",
+          "feed": "BleepingComputer",
+          "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+          "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/",
+          "key": "link:https://bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/chatgpt-codex-erreurs-10-decembre",
+      "slug": "chatgpt-codex-erreurs-10-decembre",
+      "theme": "outage",
+      "title": "ChatGPT web et Codex : erreurs élevées le 10 décembre, surveillance de la reprise",
+      "summary": "OpenAI a signalé le 10 décembre vers 5 h 03 ET des erreurs élevées sur ChatGPT web : chargement des conversations, Projects, GPTs, Dots, Sites, téléchargements de fichiers et console d'administration. Codex Web était aussi touché. Selon le statut, six composants ChatGPT et un composant Codex étaient concernés. OpenAI a identifié la cause, sans la détailler, et déployé un correctif. Un premier statut a déclaré l'incident résolu vers 10 h 40 UTC. Un nouveau message, le 11 décembre à 5 h 34 UTC, fait état d'erreurs élevées sur Codex et les conversations ChatGPT, avec une surveillance de Codex, ChatGPT Work et Dots après atténuation.",
+      "why_it_matters": "Si vos pipelines ou outils de développement dépendent de l'API ou de Codex, prévoyez un repli. L'incident s'est répété sur deux jours, ce qui rappelle l'intérêt de ne pas lier un flux critique à un seul fournisseur d'IA.",
+      "sources": [
+        {
+          "article_id": "c137",
+          "feed": "BleepingComputer",
+          "title": "ChatGPT web and Codex are experiencing outages, OpenAI is rolling out a fix",
+          "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/",
+          "key": "link:https://bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix"
+        },
+        {
+          "article_id": "c155",
+          "feed": "OpenAI Status",
+          "title": "Elevated errors with ChatGPT web and Codex Web",
+          "url": "https://status.openai.com//incidents/01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
+          "key": "link:https://status.openai.com//incidents/01M9FMQASSJSZ0Q3SJ4NW2ZMPN"
+        },
+        {
+          "article_id": "c001",
+          "feed": "OpenAI Status",
+          "title": "Elevated errors with Codex and ChatGPT conversations",
+          "url": "https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH",
+          "key": "link:https://status.openai.com//incidents/01M9HNXJMJS7GX6CTBV93TCCWH"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11/nestle-confirme-fuite-donnees",
+      "slug": "nestle-confirme-fuite-donnees",
+      "theme": "leak",
+      "title": "Mise à jour : Nestlé confirme un accès non autorisé à des données d'employés, clients et partenaires",
+      "summary": "Nestlé a confirmé jeudi que des pirates ont accédé sans autorisation à des données d'employés, de consommateurs et de partenaires. L'entreprise dit avoir contenu l'incident, mobilisé des experts externes, notifié les autorités et les personnes concernées. Elle ne donne ni le nombre de victimes ni la méthode d'intrusion, n'attribue pas l'attaque et ne mentionne pas de rançon. Deux groupes la revendiquent. Emperador affirme avoir volé 51 Go (annuaire, photos, données financières et clients) et demandé 80 millions de dollars. The Cabal dit détenir plus de 987 000 enregistrements de l'annuaire Microsoft Entra ID. Ces revendications ne sont pas vérifiées. Selon Symantec, Emperador est un rançongiciel actif depuis au moins août, avec plus de 60 victimes fin novembre, dont Holcim selon The Record.",
+      "why_it_matters": "L'exposition d'un annuaire Entra ID facilite le phishing ciblé et le credential stuffing. Si vous gérez Entra ID, limitez l'accès aux listes d'utilisateurs, imposez l'authentification multifacteur et préparez des alertes sur les connexions inhabituelles.",
+      "update_of": "2026-12-09/nestle-revendications-emperador-cabal",
+      "what_is_new": "Nestlé confirme officiellement l'accès non autorisé aux données d'employés, clients et partenaires, alors que les deux revendications restent non vérifiées.",
+      "sources": [
+        {
+          "article_id": "c116",
+          "feed": "The Record",
+          "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+          "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+          "key": "link:https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+        },
+        {
+          "article_id": "c006",
+          "feed": "Google Actualités : breaches EN",
+          "title": "Nestlé Confirms Data Breach as Hackers Demand $80 Million in Bitcoin Ransom - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ObFlIMEhyc3hWT0Vtand5M21EekdJVnE1VWVoNGFxNzdmUERvc0V2WkNmekI4blVlektWWWtDZzNlRFlmN0ZtWmtRLTQtZnFabEdJcDlocXd5a1BpTG9BS0Z5bTRuUnZoMm02QWFuWFU2T2hCX3c?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMidkFVX3lxTE5ObFlIMEhyc3hWT0Vtand5M21EekdJVnE1VWVoNGFxNzdmUERvc0V2WkNmekI4blVlektWWWtDZzNlRFlmN0ZtWmtRLTQtZnFabEdJcDlocXd5a1BpTG9BS0Z5bTRuUnZoMm02QWFuWFU2T2hCX3c?oc=5"
+        },
+        {
+          "article_id": "c007",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Cyberattaque : Nestlé confirme le piratage et la fuite de près d’un million de dossiers de salariés - French Breaches",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTXIxb2tEb0RoSUVRcllueThoN0hCWkU2ai14MkwtZ3RpMUQybHhiS0k2UEhLS2xzOWJNaVoxNF96WmlpM2ZOazd0U3JKN3o5d1NybHZYQXRVT0JFR3NSRlBCNGRibkdId2tQa2hlQmtCS1BIUmtOa1pTeHVvaVVGczlTOENyWkVaeVowUWZOQQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMijwFBVV95cUxNTXIxb2tEb0RoSUVRcllueThoN0hCWkU2ai14MkwtZ3RpMUQybHhiS0k2UEhLS2xzOWJNaVoxNF96WmlpM2ZOazd0U3JKN3o5d1NybHZYQXRVT0JFR3NSRlBCNGRibkdId2tQa2hlQmtCS1BIUmtOa1pTeHVvaVVGczlTOENyWkVaeVowUWZOQQ?oc=5"
+        }
+      ]
+    }
+  ],
+  "episode_title": "IIS dans la tourmente, Fortinet, Palo Alto et Apache sur le gril",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le vendredi 11 décembre 2026. Au programme aujourd'hui : beaucoup de failles exploitées sur de l'infra, IIS, Fortinet, Palo Alto, Apache, Cisco, plus les portails chômage américains, ChatGPT et Nestlé.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Franchement, une journée où on ne s'ennuie pas côté patchs. Et on commence par IIS, parce que Microsoft a sorti des mises à jour hors cycle.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, la CVE 2026 tiret 105519, CVSS 8.1. C'est une exécution de code à distance dans IIS, liée à une résolution incorrecte d'équivalence de chemins. Un attaquant non authentifié peut agir avec une requête réseau forgée. Et Microsoft confirme une exploitation active, sans donner de détails.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça touche tous les IIS, ou il faut une config particulière ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Il faut une application qui utilise l'authentification ASP.NET Forms, avec des restrictions d'accès par configuration sur un point protégé. Selon la config, ça va du contournement d'accès à la fuite d'infos, au déni de service ou à l'exécution de code. Censys compte environ 72 000 hôtes IIS avec un login compatible Forms.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça se relie à NemesIIS, dont on parlait hier, non ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement, la suite de l'histoire. Microsoft dit que cette faille a été découverte pendant l'enquête sur NemesIIS, la CVE 2026 tiret 142748, mais que les deux sont distinctes. Les mises à jour sont cumulatives et incluent le correctif NemesIIS. La CISA l'a mise au KEV, échéance au 13 décembre.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et NemesIIS, ça a bien empiré depuis hier. Selon Huntress, au moins 2 261 hôtes dans 2 064 organisations étaient touchés au 10 décembre. Webshells, mineurs, vol d'identifiants. Bitdefender a vu des tentatives de rançongiciel, Rapid7 des balises Cobalt Strike.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le point qui fait mal, c'est CrowdStrike : le vol de machine keys ASP.NET permet de garder un accès même après correctif. Donc patcher ne suffit pas sur une machine déjà suspecte, il faut renouveler les clés.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je traiterais tout serveur exposé comme potentiellement compromis tant que j'ai pas vérifié. Et il y a aussi IIS2Bleed, la CVE 2026 tiret 145705, CVSS 7.5, une lecture hors limites dans HTTP.sys corrigée le 8 décembre.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Qui pourrait exposer web.config et donc les machineKey. Pas d'exploitation signalée pour l'instant, mais c'est exactement les clés qu'on veut protéger. Donc on corrige, et surtout, on redémarre : sans redémarrage, pas de protection.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon, on change de marque. Fortinet : FortiManager et FortiAnalyzer, la CVE 2026 tiret 147577, CVSS 9.6, exploitée. Un défaut d'authentification dans l'interface d'administration.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un attaquant non authentifié exécute du code ou des commandes avec des requêtes HTTP ou HTTPS forgées. Sont touchées les versions 8.0.1 à 8.0.2, corrigées en 8.0.3, et la 7.6.8, corrigée en 7.6.9, variantes Cloud comprises.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pour savoir si on s'est fait avoir ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Fortinet publie quatre adresses IP sources et un indicateur : la présence du fichier /tmp/a_auth_keys.bak, qu'on vérifie avec diagnose system filesystem list tmp. Côté contournements : local-in policies pour limiter les IP d'admin, trusted hosts pour tous les admins, ou couper l'interface HTTP et HTTPS.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "FortiManager, ça centralise les pare-feu, donc une compromission, c'est le jackpot. Échéance CISA aussi au 13 décembre. Et Fortinet a corrigé deux autres failles à 9.8 : la CVE 2026 tiret 149137 sur les mêmes produits, et la CVE 2026 tiret 142383 dans FortiWeb.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Restons dans les pare-feu avec Palo Alto. La CVE 2026 tiret 0342, CVSS 8.3, une validation de signature incorrecte dans l'authentification SAML de PAN-OS.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça donne quoi concrètement ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Avec une réponse SAML forgée, un attaquant non authentifié peut provoquer un déni de service, ou émettre des requêtes non autorisées du pare-feu vers des services internes. Des tentatives répétées font redémarrer le pare-feu et le mettent en mode maintenance. Ça touche PA-Series, VM-Series, Panorama avec un profil SAML actif, et Prisma Access. Cloud NGFW n'est pas concerné.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est exploité, Palo Alto a vu des tentatives sur des appareils non corrigés. Corrigés, par exemple en 12.2.4-h5 ou 11.2.16-h4 selon la branche. En attendant, on verrouille l'interface de gestion et le portail captif sur des IP internes de confiance. Échéance CISA le 24 décembre.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté Apache maintenant, mais là, pas d'exploitation connue. Apache httpd 2.4.72 corrige 14 failles, dont la CVE 2026 tiret 137827 dans mod_http2, critique.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Critique, mais avec des conditions, non ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Corruption mémoire, plantage d'un processus enfant, potentiellement exécution de code. Mais il faut HTTP/2 activé et des résolutions DNS inverses, par exemple avec Require host ou HostnameLookups On. Pas actif par défaut. Versions 2.4.17 à 2.4.71.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Désactiver HTTP/2 évite cette faille, mais ça ne remplace pas la mise à jour. Il y a aussi la CVE 2026 tiret 130807, un use-after-free dans mod_ssl sur HTTP/2. Debian 12 a un paquet corrigé, Debian 13 était encore vulnérable selon la source. Et c'est la deuxième faille critique HTTP/2 d'Apache en quatre semaines.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les mod_http2 autonomes sont touchés aussi, sans version corrigée annoncée. À surveiller.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "On enchaîne avec deux suites d'hier, sur la liste KEV de la CISA. D'abord Cisco Secure Email Gateway : tu te souviens, le zero-day d'AsyncOS ? Cisco a publié les détails.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La CVE 2026 tiret 131530. Un e-mail forgé dont les en-têtes SMTP cachent du code, et un attaquant non authentifié exécute des commandes en root. Cisco parle d'une chaîne de faiblesses notées Medium chacune. Le correctif, c'est un moteur Anti-Spam 3.13.3-118 ou plus.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Trois petites failles Medium qui font du root, ça me rappelle qu'un score seul ne dit pas tout. Côté détection, les journaux affichent Suspected compromise indicator was found.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Cisco recommande de renouveler identifiants et éléments cryptographiques, de restreindre l'accès, et de vérifier les journaux réseau, car les attaquants peuvent effacer leurs traces. Shadowserver voit plus de 270 instances exposées, et la CISA exige un correctif avant samedi.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "L'autre suite, c'est le noyau Linux : la CVE 2026 tiret 52910, une condition de concurrence dans BPF reuseport. Un programme cBPF détaché sans attendre la période de grâce RCU, et hop, use-after-free.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Local, donc déni de service, élévation de privilèges ou code en root. Publique depuis juin, avec des correctifs dans les arbres stables. Le nouveau, c'est le contexte : selon l'entrée NVD, un rapport CrowdStrike du 7 décembre décrit des tentatives en octobre contre des Ubuntu 24.04, dans la campagne assistée par LLM visant Apereo CAS.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qui auraient probablement échoué, selon CrowdStrike. Mais la CISA demande un correctif sous trois jours et une analyse forensique. Moi je regarderais d'abord les hôtes de conteneurs et les runners CI, là où des utilisateurs pas forcément fiables ont un accès local.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons aux pannes. Les portails chômage américains, on en parlait hier : maintenant le Texas et le Maryland confirment un incident de cybersécurité.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "La Texas Workforce Commission dit que son portail est hors ligne depuis plusieurs jours, mais que les paiements continuent. Des habitants disent que leurs comptes ont été détournés. Le Département du Travail a ouvert une enquête criminelle, selon le Washington Post : au moins 17 États touchés, dont sept hors ligne.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et on sait si c'est la même attaque partout ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pas de certitude de lien entre les sites hors ligne. Mais un responsable dit à l'AP que ça a commencé vendredi, que ça implique de l'IA, et que les attaquants modifient les e-mails et coordonnées bancaires des demandeurs. Donc surveillez les changements anormaux de coordonnées chez vous aussi, et renforcez l'authentification sur les actions sensibles.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre panne, ChatGPT et Codex. Le 10 décembre vers 5 h 03 heure de l'Est, erreurs élevées : conversations, Projects, GPTs, Dots, Sites, téléchargements de fichiers, console d'administration. Codex Web aussi.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "OpenAI a identifié la cause sans la détailler, déployé un correctif, déclaré l'incident résolu vers 10 h 40 UTC. Et puis ce matin, 5 h 34 UTC, nouveau message : erreurs élevées sur Codex et les conversations, avec surveillance après atténuation.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deux jours de suite, donc si un pipeline dépend de Codex ou de l'API, prévois un repli. Éviter de lier un flux critique à un seul fournisseur d'IA, c'est mon avis.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernier sujet : Nestlé. L'entreprise a confirmé jeudi un accès non autorisé à des données d'employés, de consommateurs et de partenaires.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils disent quoi sur l'ampleur ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Rien : ni nombre de victimes, ni méthode, ni attribution, ni rançon. Ils disent avoir contenu l'incident, mobilisé des experts externes et notifié autorités et personnes concernées. Deux groupes revendiquent : Emperador, 51 Go volés et 80 millions de dollars demandés, et The Cabal, plus de 987 000 enregistrements de l'annuaire Entra ID. Tout ça non vérifié.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon Symantec, Emperador est un rançongiciel actif depuis au moins août, avec plus de 60 victimes fin novembre, dont Holcim d'après The Record. Si tu gères Entra ID : limite l'accès aux listes d'utilisateurs, impose le MFA, et prépare des alertes sur les connexions inhabituelles, parce qu'un annuaire exposé, c'est du phishing ciblé sur un plateau.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon, un week-end de patchs pour beaucoup. Courage à ceux qui ont de l'IIS, du Fortinet ou du Cisco exposé.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Merci d'avoir écouté La veille. Prenez soin de vos serveurs, et à demain !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "IIS dans la tourmente, Fortinet, Palo Alto et Apache sur le gril",
+    "release_tag": "ep-2026-12-11",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-11/veille-2026-12-11.mp3",
+    "bytes": 5075949,
+    "duration_s": 634,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 89629,
+      "out": 13108,
+      "cost_usd": 0.33179790000000003
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 8201,
+      "out": 5429,
+      "cost_usd": 0.08709
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 49267,
+      "out": 8868,
+      "cost_usd": 0.0142872
+    }
+  }
+}

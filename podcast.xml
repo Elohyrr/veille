@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 10 Dec 2026 06:09:43 &#43;0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 06:10:57 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>IIS dans la tourmente, Fortinet, Palo Alto et Apache sur le gril</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-11/</link>
+<guid isPermaLink="false">ep-2026-12-11</guid>
+<pubDate>Fri, 11 Dec 2026 06:10:57 &#43;0000</pubDate>
+<description>- IIS : correctif d&#39;urgence pour CVE-2026-105519 (CVSS 8.1), exploitée dans la nature
+- Mise à jour : NemesIIS, plus de 2 200 serveurs touchés, vols de machine keys ASP.NET
+- FortiManager et FortiAnalyzer : CVE-2026-147577 (CVSS 9.6) exploitée, contournement d&#39;authentification
+- PAN-OS : CVE-2026-0342 (CVSS 8.3), faille SAML exploitée, risque de redémarrages en boucle
+- Apache httpd 2.4.72 : CVE-2026-137827, corruption mémoire dans mod_http2 avec DNS inverse
+- Mise à jour : Cisco Secure Email Gateway, CVE-2026-131530 exploitée, indicateurs et correctif
+- Mise à jour : noyau Linux, CVE-2026-52910 (CVSS 7.8) liée à des attaques assistées par LLM
+- Mise à jour : portails chômage américains, Texas et Maryland confirment un incident
+- ChatGPT web et Codex : erreurs élevées le 10 décembre, surveillance de la reprise
+- Mise à jour : Nestlé confirme un accès non autorisé à des données d&#39;employés, clients et partenaires
+https://elohyrr.github.io/veille/jours/2026-12-11/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-11/veille-2026-12-11.mp3" length="5075949" type="audio/mpeg"/>
+<itunes:duration>00:10:34</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>HashiCorp, NemesIIS et une évasion de gVisor</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-10/</link>
