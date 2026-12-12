@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Fri, 11 Dec 2026 06:10:57 &#43;0000</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 06:11:52 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Vite, F5, NetScaler : le grand huit des failles</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-12/</link>
+<guid isPermaLink="false">ep-2026-12-12</guid>
+<pubDate>Sat, 12 Dec 2026 06:11:52 &#43;0000</pubDate>
+<description>- Vite : CVE-2026-140097 (CVSS 9.1) exploitée pour déployer Havoc via un loader Rust
+- F5 : zero-days exploités dans BIG-IP APM (CVE-2026-145717) et AI Guardrails
+- Plume Castle : zero-day SharePoint et bootkit FLASHHILL résistant aux mises à jour sur NetScaler
+- Citrix NetScaler : six failles critiques corrigées, dont un contournement d&#39;authentification
+- Mise à jour : IIS2Bleed (CVE-2026-145705) sondée, NemesIIS touche plus de 3 200 serveurs
+- Incus avant 7.7.0 : CVE-2026-150342 (CVSS 9.9), contournement des restrictions de clients TLS
+- Tchéquie : le ministère de l&#39;Intérieur coupe tout son réseau après une cyberattaque
+- Mise à jour : Principal Financial, accès aux comptes toujours limité après plus d&#39;une semaine
+- Ryanair : une fuite chez le prestataire de paiement APEXX touche 500 000 passagers
+- Avant : fuite touchant près de 11 millions de personnes via les identifiants d&#39;un prestataire
+https://elohyrr.github.io/veille/jours/2026-12-12/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-12/veille-2026-12-12.mp3" length="5286765" type="audio/mpeg"/>
+<itunes:duration>00:11:01</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>IIS dans la tourmente, Fortinet, Palo Alto et Apache sur le gril</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-11/</link>
