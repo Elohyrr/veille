@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sat, 12 Dec 2026 06:11:52 &#43;0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 06:09:26 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>HCP Terraform, NemesIIS, Incus et Bcachefs tout en Rust</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-13/</link>
+<guid isPermaLink="false">ep-2026-12-13</guid>
+<pubDate>Sun, 13 Dec 2026 06:09:26 &#43;0000</pubDate>
+<description>- Mise à jour : HashiCorp confirme que des clients HCP Terraform sont touchés, service toujours coupé
+- Mise à jour : NemesIIS, Microsoft détaille l&#39;usage du framework agentique ARTEX
+- external-secrets-operator : CVE-2026-130877 (CVSS 9.9), élévation vers cluster-admin
+- Mise à jour : Incus avant 7.7.0, deux nouvelles failles CVSS 9.9 sur les clients restreints
+- Direction générale du Trésor : cyberattaque via une faille critique d&#39;un logiciel Microsoft
+- EVE Online : une fuite relie les personnages des joueurs à leur identité réelle
+- Fnatic : 269 727 comptes exposés, attaque « assistée par IA » selon l&#39;organisation
+- Deloitte : une fuite exposerait des employés américains, d&#39;après des titres seulement
+- Bcachefs 1.40 : la base de code est désormais entièrement en Rust
+- Ubuntu 24.04 LTS : Canonical prépare le post-quantique via un PPA de test
+https://elohyrr.github.io/veille/jours/2026-12-13/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-13/veille-2026-12-13.mp3" length="4628397" type="audio/mpeg"/>
+<itunes:duration>00:09:39</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Vite, F5, NetScaler : le grand huit des failles</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-12/</link>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>samedi 12 décembre 2026 — La veille</title>
+<title>dimanche 13 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,184 +18,184 @@
 <main>
 
 
-<h1>samedi 12 décembre 2026</h1>
+<h1>dimanche 13 décembre 2026</h1>
 <p class="meta">10 sujets · lecture estimée : 8 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 11 min · Vite, F5, NetScaler : le grand huit des failles</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-12/veille-2026-12-12.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-12/veille-2026-12-12.mp3" download>Télécharger le MP3</a> <span class="muted">(5,3 Mo)</span></p>
+<p><strong>Écouter</strong> · 10 min · HCP Terraform, NemesIIS, Incus et Bcachefs tout en Rust</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-13/veille-2026-12-13.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-13/veille-2026-12-13.mp3" download>Télécharger le MP3</a> <span class="muted">(4,6 Mo)</span></p>
 </section>
 
-<p class="intro">Journée chargée côté failles : Vite et F5 BIG-IP exploités, un bootkit sur NetScaler, six failles critiques Citrix. Côté pannes, l&#39;intérieur tchèque coupe son réseau. Ryanair et Avant ouvrent les fuites.</p>
+<p class="intro">Dimanche calme : HCP Terraform confirme des clients touchés, NemesIIS gagne un volet agentique, et des failles critiques touchent external-secrets et Incus. Côté nouveautés, Bcachefs passe en Rust et Canonical avance sur le post-quantique.</p>
 
 <nav class="toc" aria-label="Sommaire">
-<section class="toc-group t-outage">
-<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
 <ul>
-<li><a href="#tchequie-interieur-reseau-coupe">Tchéquie : le ministère de l&#39;Intérieur coupe tout son réseau après une cyberattaque</a></li>
-<li><a href="#principal-financial-reprise-partielle">Mise à jour : Principal Financial, accès aux comptes toujours limité après plus d&#39;une semaine</a></li>
+<li><a href="#bcachefs-1-40-100-pour-cent-rust">Bcachefs 1.40 : la base de code est désormais entièrement en Rust</a></li>
+<li><a href="#ubuntu-2404-post-quantique-ppa">Ubuntu 24.04 LTS : Canonical prépare le post-quantique via un PPA de test</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
 <ul>
-<li><a href="#vite-cve-2026-140097-havoc">Vite : CVE-2026-140097 (CVSS 9.1) exploitée pour déployer Havoc via un loader Rust</a></li>
-<li><a href="#f5-bigip-apm-ai-zero-days">F5 : zero-days exploités dans BIG-IP APM (CVE-2026-145717) et AI Guardrails</a></li>
-<li><a href="#plume-castle-sharepoint-netscaler-flashhill">Plume Castle : zero-day SharePoint et bootkit FLASHHILL résistant aux mises à jour sur NetScaler</a></li>
-<li><a href="#citrix-netscaler-six-failles-critiques">Citrix NetScaler : six failles critiques corrigées, dont un contournement d&#39;authentification</a></li>
-<li><a href="#nemesiis-iis2bleed-sondage">Mise à jour : IIS2Bleed (CVE-2026-145705) sondée, NemesIIS touche plus de 3 200 serveurs</a></li>
-<li><a href="#incus-cve-2026-150342-cvss-9-9">Incus avant 7.7.0 : CVE-2026-150342 (CVSS 9.9), contournement des restrictions de clients TLS</a></li>
+<li><a href="#hcp-terraform-clients-touches">Mise à jour : HashiCorp confirme que des clients HCP Terraform sont touchés, service toujours coupé</a></li>
+<li><a href="#nemesiis-artex-machine-keys">Mise à jour : NemesIIS, Microsoft détaille l&#39;usage du framework agentique ARTEX</a></li>
+<li><a href="#external-secrets-operator-cve-2026-130877">external-secrets-operator : CVE-2026-130877 (CVSS 9.9), élévation vers cluster-admin</a></li>
+<li><a href="#incus-deux-failles-cvss-9-9">Mise à jour : Incus avant 7.7.0, deux nouvelles failles CVSS 9.9 sur les clients restreints</a></li>
+<li><a href="#tresor-cyberattaque-faille-microsoft">Direction générale du Trésor : cyberattaque via une faille critique d&#39;un logiciel Microsoft</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
 <ul>
-<li><a href="#ryanair-apexx-500000-passagers">Ryanair : une fuite chez le prestataire de paiement APEXX touche 500 000 passagers</a></li>
-<li><a href="#avant-11-millions-personnes">Avant : fuite touchant près de 11 millions de personnes via les identifiants d&#39;un prestataire</a></li>
+<li><a href="#eve-online-fuite-identites">EVE Online : une fuite relie les personnages des joueurs à leur identité réelle</a></li>
+<li><a href="#fnatic-fuite-270000-comptes">Fnatic : 269 727 comptes exposés, attaque « assistée par IA » selon l&#39;organisation</a></li>
+<li><a href="#deloitte-fuite-employes-us">Deloitte : une fuite exposerait des employés américains, d&#39;après des titres seulement</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="tchequie-interieur-reseau-coupe" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Tchéquie : le ministère de l&#39;Intérieur coupe tout son réseau après une cyberattaque</h3>
+<article id="bcachefs-1-40-100-pour-cent-rust" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Bcachefs 1.40 : la base de code est désormais entièrement en Rust</h3>
 
-<p>Le ministère de l&#39;Intérieur tchèque a mis ses systèmes hors ligne par précaution après une cyberattaque que le ministre Lubomír Metnár qualifie de « très sérieuse et puissante ». Il a dû couper tout le réseau, pas seulement certains systèmes. Le Portail du citoyen, le portail de l&#39;administration publique PVS et l&#39;application eDoklady sont indisponibles, et les démarches d&#39;état civil, de cartes d&#39;identité, de documents de voyage et de permis sont suspendues le 11 décembre. Selon le vice-ministre Lukáš Klučka, les registres de base n&#39;ont pas été visés directement. Le ministre estime que la déconnexion rapide a empêché un vol de données, l&#39;analyse forensique étant en cours. Le type d&#39;attaque et les auteurs ne sont pas confirmés, mais le volume d&#39;opérations était inhabituel. La Grèce a signalé 20 000 tentatives d&#39;intrusion en 15 minutes le 9 décembre.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les attaques contre les administrations se multiplient. Pour les équipes SRE, c&#39;est un rappel de prévoir une procédure d&#39;isolation du réseau et un mode dégradé pour les services critiques.</p></div>
+<p>Bcachefs 1.40 est sorti. Ses notes de version indiquent qu&#39;il ne reste plus de C dans la base de code, hors du code de liaison dans le support Rust du noyau fourni en vendor. Après la traduction initiale, un gros travail a converti le style de continuation manuelle en C vers l&#39;async de Rust, retiré du code unsafe et nettoyé l&#39;architecture. La couche de portabilité os/ est plus simple que l&#39;ancienne couche de compatibilité d&#39;en-têtes C. La version apporte aussi des changements du format sur disque, des améliorations de l&#39;erasure coding, une nouvelle option journal_replicas et moins de dépendances de compilation. Kent Overstreet écrit que, pour les utilisateurs, rien ne change d&#39;emblée, sauf moins de bugs, et qu&#39;aucun bug de sécurité mémoire actif n&#39;a été trouvé pendant la conversion.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous testez Bcachefs, la version 1.40 modifie le format sur disque : lisez les notes avant de mettre à jour et ne l&#39;essayez pas sur des données sans sauvegarde. La conversion complète montre aussi la progression de Rust dans le code de systèmes de fichiers.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" rel="noopener nofollow">Czech government shuts down IT systems to contain cyberattack</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.phoronix.com/news/Bcachefs-100p-Rust" rel="noopener nofollow">Bcachefs Now &#34;100% Rust&#34; With Conversion Complete From C</a> <span class="feed">Phoronix</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="principal-financial-reprise-partielle" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Principal Financial, accès aux comptes toujours limité après plus d&#39;une semaine</h3>
-<p class="update"><a href="jours/2026-12-07/#principal-financial-cyberattaque">Mise à jour du 7 décembre</a> : Principal précise une attaque découverte le 2 décembre, un accès toujours limité et des paiements par chèque retardés. Un recours collectif a été déposé.</p>
-<p>Principal indique que l&#39;attaque a été découverte le 2 décembre et que la décision de couper les systèmes clients a été prise le 3. Vendredi, certains systèmes clients sont rétablis mais l&#39;accès aux comptes reste limité. Les transactions liées aux comptes de retraite ne peuvent pas être traitées et certains remboursements d&#39;assurance sont retardés. Les paiements nécessitant des chèques papier sont retardés, faute de pouvoir les imprimer et les envoyer. Aucune date de fin de restauration n&#39;est confirmée. La société n&#39;a pas dit si des données ont été volées ni si les attaquants se sont identifiés. Des clients ont déposé un recours collectif mercredi.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Une panne de plus d&#39;une semaine chez un gestionnaire de retraites illustre l&#39;impact métier d&#39;une coupure totale. Pour les clients, vigilance accrue face aux messages se présentant au nom de Principal.</p></div>
+<article id="ubuntu-2404-post-quantique-ppa" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Ubuntu 24.04 LTS : Canonical prépare le post-quantique via un PPA de test</h3>
+
+<p>Canonical travaille à apporter la cryptographie post-quantique à Ubuntu 24.04 LTS, alors qu&#39;Ubuntu 26.04 LTS la prend déjà en charge. Un PPA est disponible pour tester les premiers éléments. Il fournit d&#39;abord une build d&#39;OpenSSL 3.5 pour 24.04, avec ML-KEM, ML-DSA et SLH-DSA. Canonical prévoit d&#39;ajouter OpenSSH 10 et GnuTLS au PPA. Des mises à jour de Nettle et libsodium sont possibles, sans garantie. Canonical invoque les recommandations gouvernementales de migrer au plus tôt. Les détails sont dans un fil Ubuntu Discourse.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous restez sur 24.04 LTS, vous pouvez tester ces paquets sur un environnement hors production avant tout déploiement. Un PPA remplace des bibliothèques système : évaluez le risque de compatibilité. C&#39;est un signal que le post-quantique devient une exigence sur les LTS en place.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://therecord.media/principal-investments-cyberattack-disruption-for-customers" rel="noopener nofollow">Cyberattack on investment giant Principal bars millions from accessing retirement accounts</a> <span class="feed">The Record</span></li>
+<li><a href="https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview" rel="noopener nofollow">Canonical Working To Bring Post-Quantum Cryptography To Ubuntu 24.04 LTS</a> <span class="feed">Phoronix</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="vite-cve-2026-140097-havoc" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Vite : CVE-2026-140097 (CVSS 9.1) exploitée pour déployer Havoc via un loader Rust</h3>
+<article id="hcp-terraform-clients-touches" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : HashiCorp confirme que des clients HCP Terraform sont touchés, service toujours coupé</h3>
+<p class="update"><a href="jours/2026-12-10/#hashicorp-hcp-terraform-suspendu">Mise à jour du 10 décembre</a> : HashiCorp reconnaît désormais que des clients sont touchés, une « petite partie », et les a notifiés. Le service reste hors ligne sans date de retour.</p>
+<p>HashiCorp, filiale d&#39;IBM, a indiqué vendredi qu&#39;une « petite partie » de ses clients HCP Terraform est touchée par l&#39;accès non autorisé signalé mercredi. Elle dit les avoir prévenus directement. C&#39;est la première fois que le bulletin de sécurité fait état de clients affectés. Le service reste hors ligne et la page d&#39;incident affiche une panne totale, sans date de retour. HCP Waypoint figure aussi dans l&#39;incident. HCP Terraform peut contenir des fichiers d&#39;état, des variables, des identifiants de fournisseurs et des jetons. Le bulletin ne dit pas si ces données ont été consultées, ni comment l&#39;accès a commencé. Les versions auto-hébergées de Vault, Terraform, Packer, Boundary, Consul et Nomad ne sont pas concernées, selon l&#39;éditeur, qui a vérifié l&#39;authenticité des versions publiées. HashiCorp ne dit pas si cet incident est lié à l&#39;attaque CI de la semaine précédente. Cette attaque a poussé du code voleur de secrets dans 12 dépôts GitHub, d&#39;après Aikido, sans trace sur une branche par défaut ni dans une release. Aucune compromission de la clé de signature n&#39;a été trouvée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez HCP Terraform, vérifiez d&#39;abord si vous avez reçu une notification. Dressez l&#39;inventaire des identifiants stockés dans les variables de workspace et l&#39;état, et préparez leur rotation. Consultez les journaux d&#39;audit cloud. Gardez en pause les mises à jour automatiques, comme le recommande HashiCorp.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" rel="noopener nofollow">HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
 
-<p>CVE-2026-140097 est une faille d&#39;échappement incorrect dans Vite, l&#39;outil de build et serveur de développement frontend. Elle permet, par une requête HTTP vers un serveur de dev, la lecture arbitraire de fichiers et l&#39;exécution de code à distance. La CISA l&#39;a ajoutée à son catalogue KEV. Selon Unit 42 (Palo Alto Networks), des attaquants abusent de l&#39;injection de modules virtuels sur des serveurs Vite exposés. Ils exécutent des commandes, testent l&#39;accès HTTP sortant, puis téléchargent cellbudget.exe, un loader Rust qui extrait un shellcode chiffré caché dans un faux fichier TSV de données de chimie de batteries. Le shellcode lance l&#39;implant Havoc Demon, dont le canal C2 imite du trafic d&#39;API Kubernetes et beacone toutes les 30 secondes. Une DLL est ensuite chargée dans dllhost.exe par process hollowing. L&#39;infrastructure héberge aussi un installateur de pilote noyau et des builds de GodPotato. L&#39;activité n&#39;est attribuée à aucun groupe connu. Le correctif a été publié le mois dernier.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si des serveurs de dev Vite sont joignables depuis Internet ou un réseau partagé, mettez Vite à jour sans attendre et cessez de les exposer. Cherchez cellbudget.exe et les connexions vers le domaine C2 décrit. Les postes de développement sont une porte d&#39;entrée vers vos secrets CI.</p></div>
+</article>
+
+<article id="nemesiis-artex-machine-keys" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : NemesIIS, Microsoft détaille l&#39;usage du framework agentique ARTEX</h3>
+<p class="update"><a href="jours/2026-12-12/#nemesiis-iis2bleed-sondage">Mise à jour du 12 décembre</a> : Microsoft décrit l&#39;usage d&#39;ARTEX, avec recherche de machine keys et de secrets, et recommande de remplacer les machine keys en plus du correctif.</p>
+<p>Microsoft a publié vendredi son analyse de l&#39;exploitation de CVE-2026-142748 (NemesIIS), qui touche IIS avec ASP.NET classique sur .NET Framework, sans ASP.NET Core ni .NET 5 et suivants. Microsoft a observé ARTEX, un framework offensif agentique, dans de nombreuses attaques. Sur un serveur, les agents ont cherché pendant 21 minutes des réglages machineKey, interrogé des hashes de mots de passe, sondé un point d&#39;identité Azure Arc local et testé des outils d&#39;élévation de privilèges. Sur d&#39;autres, ils ont cherché des références HashiCorp Vault, tenté d&#39;écrire un web shell, et utilisé GodPotato et PrintSpoofer. Des contrôles de sécurité ont bloqué une partie de l&#39;activité. Bitdefender a examiné 655 organisations dans 62 pays et en juge 100 « suspectes d&#39;activité agentique ». Sophos et eSentire confirment l&#39;usage d&#39;ARTEX. Microsoft ne dit pas si les recherches de secrets ont réussi.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Installez la mise à jour .NET Framework de mardi et celle de jeudi pour la seconde faille IIS, puis redémarrez. Sur tout serveur suspect, remplacez les machine keys : le correctif seul ne retire pas l&#39;accès obtenu avec des clés volées. Pensez aussi aux secrets cloud accessibles depuis le serveur.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" rel="noopener nofollow">NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="external-secrets-operator-cve-2026-130877" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>external-secrets-operator : CVE-2026-130877 (CVSS 9.9), élévation vers cluster-admin</h3>
+
+<p>La NVD publie CVE-2026-130877 (CVSS 9.9) pour external-secrets-operator. Un utilisateur authentifié autorisé à gérer des ressources de secrets peut configurer des paramètres de fournisseur qui forcent le contrôleur à envoyer le jeton de son compte de service interne vers une destination contrôlée par l&#39;attaquant. Avec ce jeton intercepté, l&#39;attaquant peut accéder à des données sensibles du cluster et obtenir les droits d&#39;administrateur complet. Nous n&#39;avons qu&#39;un résumé de la NVD : il n&#39;indique ni versions touchées ni correctif.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez external-secrets-operator dans Kubernetes, vérifiez les versions corrigées dans l&#39;avis du projet. En attendant, restreignez les droits de création et de modification des ressources liées aux fournisseurs de secrets, car l&#39;attaque suppose déjà un compte autorisé.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130877" rel="noopener nofollow">CVE-2026-130877 (CVSS 9.9) — A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated us…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="incus-deux-failles-cvss-9-9" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Incus avant 7.7.0, deux nouvelles failles CVSS 9.9 sur les clients restreints</h3>
+<p class="update"><a href="jours/2026-12-12/#incus-cve-2026-150342-cvss-9-9">Mise à jour du 12 décembre</a> : Deux autres CVE CVSS 9.9 (CVE-2026-150684 et CVE-2026-150683) touchent Incus avant 7.7.0, avec élévation de privilèges et usurpation dans les clusters.</p>
+<p>La NVD publie deux nouvelles failles d&#39;Incus, toutes deux notées CVSS 9.9 et corrigées en 7.7.0. CVE-2026-150684 permet à des clients restreints émis par une CA de contourner les restrictions de projet quand core.trust_ca_certificates est activé. Les moyens cités : supprimer ou réécrire leur entrée de confiance, ré-encoder les signatures de certificat, abuser des certificats de métriques ou appeler /internal/sql au démarrage, pour obtenir le contrôle complet du serveur. CVE-2026-150683 est un contournement d&#39;authentification : un détenteur de certificat TLS restreint peut usurper un autre utilisateur avec des en-têtes X-Incus-forwarded-* sur des requêtes de cluster transférées, et obtenir un accès administrateur sans restriction au cluster. Nous n&#39;avons que des résumés de la NVD.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Passez Incus en 7.7.0 ou plus, surtout sur les clusters avec des clients TLS restreints ou core.trust_ca_certificates activé. Ces failles s&#39;ajoutent à CVE-2026-150342, déjà signalée, et visent le même modèle de clients restreints.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097" rel="noopener nofollow">CVE-2026-140097 — Vite Improper Encoding or Escaping of Output Vulnerability</a> <span class="feed">CISA KEV</span></li>
-<li><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener nofollow">Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150684" rel="noopener nofollow">CVE-2026-150684 (CVSS 9.9) — Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to b…</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150683" rel="noopener nofollow">CVE-2026-150683 (CVSS 9.9) — Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate hold…</a> <span class="feed">NVD critiques</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="f5-bigip-apm-ai-zero-days" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>F5 : zero-days exploités dans BIG-IP APM (CVE-2026-145717) et AI Guardrails</h3>
+<article id="tresor-cyberattaque-faille-microsoft" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Direction générale du Trésor : cyberattaque via une faille critique d&#39;un logiciel Microsoft</h3>
 
-<p>F5 demande de corriger deux failles exploitées avant leur correctif. CVE-2026-145717 touche BIG-IP APM sur les instances disposant d&#39;un profil VDI configuré : un attaquant sans privilèges peut obtenir une exécution de code à distance. CVE-2026-144435 concerne AI Guardrails et AI Red Team, les produits de sécurité IA de F5 : un attaquant disposant d&#39;un accès administrateur élevé peut mener une SSRF vers des services HTTP du réseau local. La CISA a ajouté les deux failles à son catalogue KEV mardi, avec deux semaines pour les agences fédérales. Shadowserver recense plus de 14 600 instances BIG-IP APM exposées, sans savoir combien sont des honeypots ou déjà corrigées. En septembre, F5 avait déjà corrigé un autre zero-day BIG-IP APM, CVE-2026-94127, exploité en exécution de code à distance.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez BIG-IP APM avec des profils VDI, installez les dernières versions fournies par F5 et traitez les équipements comme potentiellement compromis s&#39;ils sont exposés. Pour AI Guardrails et AI Red Team, appliquez aussi le correctif et limitez les accès administrateur.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" rel="noopener nofollow">F5 warns of BIG-IP APM, AI security zero-days exploited in attacks</a> <span class="feed">BleepingComputer</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="plume-castle-sharepoint-netscaler-flashhill" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Plume Castle : zero-day SharePoint et bootkit FLASHHILL résistant aux mises à jour sur NetScaler</h3>
-
-<p>Google Threat Intelligence Group et Mandiant attribuent à Plume Castle (ex-UNC6851), un groupe d&#39;espionnage soupçonné d&#39;être lié à la Chine, plusieurs intrusions de plusieurs mois dans les télécoms et l&#39;aérospatiale en Amérique du Nord et en Europe. Une faille SharePoint aurait été exploitée en zero-day deux mois avant son correctif. Le groupe a ensuite utilisé CVE-2026-56164 (CVSS 5.3), corrigée en juillet, pour recharger en mémoire son framework COLDSTART après les contrôles de type renforcés de Microsoft en mai. Il compromet aussi des passerelles Citrix NetScaler avec FLASHHILL, un bootkit qui s&#39;insère dans le démarrage du noyau FreeBSD, et SMOKEHILL, une version piégée de tar qui le restaure lors des mises à jour de firmware. D&#39;autres outils volent les clés cryptographiques ASP.NET. La façon exacte de compromettre les NetScaler reste inconnue. Citrix a mis à jour son scanner d&#39;indicateurs de compromission.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez des NetScaler exposés, lancez le scanner d&#39;IoC mis à jour de Citrix dès maintenant. Une mise à jour ou un redémarrage ne suffit pas à évincer l&#39;attaquant. Sur SharePoint et IIS, appliquez les correctifs et envisagez la rotation des machine keys ASP.NET.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" rel="noopener nofollow">SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="citrix-netscaler-six-failles-critiques" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Citrix NetScaler : six failles critiques corrigées, dont un contournement d&#39;authentification</h3>
-
-<p>Citrix publie des correctifs pour plusieurs failles critiques dans NetScaler ADC, Gateway, SVM et Console, issues d&#39;une analyse de code assistée par IA. CVE-2026-141110 (CVSS 9.4) permet à un attaquant non authentifié de contourner l&#39;authentification, avec accès à l&#39;IP de gestion du SVM. CVE-2026-141111 (9.3) concerne des débordements mémoire sur les serveurs virtuels Gateway et AAA. CVE-2026-141112 (9.3) touche les serveurs virtuels LB et CS. CVE-2026-141113 (9.3) vise des chemins de données spécifiques (LSN, NAT64, tunnels, DHCP client, LLDP, HA). Dans Console, CVE-2026-141122 et CVE-2026-141123 (9.4) permettent exécution de code et élévation vers root. Correctifs : 14.1-73.64 et 13.1-64.43 pour ADC, Gateway et SVM, 13.1-37.296 pour les variantes FIPS et NDcPP 13.1, et NetScaler Console 14.1-74.36. Citrix n&#39;a pas connaissance d&#39;exploitation. Le CERT-FR a publié un avis.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les NetScaler sont des cibles récurrentes. Vérifiez vos versions et les fonctions configurées (Gateway, LB, LSN, etc.), puis mettez à jour. Limitez l&#39;accès aux IP de gestion du SVM et de Console.</p></div>
+<p>Selon Next, la direction générale du Trésor a été victime d&#39;une cyberattaque. Un acteur malveillant a exploité une faille critique dans la nuit du 9 au 10 décembre. La faille concerne un logiciel Microsoft servant à accéder au système d&#39;information de la direction. L&#39;accès à certains services a été suspendu par précaution pendant l&#39;enquête. Bercy dit que ses équipes établissent un diagnostic et veulent remettre les services en route au plus vite, et que des « mesures défensives » ont été prises. Les Echos titrent que Bercy est « de nouveau touché », d&#39;après un extrait seulement. Next rappelle le piratage de la DGFiP de cet été (678 000 usagers) et la mise en demeure de la CNIL cette semaine. Next précise que rien n&#39;établit de lien entre les deux attaques. Le logiciel et la faille ne sont pas nommés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le produit n&#39;est pas nommé, donc pas d&#39;action précise. Le calendrier rappelle que les failles Microsoft exposées, IIS et Exchange cette semaine, sont exploitées en quelques heures. Vérifiez vos correctifs et l&#39;exposition de vos accès distants.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" rel="noopener nofollow">Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass</a> <span class="feed">The Hacker News</span></li>
-<li><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1724/" rel="noopener nofollow">Multiples vulnérabilités dans les produits Citrix (11 décembre 2026)</a> <span class="feed">CERT-FR Avis</span></li>
+<li><a href="https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor/" rel="noopener nofollow">☕️ Cyberattaque à la direction générale du Trésor</a> <span class="feed">Next</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQYVgxNnR2bUpwUk9JTHFSQm5hdEdtc043amVERlJ1bTdaUmFPaGdNLWtsbE5Tc25LRjdYcW0zbnBIUXEwQl93cFFRQnhVVVkyaVlBbHFkRzRHM1F4RHlKdEZkd3pfenFpYW1IN21kV0VRQjBWWi1vemNHeFpCa3M1VzRlNFBpOTI3a3YyT05qemJpNlpCNVZkUXBHRW1yNE85LVBwbTJuaC1KbG9CbGc?oc=5" rel="noopener nofollow">Bercy de nouveau touché par une cyberattaque - Les Echos</a> <span class="feed">Google Actualités : fuites FR</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="nemesiis-iis2bleed-sondage" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : IIS2Bleed (CVE-2026-145705) sondée, NemesIIS touche plus de 3 200 serveurs</h3>
-<p class="update"><a href="jours/2026-12-11/#nemesiis-exploitation-massive-machine-keys">Mise à jour du 11 décembre</a> : Le bilan de NemesIIS passe de plus de 2 200 à 3 247 serveurs touchés, et une nouvelle faille HTTP.sys, IIS2Bleed, est désormais sondée.</p>
-<p>Previdian observe des sondages contre IIS2Bleed, CVE-2026-145705 (CVSS 7.5), une lecture hors limites dans le pilote HTTP.sys corrigée en décembre. Elle peut divulguer web.config, donc la machineKey, ce qui ouvre la voie à l&#39;exécution de commandes. Previdian compte 61 tentatives depuis sept adresses IP, sans succès confirmé. L&#39;exploitation exige HTTP/2 ou HTTP/3, un nom court 8.3 pour web.config, une machineKey explicite dans web.config et un ASP.NET qui ne traite pas toutes les requêtes. Sur NemesIIS (CVE-2026-142748, CVSS 9.8), Huntress comptait au 10 décembre à 21 h 16 UTC 3 247 serveurs touchés, dans environ 2 945 organisations. Près de 24 000 tentatives ont été enregistrées, l&#39;exploitation ayant débuté le 9 décembre.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Appliquez les mises à jour Windows de décembre aux serveurs IIS exposés en priorité. Cherchez dans web.config des machineKey explicites et envisagez de les renouveler en cas de doute.</p></div>
+<article id="eve-online-fuite-identites" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>EVE Online : une fuite relie les personnages des joueurs à leur identité réelle</h3>
+
+<p>Fenris Creations, ex-CCP Games et éditeur d&#39;EVE Online, a notifié une fuite de données. Un attaquant a obtenu le 5 décembre un identifiant interne du service de connexion depuis l&#39;un de ses sites, puis a collecté des informations de comptes. L&#39;entreprise l&#39;a détectée le 9 décembre, a révoqué l&#39;accès et remplacé l&#39;identifiant. Les données exposées sont les e-mails, noms d&#39;utilisateur, noms de personnages, noms complets et dates de naissance. Mots de passe et paiements ne sont pas touchés. Le groupe de données permet de relier les personnages d&#39;un même compte à une personne réelle. Fenris n&#39;a trouvé aucune trace d&#39;accès aux personnages ni aux ISK. Elle ignore si l&#39;attaquant a fait une demande d&#39;extorsion et n&#39;a pas donné le nombre de joueurs touchés ni la méthode d&#39;obtention de l&#39;identifiant. Elle informe l&#39;autorité islandaise de protection des données.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les joueurs concernés doivent activer l&#39;authentification à deux facteurs, changer les mots de passe réutilisés et se méfier du phishing utilisant leurs noms de personnages. Pour les équipes techniques, c&#39;est un rappel : un identifiant interne volé sur un site web a suffi à lire des données de comptes.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/" rel="noopener nofollow">EVE Online data breach exposes players&#39; real-world identities</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPX21PVEhmYUkyWW1KVzlEOVg0T29nWUt6S3JkVmJkOGUwOENBWEkwSFdtNTRXTV93b1FDQ2JVdkx3X25lMFhRamZ2SC1Qcnl1akxSWnV3Wjd3bml6UUV0RS16MXpyUFA0elZLN0Ewcm01aWhXaGg4VzZlOFhOS2VBUjFFMEdpZ2FiNll2WTNnRy0ycU9xbl9QZGw1YXpIbG9yNmlrVEJCeFFEbGU5QWZBZ0J0ZjBQeGN4eGxGN3NlQQ?oc=5" rel="noopener nofollow">EVE Online : fuite de données et identité des joueurs - KarloBag.eu</a> <span class="feed">Google Actualités : fuites FR</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="fnatic-fuite-270000-comptes" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Fnatic : 269 727 comptes exposés, attaque « assistée par IA » selon l&#39;organisation</h3>
+
+<p>Have I Been Pwned a ajouté le 12 décembre la fuite de l&#39;organisation d&#39;esport Fnatic, survenue en décembre 2026. Elle expose environ 270 000 adresses e-mail uniques. Les données comprennent aussi des noms d&#39;utilisateur, pays, dates de naissance, profils de réseaux sociaux liés, achats d&#39;adhésion et, pour certains comptes, des mots de passe hachés. Fnatic a confirmé l&#39;exposition de données personnelles et l&#39;attribue à « une attaque informatique sophistiquée assistée par l&#39;IA ». Nous n&#39;avons pas de détail sur le déroulement de l&#39;attaque, ni sur la méthode de hachage.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez un compte Fnatic, changez le mot de passe partout où vous l&#39;avez utilisé et activez l&#39;authentification à deux facteurs. Vérifiez votre adresse sur Have I Been Pwned. Les données permettent aussi des phishing ciblés.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" rel="noopener nofollow">Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://haveibeenpwned.com/Breach/Fnatic" rel="noopener nofollow">Fnatic - 269,727 breached accounts</a> <span class="feed">HaveIBeenPwned</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="incus-cve-2026-150342-cvss-9-9" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Incus avant 7.7.0 : CVE-2026-150342 (CVSS 9.9), contournement des restrictions de clients TLS</h3>
+<article id="deloitte-fuite-employes-us" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Deloitte : une fuite exposerait des employés américains, d&#39;après des titres seulement</h3>
 
-<p>La NVD publie CVE-2026-150342 (CVSS 9.9) pour Incus, le gestionnaire de conteneurs et de machines virtuelles, avant la version 7.7.0. Plusieurs défauts de gestion de la confiance des certificats permettent à des clients TLS restreints ou révoqués d&#39;obtenir un accès sans restriction au serveur. Un attaquant peut renouveler un certificat en cours de requête, modifier ses propres restrictions de projet ou usurper les en-têtes d&#39;identité du transfert de cluster. Il obtient alors un contrôle équivalent à root sur chaque projet et instance. Nous n&#39;avons qu&#39;un résumé de la NVD.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez Incus avec des clients TLS restreints ou en cluster, passez à la version 7.7.0 ou ultérieure. En attendant, passez en revue les certificats clients de confiance et révoquez ceux qui sont inutiles.</p></div>
+<p>Deux sources que nous ne connaissons que par leurs titres rapportent une cyberattaque chez Deloitte. L&#39;une, FrenchBreaches, parle d&#39;une attaque contre l&#39;un des plus grands cabinets de conseil au monde. L&#39;autre, un contenu LinkedIn, indique que Deloitte confirme une fuite qui expose des employés américains. Nous n&#39;avons ni date, ni ampleur, ni nature des données, ni cause. Il faut attendre des détails pour savoir ce qui a été touché.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Deloitte intervient chez de nombreuses organisations. Si vous êtes client ou partenaire, surveillez les communications officielles et le phishing qui usurperait le cabinet. Sans détails, il n&#39;y a pas d&#39;autre action concrète à ce stade.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150342" rel="noopener nofollow">CVE-2026-150342 (CVSS 9.9) — Incus before 7.7.0 contains multiple certificate trust handling flaws that allow restricted or revoked TLS cli…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="ryanair-apexx-500000-passagers" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Ryanair : une fuite chez le prestataire de paiement APEXX touche 500 000 passagers</h3>
-
-<p>Ryanair indique qu&#39;une brèche chez APEXX, son prestataire de paiement, a exposé les données d&#39;environ 500 000 passagers. Selon les notifications vues par BleepingComputer, un tiers non autorisé a accédé à la base d&#39;APEXX vers le 3 décembre 2026. Les données exposées sont les noms, coordonnées et références de réservation. Aucune donnée de paiement n&#39;est touchée, d&#39;après Ryanair, qui affirme que ses propres systèmes n&#39;ont pas été compromis. Elle a suspendu le traitement des paiements via APEXX jusqu&#39;à confirmation de la résolution complète, et limité les modifications en ligne des noms, dates et routes. L&#39;incident est signalé à la Data Protection Commission irlandaise. APEXX affirme que l&#39;incident est contenu, selon des experts indépendants, et que ses services fonctionnent normalement.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cas typique de risque lié à un prestataire tiers. Les données exposées permettent un hameçonnage crédible. Les passagers doivent se méfier des messages sur leur réservation, et les équipes doivent cartographier leurs prestataires de paiement.</p></div>
-<details class="sources">
-<summary>Sources (3)</summary>
-<ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener nofollow">Ryanair data breach at payment provider impacts 500,000 passengers</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOVS0yRWxwYlRYTTlkc2NzeHZkSkFJdGRwbkI1VGZiaUEyR0lmN01jUWZ1SkFkVnpwTGhIbWtVdWJnUmxTclltY1JZbWFaSnZtSjNlM3ZSN3RIYzQ2ZDFZb1M3VjRRUms2VHZfVjlZN3RuZ0ZwcTQwVndrUUtnNU5fM1ZsTlZDeGZvS3htNnFYUk8zXzIxX0RURkVBWVkxVTN6TUZZVWNPR081MW10ZzIyYQ?oc=5" rel="noopener nofollow">Une fuite de données chez APEXX touche 500 000 clients de Ryanair - www.prudencia.media</a> <span class="feed">Google Actualités : fuites FR</span></li>
-<li><a href="https://databreaches.net/2026/12/11/data-breach-impacts-500k-customers-ryanair/" rel="noopener nofollow">Data breach impacts 500k customers – Ryanair</a> <span class="feed">DataBreaches.net</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="avant-11-millions-personnes" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Avant : fuite touchant près de 11 millions de personnes via les identifiants d&#39;un prestataire</h3>
-
-<p>Le prêteur en ligne américain Avant déclare une fuite concernant 10 986 148 personnes, dont environ 1,2 million de résidents du Texas. Les premiers signes d&#39;intrusion datent du 27 octobre. L&#39;enquête montre que des pirates ont accédé aux données depuis le 8 avril avec les identifiants d&#39;un prestataire tiers. Selon les personnes, les données peuvent inclure noms, dates de naissance, numéros de sécurité sociale, coordonnées, pièces d&#39;identité et coordonnées bancaires, et pour un sous-ensemble, des informations de cartes Avant. Le groupe d&#39;extorsion N0n a listé Avant le 2 décembre, affirmant que l&#39;entreprise a refusé de payer et publiant des données qu&#39;il dit volées. SecurityWeek classe la fuite parmi les plus grandes de 2026, derrière DentaQuest (jusqu&#39;à 29 millions).</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les identifiants d&#39;un prestataire ont permis plus de six mois d&#39;accès avant détection. Révisez les accès tiers : MFA, durée de vie des identifiants, journalisation et alertes sur les usages inhabituels.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" rel="noopener nofollow">Avant Data Breach Impacts Close to 11 Million People</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOcnpCOGJsNEZZY080ODd4TXplRWw2Q2lScXJuSVlkRXlLZndHNURnc2paSWd3eFVFOFJNb29fQS1qZXI4Z2E4QTYxMHJZMkprcnNIakNsQWVkTkE4Mi10WkowZEdHUV9VMG4zQ01BRUJEeFA4OTFhUUlkQVo5U0I1SQ?oc=5" rel="noopener nofollow">Cyberattaque chez Deloitte, l&#39;un des plus grands cabinets de conseil au monde - FrenchBreaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxNLU5TTDY3dXA2ZXJZUFdOMFdXSzJZenl2cVBLaHViM1VtMmpnZURoWlhrWWRHb3FmVkc3VF9KaS05N0FWamhkaFRuNG9sNDh3OW8xMlFsWFZzNWxhY1BaZm04UXoyVXRIZE1BczJ4THJsd1BJWkpWbDc2OTNGQ0J5OW1Ec0NaR1ZfY0d4MVhqT0Mwdw?oc=5" rel="noopener nofollow">Deloitte Confirms Data Breach Exposing US Employees - LinkedIn</a> <span class="feed">Google Actualités : breaches EN</span></li>
 </ul>
 </details>
 
@@ -204,66 +204,58 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Salut et bienvenue dans La veille, on est le samedi 12 décembre 2026. Au programme aujourd&#39;hui : des failles exploitées chez Vite, F5 et Citrix, une panne côté tchèque, et deux grosses fuites de données.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un samedi matin, avec un café, et une journée bien chargée. On commence par Vite ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Allez. Vite, l&#39;outil de build frontend, a la CVE 2026 tiret 140097, CVSS 9,1. Une simple requête HTTP vers un serveur de dev permet de lire n&#39;importe quel fichier et d&#39;exécuter du code à distance. La CISA l&#39;a mise dans son catalogue KEV.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Attends, un serveur de dev, ça n&#39;est pas censé être sur Internet, non ?</p>
-<p><strong>Camille</strong> <em>(amused, knowing)</em> : Normalement non, mais l&#39;exploitation vise justement ceux qui sont exposés. Selon Unit 42, les attaquants exécutent des commandes, testent l&#39;accès HTTP sortant, puis téléchargent cellbudget.exe, un loader Rust. Il cache son shellcode chiffré dans un faux fichier TSV de données de chimie de batteries.</p>
-<p><strong>Max</strong> <em>(amused, impressed)</em> : Les données de batteries, c&#39;est bien trouvé comme camouflage. Et ça lance quoi au bout ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : L&#39;implant Havoc Demon. Son canal C2 imite du trafic d&#39;API Kubernetes et il beacone toutes les 30 secondes. Ensuite une DLL est chargée dans dllhost.exe par process hollowing. Ils ont aussi un installateur de pilote noyau et des builds de GodPotato. Aucun groupe connu n&#39;est attribué, et le correctif est sorti le mois dernier.</p>
-<p><strong>Max</strong> <em>(serious, relaxed)</em> : Perso, je mettrais à jour sans attendre et je sortirais ces serveurs d&#39;Internet. Parce que les postes de dev, c&#39;est une porte vers les secrets de CI. Cherche cellbudget.exe et les connexions vers le domaine C2.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Même chose chez F5. Deux zero-days exploités avant leur correctif. D&#39;abord la CVE 2026 tiret 145717 dans BIG-IP APM, sur les instances avec un profil VDI configuré : exécution de code à distance sans privilèges.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Et l&#39;autre ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : La CVE 2026 tiret 144435, dans AI Guardrails et AI Red Team, les produits de sécurité IA de F5. Il faut un accès administrateur élevé, et on obtient une SSRF vers des services HTTP du réseau local. La CISA a ajouté les deux au KEV mardi, avec deux semaines pour les agences fédérales.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et côté exposition ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Shadowserver recense plus de 14 600 instances BIG-IP APM exposées, sans savoir combien sont des honeypots ou déjà corrigées. Et en septembre, F5 avait déjà corrigé un autre zero-day APM, la CVE 2026 tiret 94127.</p>
-<p><strong>Max</strong> <em>(dry, amused)</em> : Un habitué, donc. Si tu es exposé, je traiterais l&#39;équipement comme potentiellement compromis, en plus d&#39;installer les dernières versions.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Bon, on passe à Citrix, et il y a deux histoires. La première : Google et Mandiant attribuent à Plume Castle, ex UNC6851, un groupe d&#39;espionnage soupçonné d&#39;être lié à la Chine, plusieurs intrusions de plusieurs mois dans les télécoms et l&#39;aérospatiale, en Amérique du Nord et en Europe.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et ils passent par quoi ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Une faille SharePoint, exploitée en zero-day deux mois avant son correctif. Ensuite la CVE 2026 tiret 56164, corrigée en juillet, pour recharger en mémoire leur framework COLDSTART après les contrôles de type renforcés de Microsoft en mai. Ils volent aussi les clés cryptographiques ASP.NET.</p>
-<p><strong>Max</strong> <em>(intrigued)</em> : Et le côté NetScaler ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Ils compromettent des passerelles avec FLASHHILL, un bootkit qui s&#39;insère dans le démarrage du noyau FreeBSD. Et SMOKEHILL, une version piégée de tar, le restaure pendant les mises à jour de firmware.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Donc tu mets à jour, et ça le réinstalle. Là, c&#39;est vicieux.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui, une mise à jour ou un redémarrage ne suffit pas. Et on ne sait pas comment ils compromettent les NetScaler au départ. Citrix a mis à jour son scanner d&#39;indicateurs de compromission, donc lance-le si tu en exposes. Côté SharePoint et IIS, correctifs, et pense à la rotation des machine keys ASP.NET.</p>
-<p><strong>Max</strong> <em>(relaxed, wry)</em> : Et comme si ça ne suffisait pas, Citrix sort aussi six failles critiques, issues d&#39;une analyse de code assistée par IA, dans NetScaler ADC, Gateway, SVM et Console.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Six, d&#39;un coup. Les pires ?</p>
-<p><strong>Max</strong> <em>(calm, explaining)</em> : La CVE 2026 tiret 141110, 9,4 : contournement d&#39;authentification sans être authentifié, avec accès à l&#39;IP de gestion du SVM. Ensuite trois à 9,3 : des débordements mémoire sur les serveurs virtuels Gateway, AAA, LB et CS, et sur des chemins de données comme LSN, NAT64, les tunnels ou LLDP. Et dans Console, deux à 9,4 qui donnent exécution de code et élévation vers root.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Et c&#39;est exploité ?</p>
-<p><strong>Max</strong> <em>(calm)</em> : Citrix n&#39;a pas connaissance d&#39;exploitation, et le CERT-FR a publié un avis. Les correctifs sont les versions 14.1-73.64 et 13.1-64.43 pour ADC, Gateway et SVM, 13.1-37.296 pour les variantes FIPS et NDcPP, et Console 14.1-74.36. Vérifie tes versions et les fonctions configurées, et limite l&#39;accès aux IP de gestion.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : On enchaîne avec une suite. Tu te souviens de NemesIIS, hier, l&#39;exploitation massive des machine keys ASP.NET ?</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Oui, on parlait de plus de 2 200 serveurs.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Le bilan monte à 3 247 serveurs touchés selon Huntress, dans environ 2 945 organisations, au 10 décembre. Près de 24 000 tentatives, l&#39;exploitation a commencé le 9 décembre. C&#39;est la CVE 2026 tiret 142748, CVSS 9,8.</p>
-<p><strong>Max</strong> <em>(alert)</em> : Et il y a du nouveau : IIS2Bleed, la CVE 2026 tiret 145705, CVSS 7,5. Une lecture hors limites dans le pilote HTTP.sys, corrigée en décembre, qui peut divulguer web.config, donc la machineKey. Previdian compte 61 tentatives depuis sept adresses IP, sans succès confirmé.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Donc pas de panique à ce stade ?</p>
-<p><strong>Max</strong> <em>(calm, explaining)</em> : L&#39;exploitation demande pas mal de conditions : HTTP/2 ou HTTP/3, un nom court 8.3 pour web.config, une machineKey explicite, et un ASP.NET qui ne traite pas toutes les requêtes. Mais installe quand même les mises à jour de décembre, serveurs exposés d&#39;abord, et cherche les machineKey explicites.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Dernière faille du jour : Incus, le gestionnaire de conteneurs et de machines virtuelles. La CVE 2026 tiret 150342, CVSS 9,9, avant la version 7.7.0.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : 9,9, c&#39;est quasiment le plafond. C&#39;est quoi le problème ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Plusieurs défauts sur la confiance des certificats. Un client TLS restreint ou révoqué peut obtenir un accès sans restriction : renouveler un certificat en cours de requête, modifier ses propres restrictions de projet, ou usurper les en-têtes d&#39;identité du transfert de cluster. Résultat, un contrôle équivalent à root sur chaque projet et instance. On n&#39;a qu&#39;un résumé de la NVD, ceci dit.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Donc passe en 7.7.0, et en attendant fais le ménage dans les certificats clients de confiance.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Côté pannes, la Tchéquie. Le ministère de l&#39;Intérieur a mis ses systèmes hors ligne par précaution après une cyberattaque que le ministre Lubomír Metnár qualifie de très sérieuse et puissante. Il a coupé tout le réseau.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Tout le réseau ? Ça veut dire quoi pour les gens ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Le Portail du citoyen, le portail PVS et l&#39;application eDoklady sont indisponibles, et les démarches d&#39;état civil, cartes d&#39;identité, documents de voyage et permis sont suspendues le 11 décembre. Selon le vice-ministre Lukáš Klučka, les registres de base n&#39;ont pas été visés directement. Le ministre pense que la déconnexion rapide a évité un vol de données, mais l&#39;analyse forensique est en cours.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Ça me fait penser à la question qu&#39;on se pose rarement : est-ce que tu sais couper ton réseau proprement, et tourner en mode dégradé ? Les auteurs ne sont pas confirmés, mais le volume d&#39;opérations était inhabituel. Et la Grèce a signalé 20 000 tentatives d&#39;intrusion en 15 minutes le 9 décembre.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Autre suite : Principal Financial Group. L&#39;attaque a été découverte le 2 décembre, la coupure des systèmes clients décidée le 3.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et plus d&#39;une semaine après, c&#39;est toujours pas réglé ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Vendredi, certains systèmes clients sont rétablis, mais l&#39;accès aux comptes reste limité. Les transactions liées aux comptes de retraite ne passent pas, certains remboursements d&#39;assurance sont retardés, et les paiements par chèque papier aussi, faute de pouvoir les imprimer et les envoyer. Aucune date de fin confirmée.</p>
-<p><strong>Max</strong> <em>(dry)</em> : Et on ne sait pas si des données ont été volées. Un recours collectif a été déposé mercredi. Si tu es client, méfie-toi des messages au nom de Principal.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Passons aux fuites. Ryanair : une brèche chez APEXX, son prestataire de paiement, expose environ 500 000 passagers.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Quelles données ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Noms, coordonnées et références de réservation, après un accès non autorisé à la base d&#39;APEXX vers le 3 décembre. Pas de données de paiement, d&#39;après Ryanair, qui dit que ses systèmes n&#39;ont pas été compromis. Elle a suspendu les paiements via APEXX et limité les modifications en ligne des noms, dates et routes. Incident signalé à la Data Protection Commission irlandaise.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Avec nom, contact et référence de réservation, un hameçonnage devient très crédible. Donc méfiance sur les messages liés à ta réservation. Et côté équipes, cartographiez vos prestataires de paiement.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Et pour finir, Avant, un prêteur en ligne américain : 10 986 148 personnes touchées, dont environ 1,2 million au Texas.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Près de 11 millions. Comment ils sont entrés ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Avec les identifiants d&#39;un prestataire tiers. Les premiers signes d&#39;intrusion datent du 27 octobre, mais l&#39;enquête montre un accès depuis le 8 avril. Selon les personnes, ça peut inclure noms, dates de naissance, numéros de sécurité sociale, pièces d&#39;identité, coordonnées bancaires, et pour certains des infos de cartes Avant.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Plus de six mois sans que personne ne voie rien. Et le groupe d&#39;extorsion N0n ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Il a listé Avant le 2 décembre, dit que l&#39;entreprise a refusé de payer, et publie des données qu&#39;il affirme volées. SecurityWeek la classe parmi les plus grandes fuites de 2026, derrière DentaQuest, jusqu&#39;à 29 millions.</p>
-<p><strong>Max</strong> <em>(relaxed, serious)</em> : Leçon : révise les accès tiers. MFA, durée de vie des identifiants, journalisation, alertes sur les usages inhabituels.</p>
-<p><strong>Camille</strong> <em>(warm, relaxed)</em> : Voilà pour aujourd&#39;hui. Bon week-end, patche ce qui est exposé, et à demain.</p>
-<p><strong>Max</strong> <em>(warm, amused)</em> : À demain, et prends un deuxième café.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Salut et bienvenue dans La veille. On est dimanche 13 décembre 2026. Au programme : HashiCorp et ses clients touchés, NemesIIS qui devient agentique, des failles critiques, des fuites de données, et deux nouveautés bien sympas.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Dimanche calme, qu&#39;ils disaient. Bon, on démarre avec HashiCorp ? Tu te souviens, HCP Terraform suspendu après un accès non autorisé, on en parlait jeudi.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, et là ça se confirme. Vendredi, HashiCorp a dit qu&#39;une petite partie de ses clients HCP Terraform est touchée, et qu&#39;elle les a prévenus directement. C&#39;est la première fois que le bulletin parle de clients affectés.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et le service, il est revenu ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, toujours hors ligne, panne totale sur la page d&#39;incident, sans date de retour. HCP Waypoint est aussi dans l&#39;incident. Et le truc inquiétant, c&#39;est que HCP Terraform peut contenir des fichiers d&#39;état, des variables, des identifiants de fournisseurs, des jetons.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc tout ce qu&#39;on aime pas voir traîner. Est-ce qu&#39;ils disent si ces données ont été consultées ?</p>
+<p><strong>Camille</strong> <em>(measured)</em> : Non, ni ça, ni comment l&#39;accès a commencé. Ils ne disent pas non plus si c&#39;est lié à l&#39;attaque CI de la semaine d&#39;avant, celle qui avait poussé du code voleur de secrets dans 12 dépôts GitHub, selon Aikido. Côté auto-hébergé, Vault, Terraform, Packer, Boundary, Consul et Nomad ne sont pas concernés, d&#39;après l&#39;éditeur.</p>
+<p><strong>Max</strong> <em>(relaxed, practical)</em> : Perso, si tu es client, tu regardes si tu as reçu une notification, tu fais l&#39;inventaire des identifiants dans les variables et l&#39;état, tu prépares la rotation, et tu épluches les journaux d&#39;audit cloud. Et tu gardes les mises à jour automatiques en pause, comme HashiCorp le recommande.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Parfait. Et on reste dans les suites, avec NemesIIS, la faille IIS dont on parlait hier.</p>
+<p><strong>Max</strong> <em>(engaged)</em> : Oui, et Microsoft a publié son analyse vendredi. Ça touche IIS avec ASP.NET classique sur .NET Framework, pas ASP.NET Core. Et ils ont observé ARTEX, un framework offensif agentique, dans de nombreuses attaques.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Agentique, genre des agents IA qui se baladent sur le serveur ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Voilà. Sur un serveur, ils ont cherché pendant 21 minutes des réglages machineKey, interrogé des hashes de mots de passe, sondé un point d&#39;identité Azure Arc local, testé des outils d&#39;élévation de privilèges. Ailleurs, ils cherchaient des références HashiCorp Vault, ont tenté d&#39;écrire un web shell, utilisé GodPotato et PrintSpoofer.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et ça passe ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Des contrôles de sécurité ont bloqué une partie de l&#39;activité. Microsoft ne dit pas si les recherches de secrets ont réussi. Bitdefender a regardé 655 organisations dans 62 pays et en juge 100 suspectes d&#39;activité agentique. Sophos et eSentire confirment l&#39;usage d&#39;ARTEX.</p>
+<p><strong>Camille</strong> <em>(practical)</em> : Donc côté action : la mise à jour .NET Framework de mardi, celle de jeudi pour la seconde faille IIS, et un redémarrage. Mais surtout, sur un serveur suspect, on remplace les machine keys, parce que le correctif seul ne retire pas l&#39;accès obtenu avec des clés volées. Et on pense aux secrets cloud accessibles depuis la machine.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Dans le même registre, deux failles critiques. D&#39;abord external-secrets-operator, la CVE 2026 tiret 130877, CVSS 9,9.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Un utilisateur authentifié qui peut gérer des ressources de secrets configure des paramètres de fournisseur qui forcent le contrôleur à envoyer le jeton de son compte de service interne vers une destination de l&#39;attaquant. Avec ce jeton, il accède à des données sensibles et obtient les droits d&#39;administrateur complet du cluster.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc il faut déjà un compte autorisé. Mais bon, un 9,9, ça se prend au sérieux. On a quoi comme correctif ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : On n&#39;a qu&#39;un résumé de la NVD, sans versions touchées ni correctif. Regarde l&#39;avis du projet, et en attendant, restreins les droits de création et de modification sur ces ressources.</p>
+<p><strong>Max</strong> <em>(engaged)</em> : Deuxième : Incus. On en parlait hier avec la CVE 2026 tiret 150342, et il y a deux nouvelles failles, toutes deux en 9,9, corrigées en 7.7.0.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Elles font quoi ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : La CVE 2026 tiret 150684 permet à des clients restreints émis par une CA de contourner les restrictions de projet, quand core.trust_ca_certificates est activé, et d&#39;obtenir le contrôle complet du serveur. La CVE 2026 tiret 150683, c&#39;est un contournement d&#39;authentification : un détenteur de certificat TLS restreint peut usurper un autre utilisateur avec des en-têtes X-Incus-forwarded sur des requêtes de cluster transférées, et devenir admin du cluster.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Donc tout tourne autour du modèle de clients restreints. Passe en 7.7.0 ou plus, surtout sur les clusters avec ces clients. Là aussi, on n&#39;a que des résumés de la NVD.</p>
+<p><strong>Max</strong> <em>(serious)</em> : On enchaîne côté France. La direction générale du Trésor a subi une cyberattaque, selon Next.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Un acteur malveillant a exploité une faille critique dans la nuit du 9 au 10 décembre, dans un logiciel Microsoft qui sert à accéder au système d&#39;information de la direction. L&#39;accès à certains services a été suspendu par précaution. Bercy parle de diagnostic et de mesures défensives.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Le logiciel, on sait lequel ?</p>
+<p><strong>Camille</strong> <em>(measured)</em> : Non, ni le logiciel ni la faille ne sont nommés. Next rappelle le piratage de la DGFiP cet été, 678 000 usagers, et la mise en demeure de la CNIL cette semaine, mais rien n&#39;établit de lien. Moi, je retiens que cette semaine, IIS et Exchange, les failles Microsoft exposées sont exploitées en quelques heures. Donc vérifie tes correctifs et l&#39;exposition de tes accès distants.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Passons aux fuites. EVE Online : Fenris Creations, l&#39;ex-CCP Games, a notifié une fuite.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Un attaquant a obtenu le 5 décembre un identifiant interne du service de connexion depuis l&#39;un de leurs sites, puis a collecté des infos de comptes. Détecté le 9, accès révoqué, identifiant remplacé. Sont exposés : e-mails, noms d&#39;utilisateur, noms de personnages, noms complets et dates de naissance.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc on peut relier un personnage à une vraie personne. Dans un jeu où la réputation et les arnaques font partie du folklore, ça fait mal.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui. Mots de passe et paiements ne sont pas touchés, et pas de trace d&#39;accès aux personnages ni aux ISK. Ils ne disent pas combien de joueurs, ni comment l&#39;identifiant a été obtenu. L&#39;autorité islandaise est informée. Pour les joueurs : double authentification, changer les mots de passe réutilisés, et méfiance avec le phishing qui cite ton nom de personnage.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et pour nous, le rappel, c&#39;est qu&#39;un seul identifiant interne volé sur un site web a suffi pour lire des données de comptes.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Autre fuite dans le jeu : Fnatic. Have I Been Pwned a ajouté le 12 décembre cette fuite, environ 270 000 adresses e-mail uniques.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Avec des noms d&#39;utilisateur, pays, dates de naissance, profils de réseaux sociaux liés, achats d&#39;adhésion et, pour certains comptes, des mots de passe hachés. Fnatic parle d&#39;une attaque informatique sophistiquée assistée par l&#39;IA.</p>
+<p><strong>Camille</strong> <em>(skeptical, amused)</em> : Assistée par l&#39;IA, hein. On n&#39;a aucun détail sur le déroulement, ni sur le hachage, donc je prends la formule avec des pincettes. Si tu as un compte, change le mot de passe partout où tu l&#39;as réutilisé, active la double authentification, et fais un tour sur Have I Been Pwned.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Dernière fuite, et là on est très léger : Deloitte. Deux sources, connues seulement par leurs titres. FrenchBreaches parle d&#39;une attaque contre l&#39;un des plus grands cabinets de conseil, et un contenu LinkedIn dit que Deloitte confirme une fuite exposant des employés américains.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Pas de date, pas d&#39;ampleur, pas de nature des données, pas de cause. Donc on attend. Si tu es client ou partenaire, surveille les communications officielles et le phishing qui usurperait le cabinet.</p>
+<p><strong>Max</strong> <em>(upbeat)</em> : Allez, un peu de bonne humeur : Bcachefs 1.40 est sorti, et il n&#39;y a plus de C dans la base de code.</p>
+<p><strong>Camille</strong> <em>(surprised, impressed)</em> : Attends, plus du tout ?</p>
+<p><strong>Max</strong> <em>(explaining, enthusiastic)</em> : Hors du code de liaison dans le support Rust du noyau fourni en vendor, oui. Après la traduction initiale, il y a eu un gros travail pour passer du style de continuation manuelle en C à l&#39;async de Rust, retirer du code unsafe et nettoyer l&#39;architecture. Kent Overstreet écrit que pour les utilisateurs, rien ne change d&#39;emblée, sauf moins de bugs, et qu&#39;aucun bug de sécurité mémoire actif n&#39;a été trouvé pendant la conversion.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et la version apporte autre chose ?</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Des changements du format sur disque, des améliorations de l&#39;erasure coding, une nouvelle option journal_replicas et moins de dépendances de compilation. Du coup, lis les notes avant de mettre à jour, et pas d&#39;essai sur des données sans sauvegarde.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : Et pour finir, Ubuntu 24.04 LTS et le post-quantique. Ubuntu 26.04 LTS le prend déjà en charge, et Canonical veut l&#39;amener sur la 24.04 avec un PPA de test.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Qu&#39;est-ce qu&#39;il y a dedans ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : D&#39;abord une build d&#39;OpenSSL 3.5 avec ML-KEM, ML-DSA et SLH-DSA. Ils prévoient d&#39;ajouter OpenSSH 10 et GnuTLS. Des mises à jour de Nettle et libsodium sont possibles, sans garantie. Ils invoquent les recommandations gouvernementales de migrer au plus tôt.</p>
+<p><strong>Max</strong> <em>(thoughtful, relaxed)</em> : Perso, je testerais sur un environnement hors production : un PPA remplace des bibliothèques système, donc le risque de compatibilité est réel. Mais c&#39;est un signal clair que le post-quantique arrive sur les LTS en place.</p>
+<p><strong>Camille</strong> <em>(warm, wrapping up)</em> : Voilà pour aujourd&#39;hui. Bon dimanche à toutes et à tous, et pense à tes rotations de secrets.</p>
+<p><strong>Max</strong> <em>(warm, relaxed)</em> : À demain pour La veille. Salut !</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-11/">← 11 décembre</a>
+<a class="prev" href="jours/2026-12-12/">← 12 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

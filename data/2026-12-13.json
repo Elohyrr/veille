@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-13",
+  "published_at": "2026-12-13T06:09:26Z",
+  "intro": "Dimanche calme : HCP Terraform confirme des clients touchés, NemesIIS gagne un volet agentique, et des failles critiques touchent external-secrets et Incus. Côté nouveautés, Bcachefs passe en Rust et Canonical avance sur le post-quantique.",
+  "topics": [
+    {
+      "id": "2026-12-13/hcp-terraform-clients-touches",
+      "slug": "hcp-terraform-clients-touches",
+      "theme": "breach",
+      "title": "Mise à jour : HashiCorp confirme que des clients HCP Terraform sont touchés, service toujours coupé",
+      "summary": "HashiCorp, filiale d'IBM, a indiqué vendredi qu'une « petite partie » de ses clients HCP Terraform est touchée par l'accès non autorisé signalé mercredi. Elle dit les avoir prévenus directement. C'est la première fois que le bulletin de sécurité fait état de clients affectés. Le service reste hors ligne et la page d'incident affiche une panne totale, sans date de retour. HCP Waypoint figure aussi dans l'incident. HCP Terraform peut contenir des fichiers d'état, des variables, des identifiants de fournisseurs et des jetons. Le bulletin ne dit pas si ces données ont été consultées, ni comment l'accès a commencé. Les versions auto-hébergées de Vault, Terraform, Packer, Boundary, Consul et Nomad ne sont pas concernées, selon l'éditeur, qui a vérifié l'authenticité des versions publiées. HashiCorp ne dit pas si cet incident est lié à l'attaque CI de la semaine précédente. Cette attaque a poussé du code voleur de secrets dans 12 dépôts GitHub, d'après Aikido, sans trace sur une branche par défaut ni dans une release. Aucune compromission de la clé de signature n'a été trouvée.",
+      "why_it_matters": "Si vous utilisez HCP Terraform, vérifiez d'abord si vous avez reçu une notification. Dressez l'inventaire des identifiants stockés dans les variables de workspace et l'état, et préparez leur rotation. Consultez les journaux d'audit cloud. Gardez en pause les mises à jour automatiques, comme le recommande HashiCorp.",
+      "update_of": "2026-12-10/hashicorp-hcp-terraform-suspendu",
+      "what_is_new": "HashiCorp reconnaît désormais que des clients sont touchés, une « petite partie », et les a notifiés. Le service reste hors ligne sans date de retour.",
+      "sources": [
+        {
+          "article_id": "c081",
+          "feed": "The Hacker News",
+          "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+          "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+          "key": "link:https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/nemesiis-artex-machine-keys",
+      "slug": "nemesiis-artex-machine-keys",
+      "theme": "breach",
+      "title": "Mise à jour : NemesIIS, Microsoft détaille l'usage du framework agentique ARTEX",
+      "summary": "Microsoft a publié vendredi son analyse de l'exploitation de CVE-2026-142748 (NemesIIS), qui touche IIS avec ASP.NET classique sur .NET Framework, sans ASP.NET Core ni .NET 5 et suivants. Microsoft a observé ARTEX, un framework offensif agentique, dans de nombreuses attaques. Sur un serveur, les agents ont cherché pendant 21 minutes des réglages machineKey, interrogé des hashes de mots de passe, sondé un point d'identité Azure Arc local et testé des outils d'élévation de privilèges. Sur d'autres, ils ont cherché des références HashiCorp Vault, tenté d'écrire un web shell, et utilisé GodPotato et PrintSpoofer. Des contrôles de sécurité ont bloqué une partie de l'activité. Bitdefender a examiné 655 organisations dans 62 pays et en juge 100 « suspectes d'activité agentique ». Sophos et eSentire confirment l'usage d'ARTEX. Microsoft ne dit pas si les recherches de secrets ont réussi.",
+      "why_it_matters": "Installez la mise à jour .NET Framework de mardi et celle de jeudi pour la seconde faille IIS, puis redémarrez. Sur tout serveur suspect, remplacez les machine keys : le correctif seul ne retire pas l'accès obtenu avec des clés volées. Pensez aussi aux secrets cloud accessibles depuis le serveur.",
+      "update_of": "2026-12-12/nemesiis-iis2bleed-sondage",
+      "what_is_new": "Microsoft décrit l'usage d'ARTEX, avec recherche de machine keys et de secrets, et recommande de remplacer les machine keys en plus du correctif.",
+      "sources": [
+        {
+          "article_id": "c086",
+          "feed": "The Hacker News",
+          "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+          "key": "link:https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/external-secrets-operator-cve-2026-130877",
+      "slug": "external-secrets-operator-cve-2026-130877",
+      "theme": "breach",
+      "title": "external-secrets-operator : CVE-2026-130877 (CVSS 9.9), élévation vers cluster-admin",
+      "summary": "La NVD publie CVE-2026-130877 (CVSS 9.9) pour external-secrets-operator. Un utilisateur authentifié autorisé à gérer des ressources de secrets peut configurer des paramètres de fournisseur qui forcent le contrôleur à envoyer le jeton de son compte de service interne vers une destination contrôlée par l'attaquant. Avec ce jeton intercepté, l'attaquant peut accéder à des données sensibles du cluster et obtenir les droits d'administrateur complet. Nous n'avons qu'un résumé de la NVD : il n'indique ni versions touchées ni correctif.",
+      "why_it_matters": "Si vous utilisez external-secrets-operator dans Kubernetes, vérifiez les versions corrigées dans l'avis du projet. En attendant, restreignez les droits de création et de modification des ressources liées aux fournisseurs de secrets, car l'attaque suppose déjà un compte autorisé.",
+      "sources": [
+        {
+          "article_id": "c038",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-130877 (CVSS 9.9) — A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated us…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130877",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-130877"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/incus-deux-failles-cvss-9-9",
+      "slug": "incus-deux-failles-cvss-9-9",
+      "theme": "breach",
+      "title": "Mise à jour : Incus avant 7.7.0, deux nouvelles failles CVSS 9.9 sur les clients restreints",
+      "summary": "La NVD publie deux nouvelles failles d'Incus, toutes deux notées CVSS 9.9 et corrigées en 7.7.0. CVE-2026-150684 permet à des clients restreints émis par une CA de contourner les restrictions de projet quand core.trust_ca_certificates est activé. Les moyens cités : supprimer ou réécrire leur entrée de confiance, ré-encoder les signatures de certificat, abuser des certificats de métriques ou appeler /internal/sql au démarrage, pour obtenir le contrôle complet du serveur. CVE-2026-150683 est un contournement d'authentification : un détenteur de certificat TLS restreint peut usurper un autre utilisateur avec des en-têtes X-Incus-forwarded-* sur des requêtes de cluster transférées, et obtenir un accès administrateur sans restriction au cluster. Nous n'avons que des résumés de la NVD.",
+      "why_it_matters": "Passez Incus en 7.7.0 ou plus, surtout sur les clusters avec des clients TLS restreints ou core.trust_ca_certificates activé. Ces failles s'ajoutent à CVE-2026-150342, déjà signalée, et visent le même modèle de clients restreints.",
+      "update_of": "2026-12-12/incus-cve-2026-150342-cvss-9-9",
+      "what_is_new": "Deux autres CVE CVSS 9.9 (CVE-2026-150684 et CVE-2026-150683) touchent Incus avant 7.7.0, avec élévation de privilèges et usurpation dans les clusters.",
+      "sources": [
+        {
+          "article_id": "c051",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-150684 (CVSS 9.9) — Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to b…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150684",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-150684"
+        },
+        {
+          "article_id": "c052",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-150683 (CVSS 9.9) — Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate hold…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-150683"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/tresor-cyberattaque-faille-microsoft",
+      "slug": "tresor-cyberattaque-faille-microsoft",
+      "theme": "breach",
+      "title": "Direction générale du Trésor : cyberattaque via une faille critique d'un logiciel Microsoft",
+      "summary": "Selon Next, la direction générale du Trésor a été victime d'une cyberattaque. Un acteur malveillant a exploité une faille critique dans la nuit du 9 au 10 décembre. La faille concerne un logiciel Microsoft servant à accéder au système d'information de la direction. L'accès à certains services a été suspendu par précaution pendant l'enquête. Bercy dit que ses équipes établissent un diagnostic et veulent remettre les services en route au plus vite, et que des « mesures défensives » ont été prises. Les Echos titrent que Bercy est « de nouveau touché », d'après un extrait seulement. Next rappelle le piratage de la DGFiP de cet été (678 000 usagers) et la mise en demeure de la CNIL cette semaine. Next précise que rien n'établit de lien entre les deux attaques. Le logiciel et la faille ne sont pas nommés.",
+      "why_it_matters": "Le produit n'est pas nommé, donc pas d'action précise. Le calendrier rappelle que les failles Microsoft exposées, IIS et Exchange cette semaine, sont exploitées en quelques heures. Vérifiez vos correctifs et l'exposition de vos accès distants.",
+      "sources": [
+        {
+          "article_id": "c046",
+          "feed": "Next",
+          "title": "☕️ Cyberattaque à la direction générale du Trésor",
+          "url": "https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor/",
+          "key": "link:https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor"
+        },
+        {
+          "article_id": "c040",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Bercy de nouveau touché par une cyberattaque - Les Echos",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQYVgxNnR2bUpwUk9JTHFSQm5hdEdtc043amVERlJ1bTdaUmFPaGdNLWtsbE5Tc25LRjdYcW0zbnBIUXEwQl93cFFRQnhVVVkyaVlBbHFkRzRHM1F4RHlKdEZkd3pfenFpYW1IN21kV0VRQjBWWi1vemNHeFpCa3M1VzRlNFBpOTI3a3YyT05qemJpNlpCNVZkUXBHRW1yNE85LVBwbTJuaC1KbG9CbGc?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMirgFBVV95cUxQYVgxNnR2bUpwUk9JTHFSQm5hdEdtc043amVERlJ1bTdaUmFPaGdNLWtsbE5Tc25LRjdYcW0zbnBIUXEwQl93cFFRQnhVVVkyaVlBbHFkRzRHM1F4RHlKdEZkd3pfenFpYW1IN21kV0VRQjBWWi1vemNHeFpCa3M1VzRlNFBpOTI3a3YyT05qemJpNlpCNVZkUXBHRW1yNE85LVBwbTJuaC1KbG9CbGc?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/eve-online-fuite-identites",
+      "slug": "eve-online-fuite-identites",
+      "theme": "leak",
+      "title": "EVE Online : une fuite relie les personnages des joueurs à leur identité réelle",
+      "summary": "Fenris Creations, ex-CCP Games et éditeur d'EVE Online, a notifié une fuite de données. Un attaquant a obtenu le 5 décembre un identifiant interne du service de connexion depuis l'un de ses sites, puis a collecté des informations de comptes. L'entreprise l'a détectée le 9 décembre, a révoqué l'accès et remplacé l'identifiant. Les données exposées sont les e-mails, noms d'utilisateur, noms de personnages, noms complets et dates de naissance. Mots de passe et paiements ne sont pas touchés. Le groupe de données permet de relier les personnages d'un même compte à une personne réelle. Fenris n'a trouvé aucune trace d'accès aux personnages ni aux ISK. Elle ignore si l'attaquant a fait une demande d'extorsion et n'a pas donné le nombre de joueurs touchés ni la méthode d'obtention de l'identifiant. Elle informe l'autorité islandaise de protection des données.",
+      "why_it_matters": "Les joueurs concernés doivent activer l'authentification à deux facteurs, changer les mots de passe réutilisés et se méfier du phishing utilisant leurs noms de personnages. Pour les équipes techniques, c'est un rappel : un identifiant interne volé sur un site web a suffi à lire des données de comptes.",
+      "sources": [
+        {
+          "article_id": "c047",
+          "feed": "BleepingComputer",
+          "title": "EVE Online data breach exposes players' real-world identities",
+          "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+          "key": "link:https://bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities"
+        },
+        {
+          "article_id": "c032",
+          "feed": "Google Actualités : fuites FR",
+          "title": "EVE Online : fuite de données et identité des joueurs - KarloBag.eu",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPX21PVEhmYUkyWW1KVzlEOVg0T29nWUt6S3JkVmJkOGUwOENBWEkwSFdtNTRXTV93b1FDQ2JVdkx3X25lMFhRamZ2SC1Qcnl1akxSWnV3Wjd3bml6UUV0RS16MXpyUFA0elZLN0Ewcm01aWhXaGg4VzZlOFhOS2VBUjFFMEdpZ2FiNll2WTNnRy0ycU9xbl9QZGw1YXpIbG9yNmlrVEJCeFFEbGU5QWZBZ0J0ZjBQeGN4eGxGN3NlQQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMivwFBVV95cUxPX21PVEhmYUkyWW1KVzlEOVg0T29nWUt6S3JkVmJkOGUwOENBWEkwSFdtNTRXTV93b1FDQ2JVdkx3X25lMFhRamZ2SC1Qcnl1akxSWnV3Wjd3bml6UUV0RS16MXpyUFA0elZLN0Ewcm01aWhXaGg4VzZlOFhOS2VBUjFFMEdpZ2FiNll2WTNnRy0ycU9xbl9QZGw1YXpIbG9yNmlrVEJCeFFEbGU5QWZBZ0J0ZjBQeGN4eGxGN3NlQQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/fnatic-fuite-270000-comptes",
+      "slug": "fnatic-fuite-270000-comptes",
+      "theme": "leak",
+      "title": "Fnatic : 269 727 comptes exposés, attaque « assistée par IA » selon l'organisation",
+      "summary": "Have I Been Pwned a ajouté le 12 décembre la fuite de l'organisation d'esport Fnatic, survenue en décembre 2026. Elle expose environ 270 000 adresses e-mail uniques. Les données comprennent aussi des noms d'utilisateur, pays, dates de naissance, profils de réseaux sociaux liés, achats d'adhésion et, pour certains comptes, des mots de passe hachés. Fnatic a confirmé l'exposition de données personnelles et l'attribue à « une attaque informatique sophistiquée assistée par l'IA ». Nous n'avons pas de détail sur le déroulement de l'attaque, ni sur la méthode de hachage.",
+      "why_it_matters": "Si vous avez un compte Fnatic, changez le mot de passe partout où vous l'avez utilisé et activez l'authentification à deux facteurs. Vérifiez votre adresse sur Have I Been Pwned. Les données permettent aussi des phishing ciblés.",
+      "sources": [
+        {
+          "article_id": "c061",
+          "feed": "HaveIBeenPwned",
+          "title": "Fnatic - 269,727 breached accounts",
+          "url": "https://haveibeenpwned.com/Breach/Fnatic",
+          "key": "link:https://haveibeenpwned.com/Breach/Fnatic"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/deloitte-fuite-employes-us",
+      "slug": "deloitte-fuite-employes-us",
+      "theme": "leak",
+      "title": "Deloitte : une fuite exposerait des employés américains, d'après des titres seulement",
+      "summary": "Deux sources que nous ne connaissons que par leurs titres rapportent une cyberattaque chez Deloitte. L'une, FrenchBreaches, parle d'une attaque contre l'un des plus grands cabinets de conseil au monde. L'autre, un contenu LinkedIn, indique que Deloitte confirme une fuite qui expose des employés américains. Nous n'avons ni date, ni ampleur, ni nature des données, ni cause. Il faut attendre des détails pour savoir ce qui a été touché.",
+      "why_it_matters": "Deloitte intervient chez de nombreuses organisations. Si vous êtes client ou partenaire, surveillez les communications officielles et le phishing qui usurperait le cabinet. Sans détails, il n'y a pas d'autre action concrète à ce stade.",
+      "sources": [
+        {
+          "article_id": "c015",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Cyberattaque chez Deloitte, l'un des plus grands cabinets de conseil au monde - FrenchBreaches",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcnpCOGJsNEZZY080ODd4TXplRWw2Q2lScXJuSVlkRXlLZndHNURnc2paSWd3eFVFOFJNb29fQS1qZXI4Z2E4QTYxMHJZMkprcnNIakNsQWVkTkE4Mi10WkowZEdHUV9VMG4zQ01BRUJEeFA4OTFhUUlkQVo5U0I1SQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMigAFBVV95cUxOcnpCOGJsNEZZY080ODd4TXplRWw2Q2lScXJuSVlkRXlLZndHNURnc2paSWd3eFVFOFJNb29fQS1qZXI4Z2E4QTYxMHJZMkprcnNIakNsQWVkTkE4Mi10WkowZEdHUV9VMG4zQ01BRUJEeFA4OTFhUUlkQVo5U0I1SQ?oc=5"
+        },
+        {
+          "article_id": "c027",
+          "feed": "Google Actualités : breaches EN",
+          "title": "Deloitte Confirms Data Breach Exposing US Employees - LinkedIn",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLU5TTDY3dXA2ZXJZUFdOMFdXSzJZenl2cVBLaHViM1VtMmpnZURoWlhrWWRHb3FmVkc3VF9KaS05N0FWamhkaFRuNG9sNDh3OW8xMlFsWFZzNWxhY1BaZm04UXoyVXRIZE1BczJ4THJsd1BJWkpWbDc2OTNGQ0J5OW1Ec0NaR1ZfY0d4MVhqT0Mwdw?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMikgFBVV95cUxNLU5TTDY3dXA2ZXJZUFdOMFdXSzJZenl2cVBLaHViM1VtMmpnZURoWlhrWWRHb3FmVkc3VF9KaS05N0FWamhkaFRuNG9sNDh3OW8xMlFsWFZzNWxhY1BaZm04UXoyVXRIZE1BczJ4THJsd1BJWkpWbDc2OTNGQ0J5OW1Ec0NaR1ZfY0d4MVhqT0Mwdw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/bcachefs-1-40-100-pour-cent-rust",
+      "slug": "bcachefs-1-40-100-pour-cent-rust",
+      "theme": "new_tech",
+      "title": "Bcachefs 1.40 : la base de code est désormais entièrement en Rust",
+      "summary": "Bcachefs 1.40 est sorti. Ses notes de version indiquent qu'il ne reste plus de C dans la base de code, hors du code de liaison dans le support Rust du noyau fourni en vendor. Après la traduction initiale, un gros travail a converti le style de continuation manuelle en C vers l'async de Rust, retiré du code unsafe et nettoyé l'architecture. La couche de portabilité os/ est plus simple que l'ancienne couche de compatibilité d'en-têtes C. La version apporte aussi des changements du format sur disque, des améliorations de l'erasure coding, une nouvelle option journal_replicas et moins de dépendances de compilation. Kent Overstreet écrit que, pour les utilisateurs, rien ne change d'emblée, sauf moins de bugs, et qu'aucun bug de sécurité mémoire actif n'a été trouvé pendant la conversion.",
+      "why_it_matters": "Si vous testez Bcachefs, la version 1.40 modifie le format sur disque : lisez les notes avant de mettre à jour et ne l'essayez pas sur des données sans sauvegarde. La conversion complète montre aussi la progression de Rust dans le code de systèmes de fichiers.",
+      "sources": [
+        {
+          "article_id": "c063",
+          "feed": "Phoronix",
+          "title": "Bcachefs Now \"100% Rust\" With Conversion Complete From C",
+          "url": "https://www.phoronix.com/news/Bcachefs-100p-Rust",
+          "key": "link:https://phoronix.com/news/Bcachefs-100p-Rust"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13/ubuntu-2404-post-quantique-ppa",
+      "slug": "ubuntu-2404-post-quantique-ppa",
+      "theme": "new_tech",
+      "title": "Ubuntu 24.04 LTS : Canonical prépare le post-quantique via un PPA de test",
+      "summary": "Canonical travaille à apporter la cryptographie post-quantique à Ubuntu 24.04 LTS, alors qu'Ubuntu 26.04 LTS la prend déjà en charge. Un PPA est disponible pour tester les premiers éléments. Il fournit d'abord une build d'OpenSSL 3.5 pour 24.04, avec ML-KEM, ML-DSA et SLH-DSA. Canonical prévoit d'ajouter OpenSSH 10 et GnuTLS au PPA. Des mises à jour de Nettle et libsodium sont possibles, sans garantie. Canonical invoque les recommandations gouvernementales de migrer au plus tôt. Les détails sont dans un fil Ubuntu Discourse.",
+      "why_it_matters": "Si vous restez sur 24.04 LTS, vous pouvez tester ces paquets sur un environnement hors production avant tout déploiement. Un PPA remplace des bibliothèques système : évaluez le risque de compatibilité. C'est un signal que le post-quantique devient une exigence sur les LTS en place.",
+      "sources": [
+        {
+          "article_id": "c083",
+          "feed": "Phoronix",
+          "title": "Canonical Working To Bring Post-Quantum Cryptography To Ubuntu 24.04 LTS",
+          "url": "https://www.phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview",
+          "key": "link:https://phoronix.com/news/Ubuntu-24.04-LTS-PQC-Preview"
+        }
+      ]
+    }
+  ],
+  "episode_title": "HCP Terraform, NemesIIS, Incus et Bcachefs tout en Rust",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille. On est dimanche 13 décembre 2026. Au programme : HashiCorp et ses clients touchés, NemesIIS qui devient agentique, des failles critiques, des fuites de données, et deux nouveautés bien sympas.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Dimanche calme, qu'ils disaient. Bon, on démarre avec HashiCorp ? Tu te souviens, HCP Terraform suspendu après un accès non autorisé, on en parlait jeudi.",
+      "style": "relaxed, friendly"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, et là ça se confirme. Vendredi, HashiCorp a dit qu'une petite partie de ses clients HCP Terraform est touchée, et qu'elle les a prévenus directement. C'est la première fois que le bulletin parle de clients affectés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le service, il est revenu ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, toujours hors ligne, panne totale sur la page d'incident, sans date de retour. HCP Waypoint est aussi dans l'incident. Et le truc inquiétant, c'est que HCP Terraform peut contenir des fichiers d'état, des variables, des identifiants de fournisseurs, des jetons.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc tout ce qu'on aime pas voir traîner. Est-ce qu'ils disent si ces données ont été consultées ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, ni ça, ni comment l'accès a commencé. Ils ne disent pas non plus si c'est lié à l'attaque CI de la semaine d'avant, celle qui avait poussé du code voleur de secrets dans 12 dépôts GitHub, selon Aikido. Côté auto-hébergé, Vault, Terraform, Packer, Boundary, Consul et Nomad ne sont pas concernés, d'après l'éditeur.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, si tu es client, tu regardes si tu as reçu une notification, tu fais l'inventaire des identifiants dans les variables et l'état, tu prépares la rotation, et tu épluches les journaux d'audit cloud. Et tu gardes les mises à jour automatiques en pause, comme HashiCorp le recommande.",
+      "style": "relaxed, practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Parfait. Et on reste dans les suites, avec NemesIIS, la faille IIS dont on parlait hier.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, et Microsoft a publié son analyse vendredi. Ça touche IIS avec ASP.NET classique sur .NET Framework, pas ASP.NET Core. Et ils ont observé ARTEX, un framework offensif agentique, dans de nombreuses attaques.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Agentique, genre des agents IA qui se baladent sur le serveur ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà. Sur un serveur, ils ont cherché pendant 21 minutes des réglages machineKey, interrogé des hashes de mots de passe, sondé un point d'identité Azure Arc local, testé des outils d'élévation de privilèges. Ailleurs, ils cherchaient des références HashiCorp Vault, ont tenté d'écrire un web shell, utilisé GodPotato et PrintSpoofer.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et ça passe ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Des contrôles de sécurité ont bloqué une partie de l'activité. Microsoft ne dit pas si les recherches de secrets ont réussi. Bitdefender a regardé 655 organisations dans 62 pays et en juge 100 suspectes d'activité agentique. Sophos et eSentire confirment l'usage d'ARTEX.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc côté action : la mise à jour .NET Framework de mardi, celle de jeudi pour la seconde faille IIS, et un redémarrage. Mais surtout, sur un serveur suspect, on remplace les machine keys, parce que le correctif seul ne retire pas l'accès obtenu avec des clés volées. Et on pense aux secrets cloud accessibles depuis la machine.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dans le même registre, deux failles critiques. D'abord external-secrets-operator, la CVE 2026 tiret 130877, CVSS 9,9.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un utilisateur authentifié qui peut gérer des ressources de secrets configure des paramètres de fournisseur qui forcent le contrôleur à envoyer le jeton de son compte de service interne vers une destination de l'attaquant. Avec ce jeton, il accède à des données sensibles et obtient les droits d'administrateur complet du cluster.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc il faut déjà un compte autorisé. Mais bon, un 9,9, ça se prend au sérieux. On a quoi comme correctif ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On n'a qu'un résumé de la NVD, sans versions touchées ni correctif. Regarde l'avis du projet, et en attendant, restreins les droits de création et de modification sur ces ressources.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Deuxième : Incus. On en parlait hier avec la CVE 2026 tiret 150342, et il y a deux nouvelles failles, toutes deux en 9,9, corrigées en 7.7.0.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Elles font quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "La CVE 2026 tiret 150684 permet à des clients restreints émis par une CA de contourner les restrictions de projet, quand core.trust_ca_certificates est activé, et d'obtenir le contrôle complet du serveur. La CVE 2026 tiret 150683, c'est un contournement d'authentification : un détenteur de certificat TLS restreint peut usurper un autre utilisateur avec des en-têtes X-Incus-forwarded sur des requêtes de cluster transférées, et devenir admin du cluster.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc tout tourne autour du modèle de clients restreints. Passe en 7.7.0 ou plus, surtout sur les clusters avec ces clients. Là aussi, on n'a que des résumés de la NVD.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "On enchaîne côté France. La direction générale du Trésor a subi une cyberattaque, selon Next.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un acteur malveillant a exploité une faille critique dans la nuit du 9 au 10 décembre, dans un logiciel Microsoft qui sert à accéder au système d'information de la direction. L'accès à certains services a été suspendu par précaution. Bercy parle de diagnostic et de mesures défensives.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le logiciel, on sait lequel ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, ni le logiciel ni la faille ne sont nommés. Next rappelle le piratage de la DGFiP cet été, 678 000 usagers, et la mise en demeure de la CNIL cette semaine, mais rien n'établit de lien. Moi, je retiens que cette semaine, IIS et Exchange, les failles Microsoft exposées sont exploitées en quelques heures. Donc vérifie tes correctifs et l'exposition de tes accès distants.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons aux fuites. EVE Online : Fenris Creations, l'ex-CCP Games, a notifié une fuite.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un attaquant a obtenu le 5 décembre un identifiant interne du service de connexion depuis l'un de leurs sites, puis a collecté des infos de comptes. Détecté le 9, accès révoqué, identifiant remplacé. Sont exposés : e-mails, noms d'utilisateur, noms de personnages, noms complets et dates de naissance.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc on peut relier un personnage à une vraie personne. Dans un jeu où la réputation et les arnaques font partie du folklore, ça fait mal.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Mots de passe et paiements ne sont pas touchés, et pas de trace d'accès aux personnages ni aux ISK. Ils ne disent pas combien de joueurs, ni comment l'identifiant a été obtenu. L'autorité islandaise est informée. Pour les joueurs : double authentification, changer les mots de passe réutilisés, et méfiance avec le phishing qui cite ton nom de personnage.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pour nous, le rappel, c'est qu'un seul identifiant interne volé sur un site web a suffi pour lire des données de comptes.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre fuite dans le jeu : Fnatic. Have I Been Pwned a ajouté le 12 décembre cette fuite, environ 270 000 adresses e-mail uniques.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Avec des noms d'utilisateur, pays, dates de naissance, profils de réseaux sociaux liés, achats d'adhésion et, pour certains comptes, des mots de passe hachés. Fnatic parle d'une attaque informatique sophistiquée assistée par l'IA.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Assistée par l'IA, hein. On n'a aucun détail sur le déroulement, ni sur le hachage, donc je prends la formule avec des pincettes. Si tu as un compte, change le mot de passe partout où tu l'as réutilisé, active la double authentification, et fais un tour sur Have I Been Pwned.",
+      "style": "skeptical, amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernière fuite, et là on est très léger : Deloitte. Deux sources, connues seulement par leurs titres. FrenchBreaches parle d'une attaque contre l'un des plus grands cabinets de conseil, et un contenu LinkedIn dit que Deloitte confirme une fuite exposant des employés américains.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas de date, pas d'ampleur, pas de nature des données, pas de cause. Donc on attend. Si tu es client ou partenaire, surveille les communications officielles et le phishing qui usurperait le cabinet.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Allez, un peu de bonne humeur : Bcachefs 1.40 est sorti, et il n'y a plus de C dans la base de code.",
+      "style": "upbeat"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Attends, plus du tout ?",
+      "style": "surprised, impressed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Hors du code de liaison dans le support Rust du noyau fourni en vendor, oui. Après la traduction initiale, il y a eu un gros travail pour passer du style de continuation manuelle en C à l'async de Rust, retirer du code unsafe et nettoyer l'architecture. Kent Overstreet écrit que pour les utilisateurs, rien ne change d'emblée, sauf moins de bugs, et qu'aucun bug de sécurité mémoire actif n'a été trouvé pendant la conversion.",
+      "style": "explaining, enthusiastic"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et la version apporte autre chose ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Des changements du format sur disque, des améliorations de l'erasure coding, une nouvelle option journal_replicas et moins de dépendances de compilation. Du coup, lis les notes avant de mettre à jour, et pas d'essai sur des données sans sauvegarde.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et pour finir, Ubuntu 24.04 LTS et le post-quantique. Ubuntu 26.04 LTS le prend déjà en charge, et Canonical veut l'amener sur la 24.04 avec un PPA de test.",
+      "style": "upbeat"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qu'est-ce qu'il y a dedans ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "D'abord une build d'OpenSSL 3.5 avec ML-KEM, ML-DSA et SLH-DSA. Ils prévoient d'ajouter OpenSSH 10 et GnuTLS. Des mises à jour de Nettle et libsodium sont possibles, sans garantie. Ils invoquent les recommandations gouvernementales de migrer au plus tôt.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je testerais sur un environnement hors production : un PPA remplace des bibliothèques système, donc le risque de compatibilité est réel. Mais c'est un signal clair que le post-quantique arrive sur les LTS en place.",
+      "style": "thoughtful, relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Bon dimanche à toutes et à tous, et pense à tes rotations de secrets.",
+      "style": "warm, wrapping up"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain pour La veille. Salut !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "HCP Terraform, NemesIIS, Incus et Bcachefs tout en Rust",
+    "release_tag": "ep-2026-12-13",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-13/veille-2026-12-13.mp3",
+    "bytes": 4628397,
+    "duration_s": 579,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 34285,
+      "out": 5598,
+      "cost_usd": 0.193116
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7372,
+      "out": 5222,
+      "cost_usd": 0.081704
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 35491,
+      "out": 5441,
+      "cost_usd": 0.0098185
+    }
+  }
+}
