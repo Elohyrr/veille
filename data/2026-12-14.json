@@ -1,0 +1,351 @@
+{
+  "date": "2026-12-14",
+  "published_at": "2026-12-14T06:07:45Z",
+  "intro": "Journée calme côté technique : une panne chez Meta, une suite à la cyberattaque visant Bercy, deux failles à corriger (Dropbear, FusionPBX) et un pilote ReFS pour Linux qui progresse.",
+  "topics": [
+    {
+      "id": "2026-12-14/panne-meta-14-decembre",
+      "slug": "panne-meta-14-decembre",
+      "theme": "outage",
+      "title": "Meta : panne massive d'Instagram, Facebook, WhatsApp et Messenger le 14 décembre",
+      "summary": "Les services de Meta sont touchés par une panne massive ce lundi 14 décembre 2026, d'après Frandroid. Le média s'appuie sur les nombreux signalements enregistrés sur Down Detector. Instagram semble être le service le plus affecté. Facebook, WhatsApp, Messenger et Muse sont également concernés. Nous n'avons qu'un résumé de l'article : la cause, l'ampleur exacte et l'heure de rétablissement ne sont pas précisées à ce stade. Il faut donc considérer l'information comme provisoire, fondée uniquement sur des signalements d'utilisateurs.",
+      "why_it_matters": "Si vos équipes ou vos clients dépendent de WhatsApp ou de Messenger pour l'astreinte, les alertes ou le support, prévoyez un canal de repli. Une panne côté fournisseur ne se corrige pas de votre côté : vérifiez les pages de statut officielles avant de chercher une cause en interne.",
+      "sources": [
+        {
+          "article_id": "c001",
+          "feed": "Frandroid (pannes)",
+          "title": "Une panne massive touche Instagram, Facebook, WhatsApp et Messenger : le point sur la situation",
+          "url": "https://www.frandroid.com/marques/meta/3363281_une-panne-massive-touche-instagram-facebook-whatsapp-et-messenger-le-point-sur-la-situation",
+          "key": "link:https://frandroid.com/marques/meta/3363281_une-panne-massive-touche-instagram-facebook-whatsapp-et-messenger-le-point-sur-la-situation"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/bercy-services-suspendus",
+      "slug": "bercy-services-suspendus",
+      "theme": "breach",
+      "title": "Mise à jour : Bercy suspend ses services informatiques après une cyberattaque",
+      "summary": "Selon ZATAZ, le ministère des Finances (Bercy) suspend ses services informatiques après une cyberattaque. Le média parle d'une nouvelle attaque et indique que l'IA accélère les intrusions. Il ajoute que Microsoft confirme l'usage d'ARTEX contre NemesIIS. Rappel : la direction générale du Trésor avait été signalée comme victime d'une cyberattaque via une faille d'un logiciel Microsoft. Nous n'avons qu'un extrait de l'article : le périmètre exact des services suspendus, la durée et les données éventuellement touchées ne sont pas détaillés.",
+      "why_it_matters": "Le lien avancé par ZATAZ avec NemesIIS rappelle que les serveurs IIS sous ASP.NET classique doivent être corrigés sans attendre. Vérifiez que le correctif de décembre est appliqué et cherchez des traces de vol de machine keys si vous exposez de tels serveurs.",
+      "update_of": "2026-12-13/tresor-cyberattaque-faille-microsoft",
+      "what_is_new": "Selon ZATAZ, Bercy suspend désormais ses services informatiques après la cyberattaque, et l'article relie l'affaire à l'usage d'ARTEX contre NemesIIS.",
+      "sources": [
+        {
+          "article_id": "c064",
+          "feed": "ZATAZ",
+          "title": "Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions",
+          "url": "https://www.zataz.com/nouvelle-cyber-attaque-au-finistere-des-finances-lia-accelere-les-intrusions/",
+          "key": "link:https://zataz.com/nouvelle-cyber-attaque-au-finistere-des-finances-lia-accelere-les-intrusions"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/dropbear-cve-2026-146431-ecdsa",
+      "slug": "dropbear-cve-2026-146431-ecdsa",
+      "theme": "breach",
+      "title": "Dropbear SSH : CVE-2026-146431, une fuite temporelle permet d'extraire une clé ECDSA privée",
+      "summary": "Une publication relayée sur Hacker News (plus de 200 points, 73 commentaires) décrit CVE-2026-146431. Il s'agit d'une fuite par canal temporel (timing leak) dans Dropbear SSH, qui permettrait d'extraire une clé privée ECDSA. Dropbear est un serveur et client SSH léger, très présent dans les systèmes embarqués, les routeurs et les images minimales. Nous n'avons que le titre : les versions touchées, le score CVSS, les conditions d'exploitation et l'existence d'un correctif ne sont pas connus à ce stade.",
+      "why_it_matters": "Si vous utilisez Dropbear (routeurs, OpenWrt, initramfs avec déverrouillage à distance, conteneurs légers), surveillez l'avis du projet et la disponibilité d'un correctif. En attendant, vérifiez si des clés d'hôte ECDSA sont utilisées et envisagez une autre famille de clés, comme ed25519.",
+      "sources": [
+        {
+          "article_id": "c024",
+          "feed": "Hacker News (150+ pts)",
+          "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431",
+          "key": "link:https://nvd.nist.gov/vuln/detail/cve-2026-146431"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/fusionpbx-cve-2026-151154",
+      "slug": "fusionpbx-cve-2026-151154",
+      "theme": "breach",
+      "title": "FusionPBX jusqu'à 5.6.5 : CVE-2026-151154 (CVSS 9.8), injection de commandes via le fax entrant",
+      "summary": "La NVD publie CVE-2026-151154 (CVSS 9.8) pour FusionPBX, jusqu'à la version 5.6.5. La faille est une injection de commandes dans le script hangup_rx.lua, appelé à la fin d'une réception de fax. Un attaquant distant non authentifié peut appeler une destination de fax entrant avec un nom d'appelant forgé. La charge utile, sans espace, contourne les fonctions d'échappement quote() et shell_esc(). La commande s'exécute alors via os.execute() avec le compte de service FreeSWITCH. Aucune information sur un correctif n'apparaît dans l'extrait.",
+      "why_it_matters": "Si vous auto-hébergez FusionPBX avec la réception de fax activée, considérez l'instance comme exposée à une exécution de commande sans authentification. Désactivez les destinations de fax entrant ou restreignez l'accès réseau, puis surveillez la publication d'un correctif au-delà de la 5.6.5.",
+      "sources": [
+        {
+          "article_id": "c019",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-151154 (CVSS 9.8) — FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_r…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-151154"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/monash-ivf-donnees-publiees-darkweb",
+      "slug": "monash-ivf-donnees-publiees-darkweb",
+      "theme": "leak",
+      "title": "Mise à jour : Monash IVF, des données publiées sur le dark web, la brèche s'étend",
+      "summary": "Selon Health Services Daily, des données de Monash IVF ont été publiées sur le dark web, alors que les pirates étendent la brèche. Monash IVF est un grand prestataire australien de fertilité, qui avait indiqué que des pirates avaient pénétré son réseau et copié des informations sur certains patients. Nous n'avons que le titre de l'article : le volume publié, le nombre de personnes concernées et les types de données ne sont pas précisés.",
+      "why_it_matters": "La publication change la nature du risque : les données sont désormais accessibles à des tiers, pas seulement détenues par les attaquants. Pour les patients, cela implique de la vigilance face au phishing et à l'usurpation d'identité. Pour les équipes sécurité, c'est un rappel de ce qui suit un refus de payer.",
+      "update_of": "2026-12-07/monash-ivf-fuite-donnees-sante",
+      "what_is_new": "Selon Health Services Daily, des données de Monash IVF ont été publiées sur le dark web et la brèche s'est étendue.",
+      "sources": [
+        {
+          "article_id": "c006",
+          "feed": "Google Actualités : breaches EN",
+          "title": "Monash IVF data published on dark web as hackers expand data breach - Health Services Daily",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPc0N3WTdQcFpTVU9ReGtlUV90WU9fOUZuekpjeE5UVjZiTUg5MklDbUdDV1VmWXo1QXM0N2VVYUotZC10aWxMR0NELVJxZ0Z4SVJiU3BOVzZMRTk2YjdaX0FDOFpVUjJNLUZZOWFOang1TnRyMDAwdnpOVXVJWnMyeXlrb1g3UmJzWWdVYW0xU3RXYVJQZkpidGxkVDZXMUJvd2l0REtRdjFndmJGeTctaC1B?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMisgFBVV95cUxPc0N3WTdQcFpTVU9ReGtlUV90WU9fOUZuekpjeE5UVjZiTUg5MklDbUdDV1VmWXo1QXM0N2VVYUotZC10aWxMR0NELVJxZ0Z4SVJiU3BOVzZMRTk2YjdaX0FDOFpVUjJNLUZZOWFOang1TnRyMDAwdnpOVXVJWnMyeXlrb1g3UmJzWWdVYW0xU3RXYVJQZkpidGxkVDZXMUJvd2l0REtRdjFndmJGeTctaC1B?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/refs-linux-ecriture-experimentale",
+      "slug": "refs-linux-ecriture-experimentale",
+      "theme": "new_tech",
+      "title": "ReFS sous Linux : le pilote libre expérimental gagne un début de support en écriture",
+      "summary": "Le pilote Linux libre pour ReFS, le système de fichiers de Microsoft, était limité à la lecture. Selon Phoronix, son développeur principal a ajouté, avec l'aide d'agents IA, un support préliminaire de l'écriture. Il s'active avec l'option de montage -o rw. Un outil mkfs.refs permet aussi de créer des systèmes de fichiers ReFS sous Linux. L'écriture ne concerne que ReFS 3.4 et plus récent, les versions antérieures n'étant pas prises en charge, avec d'autres limites. Le code est hors de l'arbre du noyau et disponible sur GitHub. Le pilote est issu d'un travail mêlant IA et rétro-ingénierie.",
+      "why_it_matters": "Utile pour lire ou récupérer des volumes ReFS (Windows Server, Hyper-V, sauvegardes) depuis Linux. Le statut est expérimental : n'écrivez pas sur des données de production sans copie préalable. Le projet est à suivre comme exemple de rétro-ingénierie assistée par IA.",
+      "sources": [
+        {
+          "article_id": "c052",
+          "feed": "Phoronix",
+          "title": "Experimental ReFS Linux Driver Adds Initial Write Support",
+          "url": "https://www.phoronix.com/news/Experimental-ReFS-Write-Linux",
+          "key": "link:https://phoronix.com/news/Experimental-ReFS-Write-Linux"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14/libredesk-support-auto-heberge",
+      "slug": "libredesk-support-auto-heberge",
+      "theme": "new_tech",
+      "title": "Libredesk : un outil de support client open source en un seul binaire",
+      "summary": "Libredesk, projet en tendance sur GitHub, est un outil de support client open source et auto-hébergeable, distribué sous forme d'un seul binaire. Il se présente comme une alternative légère à Intercom, Zendesk et Chatwoot. Il propose une boîte de réception partagée pour les e-mails, le chat en direct et WhatsApp, ainsi qu'un widget de chat à intégrer sur un site web. Nous n'avons qu'un extrait du dépôt : les prérequis, la licence et la maturité ne sont pas détaillés ici.",
+      "why_it_matters": "Pour les équipes qui auto-hébergent leurs outils, un binaire unique simplifie le déploiement et la maintenance par rapport à des piles multi-services. À évaluer en test avant tout usage en production, notamment sur la gestion des données clients et les sauvegardes.",
+      "sources": [
+        {
+          "article_id": "c076",
+          "feed": "GitHub Trending (jour)",
+          "title": "abhinavxd/libredesk",
+          "url": "https://github.com/abhinavxd/libredesk",
+          "key": "link:https://github.com/abhinavxd/libredesk"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Panne Meta, Bercy suspend ses services, et ReFS qui écrit sous Linux",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille. On est le lundi 14 décembre 2026. Au programme : une panne chez Meta, la suite de l'histoire de Bercy, deux failles à corriger, une fuite de données de santé, et un pilote ReFS pour Linux.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Bon, un lundi matin, ça commence par une panne. Si ton WhatsApp ne répond pas, ce n'est pas ton wifi.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Selon Frandroid, les services de Meta sont touchés par une panne massive. Ils se basent sur les nombreux signalements sur Down Detector. Instagram a l'air d'être le plus affecté, mais Facebook, WhatsApp, Messenger et Muse sont aussi concernés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et on sait ce qui s'est passé ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, pas pour l'instant. Ni la cause, ni l'ampleur exacte, ni l'heure de rétablissement. Tout repose sur des signalements d'utilisateurs, donc c'est une info provisoire.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, le réflexe côté ops, c'est de regarder les pages de statut officielles avant de chercher une cause chez soi. Et si ton astreinte ou ton support passe par WhatsApp ou Messenger, c'est le moment de te demander si tu as un canal de repli.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, une panne chez le fournisseur, tu ne la répares pas. Tu peux juste être prêt. Allez, on passe à Bercy. Tu te souviens, hier, la direction générale du Trésor victime d'une cyberattaque via une faille dans un logiciel Microsoft ?",
+      "style": "agreeing, relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui. Il y a une suite ?",
+      "style": "interested"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon ZATAZ, Bercy suspend maintenant ses services informatiques après l'attaque. Le média parle d'une nouvelle attaque et dit que l'IA accélère les intrusions. Il ajoute que Microsoft confirme l'usage d'ARTEX contre NemesIIS.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, NemesIIS, ça touche les serveurs IIS, c'est ça ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est le lien que fait ZATAZ, oui. Donc si tu exposes des serveurs IIS sous ASP.NET classique, vérifie que le correctif de décembre est bien appliqué. Et cherche des traces de vol de machine keys. Par contre, on n'a qu'un extrait : le périmètre des services suspendus, la durée et les données touchées ne sont pas détaillés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "OK, donc on garde ça en tête. Passons aux failles. D'abord Dropbear, le petit serveur SSH qu'on trouve partout dans l'embarqué.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, routeurs, images minimales. Une publication relayée sur Hacker News, plus de 200 points et 73 commentaires, décrit la CVE 2026 tiret 146431. C'est une fuite par canal temporel, un timing leak, qui permettrait d'extraire une clé privée ECDSA.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe. Et c'est corrigé ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On n'a que le titre. Les versions touchées, le score CVSS, les conditions d'exploitation et l'existence d'un correctif, on ne sait pas. Si tu as du Dropbear, sur du OpenWrt ou un initramfs avec déverrouillage à distance, surveille l'avis du projet.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et en attendant, regarde si tu utilises des clés d'hôte ECDSA. Perso, j'envisagerais une autre famille, comme ed25519.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deuxième faille, plus brutale : FusionPBX. La NVD publie la CVE 2026 tiret 151154, avec un CVSS de 9,8, jusqu'à la version 5.6.5.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "9,8, ça pique. C'est quoi le mécanisme ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une injection de commandes dans le script hangup_rx.lua, appelé à la fin d'une réception de fax. Un attaquant distant, sans authentification, appelle une destination de fax entrant avec un nom d'appelant forgé. La charge utile n'a pas d'espace, et ça contourne les fonctions d'échappement quote et shell_esc.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc un nom d'appelant, et hop, os.execute.",
+      "style": "amazed, wry"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà, avec le compte de service FreeSWITCH. Pas d'info sur un correctif dans l'extrait. Si tu auto-héberges FusionPBX avec le fax activé, considère l'instance comme exposée. Désactive les destinations de fax entrant ou restreins l'accès réseau, puis surveille la sortie d'un correctif après la 5.6.5.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon, on enchaîne avec une autre suite : Monash IVF. On en avait parlé le 7 décembre, ce grand prestataire australien de fertilité dont le réseau avait été pénétré.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, des pirates avaient copié des informations sur certains patients. Selon Health Services Daily, des données ont maintenant été publiées sur le dark web, et la brèche s'étend.",
+      "style": "somber"
+    },
+    {
+      "speaker": "Max",
+      "text": "On sait combien de personnes, quel volume ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, on n'a que le titre. Mais la publication change la nature du risque : les données sont accessibles à des tiers. Pour les patients, vigilance face au phishing et à l'usurpation d'identité.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pour les équipes sécurité, c'est un rappel de ce qui peut suivre un refus de payer. Pas des données anodines, en plus.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Allez, un peu plus léger. ReFS sous Linux. Le pilote libre était limité à la lecture.",
+      "style": "lighter, relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "ReFS, le système de fichiers de Microsoft. Et ça évolue ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon Phoronix, son développeur principal a ajouté, avec l'aide d'agents IA, un support préliminaire de l'écriture. Ça s'active avec l'option de montage moins o rw. Il y a aussi un outil mkfs.refs pour créer des systèmes de fichiers ReFS sous Linux.",
+      "style": "explaining, upbeat"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il y a des limites, j'imagine.",
+      "style": "interested"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. L'écriture ne marche que pour ReFS 3.4 et plus récent, avec d'autres limites. Le code est hors de l'arbre du noyau, sur GitHub, et il vient d'un travail mêlant IA et rétro-ingénierie.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est pratique pour récupérer des volumes Windows Server, Hyper-V ou des sauvegardes depuis Linux. Mais c'est expérimental : tu n'écris pas sur de la prod sans copie avant.",
+      "style": "thoughtful, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernier sujet : Libredesk, en tendance sur GitHub. C'est un outil de support client open source, auto-hébergeable, distribué en un seul binaire.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Genre une alternative à Zendesk ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une alternative légère à Intercom, Zendesk et Chatwoot, oui. Boîte de réception partagée pour les e-mails, le chat en direct et WhatsApp, plus un widget de chat à intégrer sur ton site.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un binaire unique, ça simplifie le déploiement et la maintenance par rapport à une pile multi-services. Mais on n'a pas les prérequis, la licence ni la maturité. Je le testerais d'abord, surtout pour les données clients et les sauvegardes.",
+      "style": "relaxed, positive"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Bon courage pour ce lundi, et patche vite ce qui doit l'être.",
+      "style": "warm, wrapping up"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain, tout le monde.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Panne Meta, Bercy suspend ses services, et ReFS qui écrit sous Linux",
+    "release_tag": "ep-2026-12-14",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-14/veille-2026-12-14.mp3",
+    "bytes": 2976045,
+    "duration_s": 372,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 24890,
+      "out": 3965,
+      "cost_usd": 0.139206
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 5090,
+      "out": 3604,
+      "cost_usd": 0.056396
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 31497,
+      "out": 3382,
+      "cost_usd": 0.007990200000000001
+    }
+  }
+}

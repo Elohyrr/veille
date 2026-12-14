@@ -5,9 +5,26 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sun, 13 Dec 2026 06:09:26 &#43;0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 06:07:45 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Panne Meta, Bercy suspend ses services, et ReFS qui écrit sous Linux</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-14/</link>
+<guid isPermaLink="false">ep-2026-12-14</guid>
+<pubDate>Mon, 14 Dec 2026 06:07:45 &#43;0000</pubDate>
+<description>- Meta : panne massive d&#39;Instagram, Facebook, WhatsApp et Messenger le 14 décembre
+- Mise à jour : Bercy suspend ses services informatiques après une cyberattaque
+- Dropbear SSH : CVE-2026-146431, une fuite temporelle permet d&#39;extraire une clé ECDSA privée
+- FusionPBX jusqu&#39;à 5.6.5 : CVE-2026-151154 (CVSS 9.8), injection de commandes via le fax entrant
+- Mise à jour : Monash IVF, des données publiées sur le dark web, la brèche s&#39;étend
+- ReFS sous Linux : le pilote libre expérimental gagne un début de support en écriture
+- Libredesk : un outil de support client open source en un seul binaire
+https://elohyrr.github.io/veille/jours/2026-12-14/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-14/veille-2026-12-14.mp3" length="2976045" type="audio/mpeg"/>
+<itunes:duration>00:06:12</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>HCP Terraform, NemesIIS, Incus et Bcachefs tout en Rust</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-13/</link>

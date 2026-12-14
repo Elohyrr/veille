@@ -5,7 +5,36 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sun, 13 Dec 2026 06:09:26 &#43;0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 06:07:45 &#43;0000</lastBuildDate>
+<item>
+<title>La veille — lundi 14 décembre 2026</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-14/</link>
+<guid isPermaLink="true">https://elohyrr.github.io/veille/jours/2026-12-14/</guid>
+<pubDate>Mon, 14 Dec 2026 06:07:45 &#43;0000</pubDate>
+<description>Journée calme côté technique : une panne chez Meta, une suite à la cyberattaque visant Bercy, deux failles à corriger (Dropbear, FusionPBX) et un pilote ReFS pour Linux qui progresse.
+
+- Meta : panne massive d&#39;Instagram, Facebook, WhatsApp et Messenger le 14 décembre
+  Les services de Meta sont touchés par une panne massive ce lundi 14 décembre 2026, d&#39;après Frandroid. Le média s&#39;appuie sur les nombreux signalements enregistrés sur Down Detector. Instagram semble être le service le plus affecté. Facebook, WhatsApp, Messenger et Muse sont également concernés. Nous n&#39;avons qu&#39;un résumé de l&#39;article : la cause, l&#39;ampleur exacte et l&#39;heure de rétablissement ne sont pas précisées à ce stade. Il faut donc considérer l&#39;information comme provisoire, fondée uniquement sur des signalements d&#39;utilisateurs.
+  Pourquoi : Si vos équipes ou vos clients dépendent de WhatsApp ou de Messenger pour l&#39;astreinte, les alertes ou le support, prévoyez un canal de repli. Une panne côté fournisseur ne se corrige pas de votre côté : vérifiez les pages de statut officielles avant de chercher une cause en interne.
+- Mise à jour : Bercy suspend ses services informatiques après une cyberattaque
+  Selon ZATAZ, le ministère des Finances (Bercy) suspend ses services informatiques après une cyberattaque. Le média parle d&#39;une nouvelle attaque et indique que l&#39;IA accélère les intrusions. Il ajoute que Microsoft confirme l&#39;usage d&#39;ARTEX contre NemesIIS. Rappel : la direction générale du Trésor avait été signalée comme victime d&#39;une cyberattaque via une faille d&#39;un logiciel Microsoft. Nous n&#39;avons qu&#39;un extrait de l&#39;article : le périmètre exact des services suspendus, la durée et les données éventuellement touchées ne sont pas détaillés.
+  Pourquoi : Le lien avancé par ZATAZ avec NemesIIS rappelle que les serveurs IIS sous ASP.NET classique doivent être corrigés sans attendre. Vérifiez que le correctif de décembre est appliqué et cherchez des traces de vol de machine keys si vous exposez de tels serveurs.
+- Dropbear SSH : CVE-2026-146431, une fuite temporelle permet d&#39;extraire une clé ECDSA privée
+  Une publication relayée sur Hacker News (plus de 200 points, 73 commentaires) décrit CVE-2026-146431. Il s&#39;agit d&#39;une fuite par canal temporel (timing leak) dans Dropbear SSH, qui permettrait d&#39;extraire une clé privée ECDSA. Dropbear est un serveur et client SSH léger, très présent dans les systèmes embarqués, les routeurs et les images minimales. Nous n&#39;avons que le titre : les versions touchées, le score CVSS, les conditions d&#39;exploitation et l&#39;existence d&#39;un correctif ne sont pas connus à ce stade.
+  Pourquoi : Si vous utilisez Dropbear (routeurs, OpenWrt, initramfs avec déverrouillage à distance, conteneurs légers), surveillez l&#39;avis du projet et la disponibilité d&#39;un correctif. En attendant, vérifiez si des clés d&#39;hôte ECDSA sont utilisées et envisagez une autre famille de clés, comme ed25519.
+- FusionPBX jusqu&#39;à 5.6.5 : CVE-2026-151154 (CVSS 9.8), injection de commandes via le fax entrant
+  La NVD publie CVE-2026-151154 (CVSS 9.8) pour FusionPBX, jusqu&#39;à la version 5.6.5. La faille est une injection de commandes dans le script hangup_rx.lua, appelé à la fin d&#39;une réception de fax. Un attaquant distant non authentifié peut appeler une destination de fax entrant avec un nom d&#39;appelant forgé. La charge utile, sans espace, contourne les fonctions d&#39;échappement quote() et shell_esc(). La commande s&#39;exécute alors via os.execute() avec le compte de service FreeSWITCH. Aucune information sur un correctif n&#39;apparaît dans l&#39;extrait.
+  Pourquoi : Si vous auto-hébergez FusionPBX avec la réception de fax activée, considérez l&#39;instance comme exposée à une exécution de commande sans authentification. Désactivez les destinations de fax entrant ou restreignez l&#39;accès réseau, puis surveillez la publication d&#39;un correctif au-delà de la 5.6.5.
+- Mise à jour : Monash IVF, des données publiées sur le dark web, la brèche s&#39;étend
+  Selon Health Services Daily, des données de Monash IVF ont été publiées sur le dark web, alors que les pirates étendent la brèche. Monash IVF est un grand prestataire australien de fertilité, qui avait indiqué que des pirates avaient pénétré son réseau et copié des informations sur certains patients. Nous n&#39;avons que le titre de l&#39;article : le volume publié, le nombre de personnes concernées et les types de données ne sont pas précisés.
+  Pourquoi : La publication change la nature du risque : les données sont désormais accessibles à des tiers, pas seulement détenues par les attaquants. Pour les patients, cela implique de la vigilance face au phishing et à l&#39;usurpation d&#39;identité. Pour les équipes sécurité, c&#39;est un rappel de ce qui suit un refus de payer.
+- ReFS sous Linux : le pilote libre expérimental gagne un début de support en écriture
+  Le pilote Linux libre pour ReFS, le système de fichiers de Microsoft, était limité à la lecture. Selon Phoronix, son développeur principal a ajouté, avec l&#39;aide d&#39;agents IA, un support préliminaire de l&#39;écriture. Il s&#39;active avec l&#39;option de montage -o rw. Un outil mkfs.refs permet aussi de créer des systèmes de fichiers ReFS sous Linux. L&#39;écriture ne concerne que ReFS 3.4 et plus récent, les versions antérieures n&#39;étant pas prises en charge, avec d&#39;autres limites. Le code est hors de l&#39;arbre du noyau et disponible sur GitHub. Le pilote est issu d&#39;un travail mêlant IA et rétro-ingénierie.
+  Pourquoi : Utile pour lire ou récupérer des volumes ReFS (Windows Server, Hyper-V, sauvegardes) depuis Linux. Le statut est expérimental : n&#39;écrivez pas sur des données de production sans copie préalable. Le projet est à suivre comme exemple de rétro-ingénierie assistée par IA.
+- Libredesk : un outil de support client open source en un seul binaire
+  Libredesk, projet en tendance sur GitHub, est un outil de support client open source et auto-hébergeable, distribué sous forme d&#39;un seul binaire. Il se présente comme une alternative légère à Intercom, Zendesk et Chatwoot. Il propose une boîte de réception partagée pour les e-mails, le chat en direct et WhatsApp, ainsi qu&#39;un widget de chat à intégrer sur un site web. Nous n&#39;avons qu&#39;un extrait du dépôt : les prérequis, la licence et la maturité ne sont pas détaillés ici.
+  Pourquoi : Pour les équipes qui auto-hébergent leurs outils, un binaire unique simplifie le déploiement et la maintenance par rapport à des piles multi-services. À évaluer en test avant tout usage en production, notamment sur la gestion des données clients et les sauvegardes.</description>
+</item>
 <item>
 <title>La veille — dimanche 13 décembre 2026</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-13/</link>
