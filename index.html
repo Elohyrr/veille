@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lundi 14 décembre 2026 — La veille</title>
+<title>mercredi 16 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,140 +18,183 @@
 <main>
 
 
-<h1>lundi 14 décembre 2026</h1>
-<p class="meta">7 sujets · lecture estimée : 4 min</p>
+<h1>mercredi 16 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 8 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 6 min · Panne Meta, Bercy suspend ses services, et ReFS qui écrit sous Linux</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-14/veille-2026-12-14.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-14/veille-2026-12-14.mp3" download>Télécharger le MP3</a> <span class="muted">(3,0 Mo)</span></p>
+<p><strong>Écouter</strong> · 10 min · Vers IIS, agents IA et pannes en cascade</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-16/veille-2026-12-16.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-16/veille-2026-12-16.mp3" download>Télécharger le MP3</a> <span class="muted">(4,8 Mo)</span></p>
 </section>
 
-<p class="intro">Journée calme côté technique : une panne chez Meta, une suite à la cyberattaque visant Bercy, deux failles à corriger (Dropbear, FusionPBX) et un pilote ReFS pour Linux qui progresse.</p>
+<p class="intro">Journée chargée côté sécurité : exploitation active de vCenter et de NetScaler SVM, ver autopropagé sur IIS, mise à jour GitLab à appliquer. Côté pannes, Azure et Woolworths. Peu de nouveautés techniques.</p>
 
 <nav class="toc" aria-label="Sommaire">
-<section class="toc-group t-new_tech">
-<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
-<ul>
-<li><a href="#refs-linux-ecriture-experimentale">ReFS sous Linux : le pilote libre expérimental gagne un début de support en écriture</a></li>
-<li><a href="#libredesk-support-auto-heberge">Libredesk : un outil de support client open source en un seul binaire</a></li>
-</ul>
-</section>
 <section class="toc-group t-outage">
-<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
 <ul>
-<li><a href="#panne-meta-14-decembre">Meta : panne massive d&#39;Instagram, Facebook, WhatsApp et Messenger le 14 décembre</a></li>
+<li><a href="#azure-panne-rdagent-stockage-13-decembre">Azure : panne de la couche de stockage le 13 décembre, RDAgent en cause</a></li>
+<li><a href="#mise-a-jour-woolworths-180-millions-ventes">Mise à jour : Woolworths chiffre à 180 millions de dollars les ventes perdues</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">3</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">7</span></h2>
 <ul>
-<li><a href="#bercy-services-suspendus">Mise à jour : Bercy suspend ses services informatiques après une cyberattaque</a></li>
-<li><a href="#dropbear-cve-2026-146431-ecdsa">Dropbear SSH : CVE-2026-146431, une fuite temporelle permet d&#39;extraire une clé ECDSA privée</a></li>
-<li><a href="#fusionpbx-cve-2026-151154">FusionPBX jusqu&#39;à 5.6.5 : CVE-2026-151154 (CVSS 9.8), injection de commandes via le fax entrant</a></li>
+<li><a href="#vcenter-cve-2026-123903-kev">VMware vCenter : CVE-2026-123903, contournement d&#39;authentification vmdir exploité (CISA KEV)</a></li>
+<li><a href="#netscaler-svm-cve-2026-141110-agent-ia">Citrix NetScaler SVM : CVE-2026-141110 (CVSS 9.4) exploitée par un agent IA présumé</a></li>
+<li><a href="#mise-a-jour-nemesiis-ver-autohunt-trend-micro">Mise à jour : NemesIIS, ver autopropagé NemesIIS Autohunt et fuite chez Trend Micro</a></li>
+<li><a href="#gitlab-19-6-4-exiftool-cve-2026-151084">GitLab 19.6.4, 19.5.11 et 19.4.13 : correctif critique, CVE-2026-151084 via ExifTool</a></li>
+<li><a href="#shadow-utils-accountsservice-lpe">shadow-utils et AccountsService : escalade locale de privilèges, nouvelles versions publiées</a></li>
+<li><a href="#deutz-serdia-chaine-approvisionnement-ia">DEUTZ SerDia : mises à jour détournées pour diffuser un infostealer, attaque agentique</a></li>
+<li><a href="#sorona-xyz-divulgation-kubernetes-etcd">Kubernetes et etcd : déclaration commune contre sorona.xyz, faux canal de divulgation</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
 <h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">1</span></h2>
 <ul>
-<li><a href="#monash-ivf-donnees-publiees-darkweb">Mise à jour : Monash IVF, des données publiées sur le dark web, la brèche s&#39;étend</a></li>
+<li><a href="#redsys-500000-cartes-bancaires">Redsys : intrusion dans la passerelle de paiement, environ 500 000 cartes exposées</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="refs-linux-ecriture-experimentale" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>ReFS sous Linux : le pilote libre expérimental gagne un début de support en écriture</h3>
+<article id="azure-panne-rdagent-stockage-13-decembre" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Azure : panne de la couche de stockage le 13 décembre, RDAgent en cause</h3>
 
-<p>Le pilote Linux libre pour ReFS, le système de fichiers de Microsoft, était limité à la lecture. Selon Phoronix, son développeur principal a ajouté, avec l&#39;aide d&#39;agents IA, un support préliminaire de l&#39;écriture. Il s&#39;active avec l&#39;option de montage -o rw. Un outil mkfs.refs permet aussi de créer des systèmes de fichiers ReFS sous Linux. L&#39;écriture ne concerne que ReFS 3.4 et plus récent, les versions antérieures n&#39;étant pas prises en charge, avec d&#39;autres limites. Le code est hors de l&#39;arbre du noyau et disponible sur GitHub. Le pilote est issu d&#39;un travail mêlant IA et rétro-ingénierie.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Utile pour lire ou récupérer des volumes ReFS (Windows Server, Hyper-V, sauvegardes) depuis Linux. Le statut est expérimental : n&#39;écrivez pas sur des données de production sans copie préalable. Le projet est à suivre comme exemple de rétro-ingénierie assistée par IA.</p></div>
+<p>Selon Next, de nombreux services Azure ont été perturbés dimanche 13 décembre en soirée, certains jusque tard dans la nuit. Microsoft attribue l&#39;incident à l&#39;hôte RDAgent, composant qui relie machines virtuelles et services à l&#39;infrastructure de stockage : l&#39;agent s&#39;arrêtait ou ne démarrait pas, rendant les serveurs incapables de traiter les requêtes de stockage. Début vers 18 h 20 heure de Paris, retour à la normale vers 5 h 30 lundi. Bases de données et machines virtuelles ont été indisponibles par phases dans la plupart des zones. Les premières investigations pointent une corruption mémoire de RDAgent, apparemment liée à une mise à jour sans que Microsoft le dise explicitement : un déploiement en cours a été suspendu vers 20 h 20. Un rapport préliminaire est annoncé sous 72 heures. Des titres de presse signalent aussi l&#39;impact sur la compagnie IndiGo.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Une panne touchant le stockage sous-jacent dans plusieurs régions limite l&#39;intérêt d&#39;une simple redondance par zone. Attendez le rapport préliminaire pour évaluer l&#39;impact sur vos charges et vérifier vos plans de reprise multi-régions. Cet incident suit la panne Microsoft 365 de novembre.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.phoronix.com/news/Experimental-ReFS-Write-Linux" rel="noopener nofollow">Experimental ReFS Linux Driver Adds Initial Write Support</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://next.ink/brief-article/une-panne-de-la-couche-de-stockage-azure-a-entraine-celle-de-nombreux-services/" rel="noopener nofollow">☕️ Une panne de la couche de stockage Azure a entraîné celle de nombreux services</a> <span class="feed">Next</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQdTJ4cC1xMkVDQ3AyYk9GTlI2NS1VZUlpTjdSZ2VkUF8wT1lLV1VTaHZsZzhXaWZCQS1abDhfVVRSenhMT0Etb0NnNXRlQVNuVF9wV3FFLUlRMGlKcEt3SGpib2pDRzVzRExDTzFtTmhFRy01TjYxTmQzU2tMTWMyYW55bUpXbWVRNGlUR3RQTlBnQ1ZLVmc?oc=5" rel="noopener nofollow">Microsoft Azure alimente de nombreuses entreprises, et sa panne a affecté IndiGo. - fr.qz.com</a> <span class="feed">Google Actualités : pannes opérateurs</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="libredesk-support-auto-heberge" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Libredesk : un outil de support client open source en un seul binaire</h3>
-
-<p>Libredesk, projet en tendance sur GitHub, est un outil de support client open source et auto-hébergeable, distribué sous forme d&#39;un seul binaire. Il se présente comme une alternative légère à Intercom, Zendesk et Chatwoot. Il propose une boîte de réception partagée pour les e-mails, le chat en direct et WhatsApp, ainsi qu&#39;un widget de chat à intégrer sur un site web. Nous n&#39;avons qu&#39;un extrait du dépôt : les prérequis, la licence et la maturité ne sont pas détaillés ici.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour les équipes qui auto-hébergent leurs outils, un binaire unique simplifie le déploiement et la maintenance par rapport à des piles multi-services. À évaluer en test avant tout usage en production, notamment sur la gestion des données clients et les sauvegardes.</p></div>
+<article id="mise-a-jour-woolworths-180-millions-ventes" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Woolworths chiffre à 180 millions de dollars les ventes perdues</h3>
+<p class="update"><a href="jours/2026-12-09/#woolworths-second-incident-boutique-en-ligne">Mise à jour du 9 décembre</a> : Woolworths chiffre l&#39;impact à environ 180 millions de dollars de ventes perdues jusqu&#39;au 13 décembre et ne donne pas de date de rétablissement ; KrimCo revendique l&#39;attaque.</p>
+<p>Woolworths indique dans une notification à l&#39;ASX que, depuis le début du second incident le 8 décembre, les ventes du groupe jusqu&#39;au 13 décembre sont réduites d&#39;environ 180 millions de dollars (australiens), dont environ 140 millions pour l&#39;alimentaire australien. L&#39;attaque a perturbé centres de distribution et magasins, qui sont restés ouverts. Une perte supplémentaire est attendue tant que l&#39;e-commerce n&#39;est pas rétabli, sans calendrier de remise en service. Un acteur au pseudonyme KrimCo a revendiqué l&#39;attaque sur le forum Exploit et propose une archive de 90 Go, entre 100 000 et 200 000 dollars, avec des données de plus de 10 millions de personnes. Woolworths n&#39;a pas confirmé cette revendication ni dit si une rançon a été demandée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le chiffrage de l&#39;impact commercial montre le coût réel d&#39;une coupure prolongée au-delà de la fuite de données. Pour les équipes SRE, c&#39;est un argument pour tester l&#39;isolation de segments et la reprise partielle des systèmes de vente avant l&#39;incident.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://github.com/abhinavxd/libredesk" rel="noopener nofollow">abhinavxd/libredesk</a> <span class="feed">GitHub Trending (jour)</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/" rel="noopener nofollow">Woolworths reports $180 million sales loss after cyberattacks</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="panne-meta-14-decembre" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Meta : panne massive d&#39;Instagram, Facebook, WhatsApp et Messenger le 14 décembre</h3>
+<article id="vcenter-cve-2026-123903-kev" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>VMware vCenter : CVE-2026-123903, contournement d&#39;authentification vmdir exploité (CISA KEV)</h3>
 
-<p>Les services de Meta sont touchés par une panne massive ce lundi 14 décembre 2026, d&#39;après Frandroid. Le média s&#39;appuie sur les nombreux signalements enregistrés sur Down Detector. Instagram semble être le service le plus affecté. Facebook, WhatsApp, Messenger et Muse sont également concernés. Nous n&#39;avons qu&#39;un résumé de l&#39;article : la cause, l&#39;ampleur exacte et l&#39;heure de rétablissement ne sont pas précisées à ce stade. Il faut donc considérer l&#39;information comme provisoire, fondée uniquement sur des signalements d&#39;utilisateurs.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos équipes ou vos clients dépendent de WhatsApp ou de Messenger pour l&#39;astreinte, les alertes ou le support, prévoyez un canal de repli. Une panne côté fournisseur ne se corrige pas de votre côté : vérifiez les pages de statut officielles avant de chercher une cause en interne.</p></div>
+<p>La CISA a ajouté CVE-2026-123903 à son catalogue des vulnérabilités exploitées. Il s&#39;agit d&#39;un défaut d&#39;authentification dans VMware Directory Service (vmdir) de Broadcom VMware vCenter Server. Un attaquant distant non authentifié ayant un accès réseau au service peut contourner l&#39;authentification et effectuer des opérations privilégiées sur l&#39;annuaire. Cela peut permettre de créer un compte administrateur et d&#39;accéder à des informations sensibles du SSO vCenter. Nous ne disposons que d&#39;un court descriptif : les versions touchées, les correctifs et le score CVSS ne figurent pas dans la source.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>vCenter pilote toute une infrastructure de virtualisation : un compte administrateur créé par un tiers donne la main sur les hôtes. Si vous exploitez vCenter, consultez l&#39;avis Broadcom pour les versions corrigées, appliquez le correctif et limitez l&#39;accès réseau au service vmdir et à l&#39;interface de gestion.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.frandroid.com/marques/meta/3363281_une-panne-massive-touche-instagram-facebook-whatsapp-et-messenger-le-point-sur-la-situation" rel="noopener nofollow">Une panne massive touche Instagram, Facebook, WhatsApp et Messenger : le point sur la situation</a> <span class="feed">Frandroid (pannes)</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" rel="noopener nofollow">CVE-2026-123903 — Broadcom VMware vCenter Server Improper Authentication Vulnerability</a> <span class="feed">CISA KEV</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="bercy-services-suspendus" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Bercy suspend ses services informatiques après une cyberattaque</h3>
-<p class="update"><a href="jours/2026-12-13/#tresor-cyberattaque-faille-microsoft">Mise à jour du 13 décembre</a> : Selon ZATAZ, Bercy suspend désormais ses services informatiques après la cyberattaque, et l&#39;article relie l&#39;affaire à l&#39;usage d&#39;ARTEX contre NemesIIS.</p>
-<p>Selon ZATAZ, le ministère des Finances (Bercy) suspend ses services informatiques après une cyberattaque. Le média parle d&#39;une nouvelle attaque et indique que l&#39;IA accélère les intrusions. Il ajoute que Microsoft confirme l&#39;usage d&#39;ARTEX contre NemesIIS. Rappel : la direction générale du Trésor avait été signalée comme victime d&#39;une cyberattaque via une faille d&#39;un logiciel Microsoft. Nous n&#39;avons qu&#39;un extrait de l&#39;article : le périmètre exact des services suspendus, la durée et les données éventuellement touchées ne sont pas détaillés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le lien avancé par ZATAZ avec NemesIIS rappelle que les serveurs IIS sous ASP.NET classique doivent être corrigés sans attendre. Vérifiez que le correctif de décembre est appliqué et cherchez des traces de vol de machine keys si vous exposez de tels serveurs.</p></div>
+<article id="netscaler-svm-cve-2026-141110-agent-ia" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Citrix NetScaler SVM : CVE-2026-141110 (CVSS 9.4) exploitée par un agent IA présumé</h3>
+
+<p>Selon Defused Cyber, un acteur agentique exploite CVE-2026-141110 (CVSS 9.4), un contournement d&#39;authentification dans Citrix NetScaler Service Virtual Machine, corrigé la semaine dernière. L&#39;exploitation suppose un accès à l&#39;interface de gestion SVM. Defused Cyber décrit un agent de pentest IA unique, tournant sur trois IP, qui a lancé le PoC public puis passé six heures en reconnaissance, vol de configurations, tests de sortie réseau, bind shells et altérations. Correctifs : 14.1-73.64 et suivantes, 13.1-64.43 et suivantes (ADC, Gateway et SVM), ainsi que les builds FIPS et NDcPP 13.1-37.296 et suivants pour 13.1-FIPS et 13.1-NDcPP. Il est recommandé d&#39;appliquer les correctifs, de restreindre l&#39;accès à l&#39;interface de gestion SVM et de ne pas l&#39;exposer à des réseaux non fiables.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un PoC public et une exploitation automatisée réduisent le délai entre correctif et attaque à quelques jours. Vérifiez vos versions NetScaler, appliquez les builds indiqués et assurez-vous que l&#39;interface de gestion SVM n&#39;est joignable que depuis un réseau d&#39;administration.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.zataz.com/nouvelle-cyber-attaque-au-finistere-des-finances-lia-accelere-les-intrusions/" rel="noopener nofollow">Nouvelle cyber attaque au Ministére des Finances, l’IA accélère les intrusions</a> <span class="feed">ZATAZ</span></li>
+<li><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" rel="noopener nofollow">Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="dropbear-cve-2026-146431-ecdsa" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Dropbear SSH : CVE-2026-146431, une fuite temporelle permet d&#39;extraire une clé ECDSA privée</h3>
-
-<p>Une publication relayée sur Hacker News (plus de 200 points, 73 commentaires) décrit CVE-2026-146431. Il s&#39;agit d&#39;une fuite par canal temporel (timing leak) dans Dropbear SSH, qui permettrait d&#39;extraire une clé privée ECDSA. Dropbear est un serveur et client SSH léger, très présent dans les systèmes embarqués, les routeurs et les images minimales. Nous n&#39;avons que le titre : les versions touchées, le score CVSS, les conditions d&#39;exploitation et l&#39;existence d&#39;un correctif ne sont pas connus à ce stade.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez Dropbear (routeurs, OpenWrt, initramfs avec déverrouillage à distance, conteneurs légers), surveillez l&#39;avis du projet et la disponibilité d&#39;un correctif. En attendant, vérifiez si des clés d&#39;hôte ECDSA sont utilisées et envisagez une autre famille de clés, comme ed25519.</p></div>
+<article id="mise-a-jour-nemesiis-ver-autohunt-trend-micro" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : NemesIIS, ver autopropagé NemesIIS Autohunt et fuite chez Trend Micro</h3>
+<p class="update"><a href="jours/2026-12-11/#nemesiis-exploitation-massive-machine-keys">Mise à jour du 11 décembre</a> : Un ver autopropagé exploitant NemesIIS est documenté par ESET, et Trend Micro confirme une fuite de données via cette faille.</p>
+<p>ESET décrit NemesIIS Autohunt, un ver qui exploite CVE-2026-142748 (CVSS 9.8) pour découvrir, attaquer et signaler des serveurs IIS/ASP.NET exposés. Il choisit des pays au hasard, scanne des blocs /16 sur les ports 80 et 443 et dépose un téléchargeur de charge suivante. ESET a vu dans certains cas un mineur Monero. Chiffres cités : plus de 289 100 tentatives depuis 3 647 IP (Previdian), au moins 3 395 serveurs touchés au 12 décembre (Huntress), et des charges variées (Cobalt Strike, mineurs, rançongiciels Mallox, Weaxor et Sorry). Par ailleurs, Trend Micro confirme qu&#39;un serveur IIS de ressources pour le Japon a été compromis : noms, e-mails, identifiants et mots de passe du portail partenaires exposés. Les mots de passe ont été réinitialisés. L&#39;éditeur ne précise ni le nombre de clients touchés ni le mode de stockage des mots de passe.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un ver rend le délai d&#39;application du correctif critique : tout IIS avec ASP.NET Framework exposé et non patché sera trouvé. Appliquez le correctif du Patch Tuesday, cherchez des comptes administrateurs cachés et des machine keys à renouveler. Les partenaires de Trend Micro doivent changer les mots de passe réutilisés.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/cve-2026-146431" rel="noopener nofollow">CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key</a> <span class="feed">Hacker News (150&#43; pts)</span></li>
+<li><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" rel="noopener nofollow">Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/" rel="noopener nofollow">Trend Micro discloses data breach after NemesIIS attacks</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="fusionpbx-cve-2026-151154" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>FusionPBX jusqu&#39;à 5.6.5 : CVE-2026-151154 (CVSS 9.8), injection de commandes via le fax entrant</h3>
+<article id="gitlab-19-6-4-exiftool-cve-2026-151084" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>GitLab 19.6.4, 19.5.11 et 19.4.13 : correctif critique, CVE-2026-151084 via ExifTool</h3>
 
-<p>La NVD publie CVE-2026-151154 (CVSS 9.8) pour FusionPBX, jusqu&#39;à la version 5.6.5. La faille est une injection de commandes dans le script hangup_rx.lua, appelé à la fin d&#39;une réception de fax. Un attaquant distant non authentifié peut appeler une destination de fax entrant avec un nom d&#39;appelant forgé. La charge utile, sans espace, contourne les fonctions d&#39;échappement quote() et shell_esc(). La commande s&#39;exécute alors via os.execute() avec le compte de service FreeSWITCH. Aucune information sur un correctif n&#39;apparaît dans l&#39;extrait.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez FusionPBX avec la réception de fax activée, considérez l&#39;instance comme exposée à une exécution de commande sans authentification. Désactivez les destinations de fax entrant ou restreignez l&#39;accès réseau, puis surveillez la publication d&#39;un correctif au-delà de la 5.6.5.</p></div>
+<p>GitLab a publié le 15 décembre des versions correctives 19.6.4, 19.5.11 et 19.4.13 pour CE et EE, et recommande une mise à jour immédiate des instances auto-hébergées. GitLab.com est déjà corrigé et Dedicated n&#39;exige aucune action. Le correctif traite CVE-2026-151084 : dans ExifTool de 13.20 à avant 13.68, du code Perl peut être évalué à partir d&#39;un objet JSON forgé dans les métadonnées d&#39;une image lors de la copie de tags. Dans GitLab, cela pouvait, sous certaines conditions, mener à une exécution de code. Versions touchées : de 18.7.0 avant 19.4.13, 19.5 avant 19.5.11 et 19.6 avant 19.6.4. Les paquets Linux officiels et images de conteneur embarquent ExifTool corrigé. Pour une installation compilée, il faut ExifTool 13.68 ou plus. GitLab fournit une détection : « Workhorse ExifTool strip Perl error ».</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez GitLab, mettez à jour vers l&#39;une des trois versions. Pour une installation depuis les sources, vérifiez aussi la version d&#39;ExifTool du système. Surveillez les journaux Workhorse avec la détection fournie.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151154" rel="noopener nofollow">CVE-2026-151154 (CVSS 9.8) — FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_r…</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/" rel="noopener nofollow">GitLab Critical Patch Release: 19.6.4, 19.5.11, 19.4.13</a> <span class="feed">GitLab releases</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="monash-ivf-donnees-publiees-darkweb" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Monash IVF, des données publiées sur le dark web, la brèche s&#39;étend</h3>
-<p class="update"><a href="jours/2026-12-07/#monash-ivf-fuite-donnees-sante">Mise à jour du 7 décembre</a> : Selon Health Services Daily, des données de Monash IVF ont été publiées sur le dark web et la brèche s&#39;est étendue.</p>
-<p>Selon Health Services Daily, des données de Monash IVF ont été publiées sur le dark web, alors que les pirates étendent la brèche. Monash IVF est un grand prestataire australien de fertilité, qui avait indiqué que des pirates avaient pénétré son réseau et copié des informations sur certains patients. Nous n&#39;avons que le titre de l&#39;article : le volume publié, le nombre de personnes concernées et les types de données ne sont pas précisés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La publication change la nature du risque : les données sont désormais accessibles à des tiers, pas seulement détenues par les attaquants. Pour les patients, cela implique de la vigilance face au phishing et à l&#39;usurpation d&#39;identité. Pour les équipes sécurité, c&#39;est un rappel de ce qui suit un refus de payer.</p></div>
+<article id="shadow-utils-accountsservice-lpe" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>shadow-utils et AccountsService : escalade locale de privilèges, nouvelles versions publiées</h3>
+
+<p>Alejandro Colomar a annoncé une vulnérabilité d&#39;escalade locale de privilèges dans shadow-utils lorsqu&#39;il est utilisé avec le service D-Bus AccountsService. Il a publié les versions 4.20.5, 4.19.5, 4.18.1, 4.17.5, 4.16.1, 4.15.4, 4.14.9 et 4.13.1. Selon lui, le bogue date de plusieurs décennies : toute version de shadow-utils peut être supposée vulnérable. Il demande de mettre à jour immédiatement si AccountsService est utilisé, ce qui est selon lui très probable aujourd&#39;hui, et de mettre à jour rapidement sinon. L&#39;annonce ne donne ni CVE ni score dans l&#39;extrait.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>shadow-utils fournit useradd, passwd et autres outils présents sur presque toute distribution Linux. Surveillez les mises à jour de vos distributions et appliquez-les en priorité sur les postes et serveurs avec AccountsService, notamment les machines multi-utilisateurs ou à conteneurs partagés.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPc0N3WTdQcFpTVU9ReGtlUV90WU9fOUZuekpjeE5UVjZiTUg5MklDbUdDV1VmWXo1QXM0N2VVYUotZC10aWxMR0NELVJxZ0Z4SVJiU3BOVzZMRTk2YjdaX0FDOFpVUjJNLUZZOWFOang1TnRyMDAwdnpOVXVJWnMyeXlrb1g3UmJzWWdVYW0xU3RXYVJQZkpidGxkVDZXMUJvd2l0REtRdjFndmJGeTctaC1B?oc=5" rel="noopener nofollow">Monash IVF data published on dark web as hackers expand data breach - Health Services Daily</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://lwn.net/Articles/1114185/" rel="noopener nofollow">Local privilege escalation via AccountsService and shadow-utils</a> <span class="feed">LWN</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="deutz-serdia-chaine-approvisionnement-ia" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>DEUTZ SerDia : mises à jour détournées pour diffuser un infostealer, attaque agentique</h3>
+
+<p>Une attaque de chaîne d&#39;approvisionnement a compromis l&#39;infrastructure de mise à jour de SerDia, logiciel de diagnostic des moteurs DEUTZ, et livré un voleur d&#39;informations. Microsoft Threat Intelligence a constaté que le service légitime a distribué le malware à plus de 1 000 appareils dans des centaines d&#39;entreprises. Selon Microsoft, l&#39;attaquant a utilisé un framework de pentest agentique probablement dérivé d&#39;ARTEX, avec sept versions du script de collecte en 1 h 43. Field Effect avait documenté la campagne le 4 décembre. Le malware vole mots de passe, cookies et clés des navigateurs, clés SSH, identifiants cloud, identifiants npm, configurations VPN et fichiers de licence SerDia. Les données sont exfiltrées en HTTPS vers un endpoint PHP de l&#39;infrastructure compromise. Microsoft recommande d&#39;isoler les appareils, de désactiver le updater et de renouveler les secrets.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si des techniciens utilisent SerDia, isolez les postes et faites tourner clés SSH, jetons npm et identifiants cloud présents dessus. La leçon plus large : un canal de mise à jour compromis contourne la confiance accordée à l&#39;éditeur ; surveillez les nouvelles entrées de démarrage et les flux sortants.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" rel="noopener nofollow">AI-powered attack hijacked DEUTZ SerDia updates to push infostealer</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="sorona-xyz-divulgation-kubernetes-etcd" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Kubernetes et etcd : déclaration commune contre sorona.xyz, faux canal de divulgation</h3>
+
+<p>Les comités de pilotage et de sécurité de Kubernetes et d&#39;etcd ont publié une déclaration commune. Le 10 décembre, ils ont appris que le site sorona.xyz se présentait comme un canal de divulgation de failles Kubernetes et etcd avec un programme de bug bounty, sans avoir contacté les mainteneurs. Ils lui ont demandé de les retirer. Ils critiquent des conditions qui accordent à Sorona et à ses partenaires une licence perpétuelle et cessible, et permettent de partager et vendre les soumissions, y compris à des acteurs malveillants. Selon eux, une faille pourrait ne jamais être signalée au projet. Sorona semble avoir suspendu son programme. Les seuls canaux officiels sont : e-mail au Security Response Committee ou HackerOne pour Kubernetes, et le formulaire GitHub pour etcd. Aucun rapport reçu de Sorona n&#39;est connu.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre équipe ou vos chercheurs internes découvrent une faille Kubernetes ou etcd, utilisez uniquement les canaux officiels. Toute soumission faite via sorona.xyz doit être signalée directement aux projets, sinon elle risque de rester non corrigée.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://kubernetes.io/blog/2026/12/15/sorona-statement/" rel="noopener nofollow">Joint Statement on sorona.xyz and Vulnerability Disclosures</a> <span class="feed">Kubernetes blog</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="redsys-500000-cartes-bancaires" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Redsys : intrusion dans la passerelle de paiement, environ 500 000 cartes exposées</h3>
+
+<p>Le processeur de paiement espagnol Redsys indique qu&#39;une partie de sa passerelle de paiement e-commerce a été compromise. L&#39;incident a été détecté le 30 novembre et neutralisé, et la surveillance a été renforcée. Redsys ne donne pas de chiffre, mais la presse espagnole évoque environ 500 000 cartes, soit 0,34 % des instruments de paiement gérés, après des premières sources bancaires parlant de 3 millions. Seuls les acheteurs ayant saisi manuellement leur carte seraient concernés, pas les paiements en magasin, Bizum ou cartes enregistrées. Selon ces médias, numéros, dates d&#39;expiration et CVV sont exposés ; les sources divergent sur les noms. Redsys dit n&#39;avoir identifié aucune fraude et justifie son retard de communication par l&#39;article 34(3)(b) du RGPD.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez un site marchand passant par Redsys, attendez les communications des banques et surveillez les tentatives de fraude. Le cas rappelle que la saisie manuelle de carte reste le chemin le plus exposé ; cartes virtuelles jetables limitent le risque.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" rel="noopener nofollow">Hackers breach Redsys payment gateway, 500,000 credit cards exposed</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://databreaches.net/2026/12/15/cyberattack-on-spanish-payment-platform-may-have-exposed-data-from-500000-bank-cards/" rel="noopener nofollow">Cyberattack on Spanish payment platform may have exposed data from 500,000 bank cards</a> <span class="feed">DataBreaches.net</span></li>
 </ul>
 </details>
 
@@ -160,48 +203,62 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille. On est le lundi 14 décembre 2026. Au programme : une panne chez Meta, la suite de l&#39;histoire de Bercy, deux failles à corriger, une fuite de données de santé, et un pilote ReFS pour Linux.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Bon, un lundi matin, ça commence par une panne. Si ton WhatsApp ne répond pas, ce n&#39;est pas ton wifi.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement. Selon Frandroid, les services de Meta sont touchés par une panne massive. Ils se basent sur les nombreux signalements sur Down Detector. Instagram a l&#39;air d&#39;être le plus affecté, mais Facebook, WhatsApp, Messenger et Muse sont aussi concernés.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et on sait ce qui s&#39;est passé ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non, pas pour l&#39;instant. Ni la cause, ni l&#39;ampleur exacte, ni l&#39;heure de rétablissement. Tout repose sur des signalements d&#39;utilisateurs, donc c&#39;est une info provisoire.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Perso, le réflexe côté ops, c&#39;est de regarder les pages de statut officielles avant de chercher une cause chez soi. Et si ton astreinte ou ton support passe par WhatsApp ou Messenger, c&#39;est le moment de te demander si tu as un canal de repli.</p>
-<p><strong>Camille</strong> <em>(agreeing, relaxed)</em> : Oui, une panne chez le fournisseur, tu ne la répares pas. Tu peux juste être prêt. Allez, on passe à Bercy. Tu te souviens, hier, la direction générale du Trésor victime d&#39;une cyberattaque via une faille dans un logiciel Microsoft ?</p>
-<p><strong>Max</strong> <em>(interested)</em> : Oui. Il y a une suite ?</p>
-<p><strong>Camille</strong> <em>(serious, calm)</em> : Selon ZATAZ, Bercy suspend maintenant ses services informatiques après l&#39;attaque. Le média parle d&#39;une nouvelle attaque et dit que l&#39;IA accélère les intrusions. Il ajoute que Microsoft confirme l&#39;usage d&#39;ARTEX contre NemesIIS.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Attends, NemesIIS, ça touche les serveurs IIS, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : C&#39;est le lien que fait ZATAZ, oui. Donc si tu exposes des serveurs IIS sous ASP.NET classique, vérifie que le correctif de décembre est bien appliqué. Et cherche des traces de vol de machine keys. Par contre, on n&#39;a qu&#39;un extrait : le périmètre des services suspendus, la durée et les données touchées ne sont pas détaillés.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : OK, donc on garde ça en tête. Passons aux failles. D&#39;abord Dropbear, le petit serveur SSH qu&#39;on trouve partout dans l&#39;embarqué.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Oui, routeurs, images minimales. Une publication relayée sur Hacker News, plus de 200 points et 73 commentaires, décrit la CVE 2026 tiret 146431. C&#39;est une fuite par canal temporel, un timing leak, qui permettrait d&#39;extraire une clé privée ECDSA.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Et c&#39;est corrigé ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : On n&#39;a que le titre. Les versions touchées, le score CVSS, les conditions d&#39;exploitation et l&#39;existence d&#39;un correctif, on ne sait pas. Si tu as du Dropbear, sur du OpenWrt ou un initramfs avec déverrouillage à distance, surveille l&#39;avis du projet.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et en attendant, regarde si tu utilises des clés d&#39;hôte ECDSA. Perso, j&#39;envisagerais une autre famille, comme ed25519.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Deuxième faille, plus brutale : FusionPBX. La NVD publie la CVE 2026 tiret 151154, avec un CVSS de 9,8, jusqu&#39;à la version 5.6.5.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : 9,8, ça pique. C&#39;est quoi le mécanisme ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Une injection de commandes dans le script hangup_rx.lua, appelé à la fin d&#39;une réception de fax. Un attaquant distant, sans authentification, appelle une destination de fax entrant avec un nom d&#39;appelant forgé. La charge utile n&#39;a pas d&#39;espace, et ça contourne les fonctions d&#39;échappement quote et shell_esc.</p>
-<p><strong>Max</strong> <em>(amazed, wry)</em> : Donc un nom d&#39;appelant, et hop, os.execute.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Voilà, avec le compte de service FreeSWITCH. Pas d&#39;info sur un correctif dans l&#39;extrait. Si tu auto-héberges FusionPBX avec le fax activé, considère l&#39;instance comme exposée. Désactive les destinations de fax entrant ou restreins l&#39;accès réseau, puis surveille la sortie d&#39;un correctif après la 5.6.5.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Bon, on enchaîne avec une autre suite : Monash IVF. On en avait parlé le 7 décembre, ce grand prestataire australien de fertilité dont le réseau avait été pénétré.</p>
-<p><strong>Camille</strong> <em>(somber)</em> : Oui, des pirates avaient copié des informations sur certains patients. Selon Health Services Daily, des données ont maintenant été publiées sur le dark web, et la brèche s&#39;étend.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : On sait combien de personnes, quel volume ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non, on n&#39;a que le titre. Mais la publication change la nature du risque : les données sont accessibles à des tiers. Pour les patients, vigilance face au phishing et à l&#39;usurpation d&#39;identité.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et pour les équipes sécurité, c&#39;est un rappel de ce qui peut suivre un refus de payer. Pas des données anodines, en plus.</p>
-<p><strong>Camille</strong> <em>(lighter, relaxed)</em> : Allez, un peu plus léger. ReFS sous Linux. Le pilote libre était limité à la lecture.</p>
-<p><strong>Max</strong> <em>(curious)</em> : ReFS, le système de fichiers de Microsoft. Et ça évolue ?</p>
-<p><strong>Camille</strong> <em>(explaining, upbeat)</em> : Selon Phoronix, son développeur principal a ajouté, avec l&#39;aide d&#39;agents IA, un support préliminaire de l&#39;écriture. Ça s&#39;active avec l&#39;option de montage moins o rw. Il y a aussi un outil mkfs.refs pour créer des systèmes de fichiers ReFS sous Linux.</p>
-<p><strong>Max</strong> <em>(interested)</em> : Il y a des limites, j&#39;imagine.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui. L&#39;écriture ne marche que pour ReFS 3.4 et plus récent, avec d&#39;autres limites. Le code est hors de l&#39;arbre du noyau, sur GitHub, et il vient d&#39;un travail mêlant IA et rétro-ingénierie.</p>
-<p><strong>Max</strong> <em>(thoughtful, amused)</em> : C&#39;est pratique pour récupérer des volumes Windows Server, Hyper-V ou des sauvegardes depuis Linux. Mais c&#39;est expérimental : tu n&#39;écris pas sur de la prod sans copie avant.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Dernier sujet : Libredesk, en tendance sur GitHub. C&#39;est un outil de support client open source, auto-hébergeable, distribué en un seul binaire.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Genre une alternative à Zendesk ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Une alternative légère à Intercom, Zendesk et Chatwoot, oui. Boîte de réception partagée pour les e-mails, le chat en direct et WhatsApp, plus un widget de chat à intégrer sur ton site.</p>
-<p><strong>Max</strong> <em>(relaxed, positive)</em> : Un binaire unique, ça simplifie le déploiement et la maintenance par rapport à une pile multi-services. Mais on n&#39;a pas les prérequis, la licence ni la maturité. Je le testerais d&#39;abord, surtout pour les données clients et les sauvegardes.</p>
-<p><strong>Camille</strong> <em>(warm, wrapping up)</em> : Voilà pour aujourd&#39;hui. Bon courage pour ce lundi, et patche vite ce qui doit l&#39;être.</p>
-<p><strong>Max</strong> <em>(relaxed, warm)</em> : À demain, tout le monde.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille, on est le mercredi 16 décembre 2026. Aujourd&#39;hui, beaucoup de sécurité : vCenter, NetScaler, un ver sur IIS, GitLab, et puis deux pannes et une fuite de cartes.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un café, et c&#39;est parti. On commence par vCenter ? La CISA a ajouté la CVE 2026 tiret 123903 à son catalogue des vulnérabilités exploitées.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, c&#39;est un défaut d&#39;authentification dans vmdir, le service d&#39;annuaire de vCenter Server. Un attaquant distant, sans authentification, qui a un accès réseau au service peut contourner l&#39;authentification et faire des opérations privilégiées sur l&#39;annuaire.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Donc concrètement, il peut se créer un compte administrateur ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Exactement, et accéder à des infos sensibles du SSO. Petite limite : le descriptif est court, on n&#39;a ni les versions touchées, ni les correctifs, ni le score CVSS. Il faut aller voir l&#39;avis Broadcom. Et perso, je limiterais l&#39;accès réseau à vmdir et à l&#39;interface de gestion en attendant.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Dans la même veine, NetScaler. La CVE 2026 tiret 141110, score de 9,4, un contournement d&#39;authentification dans la Service Virtual Machine, corrigée la semaine dernière.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Et là c&#39;est exploité, apparemment par un agent IA. Selon Defused Cyber, un seul agent de pentest, sur trois IP, a lancé le PoC public puis passé six heures en reconnaissance, vol de configurations, tests de sortie réseau, bind shells et altérations.</p>
+<p><strong>Max</strong> <em>(incredulous)</em> : Attends, six heures d&#39;affilée, tout seul ? Ça fait un peu peur.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, le délai entre correctif et attaque se compte en jours. Il faut que l&#39;interface de gestion SVM soit accessible pour que ça marche, donc première chose : la restreindre à un réseau d&#39;administration. Ensuite, les builds corrigés : 14.1-73.64 et suivants, 13.1-64.43 et suivants, plus des builds FIPS et NDcPP 13.1-37.296 et suivants.</p>
+<p><strong>Max</strong> <em>(relaxed, thoughtful)</em> : Bon, on enchaîne avec une suite. Tu te souviens de NemesIIS, la faille IIS dont on parlait vendredi dernier, avec les vols de machine keys ASP.NET ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Oui, et ça empire : ESET documente maintenant un ver autopropagé, NemesIIS Autohunt. Il exploite la CVE 2026 tiret 142748, score 9,8, pour trouver et attaquer des serveurs IIS exposés.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il fonctionne comment, ce ver ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Il choisit des pays au hasard, scanne des blocs /16 sur les ports 80 et 443, et dépose un téléchargeur de charge suivante. ESET a vu un mineur Monero dans certains cas. Côté chiffres : plus de 289 100 tentatives depuis 3 647 IP selon Previdian, et au moins 3 395 serveurs touchés au 12 décembre selon Huntress.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et les charges sont variées, j&#39;imagine.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Cobalt Strike, mineurs, et les rançongiciels Mallox, Weaxor et Sorry. Et Trend Micro confirme qu&#39;un de ses serveurs IIS de ressources pour le Japon a été compromis : noms, e-mails, identifiants et mots de passe du portail partenaires exposés.</p>
+<p><strong>Max</strong> <em>(annoyed, ironic)</em> : Un éditeur de sécurité qui se fait avoir, ça fait toujours mal. Ils ont réinitialisé les mots de passe, mais ils ne disent ni combien de clients sont touchés, ni comment les mots de passe étaient stockés.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui. Pour nous : appliquer le correctif du Patch Tuesday, chercher des comptes administrateurs cachés et renouveler les machine keys. Et les partenaires de Trend Micro, changez les mots de passe réutilisés ailleurs.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Toujours côté patch : GitLab a sorti hier, le 15 décembre, les versions 19.6.4, 19.5.11 et 19.4.13, pour CE et EE. Mise à jour immédiate recommandée pour l&#39;auto-hébergé.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : C&#39;est la CVE 2026 tiret 151084, dans ExifTool, entre les versions 13.20 et 13.68 exclue. Du code Perl peut être évalué à partir d&#39;un objet JSON forgé dans les métadonnées d&#39;une image. Dans GitLab, ça pouvait mener à une exécution de code sous certaines conditions.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Donc une simple image uploadée...</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Sous certaines conditions, oui, c&#39;est ce que dit l&#39;avis. GitLab.com est déjà corrigé, Dedicated n&#39;a rien à faire. Les paquets Linux et les images de conteneur embarquent le bon ExifTool. Si tu compiles depuis les sources, il te faut ExifTool 13.68 ou plus. Et il y a une détection à surveiller dans les logs Workhorse : ExifTool strip Perl error.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Autre patch à ne pas rater : shadow-utils. Alejandro Colomar annonce une escalade locale de privilèges quand il est utilisé avec le service D-Bus AccountsService.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Et il dit que le bogue date de plusieurs décennies, donc toute version peut être supposée vulnérable. Il a sorti plein de versions, de la 4.13.1 à la 4.20.5.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Plusieurs décennies, wow. Son conseil : mise à jour immédiate si tu utilises AccountsService, ce qui est très probable aujourd&#39;hui, sinon rapidement. Pas de CVE ni de score dans l&#39;extrait. Perso, je regarderais les mises à jour de ma distribution dès ce matin, surtout sur les machines multi-utilisateurs.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Maintenant, la chaîne d&#39;approvisionnement. DEUTZ, le moteurs, et son logiciel de diagnostic SerDia : l&#39;infrastructure de mise à jour a été compromise pour livrer un voleur d&#39;informations.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Donc le service légitime distribue le malware.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, plus de 1 000 appareils dans des centaines d&#39;entreprises, d&#39;après Microsoft Threat Intelligence. Et l&#39;attaquant aurait utilisé un framework de pentest agentique probablement dérivé d&#39;ARTEX, avec sept versions du script de collecte en 1 h 43. Field Effect avait documenté la campagne le 4 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il vole quoi ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Mots de passe, cookies et clés des navigateurs, clés SSH, identifiants cloud, identifiants npm, configurations VPN et fichiers de licence SerDia, exfiltrés en HTTPS. Microsoft recommande d&#39;isoler les appareils, de désactiver le updater et de renouveler les secrets.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et la leçon, c&#39;est qu&#39;un canal de mise à jour compromis contourne la confiance qu&#39;on accorde à l&#39;éditeur. Surveiller les nouvelles entrées de démarrage et les flux sortants.</p>
+<p><strong>Camille</strong> <em>(relaxed, curious)</em> : Petite histoire plus étrange côté Kubernetes. Les comités de pilotage et de sécurité de Kubernetes et d&#39;etcd ont publié une déclaration commune sur sorona.xyz.</p>
+<p><strong>Max</strong> <em>(curious)</em> : C&#39;est qui, ce site ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un site qui se présentait comme canal de divulgation de failles Kubernetes et etcd, avec un bug bounty, sans avoir contacté les mainteneurs. Ils l&#39;ont appris le 10 décembre et ont demandé le retrait. Le souci, ce sont les conditions : licence perpétuelle et cessible, droit de partager et vendre les soumissions, y compris à des acteurs malveillants.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc une faille pourrait ne jamais arriver aux mainteneurs. Pas terrible.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Sorona semble avoir suspendu son programme, et aucun rapport reçu n&#39;est connu. Les seuls canaux officiels : e-mail au Security Response Committee ou HackerOne pour Kubernetes, et le formulaire GitHub pour etcd.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Passons aux pannes. Azure, dimanche 13 décembre en soirée : plein de services perturbés, certains jusque tard dans la nuit, selon Next.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Microsoft attribue ça à l&#39;hôte RDAgent, le composant qui relie les machines virtuelles et services au stockage. L&#39;agent s&#39;arrêtait ou ne démarrait pas, et les serveurs ne pouvaient plus traiter les requêtes de stockage. Début vers 18 h 20, heure de Paris, retour à la normale vers 5 h 30 lundi.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et la cause ?</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Les premières investigations pointent une corruption mémoire de RDAgent, apparemment liée à une mise à jour, même si Microsoft ne le dit pas explicitement. Un déploiement en cours a été suspendu vers 20 h 20. Rapport préliminaire attendu sous 72 heures.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Ce que je retiens, c&#39;est que quand c&#39;est le stockage sous-jacent qui tombe dans plusieurs régions, la redondance par zone ne suffit pas. Bases de données et machines virtuelles ont été indisponibles par phases. Vérifiez vos plans de reprise multi-régions.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Autre suite : Woolworths, dont on parlait le 9 décembre avec la boutique en ligne coupée. Le groupe annonce à l&#39;ASX environ 180 millions de dollars australiens de ventes perdues depuis le 8 décembre, jusqu&#39;au 13.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : 180 millions, en quelques jours ! Dont une grande part sur l&#39;alimentaire australien, non ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Environ 140 millions, oui. Centres de distribution et magasins perturbés, les magasins sont restés ouverts. Et pas de calendrier de remise en service du e-commerce, donc la perte va continuer. Un acteur nommé KrimCo a revendiqué l&#39;attaque sur le forum Exploit, avec une archive de 90 Go à 100 000 à 200 000 dollars, des données de plus de 10 millions de personnes.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Woolworths n&#39;a pas confirmé la revendication, ni dit si une rançon a été demandée. Pour les SRE, c&#39;est un bon argument pour tester l&#39;isolation de segments et la reprise partielle avant l&#39;incident.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Dernier sujet : Redsys, le processeur de paiement espagnol. Une partie de sa passerelle e-commerce a été compromise, détectée le 30 novembre et neutralisée.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Combien de cartes ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Redsys ne donne pas de chiffre. La presse espagnole parle d&#39;environ 500 000 cartes, soit 0,34 % des instruments gérés, alors que des sources bancaires avaient évoqué 3 millions. Seuls les acheteurs qui ont saisi leur carte à la main seraient touchés, pas les paiements en magasin, Bizum ou cartes enregistrées.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et ce qui fuite ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Numéros, dates d&#39;expiration et CVV, selon ces médias, et les sources divergent sur les noms. Redsys dit n&#39;avoir identifié aucune fraude et justifie son retard de communication par l&#39;article 34 3 b du RGPD.</p>
+<p><strong>Max</strong> <em>(relaxed, wrapping up)</em> : Si tu as un site marchand sur Redsys, attends les communications des banques et surveille la fraude. Et côté perso, les cartes virtuelles jetables, ça limite la casse.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Voilà pour aujourd&#39;hui. Patchez vCenter, NetScaler, IIS, GitLab et shadow-utils, ça fait une belle liste. Merci d&#39;avoir écouté La veille.</p>
+<p><strong>Max</strong> <em>(relaxed, cheerful)</em> : Bonne journée à tous, et à demain.</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-13/">← 13 décembre</a>
+<a class="prev" href="jours/2026-12-14/">← 14 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

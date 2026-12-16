@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Mon, 14 Dec 2026 06:07:45 &#43;0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 06:07:35 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Vers IIS, agents IA et pannes en cascade</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-16/</link>
+<guid isPermaLink="false">ep-2026-12-16</guid>
+<pubDate>Wed, 16 Dec 2026 06:07:35 &#43;0000</pubDate>
+<description>- VMware vCenter : CVE-2026-123903, contournement d&#39;authentification vmdir exploité (CISA KEV)
+- Citrix NetScaler SVM : CVE-2026-141110 (CVSS 9.4) exploitée par un agent IA présumé
+- Mise à jour : NemesIIS, ver autopropagé NemesIIS Autohunt et fuite chez Trend Micro
+- GitLab 19.6.4, 19.5.11 et 19.4.13 : correctif critique, CVE-2026-151084 via ExifTool
+- shadow-utils et AccountsService : escalade locale de privilèges, nouvelles versions publiées
+- DEUTZ SerDia : mises à jour détournées pour diffuser un infostealer, attaque agentique
+- Kubernetes et etcd : déclaration commune contre sorona.xyz, faux canal de divulgation
+- Azure : panne de la couche de stockage le 13 décembre, RDAgent en cause
+- Mise à jour : Woolworths chiffre à 180 millions de dollars les ventes perdues
+- Redsys : intrusion dans la passerelle de paiement, environ 500 000 cartes exposées
+https://elohyrr.github.io/veille/jours/2026-12-16/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-16/veille-2026-12-16.mp3" length="4791021" type="audio/mpeg"/>
+<itunes:duration>00:09:59</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Panne Meta, Bercy suspend ses services, et ReFS qui écrit sous Linux</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-14/</link>

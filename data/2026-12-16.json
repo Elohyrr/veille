@@ -1,0 +1,493 @@
+{
+  "date": "2026-12-16",
+  "published_at": "2026-12-16T06:07:35Z",
+  "intro": "Journée chargée côté sécurité : exploitation active de vCenter et de NetScaler SVM, ver autopropagé sur IIS, mise à jour GitLab à appliquer. Côté pannes, Azure et Woolworths. Peu de nouveautés techniques.",
+  "topics": [
+    {
+      "id": "2026-12-16/vcenter-cve-2026-123903-kev",
+      "slug": "vcenter-cve-2026-123903-kev",
+      "theme": "breach",
+      "title": "VMware vCenter : CVE-2026-123903, contournement d'authentification vmdir exploité (CISA KEV)",
+      "summary": "La CISA a ajouté CVE-2026-123903 à son catalogue des vulnérabilités exploitées. Il s'agit d'un défaut d'authentification dans VMware Directory Service (vmdir) de Broadcom VMware vCenter Server. Un attaquant distant non authentifié ayant un accès réseau au service peut contourner l'authentification et effectuer des opérations privilégiées sur l'annuaire. Cela peut permettre de créer un compte administrateur et d'accéder à des informations sensibles du SSO vCenter. Nous ne disposons que d'un court descriptif : les versions touchées, les correctifs et le score CVSS ne figurent pas dans la source.",
+      "why_it_matters": "vCenter pilote toute une infrastructure de virtualisation : un compte administrateur créé par un tiers donne la main sur les hôtes. Si vous exploitez vCenter, consultez l'avis Broadcom pour les versions corrigées, appliquez le correctif et limitez l'accès réseau au service vmdir et à l'interface de gestion.",
+      "sources": [
+        {
+          "article_id": "c183",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-123903 — Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/netscaler-svm-cve-2026-141110-agent-ia",
+      "slug": "netscaler-svm-cve-2026-141110-agent-ia",
+      "theme": "breach",
+      "title": "Citrix NetScaler SVM : CVE-2026-141110 (CVSS 9.4) exploitée par un agent IA présumé",
+      "summary": "Selon Defused Cyber, un acteur agentique exploite CVE-2026-141110 (CVSS 9.4), un contournement d'authentification dans Citrix NetScaler Service Virtual Machine, corrigé la semaine dernière. L'exploitation suppose un accès à l'interface de gestion SVM. Defused Cyber décrit un agent de pentest IA unique, tournant sur trois IP, qui a lancé le PoC public puis passé six heures en reconnaissance, vol de configurations, tests de sortie réseau, bind shells et altérations. Correctifs : 14.1-73.64 et suivantes, 13.1-64.43 et suivantes (ADC, Gateway et SVM), ainsi que les builds FIPS et NDcPP 13.1-37.296 et suivants pour 13.1-FIPS et 13.1-NDcPP. Il est recommandé d'appliquer les correctifs, de restreindre l'accès à l'interface de gestion SVM et de ne pas l'exposer à des réseaux non fiables.",
+      "why_it_matters": "Un PoC public et une exploitation automatisée réduisent le délai entre correctif et attaque à quelques jours. Vérifiez vos versions NetScaler, appliquez les builds indiqués et assurez-vous que l'interface de gestion SVM n'est joignable que depuis un réseau d'administration.",
+      "sources": [
+        {
+          "article_id": "c144",
+          "feed": "The Hacker News",
+          "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+          "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+          "key": "link:https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/mise-a-jour-nemesiis-ver-autohunt-trend-micro",
+      "slug": "mise-a-jour-nemesiis-ver-autohunt-trend-micro",
+      "theme": "breach",
+      "title": "Mise à jour : NemesIIS, ver autopropagé NemesIIS Autohunt et fuite chez Trend Micro",
+      "summary": "ESET décrit NemesIIS Autohunt, un ver qui exploite CVE-2026-142748 (CVSS 9.8) pour découvrir, attaquer et signaler des serveurs IIS/ASP.NET exposés. Il choisit des pays au hasard, scanne des blocs /16 sur les ports 80 et 443 et dépose un téléchargeur de charge suivante. ESET a vu dans certains cas un mineur Monero. Chiffres cités : plus de 289 100 tentatives depuis 3 647 IP (Previdian), au moins 3 395 serveurs touchés au 12 décembre (Huntress), et des charges variées (Cobalt Strike, mineurs, rançongiciels Mallox, Weaxor et Sorry). Par ailleurs, Trend Micro confirme qu'un serveur IIS de ressources pour le Japon a été compromis : noms, e-mails, identifiants et mots de passe du portail partenaires exposés. Les mots de passe ont été réinitialisés. L'éditeur ne précise ni le nombre de clients touchés ni le mode de stockage des mots de passe.",
+      "why_it_matters": "Un ver rend le délai d'application du correctif critique : tout IIS avec ASP.NET Framework exposé et non patché sera trouvé. Appliquez le correctif du Patch Tuesday, cherchez des comptes administrateurs cachés et des machine keys à renouveler. Les partenaires de Trend Micro doivent changer les mots de passe réutilisés.",
+      "update_of": "2026-12-11/nemesiis-exploitation-massive-machine-keys",
+      "what_is_new": "Un ver autopropagé exploitant NemesIIS est documenté par ESET, et Trend Micro confirme une fuite de données via cette faille.",
+      "sources": [
+        {
+          "article_id": "c165",
+          "feed": "The Hacker News",
+          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+          "key": "link:https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "article_id": "c107",
+          "feed": "BleepingComputer",
+          "title": "Trend Micro discloses data breach after NemesIIS attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/gitlab-19-6-4-exiftool-cve-2026-151084",
+      "slug": "gitlab-19-6-4-exiftool-cve-2026-151084",
+      "theme": "breach",
+      "title": "GitLab 19.6.4, 19.5.11 et 19.4.13 : correctif critique, CVE-2026-151084 via ExifTool",
+      "summary": "GitLab a publié le 15 décembre des versions correctives 19.6.4, 19.5.11 et 19.4.13 pour CE et EE, et recommande une mise à jour immédiate des instances auto-hébergées. GitLab.com est déjà corrigé et Dedicated n'exige aucune action. Le correctif traite CVE-2026-151084 : dans ExifTool de 13.20 à avant 13.68, du code Perl peut être évalué à partir d'un objet JSON forgé dans les métadonnées d'une image lors de la copie de tags. Dans GitLab, cela pouvait, sous certaines conditions, mener à une exécution de code. Versions touchées : de 18.7.0 avant 19.4.13, 19.5 avant 19.5.11 et 19.6 avant 19.6.4. Les paquets Linux officiels et images de conteneur embarquent ExifTool corrigé. Pour une installation compilée, il faut ExifTool 13.68 ou plus. GitLab fournit une détection : « Workhorse ExifTool strip Perl error ».",
+      "why_it_matters": "Si vous hébergez GitLab, mettez à jour vers l'une des trois versions. Pour une installation depuis les sources, vérifiez aussi la version d'ExifTool du système. Surveillez les journaux Workhorse avec la détection fournie.",
+      "sources": [
+        {
+          "article_id": "c181",
+          "feed": "GitLab releases",
+          "title": "GitLab Critical Patch Release: 19.6.4, 19.5.11, 19.4.13",
+          "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/",
+          "key": "link:https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/shadow-utils-accountsservice-lpe",
+      "slug": "shadow-utils-accountsservice-lpe",
+      "theme": "breach",
+      "title": "shadow-utils et AccountsService : escalade locale de privilèges, nouvelles versions publiées",
+      "summary": "Alejandro Colomar a annoncé une vulnérabilité d'escalade locale de privilèges dans shadow-utils lorsqu'il est utilisé avec le service D-Bus AccountsService. Il a publié les versions 4.20.5, 4.19.5, 4.18.1, 4.17.5, 4.16.1, 4.15.4, 4.14.9 et 4.13.1. Selon lui, le bogue date de plusieurs décennies : toute version de shadow-utils peut être supposée vulnérable. Il demande de mettre à jour immédiatement si AccountsService est utilisé, ce qui est selon lui très probable aujourd'hui, et de mettre à jour rapidement sinon. L'annonce ne donne ni CVE ni score dans l'extrait.",
+      "why_it_matters": "shadow-utils fournit useradd, passwd et autres outils présents sur presque toute distribution Linux. Surveillez les mises à jour de vos distributions et appliquez-les en priorité sur les postes et serveurs avec AccountsService, notamment les machines multi-utilisateurs ou à conteneurs partagés.",
+      "sources": [
+        {
+          "article_id": "c116",
+          "feed": "LWN",
+          "title": "Local privilege escalation via AccountsService and shadow-utils",
+          "url": "https://lwn.net/Articles/1114185/",
+          "key": "link:https://lwn.net/Articles/1114185"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/deutz-serdia-chaine-approvisionnement-ia",
+      "slug": "deutz-serdia-chaine-approvisionnement-ia",
+      "theme": "breach",
+      "title": "DEUTZ SerDia : mises à jour détournées pour diffuser un infostealer, attaque agentique",
+      "summary": "Une attaque de chaîne d'approvisionnement a compromis l'infrastructure de mise à jour de SerDia, logiciel de diagnostic des moteurs DEUTZ, et livré un voleur d'informations. Microsoft Threat Intelligence a constaté que le service légitime a distribué le malware à plus de 1 000 appareils dans des centaines d'entreprises. Selon Microsoft, l'attaquant a utilisé un framework de pentest agentique probablement dérivé d'ARTEX, avec sept versions du script de collecte en 1 h 43. Field Effect avait documenté la campagne le 4 décembre. Le malware vole mots de passe, cookies et clés des navigateurs, clés SSH, identifiants cloud, identifiants npm, configurations VPN et fichiers de licence SerDia. Les données sont exfiltrées en HTTPS vers un endpoint PHP de l'infrastructure compromise. Microsoft recommande d'isoler les appareils, de désactiver le updater et de renouveler les secrets.",
+      "why_it_matters": "Si des techniciens utilisent SerDia, isolez les postes et faites tourner clés SSH, jetons npm et identifiants cloud présents dessus. La leçon plus large : un canal de mise à jour compromis contourne la confiance accordée à l'éditeur ; surveillez les nouvelles entrées de démarrage et les flux sortants.",
+      "sources": [
+        {
+          "article_id": "c066",
+          "feed": "BleepingComputer",
+          "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+          "key": "link:https://bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/sorona-xyz-divulgation-kubernetes-etcd",
+      "slug": "sorona-xyz-divulgation-kubernetes-etcd",
+      "theme": "breach",
+      "title": "Kubernetes et etcd : déclaration commune contre sorona.xyz, faux canal de divulgation",
+      "summary": "Les comités de pilotage et de sécurité de Kubernetes et d'etcd ont publié une déclaration commune. Le 10 décembre, ils ont appris que le site sorona.xyz se présentait comme un canal de divulgation de failles Kubernetes et etcd avec un programme de bug bounty, sans avoir contacté les mainteneurs. Ils lui ont demandé de les retirer. Ils critiquent des conditions qui accordent à Sorona et à ses partenaires une licence perpétuelle et cessible, et permettent de partager et vendre les soumissions, y compris à des acteurs malveillants. Selon eux, une faille pourrait ne jamais être signalée au projet. Sorona semble avoir suspendu son programme. Les seuls canaux officiels sont : e-mail au Security Response Committee ou HackerOne pour Kubernetes, et le formulaire GitHub pour etcd. Aucun rapport reçu de Sorona n'est connu.",
+      "why_it_matters": "Si votre équipe ou vos chercheurs internes découvrent une faille Kubernetes ou etcd, utilisez uniquement les canaux officiels. Toute soumission faite via sorona.xyz doit être signalée directement aux projets, sinon elle risque de rester non corrigée.",
+      "sources": [
+        {
+          "article_id": "c182",
+          "feed": "Kubernetes blog",
+          "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures",
+          "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
+          "key": "link:https://kubernetes.io/blog/2026/12/15/sorona-statement"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/azure-panne-rdagent-stockage-13-decembre",
+      "slug": "azure-panne-rdagent-stockage-13-decembre",
+      "theme": "outage",
+      "title": "Azure : panne de la couche de stockage le 13 décembre, RDAgent en cause",
+      "summary": "Selon Next, de nombreux services Azure ont été perturbés dimanche 13 décembre en soirée, certains jusque tard dans la nuit. Microsoft attribue l'incident à l'hôte RDAgent, composant qui relie machines virtuelles et services à l'infrastructure de stockage : l'agent s'arrêtait ou ne démarrait pas, rendant les serveurs incapables de traiter les requêtes de stockage. Début vers 18 h 20 heure de Paris, retour à la normale vers 5 h 30 lundi. Bases de données et machines virtuelles ont été indisponibles par phases dans la plupart des zones. Les premières investigations pointent une corruption mémoire de RDAgent, apparemment liée à une mise à jour sans que Microsoft le dise explicitement : un déploiement en cours a été suspendu vers 20 h 20. Un rapport préliminaire est annoncé sous 72 heures. Des titres de presse signalent aussi l'impact sur la compagnie IndiGo.",
+      "why_it_matters": "Une panne touchant le stockage sous-jacent dans plusieurs régions limite l'intérêt d'une simple redondance par zone. Attendez le rapport préliminaire pour évaluer l'impact sur vos charges et vérifier vos plans de reprise multi-régions. Cet incident suit la panne Microsoft 365 de novembre.",
+      "sources": [
+        {
+          "article_id": "c244",
+          "feed": "Next",
+          "title": "☕️ Une panne de la couche de stockage Azure a entraîné celle de nombreux services",
+          "url": "https://next.ink/brief-article/une-panne-de-la-couche-de-stockage-azure-a-entraine-celle-de-nombreux-services/",
+          "key": "link:https://next.ink/brief-article/une-panne-de-la-couche-de-stockage-azure-a-entraine-celle-de-nombreux-services"
+        },
+        {
+          "article_id": "c024",
+          "feed": "Google Actualités : pannes opérateurs",
+          "title": "Microsoft Azure alimente de nombreuses entreprises, et sa panne a affecté IndiGo. - fr.qz.com",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdTJ4cC1xMkVDQ3AyYk9GTlI2NS1VZUlpTjdSZ2VkUF8wT1lLV1VTaHZsZzhXaWZCQS1abDhfVVRSenhMT0Etb0NnNXRlQVNuVF9wV3FFLUlRMGlKcEt3SGpib2pDRzVzRExDTzFtTmhFRy01TjYxTmQzU2tMTWMyYW55bUpXbWVRNGlUR3RQTlBnQ1ZLVmc?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMilgFBVV95cUxQdTJ4cC1xMkVDQ3AyYk9GTlI2NS1VZUlpTjdSZ2VkUF8wT1lLV1VTaHZsZzhXaWZCQS1abDhfVVRSenhMT0Etb0NnNXRlQVNuVF9wV3FFLUlRMGlKcEt3SGpib2pDRzVzRExDTzFtTmhFRy01TjYxTmQzU2tMTWMyYW55bUpXbWVRNGlUR3RQTlBnQ1ZLVmc?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/mise-a-jour-woolworths-180-millions-ventes",
+      "slug": "mise-a-jour-woolworths-180-millions-ventes",
+      "theme": "outage",
+      "title": "Mise à jour : Woolworths chiffre à 180 millions de dollars les ventes perdues",
+      "summary": "Woolworths indique dans une notification à l'ASX que, depuis le début du second incident le 8 décembre, les ventes du groupe jusqu'au 13 décembre sont réduites d'environ 180 millions de dollars (australiens), dont environ 140 millions pour l'alimentaire australien. L'attaque a perturbé centres de distribution et magasins, qui sont restés ouverts. Une perte supplémentaire est attendue tant que l'e-commerce n'est pas rétabli, sans calendrier de remise en service. Un acteur au pseudonyme KrimCo a revendiqué l'attaque sur le forum Exploit et propose une archive de 90 Go, entre 100 000 et 200 000 dollars, avec des données de plus de 10 millions de personnes. Woolworths n'a pas confirmé cette revendication ni dit si une rançon a été demandée.",
+      "why_it_matters": "Le chiffrage de l'impact commercial montre le coût réel d'une coupure prolongée au-delà de la fuite de données. Pour les équipes SRE, c'est un argument pour tester l'isolation de segments et la reprise partielle des systèmes de vente avant l'incident.",
+      "update_of": "2026-12-09/woolworths-second-incident-boutique-en-ligne",
+      "what_is_new": "Woolworths chiffre l'impact à environ 180 millions de dollars de ventes perdues jusqu'au 13 décembre et ne donne pas de date de rétablissement ; KrimCo revendique l'attaque.",
+      "sources": [
+        {
+          "article_id": "c153",
+          "feed": "BleepingComputer",
+          "title": "Woolworths reports $180 million sales loss after cyberattacks",
+          "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16/redsys-500000-cartes-bancaires",
+      "slug": "redsys-500000-cartes-bancaires",
+      "theme": "leak",
+      "title": "Redsys : intrusion dans la passerelle de paiement, environ 500 000 cartes exposées",
+      "summary": "Le processeur de paiement espagnol Redsys indique qu'une partie de sa passerelle de paiement e-commerce a été compromise. L'incident a été détecté le 30 novembre et neutralisé, et la surveillance a été renforcée. Redsys ne donne pas de chiffre, mais la presse espagnole évoque environ 500 000 cartes, soit 0,34 % des instruments de paiement gérés, après des premières sources bancaires parlant de 3 millions. Seuls les acheteurs ayant saisi manuellement leur carte seraient concernés, pas les paiements en magasin, Bizum ou cartes enregistrées. Selon ces médias, numéros, dates d'expiration et CVV sont exposés ; les sources divergent sur les noms. Redsys dit n'avoir identifié aucune fraude et justifie son retard de communication par l'article 34(3)(b) du RGPD.",
+      "why_it_matters": "Si vous exploitez un site marchand passant par Redsys, attendez les communications des banques et surveillez les tentatives de fraude. Le cas rappelle que la saisie manuelle de carte reste le chemin le plus exposé ; cartes virtuelles jetables limitent le risque.",
+      "sources": [
+        {
+          "article_id": "c062",
+          "feed": "BleepingComputer",
+          "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+          "key": "link:https://bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed"
+        },
+        {
+          "article_id": "c130",
+          "feed": "DataBreaches.net",
+          "title": "Cyberattack on Spanish payment platform may have exposed data from 500,000 bank cards",
+          "url": "https://databreaches.net/2026/12/15/cyberattack-on-spanish-payment-platform-may-have-exposed-data-from-500000-bank-cards/",
+          "key": "link:https://databreaches.net/2026/12/15/cyberattack-on-spanish-payment-platform-may-have-exposed-data-from-500000-bank-cards"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Vers IIS, agents IA et pannes en cascade",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le mercredi 16 décembre 2026. Aujourd'hui, beaucoup de sécurité : vCenter, NetScaler, un ver sur IIS, GitLab, et puis deux pannes et une fuite de cartes.",
+      "style": "relaxed, warm morning greeting"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un café, et c'est parti. On commence par vCenter ? La CISA a ajouté la CVE 2026 tiret 123903 à son catalogue des vulnérabilités exploitées.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, c'est un défaut d'authentification dans vmdir, le service d'annuaire de vCenter Server. Un attaquant distant, sans authentification, qui a un accès réseau au service peut contourner l'authentification et faire des opérations privilégiées sur l'annuaire.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc concrètement, il peut se créer un compte administrateur ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement, et accéder à des infos sensibles du SSO. Petite limite : le descriptif est court, on n'a ni les versions touchées, ni les correctifs, ni le score CVSS. Il faut aller voir l'avis Broadcom. Et perso, je limiterais l'accès réseau à vmdir et à l'interface de gestion en attendant.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dans la même veine, NetScaler. La CVE 2026 tiret 141110, score de 9,4, un contournement d'authentification dans la Service Virtual Machine, corrigée la semaine dernière.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et là c'est exploité, apparemment par un agent IA. Selon Defused Cyber, un seul agent de pentest, sur trois IP, a lancé le PoC public puis passé six heures en reconnaissance, vol de configurations, tests de sortie réseau, bind shells et altérations.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, six heures d'affilée, tout seul ? Ça fait un peu peur.",
+      "style": "incredulous"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, le délai entre correctif et attaque se compte en jours. Il faut que l'interface de gestion SVM soit accessible pour que ça marche, donc première chose : la restreindre à un réseau d'administration. Ensuite, les builds corrigés : 14.1-73.64 et suivants, 13.1-64.43 et suivants, plus des builds FIPS et NDcPP 13.1-37.296 et suivants.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bon, on enchaîne avec une suite. Tu te souviens de NemesIIS, la faille IIS dont on parlait vendredi dernier, avec les vols de machine keys ASP.NET ?",
+      "style": "relaxed, thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, et ça empire : ESET documente maintenant un ver autopropagé, NemesIIS Autohunt. Il exploite la CVE 2026 tiret 142748, score 9,8, pour trouver et attaquer des serveurs IIS exposés.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il fonctionne comment, ce ver ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Il choisit des pays au hasard, scanne des blocs /16 sur les ports 80 et 443, et dépose un téléchargeur de charge suivante. ESET a vu un mineur Monero dans certains cas. Côté chiffres : plus de 289 100 tentatives depuis 3 647 IP selon Previdian, et au moins 3 395 serveurs touchés au 12 décembre selon Huntress.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les charges sont variées, j'imagine.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Cobalt Strike, mineurs, et les rançongiciels Mallox, Weaxor et Sorry. Et Trend Micro confirme qu'un de ses serveurs IIS de ressources pour le Japon a été compromis : noms, e-mails, identifiants et mots de passe du portail partenaires exposés.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un éditeur de sécurité qui se fait avoir, ça fait toujours mal. Ils ont réinitialisé les mots de passe, mais ils ne disent ni combien de clients sont touchés, ni comment les mots de passe étaient stockés.",
+      "style": "annoyed, ironic"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Pour nous : appliquer le correctif du Patch Tuesday, chercher des comptes administrateurs cachés et renouveler les machine keys. Et les partenaires de Trend Micro, changez les mots de passe réutilisés ailleurs.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Toujours côté patch : GitLab a sorti hier, le 15 décembre, les versions 19.6.4, 19.5.11 et 19.4.13, pour CE et EE. Mise à jour immédiate recommandée pour l'auto-hébergé.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est la CVE 2026 tiret 151084, dans ExifTool, entre les versions 13.20 et 13.68 exclue. Du code Perl peut être évalué à partir d'un objet JSON forgé dans les métadonnées d'une image. Dans GitLab, ça pouvait mener à une exécution de code sous certaines conditions.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc une simple image uploadée...",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Sous certaines conditions, oui, c'est ce que dit l'avis. GitLab.com est déjà corrigé, Dedicated n'a rien à faire. Les paquets Linux et les images de conteneur embarquent le bon ExifTool. Si tu compiles depuis les sources, il te faut ExifTool 13.68 ou plus. Et il y a une détection à surveiller dans les logs Workhorse : ExifTool strip Perl error.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Autre patch à ne pas rater : shadow-utils. Alejandro Colomar annonce une escalade locale de privilèges quand il est utilisé avec le service D-Bus AccountsService.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et il dit que le bogue date de plusieurs décennies, donc toute version peut être supposée vulnérable. Il a sorti plein de versions, de la 4.13.1 à la 4.20.5.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Plusieurs décennies, wow. Son conseil : mise à jour immédiate si tu utilises AccountsService, ce qui est très probable aujourd'hui, sinon rapidement. Pas de CVE ni de score dans l'extrait. Perso, je regarderais les mises à jour de ma distribution dès ce matin, surtout sur les machines multi-utilisateurs.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Maintenant, la chaîne d'approvisionnement. DEUTZ, le moteurs, et son logiciel de diagnostic SerDia : l'infrastructure de mise à jour a été compromise pour livrer un voleur d'informations.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le service légitime distribue le malware.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, plus de 1 000 appareils dans des centaines d'entreprises, d'après Microsoft Threat Intelligence. Et l'attaquant aurait utilisé un framework de pentest agentique probablement dérivé d'ARTEX, avec sept versions du script de collecte en 1 h 43. Field Effect avait documenté la campagne le 4 décembre.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il vole quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Mots de passe, cookies et clés des navigateurs, clés SSH, identifiants cloud, identifiants npm, configurations VPN et fichiers de licence SerDia, exfiltrés en HTTPS. Microsoft recommande d'isoler les appareils, de désactiver le updater et de renouveler les secrets.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et la leçon, c'est qu'un canal de mise à jour compromis contourne la confiance qu'on accorde à l'éditeur. Surveiller les nouvelles entrées de démarrage et les flux sortants.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Petite histoire plus étrange côté Kubernetes. Les comités de pilotage et de sécurité de Kubernetes et d'etcd ont publié une déclaration commune sur sorona.xyz.",
+      "style": "relaxed, curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est qui, ce site ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un site qui se présentait comme canal de divulgation de failles Kubernetes et etcd, avec un bug bounty, sans avoir contacté les mainteneurs. Ils l'ont appris le 10 décembre et ont demandé le retrait. Le souci, ce sont les conditions : licence perpétuelle et cessible, droit de partager et vendre les soumissions, y compris à des acteurs malveillants.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc une faille pourrait ne jamais arriver aux mainteneurs. Pas terrible.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Sorona semble avoir suspendu son programme, et aucun rapport reçu n'est connu. Les seuls canaux officiels : e-mail au Security Response Committee ou HackerOne pour Kubernetes, et le formulaire GitHub pour etcd.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons aux pannes. Azure, dimanche 13 décembre en soirée : plein de services perturbés, certains jusque tard dans la nuit, selon Next.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Microsoft attribue ça à l'hôte RDAgent, le composant qui relie les machines virtuelles et services au stockage. L'agent s'arrêtait ou ne démarrait pas, et les serveurs ne pouvaient plus traiter les requêtes de stockage. Début vers 18 h 20, heure de Paris, retour à la normale vers 5 h 30 lundi.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et la cause ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les premières investigations pointent une corruption mémoire de RDAgent, apparemment liée à une mise à jour, même si Microsoft ne le dit pas explicitement. Un déploiement en cours a été suspendu vers 20 h 20. Rapport préliminaire attendu sous 72 heures.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ce que je retiens, c'est que quand c'est le stockage sous-jacent qui tombe dans plusieurs régions, la redondance par zone ne suffit pas. Bases de données et machines virtuelles ont été indisponibles par phases. Vérifiez vos plans de reprise multi-régions.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre suite : Woolworths, dont on parlait le 9 décembre avec la boutique en ligne coupée. Le groupe annonce à l'ASX environ 180 millions de dollars australiens de ventes perdues depuis le 8 décembre, jusqu'au 13.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "180 millions, en quelques jours ! Dont une grande part sur l'alimentaire australien, non ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Environ 140 millions, oui. Centres de distribution et magasins perturbés, les magasins sont restés ouverts. Et pas de calendrier de remise en service du e-commerce, donc la perte va continuer. Un acteur nommé KrimCo a revendiqué l'attaque sur le forum Exploit, avec une archive de 90 Go à 100 000 à 200 000 dollars, des données de plus de 10 millions de personnes.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Woolworths n'a pas confirmé la revendication, ni dit si une rançon a été demandée. Pour les SRE, c'est un bon argument pour tester l'isolation de segments et la reprise partielle avant l'incident.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernier sujet : Redsys, le processeur de paiement espagnol. Une partie de sa passerelle e-commerce a été compromise, détectée le 30 novembre et neutralisée.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Combien de cartes ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Redsys ne donne pas de chiffre. La presse espagnole parle d'environ 500 000 cartes, soit 0,34 % des instruments gérés, alors que des sources bancaires avaient évoqué 3 millions. Seuls les acheteurs qui ont saisi leur carte à la main seraient touchés, pas les paiements en magasin, Bizum ou cartes enregistrées.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ce qui fuite ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Numéros, dates d'expiration et CVV, selon ces médias, et les sources divergent sur les noms. Redsys dit n'avoir identifié aucune fraude et justifie son retard de communication par l'article 34 3 b du RGPD.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si tu as un site marchand sur Redsys, attends les communications des banques et surveille la fraude. Et côté perso, les cartes virtuelles jetables, ça limite la casse.",
+      "style": "relaxed, wrapping up"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Patchez vCenter, NetScaler, IIS, GitLab et shadow-utils, ça fait une belle liste. Merci d'avoir écouté La veille.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bonne journée à tous, et à demain.",
+      "style": "relaxed, cheerful"
+    }
+  ],
+  "episode": {
+    "title": "Vers IIS, agents IA et pannes en cascade",
+    "release_tag": "ep-2026-12-16",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-16/veille-2026-12-16.mp3",
+    "bytes": 4791021,
+    "duration_s": 599,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 42687,
+      "out": 5858,
+      "cost_usd": 0.229324
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7545,
+      "out": 5543,
+      "cost_usd": 0.085606
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 122524,
+      "out": 7636,
+      "cost_usd": 0.01727694
+    }
+  }
+}
