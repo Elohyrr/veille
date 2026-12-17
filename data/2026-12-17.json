@@ -1,0 +1,524 @@
+{
+  "date": "2026-12-17",
+  "published_at": "2026-12-17T06:04:55Z",
+  "intro": "Journée chargée côté sécurité : compromission de Redis, faille Cisco ASA/FTD exploitée, exploit root « Dirty Wrap » pour Linux. Kubernetes 1.38 sort aussi.",
+  "topics": [
+    {
+      "id": "2026-12-17/cisco-asa-ftd-cve-2026-131524",
+      "slug": "cisco-asa-ftd-cve-2026-131524",
+      "theme": "breach",
+      "title": "Cisco ASA et FTD : CVE-2026-131524 (CVSS 10.0), faille VPN exploitée, quatre autres failles",
+      "summary": "Cisco a averti que CVE-2026-131524 (CVSS 10.0), dans le serveur web VPN de Secure Firewall ASA et FTD, est exploitée. Un attaquant distant sans authentification peut exécuter du code en root ou faire planter l'équipement. Cisco dit avoir eu connaissance des attaques en novembre, sans préciser les auteurs, le nombre de victimes ni les objectifs. Le correctif existe depuis le 16 septembre, dans une version de durcissement, mais le CVE et l'avis public ne datent que de cette semaine. La CISA l'a ajoutée au KEV, avec échéance samedi pour les agences fédérales. Sont concernés les équipements avec SSL VPN, ou IKEv2 remote-access avec client services. Quatre autres failles VPN SSL sont aussi divulguées, dont CVE-2026-131525 (7.4), un contournement d'authentification. Les versions de septembre ne les couvrent pas. Cisco cite pour ASA les versions 9.20.4.54, 9.22.3.50 et 9.24.10.3. Secure FMC n'est pas touché. Cisco ne connaît pas d'exploitation des quatre autres failles.",
+      "why_it_matters": "Si vous exploitez des ASA ou FTD avec VPN d'accès distant, vérifiez la version et passez à une version corrigée couvrant les cinq failles. Un pare-feu exposé et non patché doit être examiné pour une intrusion, car la mise à jour ne retire pas un attaquant déjà présent.",
+      "sources": [
+        {
+          "article_id": "c074",
+          "feed": "The Hacker News",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+          "key": "link:https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/redis-comptes-github-compromis",
+      "slug": "redis-comptes-github-compromis",
+      "theme": "breach",
+      "title": "Redis : comptes GitHub de deux ingénieurs détournés, clé de signature des paquets visée",
+      "summary": "Selon Aikido et StepSecurity, un attaquant a utilisé lundi deux comptes GitHub d'ingénieurs Redis pour pousser des workflows qui vident les secrets dans neuf dépôts. Il a poussé 27 commits en environ 15 minutes. Deux workflows visaient l'environnement de build contenant la clé de signature des paquets APT de packages.redis.io, via memtier_benchmark. Redis a confirmé l'attaque le 16 décembre. Il indique que des identifiants de dépôts internes ont été exposés et que l'attaquant a récupéré des sauvegardes de 26 bases de clients. Il fait remonter l'intrusion au 13 décembre, via un service de gestion des résultats de tests. Redis n'a trouvé aucune altération confirmée de ses paquets ou images à ce stade, et la revue des releases continue. Selon Aikido, les secrets lisibles incluaient des clés AWS, deux clés privées de GitHub App et des jetons. Le CERT-FR a publié un avis.",
+      "why_it_matters": "Si vous installez Redis, Redis Stack, memtier_benchmark, jsonpath_rs ou le provider Terraform Redis Cloud, suspendez les mises à jour automatiques. Figez les versions antérieures au 14 décembre et inventoriez ce qui a été installé depuis. Conservez les journaux et vérifiez les commits par rapport aux tags.",
+      "sources": [
+        {
+          "article_id": "c150",
+          "feed": "The Hacker News",
+          "title": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
+          "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+          "key": "link:https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+        },
+        {
+          "article_id": "c194",
+          "feed": "CERT-FR Avis",
+          "title": "Compromission de l'environnement de développement Redis (16 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/",
+          "key": "link:https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/dirty-wrap-linux-ktls-cve-2026-145930",
+      "slug": "dirty-wrap-linux-ktls-cve-2026-145930",
+      "theme": "breach",
+      "title": "Linux « Dirty Wrap » : CVE-2026-145930, root local via kTLS, exploit public",
+      "summary": "Une faille du noyau Linux, Dirty Wrap (CVE-2026-145930), dans kTLS permet à un utilisateur local non privilégié d'obtenir root. Le code vulnérable date de décembre 2018. Le chercheur Juan Agustin Niccolini a publié un exploit. Il rapporte un root sur six familles de distributions en configuration par défaut, dont Ubuntu, Debian, RHEL et Fedora. Il décrit aussi une évasion depuis un conteneur Docker par défaut sur Ubuntu 22.04 et 24.04, si le module kTLS est déjà chargé sur l'hôte. La faille permet d'écraser le page cache d'un fichier, par exemple /bin/su. Le disque reste intact et un redémarrage restaure l'original. Corrections : 6.1.195, 6.6.165, 6.12.122, 6.18.68 et 7.3.9, publiées le 14 décembre. Debian bookworm restait vulnérable. Red Hat note 7.8 et n'avait pas publié de paquets. Ubuntu n'avait pas de page. Aucune attaque publique n'est signalée. En attendant, le chercheur conseille de bloquer le module tls avec install tls /bin/false puis de le décharger. Une simple blacklist ne suffit pas, car bonding le charge.",
+      "why_it_matters": "Les hôtes partagés, runners de CI et nœuds Kubernetes sont les plus exposés, car l'attaquant doit déjà exécuter du code. Installez un noyau corrigé dès que votre distribution le publie. D'ici là, appliquez la mitigation du module tls.",
+      "sources": [
+        {
+          "article_id": "c067",
+          "feed": "The Hacker News",
+          "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+          "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+          "key": "link:https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/fortiweb-cve-2026-142383-exploitee",
+      "slug": "fortiweb-cve-2026-142383-exploitee",
+      "theme": "breach",
+      "title": "FortiWeb : CVE-2026-142383 (CVSS 9.8) exploitée pour créer des comptes admin",
+      "summary": "Des attaquants exploitent CVE-2026-142383 (CVSS 9.8), un contournement d'authentification dans l'interface de gestion de FortiWeb, pour créer des comptes administrateur et voler les configurations. Fortinet a publié le correctif le 9 décembre sans mentionner d'exploitation. Lava Security observe des attaques depuis le 15 décembre, après la publication d'un PoC vers le 13. Sur son honeypot, un attaquant s'est connecté en SSH et a récupéré une sauvegarde complète : hachés de mots de passe admin, identifiants d'autres services et clés privées TLS. Il a ensuite modifié la configuration du WAF pour exposer des applications internes. Versions corrigées : 8.0.6, 7.6.10, 7.4.14 et 7.2.13.",
+      "why_it_matters": "Mettez FortiWeb à jour, restreignez l'accès à l'interface de gestion et cherchez des comptes admin inconnus, car le correctif ne les supprime pas. En cas de compromission, considérez la configuration comme volée : changez les identifiants stockés et réémettez les certificats.",
+      "sources": [
+        {
+          "article_id": "c055",
+          "feed": "BleepingComputer",
+          "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+          "key": "link:https://bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/oracle24shell-cve-2026-127507",
+      "slug": "oracle24shell-cve-2026-127507",
+      "theme": "breach",
+      "title": "Oracle Database : Oracle24Shell, CVE-2026-127507 (CVSS 9.8), RCE avant authentification",
+      "summary": "Oracle a corrigé CVE-2026-127507, surnommée Oracle24Shell, une faille d'Oracle XML DB présente depuis Oracle Database 9.2.0.1 en 2002. Une requête avec un en-tête HTTP Authorization malformé provoque un dépassement d'entier et une écriture hors limites, sans authentification. Xint a publié une analyse et montré l'exécution de commandes en tant que compte « oracle » sur Oracle Database Free pour Linux. Le composant est accessible par défaut sur les ports TCP 8080 ou 1521. L'attaquant doit connaître le nom du service XDB, prévisible dans Database Free. Previdian note l'absence de PoC public fonctionnel. Oracle recommande les versions 19.33 ou 23.26.4, ou la mise à jour de décembre 2026 pour la branche 21.x. À défaut, limitez le port 1521 aux clients de confiance et bloquez l'accès HTTP XDB inutilisé.",
+      "why_it_matters": "Si vous exposez Oracle Database, même en conteneur ou en test, appliquez la mise à jour. Sinon, restreignez les ports 1521 et 8080 et désactivez l'accès HTTP XDB. L'analyse publique rend l'exploitation plus probable.",
+      "sources": [
+        {
+          "article_id": "c077",
+          "feed": "BleepingComputer",
+          "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+          "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
+          "key": "link:https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/sap-netweaver-cve-2026-120017-exploitee",
+      "slug": "sap-netweaver-cve-2026-120017-exploitee",
+      "theme": "breach",
+      "title": "SAP NetWeaver : CVE-2026-120017 exploitée, usurpation d'utilisateurs via SAML",
+      "summary": "Selon Onapsis, des attaquants exploitent CVE-2026-120017, une faille de gravité maximale de SAP NetWeaver AS ABAP corrigée en novembre 2026. L'implémentation SAML 2.0 ne vérifie pas la signature des assertions entrantes. Un attaquant peut forger des réponses et se faire passer pour un utilisateur ABAP, même privilégié, sans identifiants. Il lui faut un accès réseau à l'ACS ou à un service ICF activé pour SAML, et le nom d'un utilisateur existant. Onapsis a observé la semaine dernière une exploitation automatisée : requête des métadonnées SAML, lancement Fiori puis réponses forgées non signées visant SAP* et DDIC. Aucune connexion réussie n'est mentionnée et aucun PoC public n'est connu.",
+      "why_it_matters": "Appliquez les derniers correctifs NetWeaver. Si le SSO SAML 2.0 n'est pas utilisé, ne laissez pas ses endpoints exposés sur Internet. Cherchez dans les journaux des téléchargements de métadonnées suivis de requêtes SAML, des rafales de POST SAML et des connexions admin inattendues.",
+      "sources": [
+        {
+          "article_id": "c161",
+          "feed": "SecurityWeek",
+          "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
+          "key": "link:https://securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/mise-a-jour-nemesiis-doj-ia",
+      "slug": "mise-a-jour-nemesiis-doj-ia",
+      "theme": "breach",
+      "title": "Mise à jour : NemesIIS, le département de la Justice américain confirme une intrusion",
+      "summary": "Le département de la Justice américain enquête après la compromission de son système de communications d'urgence, d'après BleepingComputer et Forbes. L'attaque exploite NemesIIS (CVE-2026-142748) et le framework ARTEX. Gambit Security a trouvé l'intrusion après l'exposition par erreur de journaux de ARTEX. Ils indiquent un accès à des bases qui contiendraient numéros de téléphone et SMS d'employés. Une source de Forbes évoque des données volées sur des agents des forces de l'ordre. Le DOJ indique à Reuters qu'il s'agit d'un système ancien en cours de retrait, mis hors ligne, sans perturbation significative. Le contexte : SOCRadar cite 96 organisations touchées, Huntress au moins 3 395 serveurs, et Reuters environ 80 entités publiques américaines.",
+      "why_it_matters": "Si vous gérez des serveurs IIS avec ASP.NET classique, vérifiez que le correctif de décembre est appliqué et cherchez des webshells. L'exposition accidentelle de journaux d'outils d'attaque montre aussi que ces outils sont désormais largement utilisés.",
+      "update_of": "2026-12-16/mise-a-jour-nemesiis-ver-autohunt-trend-micro",
+      "what_is_new": "Le DOJ américain confirme l'intrusion dans un ancien système de communications d'urgence, hors ligne, via NemesIIS et ARTEX.",
+      "sources": [
+        {
+          "article_id": "c022",
+          "feed": "BleepingComputer",
+          "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+          "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+          "key": "link:https://bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/kubernetes-1-38",
+      "slug": "kubernetes-1-38",
+      "theme": "new_tech",
+      "title": "Kubernetes 1.38 : ressources au niveau Pod stables, autorisation conditionnelle en alpha",
+      "summary": "Kubernetes 1.38, « The Lotus of the Heart », compte 69 améliorations : 12 passent en Stable, 28 en Beta et 29 entrent en Alpha. Les ressources au niveau Pod (spec.resources) et le redimensionnement sur place passent en Stable, activés par défaut sur les nœuds Linux. Il faut lire le changement de comportement du swap avant la mise à jour si les nœuds utilisent LimitedSwap. Les périphériques partitionnables de DRA passent aussi en Stable, ainsi que le streaming WebSocket de kubectl : les feature gates serveur API et kubelet ne peuvent plus être désactivés. Le workload-aware scheduling passe en Beta. L'autorisation conditionnelle arrive en Alpha. Elle permet à un autorisateur d'attacher des conditions vérifiées une fois la modification visible. The New Stack l'illustre avec Cedar : un bot pourrait mettre à jour un déploiement seulement sans conteneur privilégié.",
+      "why_it_matters": "Avant la mise à jour, vérifiez les nœuds avec LimitedSwap. Vérifiez aussi que vos proxys et load balancers gèrent WebSocket, car les gates correspondants ne sont plus désactivables. L'autorisation conditionnelle est alpha : à suivre pour remplacer RBAC plus admission policies.",
+      "sources": [
+        {
+          "article_id": "c193",
+          "feed": "Kubernetes blog",
+          "title": "Kubernetes v1.38: The Lotus of the Heart",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+          "key": "link:https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release"
+        },
+        {
+          "article_id": "c088",
+          "feed": "The New Stack",
+          "title": "Kubernetes 1.38 conditional authorization, explained with Cedar",
+          "url": "https://thenewstack.io/kubernetes-conditional-authorization-cedar/",
+          "key": "link:https://thenewstack.io/kubernetes-conditional-authorization-cedar"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/github-panne-docker-16-decembre",
+      "slug": "github-panne-docker-16-decembre",
+      "theme": "outage",
+      "title": "GitHub : services perturbés le 16 décembre à cause d'une panne Docker, Actions touché",
+      "summary": "GitHub a signalé le 16 décembre une dégradation de certains services liée à une panne de Docker. Des exécutions de GitHub Actions ont été affectées. À 21 h 41 UTC, GitHub a indiqué que la dégradation était atténuée, avec une reprise des exécutions touchées, puis l'incident a été marqué résolu à 21 h 48 UTC. GitHub indique qu'une analyse détaillée de la cause racine sera partagée dès qu'elle sera disponible. La source n'est qu'un extrait de la page de statut, sans plus de détails sur l'ampleur ni la cause côté Docker.",
+      "why_it_matters": "Si vos pipelines tirent des images depuis Docker Hub, une panne du registre peut bloquer vos builds même quand GitHub fonctionne. Un miroir ou un cache de registre limite cette dépendance. Relancez les jobs échoués ce soir-là.",
+      "sources": [
+        {
+          "article_id": "c041",
+          "feed": "GitHub Status",
+          "title": "Disruption with some GitHub services due to Docker outage",
+          "url": "https://www.githubstatus.com/incidents/d3qyz0m9fr1n",
+          "key": "link:https://githubstatus.com/incidents/d3qyz0m9fr1n"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17/virtualbox-avenir-incertain",
+      "slug": "virtualbox-avenir-incertain",
+      "theme": "new_tech",
+      "title": "VirtualBox : activité de développement en chute, avenir incertain chez Oracle",
+      "summary": "Oracle a publié VirtualBox 7.2.24, dont le changelog ne contient que des correctifs de sécurité. Selon Korben, qui s'appuie sur Phoronix et sur des profils LinkedIn, l'architecte historique Knut St. Osmundsen aurait quitté Oracle en octobre, et le développeur des modules noyau Linux en novembre. Un échange GitHub à propos de Flathub indique qu'aucune des personnes citées ne peut plus mettre à jour le dépôt officiel. Une affirmation d'un compte récent selon laquelle Oracle aurait licencié l'équipe n'est pas confirmée. Les commits mensuels sont passés de 378 en janvier à 4 en novembre. Aucune fin de vie officielle n'est annoncée. La dernière version avec autre chose que des correctifs de sécurité est la 7.2.20 du 22 septembre. Le code de base reste en GPL v3, contrairement à l'Extension Pack.",
+      "why_it_matters": "VirtualBox reste utilisable et corrigé. Le risque à court terme est que ses modules noyau ne compilent plus avec un nouveau noyau Linux. Si vous l'utilisez sur des postes ou en labo, préparez une alternative, par exemple QEMU/KVM.",
+      "sources": [
+        {
+          "article_id": "c184",
+          "feed": "Korben",
+          "title": "VirtualBox - Bientôt la fin ?",
+          "url": "https://korben.info/virtualbox-oracle-fin.html?utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=flux-principal",
+          "key": "link:https://korben.info/virtualbox-oracle-fin.html"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Cisco, Redis, Dirty Wrap et Kubernetes 1.38",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut et bienvenue dans La veille, on est le jeudi 17 décembre 2026. Au programme : une grosse fournée de failles, Redis, Cisco, Linux, et puis Kubernetes 1.38 pour se consoler.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Ouais, ça sent la journée où on va avoir du patch à faire avant le café. On commence par Cisco ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Go. Cisco avertit que la CVE 2026 tiret 131524, CVSS 10.0, est exploitée. C'est dans le serveur web VPN des ASA et FTD. Un attaquant distant, sans authentification, peut exécuter du code en root ou faire planter l'équipement.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un 10 sur un pare-feu VPN, super. Et ils savent depuis quand que c'est exploité ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Cisco dit avoir eu connaissance des attaques en novembre, sans dire qui, combien de victimes ni pourquoi. Le correctif existe depuis le 16 septembre, dans une version de durcissement, mais le CVE et l'avis public datent de cette semaine. La CISA l'a mise au KEV, échéance samedi pour les agences fédérales.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le patch était là, mais personne ne savait pourquoi il fallait se dépêcher. Et c'est qui, les concernés ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les équipements avec SSL VPN, ou IKEv2 remote-access avec client services. Et attention, quatre autres failles VPN SSL sont divulguées, dont la CVE 2026 tiret 131525, un contournement d'authentification à 7.4. Les versions de septembre ne les couvrent pas. Cisco cite pour ASA les versions 9.20.4.54, 9.22.3.50 et 9.24.10.3. Secure FMC n'est pas touché, et pas d'exploitation connue pour les quatre autres.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je vérifierais la version aujourd'hui, et si le pare-feu était exposé et pas à jour, je chercherais une intrusion. La mise à jour ne vire pas un attaquant déjà installé.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Dans le même genre, FortiWeb. La CVE 2026 tiret 142383, CVSS 9.8, un contournement d'authentification dans l'interface de gestion, exploité pour créer des comptes admin et voler les configurations.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le correctif date de quand ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Du 9 décembre, sans mention d'exploitation. Un PoC sort vers le 13, et Lava Security voit des attaques dès le 15. Sur leur honeypot, l'attaquant se connecte en SSH, récupère une sauvegarde complète avec hachés de mots de passe admin, identifiants d'autres services et clés privées TLS. Puis il modifie la config du WAF pour exposer des applications internes.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Aïe, les clés privées TLS en plus. Donc si t'es touché, tu considères la config comme volée.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui : changer les identifiants stockés, réémettre les certificats. Versions corrigées : 8.0.6, 7.6.10, 7.4.14 et 7.2.13. Et cherche des comptes admin inconnus, le patch ne les supprime pas.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Passons à Redis, qui a eu un début de semaine pénible. Selon Aikido et StepSecurity, lundi un attaquant a utilisé deux comptes GitHub d'ingénieurs Redis pour pousser des workflows qui vident les secrets dans neuf dépôts.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Neuf dépôts, et vite fait, non ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "27 commits en environ 15 minutes. Deux workflows visaient l'environnement de build qui contient la clé de signature des paquets APT de packages.redis.io, via memtier_benchmark. Redis a confirmé le 16 décembre, avec une intrusion remontant au 13, via un service de gestion des résultats de tests.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et côté dégâts ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Des identifiants de dépôts internes exposés, et l'attaquant a récupéré des sauvegardes de 26 bases de clients. Aikido parle de clés AWS, deux clés privées de GitHub App et des jetons lisibles. Pas d'altération confirmée des paquets ou images pour l'instant, la revue continue. Le CERT-FR a publié un avis.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Si tu installes Redis, Redis Stack, memtier_benchmark, jsonpath_rs ou le provider Terraform Redis Cloud, moi je suspendrais les mises à jour automatiques et je figerais les versions d'avant le 14 décembre. Et garde les journaux.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Bien vu. Maintenant, Dirty Wrap, un nom qui donne envie. La CVE 2026 tiret 145930, dans kTLS du noyau Linux. Un utilisateur local non privilégié devient root.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le bug est récent ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Non, le code vulnérable date de décembre 2018. Le chercheur Juan Agustin Niccolini a publié un exploit : root sur six familles de distributions en config par défaut, dont Ubuntu, Debian, RHEL et Fedora. Il décrit aussi une évasion depuis un conteneur Docker par défaut sur Ubuntu 22.04 et 24.04, si le module kTLS est déjà chargé sur l'hôte.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça marche comment ? Il écrit sur le disque ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Non, il écrase le page cache d'un fichier, par exemple /bin/su. Le disque reste intact et un redémarrage restaure l'original. Les corrections sont dans les noyaux 6.1.195, 6.6.165, 6.12.122, 6.18.68 et 7.3.9, sortis le 14 décembre. Mais Debian bookworm restait vulnérable, Red Hat n'avait pas publié de paquets, et Ubuntu n'avait pas de page.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas d'attaque publique signalée, mais les hôtes partagés, runners de CI et nœuds Kubernetes sont les plus exposés. En attendant, mitigation : install tls /bin/false, puis décharger le module.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et une simple blacklist ne suffit pas, parce que bonding charge le module. Piège classique.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre CVE bien vintage : Oracle24Shell, la CVE 2026 tiret 127507, CVSS 9.8, dans Oracle XML DB, présent depuis Oracle Database 9.2.0.1 en 2002.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "2002 ? Ça fait plus de vingt ans que ça traîne.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une requête avec un en-tête HTTP Authorization malformé provoque un dépassement d'entier et une écriture hors limites, sans authentification. Xint a publié une analyse et montré l'exécution de commandes en tant que compte oracle sur Database Free pour Linux. Le composant est accessible par défaut sur les ports 8080 ou 1521, et il faut connaître le nom du service XDB, prévisible dans Database Free.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Y a un PoC public ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Previdian note l'absence de PoC public fonctionnel, mais l'analyse rend l'exploitation plus probable. Oracle recommande les versions 19.33 ou 23.26.4, ou la mise à jour de décembre 2026 pour la 21.x. Sinon, limite le port 1521 aux clients de confiance et bloque l'accès HTTP XDB inutilisé.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Même en conteneur ou en test, attention. Bon, SAP NetWeaver maintenant. Selon Onapsis, la CVE 2026 tiret 120017, gravité maximale, corrigée en novembre, est exploitée.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est quoi le problème ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "L'implémentation SAML 2.0 de NetWeaver AS ABAP ne vérifie pas la signature des assertions entrantes. Un attaquant forge des réponses et se fait passer pour un utilisateur ABAP, même privilégié, sans identifiants. Il lui faut un accès réseau à l'ACS ou à un service ICF activé pour SAML, et le nom d'un utilisateur existant.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et ils l'ont vu en vrai ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "La semaine dernière, une exploitation automatisée : requête des métadonnées SAML, lancement Fiori, puis réponses forgées non signées visant SAP étoile et DDIC. Aucune connexion réussie mentionnée, pas de PoC public connu. Patche, et si tu n'utilises pas le SSO SAML, n'expose pas ses endpoints sur Internet.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Petite suite maintenant. Tu te souviens de NemesIIS, le ver et la fuite chez Trend Micro dont on parlait hier ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, et alors ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le département de la Justice américain enquête après la compromission de son système de communications d'urgence, d'après BleepingComputer et Forbes. L'attaque exploite NemesIIS, la CVE 2026 tiret 142748, et le framework ARTEX. Gambit Security a trouvé l'intrusion parce que des journaux d'ARTEX ont été exposés par erreur.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les attaquants qui fuitent leurs propres logs, c'est cocasse.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les journaux indiquent un accès à des bases qui contiendraient numéros de téléphone et SMS d'employés. Une source de Forbes évoque des données volées sur des agents des forces de l'ordre. Le DOJ dit à Reuters que c'est un système ancien en cours de retrait, mis hors ligne, sans perturbation significative.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Pour le contexte : SOCRadar cite 96 organisations touchées, Huntress au moins 3 395 serveurs, et Reuters environ 80 entités publiques américaines. Si t'as de l'IIS avec ASP.NET classique, vérifie le correctif de décembre et cherche des webshells.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Allez, une bonne nouvelle : Kubernetes 1.38, The Lotus of the Heart. 69 améliorations : 12 en Stable, 28 en Beta, 29 en Alpha.",
+      "style": "upbeat"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le plat de résistance, c'est quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les ressources au niveau Pod, spec.resources, et le redimensionnement sur place passent en Stable, activés par défaut sur les nœuds Linux. Les périphériques partitionnables de DRA aussi, et le streaming WebSocket de kubectl, du coup les feature gates serveur API et kubelet ne peuvent plus être désactivés.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc vérifie que tes proxys et load balancers gèrent WebSocket. Et le swap ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Lis bien le changement de comportement du swap avant de monter de version si tes nœuds utilisent LimitedSwap. Le workload-aware scheduling passe en Beta.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et l'autorisation conditionnelle en Alpha, ça sert à quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un autorisateur peut attacher des conditions, vérifiées une fois la modification visible. The New Stack l'illustre avec Cedar : un bot pourrait mettre à jour un déploiement seulement s'il n'y a pas de conteneur privilégié.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Intéressant. Moi ça me donne l'impression que ça pourrait remplacer RBAC plus admission policies un jour, mais c'est alpha, donc à suivre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deux brèves pour finir. D'abord GitHub : le 16 décembre, dégradation de certains services liée à une panne de Docker, avec des exécutions d'Actions affectées.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça a duré longtemps ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "À 21 h 41 UTC, c'était atténué avec reprise des exécutions touchées, et résolu à 21 h 48. L'analyse de cause racine viendra plus tard, on n'a que l'extrait de la page de statut. Leçon perso : si tes pipelines tirent depuis Docker Hub, un miroir ou un cache de registre évite de dépendre de lui. Et relance les jobs échoués de ce soir-là.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernier sujet, VirtualBox. Oracle a sorti la 7.2.24, dont le changelog ne contient que des correctifs de sécurité.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça sent pas bon, non ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Selon Korben, qui s'appuie sur Phoronix et des profils LinkedIn, l'architecte historique Knut St. Osmundsen aurait quitté Oracle en octobre, et le développeur des modules noyau Linux en novembre. Les commits mensuels passent de 378 en janvier à 4 en novembre. Un compte récent parle de licenciement de l'équipe, mais ce n'est pas confirmé.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et aucune fin de vie officielle. La dernière version avec autre chose que des correctifs de sécurité, c'est la 7.2.20 du 22 septembre.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le code de base reste en GPL v3, contrairement à l'Extension Pack. Ça reste utilisable et corrigé, mais le risque, c'est que les modules noyau ne compilent plus avec un nouveau noyau Linux. Pour un labo, je regarderais QEMU/KVM.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Patchez bien, et bon courage pour la journée.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Merci d'avoir écouté, et à demain.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Cisco, Redis, Dirty Wrap et Kubernetes 1.38",
+    "release_tag": "ep-2026-12-17",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-17/veille-2026-12-17.mp3",
+    "bytes": 5699757,
+    "duration_s": 712,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 46767,
+      "out": 5797,
+      "cost_usd": 0.245034
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7446,
+      "out": 6059,
+      "cost_usd": 0.09037
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 54922,
+      "out": 6873,
+      "cost_usd": 0.014420700000000002
+    }
+  }
+}

@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Wed, 16 Dec 2026 06:07:35 &#43;0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 06:04:55 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Cisco, Redis, Dirty Wrap et Kubernetes 1.38</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-17/</link>
+<guid isPermaLink="false">ep-2026-12-17</guid>
+<pubDate>Thu, 17 Dec 2026 06:04:55 &#43;0000</pubDate>
+<description>- Cisco ASA et FTD : CVE-2026-131524 (CVSS 10.0), faille VPN exploitée, quatre autres failles
+- Redis : comptes GitHub de deux ingénieurs détournés, clé de signature des paquets visée
+- Linux « Dirty Wrap » : CVE-2026-145930, root local via kTLS, exploit public
+- FortiWeb : CVE-2026-142383 (CVSS 9.8) exploitée pour créer des comptes admin
+- Oracle Database : Oracle24Shell, CVE-2026-127507 (CVSS 9.8), RCE avant authentification
+- SAP NetWeaver : CVE-2026-120017 exploitée, usurpation d&#39;utilisateurs via SAML
+- Mise à jour : NemesIIS, le département de la Justice américain confirme une intrusion
+- Kubernetes 1.38 : ressources au niveau Pod stables, autorisation conditionnelle en alpha
+- GitHub : services perturbés le 16 décembre à cause d&#39;une panne Docker, Actions touché
+- VirtualBox : activité de développement en chute, avenir incertain chez Oracle
+https://elohyrr.github.io/veille/jours/2026-12-17/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-17/veille-2026-12-17.mp3" length="5699757" type="audio/mpeg"/>
+<itunes:duration>00:11:52</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Vers IIS, agents IA et pannes en cascade</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-16/</link>
