@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 17 Dec 2026 06:04:55 &#43;0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 06:06:04 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>PHP, VMware, ServiceNow : une journée de correctifs</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-18/</link>
+<guid isPermaLink="false">ep-2026-12-18</guid>
+<pubDate>Fri, 18 Dec 2026 06:06:04 &#43;0000</pubDate>
+<description>- PHP 8.6.1, 8.5.14 et antérieures : failles critiques dans mod_php, vieilles de vingt ans
+- ServiceNow AI Platform : CVE-2026-138442 (CVSS 9.3), évasion de sandbox exploitée
+- Broadcom VMware : 13 failles corrigées, dont quatre critiques permettant une évasion de VM
+- Mise à jour : Redis confirme le vol de sauvegardes clients et change sa clé de signature APT
+- Mise à jour : IIS2Bleed (CVE-2026-145705) confirmée exploitée par Microsoft, ajoutée au KEV
+- CISA KEV : Barracuda ESG (CVE-2026-151754) et Drupal JSON:API (CVE-2026-154269) exploitées
+- Cdiscount : données personnelles et mots de passe de clients captés lors de la saisie
+- Booking.com : fuite chez un prestataire de vérification d&#39;identité
+- Alberta : le gouvernement confirme que des données de citoyens ont été consultées
+- Cloudflare : temps de réponse HTTP dégradés, correctif déployé le 18 décembre à 6 h UTC
+https://elohyrr.github.io/veille/jours/2026-12-18/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-18/veille-2026-12-18.mp3" length="5056749" type="audio/mpeg"/>
+<itunes:duration>00:10:32</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Cisco, Redis, Dirty Wrap et Kubernetes 1.38</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-17/</link>
