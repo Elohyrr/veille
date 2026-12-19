@@ -1,0 +1,518 @@
+{
+  "date": "2026-12-19",
+  "published_at": "2026-12-19T06:04:44Z",
+  "intro": "Journée dominée par les failles exploitées sur des équipements d'accès (SonicWall, Mitel, PingAM, Barracuda), deux cyberattaques visant l'énergie en Pologne et le détail de l'intrusion chez 1Password.",
+  "topics": [
+    {
+      "id": "2026-12-19/sonicwall-sma1000-cve-2026-152654",
+      "slug": "sonicwall-sma1000-cve-2026-152654",
+      "theme": "breach",
+      "title": "SonicWall SMA1000 : CVE-2026-152654, contournement d'authentification, exploitation suspectée",
+      "summary": "SonicWall a publié le 17 décembre un correctif pour CVE-2026-152654, un contournement d'authentification dans l'API REST de la console de gestion des SMA 1000 (6210, 7210, 8200v). Un attaquant distant non authentifié peut lire la configuration et modifier des paramètres de sécurité. Si SSH et l'interface de gestion sont joignables, il peut prendre le contrôle du système sous-jacent. L'éditeur parle de tentatives d'exploitation suspectées, mais non confirmées sur des systèmes clients. Les versions 12.4.x antérieures à 12.4.3-04052 sont concernées. Shadowserver recense près de 400 appliances SMA1000 exposées. Le CERT-FR a publié une alerte et rappelle qu'une interface de gestion ne doit jamais être exposée sur Internet. Sans mise à jour immédiate, SonicWall conseille de restreindre l'accès à la gestion et de bloquer SSH entrant. Il recommande aussi de chercher des traces de compromission : requêtes API suspectes, connexions SSH root depuis des adresses inconnues, clés autorisées inconnues, comptes ou tâches planifiées modifiés.",
+      "why_it_matters": "Si vous exploitez des SMA 1000, passez en 12.4.3-04052 ou plus tard sans attendre. Vérifiez que la gestion et SSH ne sont pas exposés, puis passez en revue les journaux et les clés SSH autorisées. Ces passerelles VPN ont déjà été exploitées plusieurs fois cette année.",
+      "sources": [
+        {
+          "article_id": "c159",
+          "feed": "BleepingComputer",
+          "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+          "key": "link:https://bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks"
+        },
+        {
+          "article_id": "c175",
+          "feed": "CERT-FR Alertes",
+          "title": "Vulnérabilité dans Sonicwall Secure Mobile Access 1000 (18 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/",
+          "key": "link:https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/mitel-micollab-huit-failles-exploitees",
+      "slug": "mitel-micollab-huit-failles-exploitees",
+      "theme": "breach",
+      "title": "Mitel MiCollab et MiVoice Business : huit failles exploitées, dont des RCE critiques",
+      "summary": "Mitel a confirmé jeudi que des attaquants exploitent huit vulnérabilités de MiCollab et de MiVoice Business Solution Virtual Instance. Cette confirmation intervient quelques jours après la publication d'un script de durcissement mis à jour. La liste inclut CVE-2026-146888 (CVSS 9.0), une injection de commandes dans le composant AWV exploitable sans authentification si l'on connaît l'identifiant d'une conférence active. Elle inclut aussi CVE-2026-146868 (CVSS 9.9), un envoi de fichier arbitraire dans MiCollab Client Service, et CVE-2026-146879, des identifiants codés en dur dans AWV. Les autres failles sont des injections de commandes ou SQL et une escalade de privilèges dans NuPoint Unified Messaging. Mitel a aussi corrigé d'autres failles découvertes en interne ou signalées par des chercheurs, dont trois injections de commandes non authentifiées dans NuPoint notées CVSS 10.0, 10.0 et 9.8. Selon Mitel, aucune de celles-ci n'est exploitée.",
+      "why_it_matters": "Si vous gérez de la téléphonie ou de la collaboration Mitel, appliquez les correctifs et le script de durcissement, et vérifiez que ces produits ne sont pas exposés sur Internet. Les failles NuPoint non exploitées sont tout aussi critiques et seront probablement ciblées ensuite.",
+      "sources": [
+        {
+          "article_id": "c073",
+          "feed": "The Hacker News",
+          "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+          "key": "link:https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/orlen-tauron-cyberattaques-pologne",
+      "slug": "orlen-tauron-cyberattaques-pologne",
+      "theme": "outage",
+      "title": "Pologne : cyberattaques contre Orlen (paiements en stations) et Tauron (données clients)",
+      "summary": "Deux grands groupes énergétiques polonais ont subi des cyberattaques jeudi. Orlen, qui exploite 3 500 stations-service dans sept pays, a annoncé une attaque sérieuse. Raffineries et installations ont continué à fonctionner, mais les paiements par carte en station ont été perturbés. La République tchèque et la Lituanie ont aussi été touchées. Orlen a repris la distribution dans ses dépôts, avec un retour progressif de ses systèmes. Selon Dark Reading, citant Reuters, il s'agirait d'un rançongiciel. Le raffinerie de Płock a été déconnectée des systèmes informatiques. Le ministre de l'Énergie dit qu'Orlen a désigné la Russie comme auteur probable, sans attribution définitive. Tauron a signalé un accès non autorisé aux systèmes de ses filiales de vente. Le service client a été coupé. Des données personnelles d'un nombre important de clients ont pu être obtenues. Tauron recommande de verrouiller son numéro PESEL. Le gouvernement ne voit aucun lien établi entre les deux attaques.",
+      "why_it_matters": "Un cas concret d'attaque informatique à effet physique : l'isolation IT/OT d'Orlen a protégé la production. Pour vos environnements industriels, vérifiez que cette séparation peut être actionnée rapidement. Si vous êtes client Tauron, soyez attentif au hameçonnage.",
+      "sources": [
+        {
+          "article_id": "c055",
+          "feed": "BleepingComputer",
+          "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+          "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+          "key": "link:https://bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales"
+        },
+        {
+          "article_id": "c040",
+          "feed": "Dark Reading",
+          "title": "Hackers Hit 2 Polish Energy Companies, Cause Disruption",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+          "key": "link:https://darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/1password-faux-entretien-rapport",
+      "slug": "1password-faux-entretien-rapport",
+      "theme": "breach",
+      "title": "1Password : un faux entretien d'embauche à l'origine du vol de données clients",
+      "summary": "1Password a publié deux rapports sur l'intrusion révélée le 25 novembre. Un faux recruteur a contacté un développeur sur LinkedIn et lui a fait exécuter un exercice de code piégé sur son ordinateur personnel le 14 novembre. L'attaquant a rebondi par une connexion SSH existante vers son poste Linux professionnel et volé un jeton GitHub CLI. Le 19 novembre, il a taggé un commit non relu comme release. Le pipeline l'a déployé, car les règles de tags n'imposaient pas de relecture. Le service a été annulé 24 minutes après sa mise en ligne. L'attaquant a aussi fait afficher des secrets dans les journaux CI, dont trois clés privées de GitHub App. Des lignes des tables users et file_references ont été téléchargées, uniquement dans l'environnement américain : noms, e-mails, paramètres SRP, jetons d'invitation et de récupération. 1Password affirme que les coffres chiffrés n'ont pas été pris. Il juge une assistance par IA plausible, sans preuve.",
+      "why_it_matters": "Le scénario touche toute équipe CI/CD : vérifiez que les règles de protection de tags et de branches s'appliquent au chemin de déploiement, pas seulement aux merges. Limitez l'usage des jetons GitHub à des réseaux connus et interdisez les sessions distantes vers les postes professionnels.",
+      "sources": [
+        {
+          "article_id": "c172",
+          "feed": "The Hacker News",
+          "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+          "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+          "key": "link:https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+        },
+        {
+          "article_id": "c107",
+          "feed": "SecurityWeek",
+          "title": "Fake Job Interview Led to 1Password Data Breach",
+          "url": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
+          "key": "link:https://securityweek.com/fake-job-interview-led-to-1password-data-breach"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/pingam-cve-2026-133146-exploitee",
+      "slug": "pingam-cve-2026-133146-exploitee",
+      "theme": "breach",
+      "title": "Ping Identity PingAM : CVE-2026-133146 (CVSS 9.5) exploitée, ajoutée au KEV",
+      "summary": "La CISA a ajouté jeudi CVE-2026-133146 (CVSS 9.5) à son catalogue KEV. Cette faille de validation incorrecte touche PingAM (ex-ForgeRock Access Management), les installations auto-hébergées par défaut et non durcies, quand l'auto-inscription est exposée dans le realm racine. Un attaquant peut enregistrer un nom d'utilisateur correspondant à une identité réservée et obtenir temporairement des droits élevés. Sont concernées les versions 7.0.0 à 8.1.1 selon des plages détaillées (par exemple 8.0.0 à 8.0.2 et 8.1.0 à 8.1.1). Aucune version corrigée n'est publiquement confirmée, l'avis de Ping Identity exigeant une connexion au support. La CISA fixe l'échéance au 20 décembre pour les agences fédérales et ne donne aucun détail sur l'exploitation. Début décembre, deux autres failles critiques de PingIDM avaient déjà été signalées comme exploitées.",
+      "why_it_matters": "Si vous hébergez PingAM, consultez l'avis éditeur via le support et désactivez ou restreignez l'auto-inscription dans le realm racine en attendant. Le durcissement de la configuration par défaut compte ici autant que la version.",
+      "sources": [
+        {
+          "article_id": "c136",
+          "feed": "SecurityWeek",
+          "title": "Critical Ping Identity Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+          "key": "link:https://securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/barracuda-esg-troisieme-faille-exploitee",
+      "slug": "barracuda-esg-troisieme-faille-exploitee",
+      "theme": "breach",
+      "title": "Mise à jour : Barracuda ESG, CVE-2026-151754 (CVSS 9.2), root obtenu sur des appliances",
+      "summary": "Barracuda a détaillé la faille CVE-2026-151754, une injection de commande non authentifiée dans l'interface web de l'Email Security Gateway. Elle vient du traitement des métadonnées d'e-mails stockées dans les journaux. D'après Mandiant, Barracuda l'a confirmée le 11 décembre et a livré un correctif cinq jours plus tard. Barracuda a constaté que des attaquants ont obtenu les droits root sur un nombre limité d'appliances, effacé des entrées de journaux et déposé des fichiers pour garder l'accès. Le correctif ne supprime pas ces modifications. Barracuda contacte les clients potentiellement touchés. Les firmwares 9.1.x et antérieurs doivent être mis à niveau manuellement. Censys compte environ 3 400 ESG avec services de messagerie accessibles. C'est la troisième faille ESG exploitée depuis novembre, et les correctifs de novembre ne la couvrent pas.",
+      "why_it_matters": "Appliquer le correctif ne suffit pas : si vous avez un ESG, considérez-le comme potentiellement compromis, cherchez fichiers inconnus et journaux effacés, et vérifiez que vous n'êtes pas en 9.1.x ou antérieur, qui ne reçoit pas le correctif automatiquement.",
+      "update_of": "2026-12-18/barracuda-esg-et-drupal-kev",
+      "what_is_new": "Détails sur la cause (journaux d'e-mails), obtention de root sur des appliances, correctif sans nettoyage et limite pour les firmwares 9.1.x et antérieurs.",
+      "sources": [
+        {
+          "article_id": "c160",
+          "feed": "SecurityWeek",
+          "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+          "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+          "key": "link:https://securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/azure-scan-securite-cause-panne",
+      "slug": "azure-scan-securite-cause-panne",
+      "theme": "outage",
+      "title": "Mise à jour : Azure, un scan de sécurité interne a déclenché la panne du 13 décembre",
+      "summary": "Microsoft a publié un rapport préliminaire sur la panne Azure des 13 et 14 décembre. Un scan de sécurité interne a révélé un bug dormant dans le Host Agent, qui surveille la santé des serveurs. Sa défaillance a conduit Azure à désactiver automatiquement des serveurs de stockage pour protéger les données. Plus de vingt-quatre services ont été touchés sur plusieurs régions, dont Key Vault, Kubernetes, DevOps, VMs et bases de données. Le scan s'est terminé environ une heure après le début, et la suite de la perturbation vient du temps de remise en ligne des serveurs. Plus de 99,9 % des données affectées sont redevenues accessibles en 11 heures environ, et l'impact a disparu après 18,5 heures. Microsoft n'a trouvé aucune activité malveillante et indique que la durabilité des données n'était pas en cause. Les nouveaux scans seront déployés par étapes et un correctif logiciel permanent est attendu en avril 2027.",
+      "why_it_matters": "La panne venait d'un composant de sécurité censé protéger, pas d'une attaque. Pour vos architectures Azure, un défaut de stockage a touché de nombreux services à la fois : revoyez vos dépendances communes et vos plans de reprise multi-régions.",
+      "update_of": "2026-12-16/azure-panne-rdagent-stockage-13-decembre",
+      "what_is_new": "Microsoft attribue la panne à un scan de sécurité interne ayant révélé un bug du Host Agent, avec des durées de rétablissement et un correctif permanent prévu en avril 2027.",
+      "sources": [
+        {
+          "article_id": "c127",
+          "feed": "SecurityWeek",
+          "title": "Microsoft Security Scan Triggered Major Azure Outage",
+          "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+          "key": "link:https://securityweek.com/microsoft-security-scan-triggered-major-azure-outage"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/litellm-proxy-failles-admin",
+      "slug": "litellm-proxy-failles-admin",
+      "theme": "breach",
+      "title": "LiteLLM proxy : cinq avis dont deux critiques (CVSS 9.9 et 9.8), vol de clés des fournisseurs d'IA",
+      "summary": "Les mainteneurs de LiteLLM, passerelle open source entre applications et fournisseurs de modèles, ont publié cinq avis de sécurité. Deux sont critiques (9.9 et 9.8). La faille 9.9 permet à un appelant avec n'importe quelle clé virtuelle de rediriger une requête vers une adresse de son choix. Il récupère alors la clé API du fournisseur et peut lire les variables d'environnement du proxy, dont la clé maître. La cause est une double lecture du corps de requête avec un Content-Type en casse mixte. Une seconde voie passe par les journaux de dépense, avec une injection dans la requête de base de données : création d'un utilisateur proxy_admin, puis exécution de commandes via un garde-fou custom_code. Deux avis de gravité haute portent sur la falsification des dépenses et sur les serveurs MCP OAuth. Les versions corrigées sont 1.108.33, 1.112.9, 1.113.7 et 1.114.1. La 1.114.0 est elle-même affectée.",
+      "why_it_matters": "Si vous utilisez LiteLLM, passez à l'une de ces versions, y compris si vous êtes déjà en 1.114.0. Faites aussi tourner la clé maître et les clés des fournisseurs si le proxy est accessible à des appelants peu fiables.",
+      "sources": [
+        {
+          "article_id": "c134",
+          "feed": "The Hacker News",
+          "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+          "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+          "key": "link:https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/quest-diagnostics-245-millions",
+      "slug": "quest-diagnostics-245-millions",
+      "theme": "leak",
+      "title": "Quest Diagnostics : 2,45 millions de patients touchés via la plateforme Quanum LSM",
+      "summary": "Quest Diagnostics a confirmé dans un 8-K auprès de la SEC qu'un accès non autorisé à sa plateforme Quanum Lab Services Manager, découvert le 21 octobre 2026, a exposé les données d'environ 2,45 millions de personnes. Cette plateforme sert aux prestataires de santé à commander des analyses et consulter des résultats. Selon les individus, les données incluent noms, coordonnées, genre, dates de naissance, numéros de sécurité sociale, analyses commandées, codes de diagnostic, résultats, noms de régimes d'assurance et identifiants d'adhérent. Quest notifie les personnes par courrier, informe les régulateurs et propose une surveillance d'identité via Kroll. La société indique que l'incident n'a pas perturbé matériellement ses activités et n'attend pas d'impact significatif.",
+      "why_it_matters": "Pas d'action technique directe, mais un rappel : les plateformes web partagées entre prestataires et laboratoires sont des cibles. Si vous traitez des données de santé, contrôlez les accès tiers à ces portails.",
+      "sources": [
+        {
+          "article_id": "c034",
+          "feed": "BleepingComputer",
+          "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+          "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+          "key": "link:https://bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19/cockroachdb-code-source-ferme",
+      "slug": "cockroachdb-code-source-ferme",
+      "theme": "new_tech",
+      "title": "CockroachDB : les nouvelles versions ne seront plus publiées en code source",
+      "summary": "Cockroach Labs annonce que les nouvelles versions de CockroachDB, ainsi que son moteur de stockage Pebble, ne seront plus publiées dans le dépôt public. Elles passent en développement privé. L'éditeur invoque la sécurité, car les modèles de langage analysent le code public à grande échelle, et l'incertitude juridique sur le droit d'auteur face aux reproductions par IA. Les termes de la CockroachDB Software License ne changent pas. L'ancien dépôt reste en ligne, mais ne sera plus maintenu ni mis à jour. L'entreprise affirme continuer à maintenir plusieurs bibliothèques Go open source (errors, apd, redact, datadriven) et à contribuer à Go. Une FAQ détaille la prise en charge des usages qui reposaient sur le code public, comme comprendre les internes ou déposer des tickets.",
+      "why_it_matters": "Si vous exploitez CockroachDB, vous ne pourrez plus auditer ni construire les nouvelles versions depuis les sources. Évaluez cette dépendance à un éditeur unique et les alternatives compatibles PostgreSQL. L'argument de la sécurité par fermeture du code reste contesté.",
+      "sources": [
+        {
+          "article_id": "c051",
+          "feed": "Hacker News (150+ pts)",
+          "title": "New versions of CockroachDB are going to be closed source",
+          "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+          "key": "link:https://cockroachlabs.com/blog/source-code-protection"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Failles sur les passerelles, faux recruteur et Azure en cause",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le samedi 19 décembre 2026, et ça, c'est La veille. Max, salut !",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille ! Au programme aujourd'hui, beaucoup de failles sur des équipements d'accès, deux attaques en Pologne, un faux recruteur chez 1Password, et deux suites de la semaine : Azure et Barracuda.",
+      "style": "relaxed, cheerful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On commence par SonicWall. Le 17 décembre, ils ont sorti un correctif pour la CVE 2026 tiret 152654, un contournement d'authentification dans l'API REST de la console de gestion des SMA 1000.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça permet quoi, concrètement ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un attaquant distant, sans authentification, peut lire la configuration et modifier des paramètres de sécurité. Et si SSH et l'interface de gestion sont joignables, il peut prendre la main sur le système sous-jacent. SonicWall parle de tentatives d'exploitation suspectées, mais pas confirmées chez des clients.",
+      "style": "serious, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et il y en a beaucoup d'exposés ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Shadowserver en recense près de 400. Les versions 12.4.x antérieures à 12.4.3-04052 sont concernées. Le CERT-FR rappelle qu'une interface de gestion ne doit jamais être sur Internet. Perso, je mettrais à jour tout de suite, et je irais voir les clés SSH autorisées et les connexions root inconnues.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, et ces passerelles VPN ont déjà été exploitées plusieurs fois cette année. Dans la même veine, Mitel : ils ont confirmé jeudi que huit vulnérabilités de MiCollab et MiVoice Business sont exploitées.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Huit, d'un coup ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui. Il y a la CVE 2026 tiret 146888, de score 9, une injection de commandes sans authentification si on connaît l'identifiant d'une conférence active. Et la CVE 2026 tiret 146868, à 9,9, un envoi de fichier arbitraire. Plus des identifiants codés en dur dans AWV.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des identifiants codés en dur, en 2026... Et les autres failles corrigées ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Mitel a aussi corrigé trois injections de commandes non authentifiées dans NuPoint, notées 10, 10 et 9,8. Selon eux, elles ne sont pas exploitées. Mais moi, je parierais qu'elles seront ciblées ensuite.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Donc patch, script de durcissement, et on ne l'expose pas sur Internet. Passons à la Pologne : deux grands groupes énergétiques ont été attaqués jeudi.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Orlen d'abord, 3 500 stations-service dans sept pays. Raffineries et installations ont continué à tourner, mais les paiements par carte en station ont été perturbés. La République tchèque et la Lituanie ont aussi été touchées.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On sait qui est derrière ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Selon Dark Reading, citant Reuters, ce serait un rançongiciel. Le ministre de l'Énergie dit qu'Orlen a désigné la Russie comme auteur probable, mais sans attribution définitive. La raffinerie de Płock a été déconnectée des systèmes informatiques, et Orlen a repris la distribution dans ses dépôts.",
+      "style": "measured"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Là, la séparation IT et OT a fait son boulot. Si tu as de l'industriel, vérifie que tu peux couper vite. Et Tauron ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Accès non autorisé aux systèmes de ses filiales de vente, service client coupé, et des données personnelles d'un nombre important de clients ont pu être obtenues. Ils recommandent de verrouiller son numéro PESEL. Le gouvernement ne voit aucun lien établi entre les deux attaques.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et si t'es client, attention au hameçonnage. Bon, passons à mon préféré du jour : 1Password, qui a publié deux rapports sur l'intrusion révélée le 25 novembre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le coup du faux recruteur ?",
+      "style": "amused, curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà. Un faux recruteur contacte un développeur sur LinkedIn, et lui fait exécuter un exercice de code piégé sur son ordinateur personnel, le 14 novembre. L'attaquant rebondit par une connexion SSH existante vers son poste Linux professionnel et vole un jeton GitHub CLI.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, et après il fait quoi avec un jeton ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le 19 novembre, il tague un commit non relu comme release. Le pipeline le déploie, parce que les règles de tags n'imposaient pas de relecture. Le service a été annulé 24 minutes après la mise en ligne. Il a aussi fait afficher des secrets dans les journaux CI, dont trois clés privées de GitHub App.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté données ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Des lignes des tables users et file_references, uniquement dans l'environnement américain : noms, e-mails, paramètres SRP, jetons d'invitation et de récupération. 1Password affirme que les coffres chiffrés n'ont pas été pris. Et ils jugent une assistance par IA plausible, sans preuve.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Leçon pour moi : les protections de tags doivent couvrir le chemin de déploiement, pas seulement les merges. Et pas de sessions distantes vers les postes pro.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On continue dans l'accès, avec PingAM. La CISA a ajouté jeudi la CVE 2026 tiret 133146, de score 9,5, à son catalogue KEV.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est quoi le principe ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une validation incorrecte. Sur les installations auto-hébergées par défaut et non durcies, quand l'auto-inscription est exposée dans le realm racine, on peut enregistrer un nom d'utilisateur correspondant à une identité réservée et obtenir temporairement des droits élevés. Versions 7.0.0 à 8.1.1.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le correctif ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Aucune version corrigée n'est publiquement confirmée, l'avis de Ping Identity demande une connexion au support. L'échéance CISA est le 20 décembre pour les agences fédérales. En attendant, désactive ou restreins l'auto-inscription. Et début décembre, deux autres failles critiques de PingIDM avaient déjà été signalées comme exploitées.",
+      "style": "wry"
+    },
+    {
+      "speaker": "Max",
+      "text": "Deux suites maintenant. Tu te souviens de Barracuda ESG, hier ? Il y a du neuf, et c'est pas joli.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Vas-y.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "La CVE 2026 tiret 151754, score 9,2, est une injection de commande non authentifiée dans l'interface web, via les métadonnées d'e-mails stockées dans les journaux. Des attaquants ont obtenu root sur un nombre limité d'appliances, effacé des entrées de journaux et déposé des fichiers pour garder l'accès.",
+      "style": "serious, explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le correctif nettoie ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Non, il ne supprime pas ces modifications. Les firmwares 9.1.x et antérieurs doivent être mis à niveau manuellement. Environ 3 400 ESG sont accessibles selon Censys. C'est la troisième faille ESG exploitée depuis novembre, et les correctifs de novembre ne la couvrent pas. Considère ton appliance comme potentiellement compromise.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et l'autre suite : la panne Azure du 13 décembre. Microsoft a publié un rapport préliminaire, et la cause est ironique.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Je sens l'ironie venir.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un scan de sécurité interne a révélé un bug dormant dans le Host Agent, qui surveille la santé des serveurs. Sa défaillance a conduit Azure à désactiver automatiquement des serveurs de stockage pour protéger les données. Plus de vingt-quatre services touchés, dont Key Vault, Kubernetes, DevOps et les VMs.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça a duré combien ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le scan s'est terminé environ une heure après le début, le reste vient du temps de remise en ligne. Plus de 99,9 % des données affectées étaient accessibles en 11 heures environ, et l'impact a disparu après 18,5 heures. Pas d'activité malveillante, et la durabilité des données n'était pas en cause. Correctif permanent attendu en avril 2027.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un composant de sécurité censé protéger, qui fait tomber tout le monde. Ça fait réfléchir sur les dépendances communes et les plans de reprise multi-régions.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Reste LiteLLM, la passerelle open source entre applications et fournisseurs de modèles. Cinq avis de sécurité, dont deux critiques, 9,9 et 9,8.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le 9,9 : un appelant avec n'importe quelle clé virtuelle peut rediriger une requête vers une adresse de son choix, récupérer la clé API du fournisseur et lire les variables d'environnement du proxy, dont la clé maître. La cause est une double lecture du corps de requête avec un Content-Type en casse mixte.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un souci de casse, sérieux ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Sérieux. Et une seconde voie passe par les journaux de dépense, avec une injection dans la requête de base de données : création d'un utilisateur proxy_admin, puis exécution de commandes via un garde-fou custom_code. Deux autres avis, de gravité haute, portent sur la falsification des dépenses et les serveurs MCP OAuth.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les versions corrigées sont 1.108.33, 1.112.9, 1.113.7 et 1.114.1. Attention, la 1.114.0 est elle-même affectée. Et fais tourner la clé maître et les clés des fournisseurs si le proxy est accessible à des appelants peu fiables.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Quest Diagnostics, maintenant. Dans un 8-K auprès de la SEC, ils confirment un accès non autorisé à leur plateforme Quanum Lab Services Manager, découvert le 21 octobre, qui a exposé les données d'environ 2,45 millions de personnes.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Quelles données ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Selon les individus : noms, coordonnées, dates de naissance, numéros de sécurité sociale, analyses commandées, codes de diagnostic, résultats, et infos d'assurance. Quest notifie par courrier et propose une surveillance d'identité via Kroll. Ils n'attendent pas d'impact significatif sur leurs activités.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas d'action technique directe, mais si tu traites des données de santé, regarde les accès tiers à ces portails partagés.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernier sujet : CockroachDB. Cockroach Labs annonce que les nouvelles versions, et le moteur de stockage Pebble, ne seront plus publiées dans le dépôt public. Elles passent en développement privé.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ah ! Et ils justifient ça comment ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Par la sécurité, parce que les modèles de langage analysent le code public à grande échelle, et par l'incertitude juridique sur le droit d'auteur face aux reproductions par IA. Les termes de la licence ne changent pas, l'ancien dépôt reste en ligne mais n'est plus maintenu. Ils continuent à maintenir quelques bibliothèques Go open source.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Moi, l'argument de la sécurité par la fermeture du code, ça me laisse sceptique, et il reste contesté. Mais si t'exploites CockroachDB, tu ne pourras plus auditer ni construire les nouvelles versions depuis les sources. À toi d'évaluer la dépendance à un éditeur unique.",
+      "style": "skeptical, relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Bon week-end à tous, et patchez bien.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "À demain !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "Failles sur les passerelles, faux recruteur et Azure en cause",
+    "release_tag": "ep-2026-12-19",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-19/veille-2026-12-19.mp3",
+    "bytes": 5027373,
+    "duration_s": 628,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 53214,
+      "out": 6100,
+      "cost_usd": 0.273852
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7803,
+      "out": 5498,
+      "cost_usd": 0.086188
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 49198,
+      "out": 7231,
+      "cost_usd": 0.013454899999999999
+    }
+  }
+}

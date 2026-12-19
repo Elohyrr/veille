@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Fri, 18 Dec 2026 06:06:04 &#43;0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 06:04:44 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Failles sur les passerelles, faux recruteur et Azure en cause</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-19/</link>
+<guid isPermaLink="false">ep-2026-12-19</guid>
+<pubDate>Sat, 19 Dec 2026 06:04:44 &#43;0000</pubDate>
+<description>- SonicWall SMA1000 : CVE-2026-152654, contournement d&#39;authentification, exploitation suspectée
+- Mitel MiCollab et MiVoice Business : huit failles exploitées, dont des RCE critiques
+- Pologne : cyberattaques contre Orlen (paiements en stations) et Tauron (données clients)
+- 1Password : un faux entretien d&#39;embauche à l&#39;origine du vol de données clients
+- Ping Identity PingAM : CVE-2026-133146 (CVSS 9.5) exploitée, ajoutée au KEV
+- Mise à jour : Barracuda ESG, CVE-2026-151754 (CVSS 9.2), root obtenu sur des appliances
+- Mise à jour : Azure, un scan de sécurité interne a déclenché la panne du 13 décembre
+- LiteLLM proxy : cinq avis dont deux critiques (CVSS 9.9 et 9.8), vol de clés des fournisseurs d&#39;IA
+- Quest Diagnostics : 2,45 millions de patients touchés via la plateforme Quanum LSM
+- CockroachDB : les nouvelles versions ne seront plus publiées en code source
+https://elohyrr.github.io/veille/jours/2026-12-19/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-19/veille-2026-12-19.mp3" length="5027373" type="audio/mpeg"/>
+<itunes:duration>00:10:28</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>PHP, VMware, ServiceNow : une journée de correctifs</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-18/</link>

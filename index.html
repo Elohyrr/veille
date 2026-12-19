@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vendredi 18 décembre 2026 — La veille</title>
+<title>samedi 19 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,183 +18,188 @@
 <main>
 
 
-<h1>vendredi 18 décembre 2026</h1>
+<h1>samedi 19 décembre 2026</h1>
 <p class="meta">10 sujets · lecture estimée : 9 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 11 min · PHP, VMware, ServiceNow : une journée de correctifs</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-18/veille-2026-12-18.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-18/veille-2026-12-18.mp3" download>Télécharger le MP3</a> <span class="muted">(5,1 Mo)</span></p>
+<p><strong>Écouter</strong> · 10 min · Failles sur les passerelles, faux recruteur et Azure en cause</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-19/veille-2026-12-19.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-19/veille-2026-12-19.mp3" download>Télécharger le MP3</a> <span class="muted">(5,0 Mo)</span></p>
 </section>
 
-<p class="intro">Journée chargée côté correctifs : PHP mod_php, VMware et ServiceNow, avec plusieurs failles déjà exploitées. Côté incidents, une brèche chez Redis et des fuites de données à grande échelle.</p>
+<p class="intro">Journée dominée par les failles exploitées sur des équipements d&#39;accès (SonicWall, Mitel, PingAM, Barracuda), deux cyberattaques visant l&#39;énergie en Pologne et le détail de l&#39;intrusion chez 1Password.</p>
 
 <nav class="toc" aria-label="Sommaire">
-<section class="toc-group t-outage">
-<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
 <ul>
-<li><a href="#cloudflare-latence-http-18-decembre">Cloudflare : temps de réponse HTTP dégradés, correctif déployé le 18 décembre à 6 h UTC</a></li>
+<li><a href="#cockroachdb-code-source-ferme">CockroachDB : les nouvelles versions ne seront plus publiées en code source</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
+<ul>
+<li><a href="#orlen-tauron-cyberattaques-pologne">Pologne : cyberattaques contre Orlen (paiements en stations) et Tauron (données clients)</a></li>
+<li><a href="#azure-scan-securite-cause-panne">Mise à jour : Azure, un scan de sécurité interne a déclenché la panne du 13 décembre</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
 <h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
 <ul>
-<li><a href="#php-mod-php-failles-critiques">PHP 8.6.1, 8.5.14 et antérieures : failles critiques dans mod_php, vieilles de vingt ans</a></li>
-<li><a href="#servicenow-cve-2026-138442-exploitee">ServiceNow AI Platform : CVE-2026-138442 (CVSS 9.3), évasion de sandbox exploitée</a></li>
-<li><a href="#vmware-13-failles-evasion-vm">Broadcom VMware : 13 failles corrigées, dont quatre critiques permettant une évasion de VM</a></li>
-<li><a href="#redis-donnees-clients-exposees">Mise à jour : Redis confirme le vol de sauvegardes clients et change sa clé de signature APT</a></li>
-<li><a href="#iis2bleed-exploitee-kev">Mise à jour : IIS2Bleed (CVE-2026-145705) confirmée exploitée par Microsoft, ajoutée au KEV</a></li>
-<li><a href="#barracuda-esg-et-drupal-kev">CISA KEV : Barracuda ESG (CVE-2026-151754) et Drupal JSON:API (CVE-2026-154269) exploitées</a></li>
+<li><a href="#sonicwall-sma1000-cve-2026-152654">SonicWall SMA1000 : CVE-2026-152654, contournement d&#39;authentification, exploitation suspectée</a></li>
+<li><a href="#mitel-micollab-huit-failles-exploitees">Mitel MiCollab et MiVoice Business : huit failles exploitées, dont des RCE critiques</a></li>
+<li><a href="#1password-faux-entretien-rapport">1Password : un faux entretien d&#39;embauche à l&#39;origine du vol de données clients</a></li>
+<li><a href="#pingam-cve-2026-133146-exploitee">Ping Identity PingAM : CVE-2026-133146 (CVSS 9.5) exploitée, ajoutée au KEV</a></li>
+<li><a href="#barracuda-esg-troisieme-faille-exploitee">Mise à jour : Barracuda ESG, CVE-2026-151754 (CVSS 9.2), root obtenu sur des appliances</a></li>
+<li><a href="#litellm-proxy-failles-admin">LiteLLM proxy : cinq avis dont deux critiques (CVSS 9.9 et 9.8), vol de clés des fournisseurs d&#39;IA</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">1</span></h2>
 <ul>
-<li><a href="#cdiscount-mots-de-passe-captes">Cdiscount : données personnelles et mots de passe de clients captés lors de la saisie</a></li>
-<li><a href="#booking-prestataire-verification-identite">Booking.com : fuite chez un prestataire de vérification d&#39;identité</a></li>
-<li><a href="#alberta-cyberattaque-donnees-citoyens">Alberta : le gouvernement confirme que des données de citoyens ont été consultées</a></li>
+<li><a href="#quest-diagnostics-245-millions">Quest Diagnostics : 2,45 millions de patients touchés via la plateforme Quanum LSM</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="cloudflare-latence-http-18-decembre" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Cloudflare : temps de réponse HTTP dégradés, correctif déployé le 18 décembre à 6 h UTC</h3>
+<article id="cockroachdb-code-source-ferme" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>CockroachDB : les nouvelles versions ne seront plus publiées en code source</h3>
 
-<p>Cloudflare enquête depuis le 17 décembre à 17 h 15 UTC sur une hausse des temps de réponse HTTP. Le 18 décembre à 2 h 33 UTC, l&#39;incident est identifié et un correctif doit être déployé à partir de 6 h UTC. Pendant le déploiement, une petite part des requêtes peut mettre de 2 à 10 secondes à commencer à répondre, y compris pour du contenu en cache. Des codes 499 peuvent apparaître dans les journaux, lorsque des visiteurs à délai court abandonnent la requête. Un visiteur qui réessaie obtient une réponse. La cause n&#39;est pas indiquée dans l&#39;extrait.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos services passent par Cloudflare, des pics de 499 et de latence dans vos journaux ce matin peuvent venir de là, pas de votre origine. Évitez de déclencher des actions correctives côté serveur avant de comparer avec la page de statut.</p></div>
+<p>Cockroach Labs annonce que les nouvelles versions de CockroachDB, ainsi que son moteur de stockage Pebble, ne seront plus publiées dans le dépôt public. Elles passent en développement privé. L&#39;éditeur invoque la sécurité, car les modèles de langage analysent le code public à grande échelle, et l&#39;incertitude juridique sur le droit d&#39;auteur face aux reproductions par IA. Les termes de la CockroachDB Software License ne changent pas. L&#39;ancien dépôt reste en ligne, mais ne sera plus maintenu ni mis à jour. L&#39;entreprise affirme continuer à maintenir plusieurs bibliothèques Go open source (errors, apd, redact, datadriven) et à contribuer à Go. Une FAQ détaille la prise en charge des usages qui reposaient sur le code public, comme comprendre les internes ou déposer des tickets.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez CockroachDB, vous ne pourrez plus auditer ni construire les nouvelles versions depuis les sources. Évaluez cette dépendance à un éditeur unique et les alternatives compatibles PostgreSQL. L&#39;argument de la sécurité par fermeture du code reste contesté.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.cloudflarestatus.com/incidents/kd9clyqk8rp5" rel="noopener nofollow">Increased HTTP Response Times</a> <span class="feed">Cloudflare Status</span></li>
+<li><a href="https://www.cockroachlabs.com/blog/source-code-protection/" rel="noopener nofollow">New versions of CockroachDB are going to be closed source</a> <span class="feed">Hacker News (150&#43; pts)</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="php-mod-php-failles-critiques" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>PHP 8.6.1, 8.5.14 et antérieures : failles critiques dans mod_php, vieilles de vingt ans</h3>
+<article id="orlen-tauron-cyberattaques-pologne" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Pologne : cyberattaques contre Orlen (paiements en stations) et Tauron (données clients)</h3>
 
-<p>L&#39;équipe PHP a corrigé 15 failles dans toutes les versions supportées, dont cinq jugées critiques. Les correctifs sont dans PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1. Deux failles critiques touchent uniquement PHP exécuté comme module Apache (mod_php) : CVE-2026-151113 (CVSS 9.2), un use-after-free déclenché quand Apache redirige en interne une requête vers un autre gestionnaire PHP, et CVE-2026-150630 (CVSS 9.2), une corruption mémoire liée à virtual() ou aux Server Side Includes. Elles remontent à PHP 4.4.1 et 5.0.5 pour la première, PHP 4.3.4 pour la seconde. Une exécution de commandes a été démontrée dans les deux cas, mais l&#39;attaque doit contourner l&#39;ASLR. PHP-FPM et PHP-CGI ne sont pas concernés par ces deux failles. Trois autres failles critiques figurent dans la liste : CVE-2026-151070 (CVSS 9.3), une injection SQL liée au jeu de caractères gb18030 avec MySQL, CVE-2026-128988 (CVSS 9.2), une injection de commandes via l&#39;échappement shell avec des jeux de caractères hérités, et CVE-2026-150691 (CVSS 9.2), une corruption mémoire dans le JIT. Selon The Hacker News, aucun avis ne signale d&#39;attaque. L&#39;équipe PHP précise que les failles critiques exigent une configuration non par défaut ou peu courante.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous faites tourner PHP en mod_php sous Apache, mettez à jour vers l&#39;une des versions corrigées. Contournement temporaire pour CVE-2026-151113 : des pages d&#39;erreur statiques ou intégrées à Apache, qui ne couvrent pas tous les chemins d&#39;exploitation. Les failles d&#39;injection (SQL et shell) ne dépendent pas de mod_php : toute stack PHP doit être mise à jour.</p></div>
+<p>Deux grands groupes énergétiques polonais ont subi des cyberattaques jeudi. Orlen, qui exploite 3 500 stations-service dans sept pays, a annoncé une attaque sérieuse. Raffineries et installations ont continué à fonctionner, mais les paiements par carte en station ont été perturbés. La République tchèque et la Lituanie ont aussi été touchées. Orlen a repris la distribution dans ses dépôts, avec un retour progressif de ses systèmes. Selon Dark Reading, citant Reuters, il s&#39;agirait d&#39;un rançongiciel. Le raffinerie de Płock a été déconnectée des systèmes informatiques. Le ministre de l&#39;Énergie dit qu&#39;Orlen a désigné la Russie comme auteur probable, sans attribution définitive. Tauron a signalé un accès non autorisé aux systèmes de ses filiales de vente. Le service client a été coupé. Des données personnelles d&#39;un nombre important de clients ont pu être obtenues. Tauron recommande de verrouiller son numéro PESEL. Le gouvernement ne voit aucun lien établi entre les deux attaques.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un cas concret d&#39;attaque informatique à effet physique : l&#39;isolation IT/OT d&#39;Orlen a protégé la production. Pour vos environnements industriels, vérifiez que cette séparation peut être actionnée rapidement. Si vous êtes client Tauron, soyez attentif au hameçonnage.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/" rel="noopener nofollow">PHP fixes two critical RCE flaws in Apache mod_php</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" rel="noopener nofollow">PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" rel="noopener nofollow">Polish energy giants hit by cyberattacks disrupting gas station sales</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" rel="noopener nofollow">Hackers Hit 2 Polish Energy Companies, Cause Disruption</a> <span class="feed">Dark Reading</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="servicenow-cve-2026-138442-exploitee" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>ServiceNow AI Platform : CVE-2026-138442 (CVSS 9.3), évasion de sandbox exploitée</h3>
-
-<p>ServiceNow a publié des correctifs pour trois failles de sa AI Platform, dont CVE-2026-138442 (CVSS 9.3). C&#39;est une évasion du bac à sable de scripts qui permet à un utilisateur non authentifié d&#39;exécuter du code arbitraire. Selon la description sur CVE.org, ServiceNow a détecté une exploitation limitée avant la correction et a prévenu directement les clients touchés. L&#39;éditeur n&#39;a pas précisé quand les attaques ont commencé, combien d&#39;organisations sont concernées ni si elles ont réussi. Les instances hébergées ont été mises à jour. Le correctif a été fourni aux partenaires et aux clients en auto-hébergement. Deux autres failles sont corrigées : CVE-2026-133518 (CVSS 6.9), un défaut de contrôle d&#39;accès, et CVE-2026-129922 (CVSS 8.7), un XSS. Les versions corrigées incluent par exemple Zurich Patch 12a W48, Australia Patch 5b W48 ou Brazil Patch 2 W46 et suivantes.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez ServiceNow en auto-hébergement, appliquez sans attendre la version corrigée correspondant à votre branche : la faille est exploitée et ne demande aucune authentification. Les instances hébergées sont déjà patchées. Vérifiez aussi les journaux d&#39;activité des scripts sur la période récente.</p></div>
+<article id="azure-scan-securite-cause-panne" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Azure, un scan de sécurité interne a déclenché la panne du 13 décembre</h3>
+<p class="update"><a href="jours/2026-12-16/#azure-panne-rdagent-stockage-13-decembre">Mise à jour du 16 décembre</a> : Microsoft attribue la panne à un scan de sécurité interne ayant révélé un bug du Host Agent, avec des durées de rétablissement et un correctif permanent prévu en avril 2027.</p>
+<p>Microsoft a publié un rapport préliminaire sur la panne Azure des 13 et 14 décembre. Un scan de sécurité interne a révélé un bug dormant dans le Host Agent, qui surveille la santé des serveurs. Sa défaillance a conduit Azure à désactiver automatiquement des serveurs de stockage pour protéger les données. Plus de vingt-quatre services ont été touchés sur plusieurs régions, dont Key Vault, Kubernetes, DevOps, VMs et bases de données. Le scan s&#39;est terminé environ une heure après le début, et la suite de la perturbation vient du temps de remise en ligne des serveurs. Plus de 99,9 % des données affectées sont redevenues accessibles en 11 heures environ, et l&#39;impact a disparu après 18,5 heures. Microsoft n&#39;a trouvé aucune activité malveillante et indique que la durabilité des données n&#39;était pas en cause. Les nouveaux scans seront déployés par étapes et un correctif logiciel permanent est attendu en avril 2027.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La panne venait d&#39;un composant de sécurité censé protéger, pas d&#39;une attaque. Pour vos architectures Azure, un défaut de stockage a touché de nombreux services à la fois : revoyez vos dépendances communes et vos plans de reprise multi-régions.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" rel="noopener nofollow">Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/" rel="noopener nofollow">Microsoft Security Scan Triggered Major Azure Outage</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="vmware-13-failles-evasion-vm" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Broadcom VMware : 13 failles corrigées, dont quatre critiques permettant une évasion de VM</h3>
+<article id="sonicwall-sma1000-cve-2026-152654" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>SonicWall SMA1000 : CVE-2026-152654, contournement d&#39;authentification, exploitation suspectée</h3>
 
-<p>Broadcom a publié jeudi des correctifs pour 13 vulnérabilités dans VMware ESX, vCenter, Workstation, Fusion et Remote Console. Quatre sont critiques (CVSS 9.3) : CVE-2026-149556, un débordement dans l&#39;adaptateur graphique SVGA d&#39;ESX, Workstation et Fusion, qui permet à un administrateur local d&#39;une VM avec accélération 3D d&#39;exécuter du code sur l&#39;hôte ; CVE-2026-149557, dans les dossiers partagés 9PFS (désactivé par défaut) ; CVE-2026-149558, dans l&#39;adaptateur VMXNET3 ; et CVE-2026-149568, exploitable en faisant ouvrir un lien forgé. Broadcom qualifie CVE-2026-149556 d&#39;évasion de VM et indique que désactiver la 3D peut réduire l&#39;exposition, au prix d&#39;un redémarrage de l&#39;invité. Côté vCenter, CVE-2026-149565 (CVSS 8.8) est une injection de commandes dans le flux SMB de sauvegarde, exploitable avec un accès en écriture au dépôt de sauvegarde. Correctifs : ESXi 8.0 U3m, vCenter 8.0 U3n, 9.1.2.0100 pour la branche 9.1. Pour VCF et vSphere Foundation 9.0, le correctif vCenter est encore en attente.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les hyperviseurs ESX et vCenter sont des cibles de choix. Mettez à jour ESX et vCenter, désactivez la 3D sur les VM qui n&#39;en ont pas besoin et restreignez l&#39;écriture sur le dépôt de sauvegarde vCenter. Pour vCenter 9.0, aucun correctif n&#39;est disponible : appliquez au moins la restriction d&#39;accès recommandée.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html" rel="noopener nofollow">Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="redis-donnees-clients-exposees" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Redis confirme le vol de sauvegardes clients et change sa clé de signature APT</h3>
-<p class="update"><a href="jours/2026-12-17/#redis-comptes-github-compromis">Mise à jour du 17 décembre</a> : Redis confirme le vol de 8,4 Mo de sauvegardes de 26 bases clientes, la compromission initiale le 13 décembre et le remplacement de la clé de signature APT.</p>
-<p>Redis a détaillé l&#39;incident touchant son infrastructure de développement et de publication. La compromission initiale date du 13 décembre. Le lendemain, l&#39;attaquant a utilisé des jetons GitHub pour ajouter des workflows malveillants à des dépôts publics et internes. Redis confirme que ces workflows ont exposé un nombre limité d&#39;identifiants. L&#39;attaquant a récupéré 8,4 Mo de sauvegardes issues de 26 bases Redis d&#39;entrée de gamme, achetées via des services tiers et hébergées dans le stockage géré par Redis. Neuf dépôts publics contiennent des workflows malveillants, dont Redis Search, RedisJSON et Redis Time Series. Selon StepSecurity, deux workflows visaient un environnement de build ayant accès à la clé privée de signature du dépôt APT. Redis a remplacé la clé de signature et demande de retirer l&#39;ancienne clé de confiance pour les dépôts APT et RPM. Redis n&#39;a trouvé aucune altération des paquets ni des images de conteneur, et les bibliothèques clientes officielles ne sont pas touchées. StepSecurity n&#39;a vu aucun usage de la clé volée.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous installez Redis depuis ses dépôts APT ou RPM officiels, supprimez l&#39;ancienne clé de confiance et configurez la nouvelle en suivant les consignes de Redis. Si vous avez installé ou mis à jour Redis depuis le 14 décembre, suivez le guide d&#39;incident de l&#39;éditeur.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/" rel="noopener nofollow">Redis suffers security breach exposing customer database backups</a> <span class="feed">BleepingComputer</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="iis2bleed-exploitee-kev" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : IIS2Bleed (CVE-2026-145705) confirmée exploitée par Microsoft, ajoutée au KEV</h3>
-<p class="update"><a href="jours/2026-12-12/#nemesiis-iis2bleed-sondage">Mise à jour du 12 décembre</a> : Microsoft confirme l&#39;exploitation le 16 décembre et la CISA ajoute la faille au KEV.</p>
-<p>Microsoft a mis à jour son avis le 16 décembre pour indiquer qu&#39;elle dispose de preuves fiables d&#39;exploitation de CVE-2026-145705 (CVSS 7.5), surnommée IIS2Bleed. La CISA l&#39;a ajoutée au KEV, avec une échéance au 19 décembre pour les agences fédérales. La faille est une lecture hors limites dans HTTP.sys, corrigée au Patch Tuesday de décembre. Elle permet à un attaquant distant non authentifié de lire la mémoire heap d&#39;un processus privilégié. Les chercheurs qui ont publié les détails le 8 décembre évoquent des fuites de machineKeys, de chaînes de connexion et de fichiers en cache. Ils notent qu&#39;une machineKey volée peut mener à une exécution de code via la désérialisation du ViewState ASP.NET. Selon ConnectWise, les sondages ont commencé le 11 décembre. Si le correctif est impossible, SecurityWeek mentionne la désactivation temporaire de HTTP/2 et HTTP/3 dans HTTP.sys, au risque de casser les services qui en dépendent.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez des serveurs IIS, appliquez le Patch Tuesday de décembre en priorité. Après exploitation possible, recherchez des intrusions et renouvelez les secrets exposés, notamment les machineKeys ASP.NET et les chaînes de connexion. Limitez l&#39;accès aux réseaux de confiance.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/" rel="noopener nofollow">Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability</a> <span class="feed">SecurityWeek</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="barracuda-esg-et-drupal-kev" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>CISA KEV : Barracuda ESG (CVE-2026-151754) et Drupal JSON:API (CVE-2026-154269) exploitées</h3>
-
-<p>La CISA a ajouté deux failles à son catalogue des vulnérabilités exploitées, d&#39;après de courts descriptifs seulement. CVE-2026-151754 touche Barracuda Email Security Gateway : une injection de commandes système permet à un attaquant distant non authentifié ayant accès à l&#39;interface web d&#39;exécuter des commandes, avec possible accès root à l&#39;appliance. CVE-2026-154269 concerne Drupal Core : un défaut d&#39;autorisation dans le composant JSON:API n&#39;applique pas assez les restrictions d&#39;accès sur certaines données. Un attaquant distant non authentifié pourrait accéder à des informations normalement restreintes. Les extraits ne donnent ni scores CVSS ni versions corrigées.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez Drupal avec JSON:API ou une appliance Barracuda ESG, consultez les avis des éditeurs et appliquez les correctifs. Pour Barracuda, ne laissez pas l&#39;interface web accessible depuis Internet. Les détails de version ne figurent pas dans nos sources.</p></div>
+<p>SonicWall a publié le 17 décembre un correctif pour CVE-2026-152654, un contournement d&#39;authentification dans l&#39;API REST de la console de gestion des SMA 1000 (6210, 7210, 8200v). Un attaquant distant non authentifié peut lire la configuration et modifier des paramètres de sécurité. Si SSH et l&#39;interface de gestion sont joignables, il peut prendre le contrôle du système sous-jacent. L&#39;éditeur parle de tentatives d&#39;exploitation suspectées, mais non confirmées sur des systèmes clients. Les versions 12.4.x antérieures à 12.4.3-04052 sont concernées. Shadowserver recense près de 400 appliances SMA1000 exposées. Le CERT-FR a publié une alerte et rappelle qu&#39;une interface de gestion ne doit jamais être exposée sur Internet. Sans mise à jour immédiate, SonicWall conseille de restreindre l&#39;accès à la gestion et de bloquer SSH entrant. Il recommande aussi de chercher des traces de compromission : requêtes API suspectes, connexions SSH root depuis des adresses inconnues, clés autorisées inconnues, comptes ou tâches planifiées modifiés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez des SMA 1000, passez en 12.4.3-04052 ou plus tard sans attendre. Vérifiez que la gestion et SSH ne sont pas exposés, puis passez en revue les journaux et les clés SSH autorisées. Ces passerelles VPN ont déjà été exploitées plusieurs fois cette année.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" rel="noopener nofollow">CVE-2026-151754 — Barracuda Email Security Gateway OS Command Injection Vulnerability</a> <span class="feed">CISA KEV</span></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269" rel="noopener nofollow">CVE-2026-154269 — Drupal Core Missing Authorization Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" rel="noopener nofollow">SonicWall warns of critical SMA1000 flaw targeted in attacks</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/" rel="noopener nofollow">Vulnérabilité dans Sonicwall Secure Mobile Access 1000 (18 décembre 2026)</a> <span class="feed">CERT-FR Alertes</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="cdiscount-mots-de-passe-captes" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Cdiscount : données personnelles et mots de passe de clients captés lors de la saisie</h3>
+<article id="mitel-micollab-huit-failles-exploitees" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mitel MiCollab et MiVoice Business : huit failles exploitées, dont des RCE critiques</h3>
 
-<p>Cdiscount confirme un incident de cybersécurité ayant pu exposer des données de certains clients. La notification a été révélée par FrenchBreaches le 15 décembre. Selon Cdiscount, des informations saisies sur son site ont pu être captées par un tiers, sans intrusion dans son système d&#39;information. Les données concernées sont le nom, le prénom, la date de naissance, l&#39;adresse postale, l&#39;adresse e-mail et le mot de passe. Les données bancaires ne sont pas touchées. L&#39;enseigne dit avoir sécurisé le site et réinitialisé les mots de passe concernés. Le nombre de clients touchés, la date de début, la durée et le mode opératoire ne sont pas communiqués. L&#39;incident sera notifié à la CNIL.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez un compte Cdiscount, changez le mot de passe partout où il est réutilisé, d&#39;abord sur la messagerie, et méfiez-vous des messages de phishing se faisant passer pour Cdiscount ou des transporteurs. Le mode opératoire n&#39;est pas précisé : on ne peut pas en tirer de conclusion technique.</p></div>
+<p>Mitel a confirmé jeudi que des attaquants exploitent huit vulnérabilités de MiCollab et de MiVoice Business Solution Virtual Instance. Cette confirmation intervient quelques jours après la publication d&#39;un script de durcissement mis à jour. La liste inclut CVE-2026-146888 (CVSS 9.0), une injection de commandes dans le composant AWV exploitable sans authentification si l&#39;on connaît l&#39;identifiant d&#39;une conférence active. Elle inclut aussi CVE-2026-146868 (CVSS 9.9), un envoi de fichier arbitraire dans MiCollab Client Service, et CVE-2026-146879, des identifiants codés en dur dans AWV. Les autres failles sont des injections de commandes ou SQL et une escalade de privilèges dans NuPoint Unified Messaging. Mitel a aussi corrigé d&#39;autres failles découvertes en interne ou signalées par des chercheurs, dont trois injections de commandes non authentifiées dans NuPoint notées CVSS 10.0, 10.0 et 9.8. Selon Mitel, aucune de celles-ci n&#39;est exploitée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous gérez de la téléphonie ou de la collaboration Mitel, appliquez les correctifs et le script de durcissement, et vérifiez que ces produits ne sont pas exposés sur Internet. Les failles NuPoint non exploitées sont tout aussi critiques et seront probablement ciblées ensuite.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" rel="noopener nofollow">Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="1password-faux-entretien-rapport" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>1Password : un faux entretien d&#39;embauche à l&#39;origine du vol de données clients</h3>
+
+<p>1Password a publié deux rapports sur l&#39;intrusion révélée le 25 novembre. Un faux recruteur a contacté un développeur sur LinkedIn et lui a fait exécuter un exercice de code piégé sur son ordinateur personnel le 14 novembre. L&#39;attaquant a rebondi par une connexion SSH existante vers son poste Linux professionnel et volé un jeton GitHub CLI. Le 19 novembre, il a taggé un commit non relu comme release. Le pipeline l&#39;a déployé, car les règles de tags n&#39;imposaient pas de relecture. Le service a été annulé 24 minutes après sa mise en ligne. L&#39;attaquant a aussi fait afficher des secrets dans les journaux CI, dont trois clés privées de GitHub App. Des lignes des tables users et file_references ont été téléchargées, uniquement dans l&#39;environnement américain : noms, e-mails, paramètres SRP, jetons d&#39;invitation et de récupération. 1Password affirme que les coffres chiffrés n&#39;ont pas été pris. Il juge une assistance par IA plausible, sans preuve.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le scénario touche toute équipe CI/CD : vérifiez que les règles de protection de tags et de branches s&#39;appliquent au chemin de déploiement, pas seulement aux merges. Limitez l&#39;usage des jetons GitHub à des réseaux connus et interdisez les sessions distantes vers les postes professionnels.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.universfreebox.com/article/603074/fuite-de-donnees-chez-cdiscount-des-informations-personnelles-et-des-mots-de-passe-exposes" rel="noopener nofollow">Fuite de données chez Cdiscount : des informations personnelles et des mots de passe exposés</a> <span class="feed">Univers Freebox</span></li>
-<li><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPamo4RWZmOW9zWmlmeEpkbEFIR202Szc4QjBRSGtJTGFmWGFlTUhCM25IVVllWXRVQnE0cW9NSDBWTWZHY2NLRy1ROWxpS3RnV1prZHg4ME04SkgyaHFSVmd5VXdDVlVJWEVoRXlVY3BEdHVBelB3RXI5RTU0THQxSGhGNW1VRnZLMlNZUzBORmUtWHlNNkhUSW4xeFBfNUl6am1SdUhrcHEtX2RZaWlVSldqeVVoTGl0ZXdVYWpNTWJmeEhDUlA0?oc=5" rel="noopener nofollow">Après la cyberattaque contre Cdiscount, quelles conséquences pour les clients ? - ici.fr</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html" rel="noopener nofollow">1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/" rel="noopener nofollow">Fake Job Interview Led to 1Password Data Breach</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="booking-prestataire-verification-identite" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Booking.com : fuite chez un prestataire de vérification d&#39;identité</h3>
+<article id="pingam-cve-2026-133146-exploitee" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Ping Identity PingAM : CVE-2026-133146 (CVSS 9.5) exploitée, ajoutée au KEV</h3>
 
-<p>Booking.com avertit d&#39;une fuite chez un prestataire tiers de vérification d&#39;identité. Selon les notifications vues par BleepingComputer, des tiers non autorisés ont pu accéder à des informations soumises lors de la vérification : données issues de pièces d&#39;identité, images envoyées et résultats des vérifications. Booking.com affirme que ses propres systèmes ne sont pas touchés. Le prestataire, qui n&#39;est pas nommé, aurait mené l&#39;enquête, remédié et contenu l&#39;incident. On ne sait pas quand la brèche a eu lieu, combien de personnes sont concernées ni si voyageurs, partenaires hébergeurs ou les deux sont touchés. BleepingComputer rappelle que Hostelworld a signalé la veille une brèche après exploitation d&#39;une vulnérabilité, avec des tentatives de phishing par WhatsApp rapportées par des clients.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les pièces d&#39;identité exposées servent à l&#39;usurpation d&#39;identité et à un phishing très ciblé. Si vous avez reçu cette notification, méfiez-vous des demandes de virement ou d&#39;informations personnelles, utilisez des mots de passe uniques et surveillez vos relevés. Cas typique de risque lié aux sous-traitants.</p></div>
+<p>La CISA a ajouté jeudi CVE-2026-133146 (CVSS 9.5) à son catalogue KEV. Cette faille de validation incorrecte touche PingAM (ex-ForgeRock Access Management), les installations auto-hébergées par défaut et non durcies, quand l&#39;auto-inscription est exposée dans le realm racine. Un attaquant peut enregistrer un nom d&#39;utilisateur correspondant à une identité réservée et obtenir temporairement des droits élevés. Sont concernées les versions 7.0.0 à 8.1.1 selon des plages détaillées (par exemple 8.0.0 à 8.0.2 et 8.1.0 à 8.1.1). Aucune version corrigée n&#39;est publiquement confirmée, l&#39;avis de Ping Identity exigeant une connexion au support. La CISA fixe l&#39;échéance au 20 décembre pour les agences fédérales et ne donne aucun détail sur l&#39;exploitation. Début décembre, deux autres failles critiques de PingIDM avaient déjà été signalées comme exploitées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez PingAM, consultez l&#39;avis éditeur via le support et désactivez ou restreignez l&#39;auto-inscription dans le realm racine en attendant. Le durcissement de la configuration par défaut compte ici autant que la version.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/" rel="noopener nofollow">Booking.com warns of third-party breach exposing ID verification data</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/" rel="noopener nofollow">Critical Ping Identity Vulnerability Exploited in Attacks</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="alberta-cyberattaque-donnees-citoyens" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Alberta : le gouvernement confirme que des données de citoyens ont été consultées</h3>
-
-<p>Le gouvernement de l&#39;Alberta (Canada) a averti mercredi soir plus de cinq millions d&#39;habitants d&#39;une cyberattaque ayant exposé des informations personnelles. Le ministre Nate Glubish a indiqué que le gouvernement enquête, évalue l&#39;ampleur et sait que certaines données personnelles ont été consultées. Il n&#39;a pas précisé la nature de l&#39;incident. Un groupe nommé Azur affirme avoir volé 523 Go de données, dont des données d&#39;employés et des informations sur la gestion des feux de forêt, et a menacé des responsables sur le dark web. Lundi, le ministre avait d&#39;abord nié tout incident. Le Nouveau-Brunswick avait de son côté mis hors ligne des dizaines de sites gouvernementaux. The Record note aussi que plusieurs États américains ont déclaré l&#39;état d&#39;urgence ces derniers jours après des cyberattaques contre des administrations.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La vague d&#39;attaques contre des administrations se poursuit. Les 523 Go restent une revendication non vérifiée. Pour les équipes qui opèrent des services publics, c&#39;est un rappel de préparer des plans de continuité sans les systèmes d&#39;information.</p></div>
+<article id="barracuda-esg-troisieme-faille-exploitee" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Barracuda ESG, CVE-2026-151754 (CVSS 9.2), root obtenu sur des appliances</h3>
+<p class="update"><a href="jours/2026-12-18/#barracuda-esg-et-drupal-kev">Mise à jour du 18 décembre</a> : Détails sur la cause (journaux d&#39;e-mails), obtention de root sur des appliances, correctif sans nettoyage et limite pour les firmwares 9.1.x et antérieurs.</p>
+<p>Barracuda a détaillé la faille CVE-2026-151754, une injection de commande non authentifiée dans l&#39;interface web de l&#39;Email Security Gateway. Elle vient du traitement des métadonnées d&#39;e-mails stockées dans les journaux. D&#39;après Mandiant, Barracuda l&#39;a confirmée le 11 décembre et a livré un correctif cinq jours plus tard. Barracuda a constaté que des attaquants ont obtenu les droits root sur un nombre limité d&#39;appliances, effacé des entrées de journaux et déposé des fichiers pour garder l&#39;accès. Le correctif ne supprime pas ces modifications. Barracuda contacte les clients potentiellement touchés. Les firmwares 9.1.x et antérieurs doivent être mis à niveau manuellement. Censys compte environ 3 400 ESG avec services de messagerie accessibles. C&#39;est la troisième faille ESG exploitée depuis novembre, et les correctifs de novembre ne la couvrent pas.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Appliquer le correctif ne suffit pas : si vous avez un ESG, considérez-le comme potentiellement compromis, cherchez fichiers inconnus et journaux effacés, et vérifiez que vous n&#39;êtes pas en 9.1.x ou antérieur, qui ne reçoit pas le correctif automatiquement.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://therecord.media/canada-alberta-cyberattack-data" rel="noopener nofollow">Canada’s Alberta province says citizen data stolen during cyberattack</a> <span class="feed">The Record</span></li>
+<li><a href="https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/" rel="noopener nofollow">Barracuda Warns of Third Exploited ESG Vulnerability Since November</a> <span class="feed">SecurityWeek</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="litellm-proxy-failles-admin" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>LiteLLM proxy : cinq avis dont deux critiques (CVSS 9.9 et 9.8), vol de clés des fournisseurs d&#39;IA</h3>
+
+<p>Les mainteneurs de LiteLLM, passerelle open source entre applications et fournisseurs de modèles, ont publié cinq avis de sécurité. Deux sont critiques (9.9 et 9.8). La faille 9.9 permet à un appelant avec n&#39;importe quelle clé virtuelle de rediriger une requête vers une adresse de son choix. Il récupère alors la clé API du fournisseur et peut lire les variables d&#39;environnement du proxy, dont la clé maître. La cause est une double lecture du corps de requête avec un Content-Type en casse mixte. Une seconde voie passe par les journaux de dépense, avec une injection dans la requête de base de données : création d&#39;un utilisateur proxy_admin, puis exécution de commandes via un garde-fou custom_code. Deux avis de gravité haute portent sur la falsification des dépenses et sur les serveurs MCP OAuth. Les versions corrigées sont 1.108.33, 1.112.9, 1.113.7 et 1.114.1. La 1.114.0 est elle-même affectée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez LiteLLM, passez à l&#39;une de ces versions, y compris si vous êtes déjà en 1.114.0. Faites aussi tourner la clé maître et les clés des fournisseurs si le proxy est accessible à des appelants peu fiables.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" rel="noopener nofollow">Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="quest-diagnostics-245-millions" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Quest Diagnostics : 2,45 millions de patients touchés via la plateforme Quanum LSM</h3>
+
+<p>Quest Diagnostics a confirmé dans un 8-K auprès de la SEC qu&#39;un accès non autorisé à sa plateforme Quanum Lab Services Manager, découvert le 21 octobre 2026, a exposé les données d&#39;environ 2,45 millions de personnes. Cette plateforme sert aux prestataires de santé à commander des analyses et consulter des résultats. Selon les individus, les données incluent noms, coordonnées, genre, dates de naissance, numéros de sécurité sociale, analyses commandées, codes de diagnostic, résultats, noms de régimes d&#39;assurance et identifiants d&#39;adhérent. Quest notifie les personnes par courrier, informe les régulateurs et propose une surveillance d&#39;identité via Kroll. La société indique que l&#39;incident n&#39;a pas perturbé matériellement ses activités et n&#39;attend pas d&#39;impact significatif.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pas d&#39;action technique directe, mais un rappel : les plateformes web partagées entre prestataires et laboratoires sont des cibles. Si vous traitez des données de santé, contrôlez les accès tiers à ces portails.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/" rel="noopener nofollow">Quest Diagnostics breach exposes health data of 2.45 million patients</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
@@ -203,67 +208,67 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut à toutes et à tous, bienvenue dans La veille. On est le vendredi 18 décembre 2026. Max, bonjour !</p>
-<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Au programme aujourd&#39;hui : des correctifs à la pelle, PHP, VMware, ServiceNow, et puis Redis, IIS, quelques fuites de données et un petit souci chez Cloudflare.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : On commence par PHP. L&#39;équipe a corrigé 15 failles dans toutes les versions supportées, dont cinq critiques. Les correctifs sont dans PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Cinq critiques, ça pique. C&#39;est quoi le gros morceau ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Deux d&#39;entre elles touchent uniquement PHP en module Apache, mod_php. La CVE 2026 tiret 151113, un use-after-free quand Apache redirige en interne une requête vers un autre gestionnaire PHP, et la CVE 2026 tiret 150630, une corruption mémoire liée à virtual() ou aux Server Side Includes. Les deux sont à 9,2 en CVSS.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Et ça date de quand ces bugs ?</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Ça remonte à PHP 4.4.1 et 5.0.5 pour la première, et PHP 4.3.4 pour la seconde. Donc des bugs vieux de vingt ans, d&#39;après le titre.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Ouah. Et c&#39;est exploitable en vrai ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Une exécution de commandes a été démontrée, mais l&#39;attaque doit contourner l&#39;ASLR. PHP-FPM et PHP-CGI ne sont pas concernés par ces deux-là. Et selon The Hacker News, aucun avis ne signale d&#39;attaque.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Les trois autres critiques sont plus larges. Une injection SQL liée au jeu de caractères gb18030 avec MySQL, une injection de commandes via l&#39;échappement shell avec des jeux de caractères hérités, et une corruption mémoire dans le JIT. Ces injections ne dépendent pas de mod_php, donc toute stack PHP est concernée.</p>
-<p><strong>Camille</strong> <em>(reassuring)</em> : Après, l&#39;équipe PHP précise que les failles critiques demandent une configuration non par défaut ou peu courante. Perso, je mettrais quand même à jour. Et pour la CVE 151113, en contournement, il y a des pages d&#39;erreur statiques ou intégrées à Apache, mais ça ne couvre pas tous les chemins.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : On enchaîne avec ServiceNow, là c&#39;est déjà exploité. Trois failles corrigées sur la AI Platform, dont la CVE 2026 tiret 138442, CVSS 9,3.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : C&#39;est une évasion du bac à sable de scripts. Un utilisateur non authentifié peut exécuter du code arbitraire. Sérieux, ça donne envie de patcher vite.</p>
-<p><strong>Max</strong> <em>(curious)</em> : On sait depuis quand c&#39;est attaqué ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Non. ServiceNow parle d&#39;une exploitation limitée avant la correction et a prévenu directement les clients touchés. Mais pas de date de début, pas de nombre d&#39;organisations, ni si les attaques ont réussi. Les instances hébergées sont déjà à jour. Pour l&#39;auto-hébergement, il faut appliquer la version de sa branche, par exemple Zurich Patch 12a W48. Et vérifier les journaux d&#39;activité des scripts.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Deux autres failles sont corrigées au passage : un défaut de contrôle d&#39;accès et un XSS, moins graves.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Troisième gros patch : VMware. Broadcom a publié jeudi des correctifs pour 13 vulnérabilités dans ESX, vCenter, Workstation, Fusion et Remote Console.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Quatre critiques à 9,3. La plus parlante, la CVE 2026 tiret 149556, un débordement dans l&#39;adaptateur graphique SVGA. Un administrateur local d&#39;une VM avec accélération 3D peut exécuter du code sur l&#39;hôte. Broadcom parle d&#39;évasion de VM.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Donc le réflexe, c&#39;est de couper la 3D ?</p>
-<p><strong>Max</strong> <em>(calm, explaining)</em> : Oui, ça peut réduire l&#39;exposition, mais il faut redémarrer l&#39;invité. Les trois autres critiques touchent les dossiers partagés 9PFS, désactivés par défaut, l&#39;adaptateur VMXNET3, et une dernière exploitable en faisant ouvrir un lien forgé.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Côté vCenter, il y a aussi une injection de commandes dans le flux SMB de sauvegarde, à 8,8. Il faut un accès en écriture au dépôt de sauvegarde. Les correctifs : ESXi 8.0 U3m, vCenter 8.0 U3n, et 9.1.2.0100 pour la 9.1.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et pour VCF et vSphere Foundation 9.0, le correctif vCenter est encore en attente. En attendant, restreins au moins l&#39;écriture sur le dépôt de sauvegarde.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Passons aux suites. Tu te souviens, hier, les comptes GitHub de deux ingénieurs de Redis détournés ? Redis a détaillé l&#39;incident.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Ah oui. Alors, c&#39;est allé jusqu&#39;où ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : La compromission initiale date du 13 décembre. Le lendemain, l&#39;attaquant a utilisé des jetons GitHub pour ajouter des workflows malveillants à des dépôts publics et internes. Redis confirme qu&#39;un nombre limité d&#39;identifiants a été exposé.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Et côté clients, il y a eu du vol : 8,4 Mo de sauvegardes issues de 26 bases Redis d&#39;entrée de gamme, hébergées dans le stockage géré par Redis.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Neuf dépôts publics ont des workflows malveillants, dont Redis Search, RedisJSON et Redis Time Series. Et selon StepSecurity, deux workflows visaient un environnement de build qui avait accès à la clé privée de signature du dépôt APT.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Aïe, la clé de signature. Et alors ?</p>
-<p><strong>Camille</strong> <em>(reassuring)</em> : Redis a remplacé la clé. Il demande de retirer l&#39;ancienne clé de confiance pour les dépôts APT et RPM. Aucune altération des paquets ni des images de conteneur, les bibliothèques clientes ne sont pas touchées, et StepSecurity n&#39;a vu aucun usage de la clé volée.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Donc si tu as installé ou mis à jour Redis depuis le 14 décembre, suis le guide d&#39;incident de l&#39;éditeur.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Autre suite, IIS2Bleed, la CVE 2026 tiret 145705, dont on parlait le 12 décembre avec NemesIIS. Cette fois c&#39;est confirmé.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Microsoft a mis à jour son avis le 16 décembre : elle a des preuves fiables d&#39;exploitation. La CISA l&#39;a ajoutée au KEV, avec une échéance au 19 décembre pour les agences fédérales.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Rappelle-moi le principe ?</p>
-<p><strong>Max</strong> <em>(calm, explaining)</em> : Une lecture hors limites dans HTTP.sys, corrigée au Patch Tuesday de décembre. Un attaquant distant non authentifié peut lire la mémoire heap d&#39;un processus privilégié. Les chercheurs évoquent des fuites de machineKeys, de chaînes de connexion, de fichiers en cache.</p>
-<p><strong>Camille</strong> <em>(concerned)</em> : Et une machineKey volée, ça peut mener à une exécution de code via la désérialisation du ViewState ASP.NET. Selon ConnectWise, les sondages ont commencé le 11 décembre.</p>
-<p><strong>Max</strong> <em>(calm)</em> : Donc patch en priorité, puis chasse aux intrusions, et on renouvelle les secrets. Si le correctif est impossible, SecurityWeek mentionne la désactivation temporaire de HTTP/2 et HTTP/3 dans HTTP.sys, au risque de casser des services.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Toujours la CISA : deux autres failles exploitées au KEV, mais avec seulement de courts descriptifs.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : La CVE 2026 tiret 151754 touche Barracuda Email Security Gateway : une injection de commandes système, à distance et sans authentification, avec possible accès root à l&#39;appliance. Perso, l&#39;interface web, tu ne la laisses pas exposée sur Internet.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Et la CVE 2026 tiret 154269, dans Drupal Core, sur JSON:API : un défaut d&#39;autorisation qui laisserait un attaquant distant non authentifié accéder à des informations normalement restreintes. Pas de CVSS ni de versions corrigées dans nos sources, donc il faut aller voir les avis des éditeurs.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Côté fuites maintenant. Cdiscount confirme un incident, révélé par FrenchBreaches le 15 décembre.</p>
-<p><strong>Camille</strong> <em>(concerned)</em> : Selon Cdiscount, des informations saisies sur le site ont pu être captées par un tiers, sans intrusion dans son système d&#39;information. Nom, prénom, date de naissance, adresse postale, e-mail et mot de passe. Pas de données bancaires.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et on sait combien de clients, comment ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Non, ni le nombre, ni la date de début, ni la durée, ni le mode opératoire. Les mots de passe concernés ont été réinitialisés et la CNIL sera notifiée. Si tu as un compte, change le mot de passe partout où tu l&#39;as réutilisé, d&#39;abord sur ta messagerie, et méfie-toi du phishing.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Autre fuite : Booking.com, via un prestataire de vérification d&#39;identité, qui n&#39;est pas nommé. Selon les notifications vues par BleepingComputer, des tiers ont pu accéder à des données issues de pièces d&#39;identité, aux images envoyées et aux résultats des vérifications.</p>
-<p><strong>Camille</strong> <em>(thoughtful)</em> : Booking dit que ses propres systèmes ne sont pas touchés. On ne sait pas quand, ni combien de personnes, ni si ce sont des voyageurs ou des hébergeurs. Typique du risque lié aux sous-traitants.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : BleepingComputer rappelle aussi que Hostelworld a signalé la veille une brèche après exploitation d&#39;une vulnérabilité, avec du phishing par WhatsApp rapporté par des clients.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Dernière fuite, plus lourde : l&#39;Alberta, au Canada. Le gouvernement a averti mercredi soir plus de cinq millions d&#39;habitants d&#39;une cyberattaque ayant exposé des informations personnelles.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Plus de cinq millions ! Ils en savent plus ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Le ministre Nate Glubish dit que le gouvernement enquête et sait que certaines données personnelles ont été consultées, sans préciser la nature de l&#39;incident. Lundi, il avait d&#39;abord nié tout incident.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Un groupe nommé Azur revendique 523 Go de données, dont des données d&#39;employés et des infos sur la gestion des feux de forêt. Mais ça reste une revendication non vérifiée.</p>
-<p><strong>Camille</strong> <em>(concerned)</em> : Le Nouveau-Brunswick avait mis hors ligne des dizaines de sites gouvernementaux, et plusieurs États américains ont déclaré l&#39;état d&#39;urgence ces derniers jours après des attaques contre des administrations, d&#39;après The Record. Ça rappelle l&#39;intérêt d&#39;un plan de continuité sans les systèmes d&#39;information.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Pour finir, Cloudflare. Ils enquêtent depuis le 17 décembre à 17 h 15 UTC sur une hausse des temps de réponse HTTP.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : L&#39;incident a été identifié le 18 décembre à 2 h 33 UTC, et un correctif doit être déployé à partir de 6 h UTC. Pendant le déploiement, une petite part des requêtes peut mettre de 2 à 10 secondes à répondre, même pour du contenu en cache.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Tu peux voir des codes 499 dans tes journaux, quand des visiteurs à délai court abandonnent. Un visiteur qui réessaie obtient une réponse. La cause n&#39;est pas indiquée.</p>
-<p><strong>Camille</strong> <em>(relaxed, advising)</em> : Donc si tes journaux s&#39;agitent ce matin, compare avec la page de statut avant de toucher à ton serveur d&#39;origine.</p>
-<p><strong>Max</strong> <em>(relaxed, warm)</em> : Bonne journée de patchs à tout le monde.</p>
-<p><strong>Camille</strong> <em>(warm)</em> : Merci d&#39;avoir écouté, et à demain !</p>
+<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Bonjour à toutes et à tous, on est le samedi 19 décembre 2026, et ça, c&#39;est La veille. Max, salut !</p>
+<p><strong>Max</strong> <em>(relaxed, cheerful)</em> : Salut Camille ! Au programme aujourd&#39;hui, beaucoup de failles sur des équipements d&#39;accès, deux attaques en Pologne, un faux recruteur chez 1Password, et deux suites de la semaine : Azure et Barracuda.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : On commence par SonicWall. Le 17 décembre, ils ont sorti un correctif pour la CVE 2026 tiret 152654, un contournement d&#39;authentification dans l&#39;API REST de la console de gestion des SMA 1000.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça permet quoi, concrètement ?</p>
+<p><strong>Camille</strong> <em>(serious, explaining)</em> : Un attaquant distant, sans authentification, peut lire la configuration et modifier des paramètres de sécurité. Et si SSH et l&#39;interface de gestion sont joignables, il peut prendre la main sur le système sous-jacent. SonicWall parle de tentatives d&#39;exploitation suspectées, mais pas confirmées chez des clients.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et il y en a beaucoup d&#39;exposés ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Shadowserver en recense près de 400. Les versions 12.4.x antérieures à 12.4.3-04052 sont concernées. Le CERT-FR rappelle qu&#39;une interface de gestion ne doit jamais être sur Internet. Perso, je mettrais à jour tout de suite, et je irais voir les clés SSH autorisées et les connexions root inconnues.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Oui, et ces passerelles VPN ont déjà été exploitées plusieurs fois cette année. Dans la même veine, Mitel : ils ont confirmé jeudi que huit vulnérabilités de MiCollab et MiVoice Business sont exploitées.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Huit, d&#39;un coup ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Oui. Il y a la CVE 2026 tiret 146888, de score 9, une injection de commandes sans authentification si on connaît l&#39;identifiant d&#39;une conférence active. Et la CVE 2026 tiret 146868, à 9,9, un envoi de fichier arbitraire. Plus des identifiants codés en dur dans AWV.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Des identifiants codés en dur, en 2026... Et les autres failles corrigées ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Mitel a aussi corrigé trois injections de commandes non authentifiées dans NuPoint, notées 10, 10 et 9,8. Selon eux, elles ne sont pas exploitées. Mais moi, je parierais qu&#39;elles seront ciblées ensuite.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Donc patch, script de durcissement, et on ne l&#39;expose pas sur Internet. Passons à la Pologne : deux grands groupes énergétiques ont été attaqués jeudi.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Orlen d&#39;abord, 3 500 stations-service dans sept pays. Raffineries et installations ont continué à tourner, mais les paiements par carte en station ont été perturbés. La République tchèque et la Lituanie ont aussi été touchées.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : On sait qui est derrière ?</p>
+<p><strong>Max</strong> <em>(measured)</em> : Selon Dark Reading, citant Reuters, ce serait un rançongiciel. Le ministre de l&#39;Énergie dit qu&#39;Orlen a désigné la Russie comme auteur probable, mais sans attribution définitive. La raffinerie de Płock a été déconnectée des systèmes informatiques, et Orlen a repris la distribution dans ses dépôts.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Là, la séparation IT et OT a fait son boulot. Si tu as de l&#39;industriel, vérifie que tu peux couper vite. Et Tauron ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Accès non autorisé aux systèmes de ses filiales de vente, service client coupé, et des données personnelles d&#39;un nombre important de clients ont pu être obtenues. Ils recommandent de verrouiller son numéro PESEL. Le gouvernement ne voit aucun lien établi entre les deux attaques.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et si t&#39;es client, attention au hameçonnage. Bon, passons à mon préféré du jour : 1Password, qui a publié deux rapports sur l&#39;intrusion révélée le 25 novembre.</p>
+<p><strong>Max</strong> <em>(amused, curious)</em> : Le coup du faux recruteur ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Voilà. Un faux recruteur contacte un développeur sur LinkedIn, et lui fait exécuter un exercice de code piégé sur son ordinateur personnel, le 14 novembre. L&#39;attaquant rebondit par une connexion SSH existante vers son poste Linux professionnel et vole un jeton GitHub CLI.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, et après il fait quoi avec un jeton ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Le 19 novembre, il tague un commit non relu comme release. Le pipeline le déploie, parce que les règles de tags n&#39;imposaient pas de relecture. Le service a été annulé 24 minutes après la mise en ligne. Il a aussi fait afficher des secrets dans les journaux CI, dont trois clés privées de GitHub App.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et côté données ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Des lignes des tables users et file_references, uniquement dans l&#39;environnement américain : noms, e-mails, paramètres SRP, jetons d&#39;invitation et de récupération. 1Password affirme que les coffres chiffrés n&#39;ont pas été pris. Et ils jugent une assistance par IA plausible, sans preuve.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Leçon pour moi : les protections de tags doivent couvrir le chemin de déploiement, pas seulement les merges. Et pas de sessions distantes vers les postes pro.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : On continue dans l&#39;accès, avec PingAM. La CISA a ajouté jeudi la CVE 2026 tiret 133146, de score 9,5, à son catalogue KEV.</p>
+<p><strong>Max</strong> <em>(curious)</em> : C&#39;est quoi le principe ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Une validation incorrecte. Sur les installations auto-hébergées par défaut et non durcies, quand l&#39;auto-inscription est exposée dans le realm racine, on peut enregistrer un nom d&#39;utilisateur correspondant à une identité réservée et obtenir temporairement des droits élevés. Versions 7.0.0 à 8.1.1.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et le correctif ?</p>
+<p><strong>Camille</strong> <em>(wry)</em> : Aucune version corrigée n&#39;est publiquement confirmée, l&#39;avis de Ping Identity demande une connexion au support. L&#39;échéance CISA est le 20 décembre pour les agences fédérales. En attendant, désactive ou restreins l&#39;auto-inscription. Et début décembre, deux autres failles critiques de PingIDM avaient déjà été signalées comme exploitées.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Deux suites maintenant. Tu te souviens de Barracuda ESG, hier ? Il y a du neuf, et c&#39;est pas joli.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Vas-y.</p>
+<p><strong>Max</strong> <em>(serious, explaining)</em> : La CVE 2026 tiret 151754, score 9,2, est une injection de commande non authentifiée dans l&#39;interface web, via les métadonnées d&#39;e-mails stockées dans les journaux. Des attaquants ont obtenu root sur un nombre limité d&#39;appliances, effacé des entrées de journaux et déposé des fichiers pour garder l&#39;accès.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Et le correctif nettoie ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Non, il ne supprime pas ces modifications. Les firmwares 9.1.x et antérieurs doivent être mis à niveau manuellement. Environ 3 400 ESG sont accessibles selon Censys. C&#39;est la troisième faille ESG exploitée depuis novembre, et les correctifs de novembre ne la couvrent pas. Considère ton appliance comme potentiellement compromise.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et l&#39;autre suite : la panne Azure du 13 décembre. Microsoft a publié un rapport préliminaire, et la cause est ironique.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Je sens l&#39;ironie venir.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Un scan de sécurité interne a révélé un bug dormant dans le Host Agent, qui surveille la santé des serveurs. Sa défaillance a conduit Azure à désactiver automatiquement des serveurs de stockage pour protéger les données. Plus de vingt-quatre services touchés, dont Key Vault, Kubernetes, DevOps et les VMs.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça a duré combien ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Le scan s&#39;est terminé environ une heure après le début, le reste vient du temps de remise en ligne. Plus de 99,9 % des données affectées étaient accessibles en 11 heures environ, et l&#39;impact a disparu après 18,5 heures. Pas d&#39;activité malveillante, et la durabilité des données n&#39;était pas en cause. Correctif permanent attendu en avril 2027.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Un composant de sécurité censé protéger, qui fait tomber tout le monde. Ça fait réfléchir sur les dépendances communes et les plans de reprise multi-régions.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Reste LiteLLM, la passerelle open source entre applications et fournisseurs de modèles. Cinq avis de sécurité, dont deux critiques, 9,9 et 9,8.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Le 9,9 : un appelant avec n&#39;importe quelle clé virtuelle peut rediriger une requête vers une adresse de son choix, récupérer la clé API du fournisseur et lire les variables d&#39;environnement du proxy, dont la clé maître. La cause est une double lecture du corps de requête avec un Content-Type en casse mixte.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Un souci de casse, sérieux ?</p>
+<p><strong>Max</strong> <em>(amused)</em> : Sérieux. Et une seconde voie passe par les journaux de dépense, avec une injection dans la requête de base de données : création d&#39;un utilisateur proxy_admin, puis exécution de commandes via un garde-fou custom_code. Deux autres avis, de gravité haute, portent sur la falsification des dépenses et les serveurs MCP OAuth.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Les versions corrigées sont 1.108.33, 1.112.9, 1.113.7 et 1.114.1. Attention, la 1.114.0 est elle-même affectée. Et fais tourner la clé maître et les clés des fournisseurs si le proxy est accessible à des appelants peu fiables.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Quest Diagnostics, maintenant. Dans un 8-K auprès de la SEC, ils confirment un accès non autorisé à leur plateforme Quanum Lab Services Manager, découvert le 21 octobre, qui a exposé les données d&#39;environ 2,45 millions de personnes.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Quelles données ?</p>
+<p><strong>Max</strong> <em>(serious)</em> : Selon les individus : noms, coordonnées, dates de naissance, numéros de sécurité sociale, analyses commandées, codes de diagnostic, résultats, et infos d&#39;assurance. Quest notifie par courrier et propose une surveillance d&#39;identité via Kroll. Ils n&#39;attendent pas d&#39;impact significatif sur leurs activités.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Pas d&#39;action technique directe, mais si tu traites des données de santé, regarde les accès tiers à ces portails partagés.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Dernier sujet : CockroachDB. Cockroach Labs annonce que les nouvelles versions, et le moteur de stockage Pebble, ne seront plus publiées dans le dépôt public. Elles passent en développement privé.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Ah ! Et ils justifient ça comment ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Par la sécurité, parce que les modèles de langage analysent le code public à grande échelle, et par l&#39;incertitude juridique sur le droit d&#39;auteur face aux reproductions par IA. Les termes de la licence ne changent pas, l&#39;ancien dépôt reste en ligne mais n&#39;est plus maintenu. Ils continuent à maintenir quelques bibliothèques Go open source.</p>
+<p><strong>Camille</strong> <em>(skeptical, relaxed)</em> : Moi, l&#39;argument de la sécurité par la fermeture du code, ça me laisse sceptique, et il reste contesté. Mais si t&#39;exploites CockroachDB, tu ne pourras plus auditer ni construire les nouvelles versions depuis les sources. À toi d&#39;évaluer la dépendance à un éditeur unique.</p>
+<p><strong>Max</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Bon week-end à tous, et patchez bien.</p>
+<p><strong>Camille</strong> <em>(warm, relaxed)</em> : À demain !</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-17/">← 17 décembre</a>
+<a class="prev" href="jours/2026-12-18/">← 18 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>
