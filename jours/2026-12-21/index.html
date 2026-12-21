@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lundi 21 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-21/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>lundi 21 décembre 2026</h1>
+<p class="meta">9 sujets · lecture estimée : 9 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 12 min · Keycloak sous pression, le noyau sans MPTCP et une intrusion assistée par IA</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-21/veille-2026-12-21.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-21/veille-2026-12-21.mp3" download>Télécharger le MP3</a> <span class="muted">(5,6 Mo)</span></p>
+</section>
+
+<p class="intro">Journée dominée par les contournements d&#39;authentification et les noyaux Linux. Keycloak est suspecté d&#39;être exploité, une faille TCP du noyau sort du cadre MPTCP et Compiler Explorer détaille une intrusion assistée par IA.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
+<ul>
+<li><a href="#linux-7-4-sortie">Linux 7.4 : version record, BPF, sched-ext, ROCCET et gains de performance</a></li>
+<li><a href="#bun-1-5-compilation-aot">Bun 1.5 : la compilation anticipée devient stable, avec vérificateur de types et linter</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
+<ul>
+<li><a href="#keycloak-cve-2026-127227">Keycloak : CVE-2026-127227 (CVSS 9.6), prise de contrôle de comptes, exploitation suspectée</a></li>
+<li><a href="#linux-tcp-cve-2026-98432-sans-mptcp">Noyau Linux : CVE-2026-98432 (9.8) déclenchable sans Multipath TCP, selon Jann Horn</a></li>
+<li><a href="#mise-a-jour-mitel-micollab-cve-kev">Mise à jour : Mitel MiCollab, les huit CVE exploitées sont nommées et passent au KEV</a></li>
+<li><a href="#compiler-explorer-intrusion-noyau-ia">Compiler Explorer : intrusion par exploits noyau du 17 au 19 décembre, attaquant probablement assisté par IA</a></li>
+<li><a href="#github-fausses-corrections-powershell">GitHub : de faux correctifs dans les issues de Codex et Claude Code diffusent un malware</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<ul>
+<li><a href="#mise-a-jour-nestle-1-million-comptes-hibp">Mise à jour : Nestlé, l&#39;annuaire Entra ID publié par The Cabal ajouté à Have I Been Pwned</a></li>
+<li><a href="#mise-a-jour-deloitte-390000-employes">Mise à jour : Deloitte, les données de paie de près de 390 000 employés volées en septembre</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="linux-7-4-sortie" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Linux 7.4 : version record, BPF, sched-ext, ROCCET et gains de performance</h3>
+
+<p>Linus Torvalds a publié le noyau 7.4, dernière version de 2026. Selon LWN, c&#39;est une version record : près de 24 000 changesets hors fusions, près de 3 500 contributeurs, dont plus de 1 000 nouveaux. Parmi les changements : de nouvelles options pour close_range(), la préemption paresseuse et l&#39;exécution par proxy pour les ordonnanceurs sched-ext, un gouverneur fondé sur le temps volé (steal time) pour l&#39;ordonnancement des machines virtuelles, une meilleure vérification des boucles pour les programmes BPF et l&#39;algorithme de contrôle de congestion TCP ROCCET. Phoronix ajoute le HDMI 2.1 par défaut dans AMDGPU, un support initial des SoC Apple M4 et A18 Pro, et un gain moyen de 24 % entre les noyaux LTS 5.10 et 7.4. Phoronix note aussi que le cycle a été chargé par des rapports de bugs et des correctifs générés par IA. Le noyau LTS 2026 n&#39;est pas encore désigné ; Greg KH a laissé entendre que ce serait la 7.3. La fenêtre de fusion de la 7.5 s&#39;ouvre.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour la plupart des parcs, ce n&#39;est pas encore le noyau à déployer : suivez le noyau de votre distribution. Les apports BPF, sched-ext et le gouverneur pour VM intéressent ceux qui font de l&#39;observabilité ou de la virtualisation. À noter, le LTS probable est la 7.3.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://lwn.net/Articles/1115143/" rel="noopener nofollow">The 7.4 kernel has been released</a> <span class="feed">LWN</span></li>
+<li><a href="https://www.phoronix.com/news/Linux-7.4-Released" rel="noopener nofollow">Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default &amp; New Hardware</a> <span class="feed">Phoronix</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="bun-1-5-compilation-aot" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Bun 1.5 : la compilation anticipée devient stable, avec vérificateur de types et linter</h3>
+
+<p>Bun 1.5 stabilise la compilation anticipée (AOT) de JavaScript et TypeScript en code machine natif. La commande bun compile produit des exécutables autonomes, dépendances npm comprises. Bun proposait des exécutables autonomes depuis 2023, mais fondés sur son compilateur JIT. Jarred Sumner avait indiqué plus tôt en décembre que la compilation AOT de Claude Code avait réduit sa mémoire et son CPU de 40 % chacun, amélioré le démarrage de 20 % et réduit le binaire de 22 %. La version ajoute aussi un vérificateur de types (Bun Check), un linter (Bun Lint) et un formateur (Bun Fmt). Le lanceur de tests sait désormais exécuter des tests écrits pour Vitest. Sumner évoque pour bientôt le partage d&#39;objets entre threads et d&#39;autres améliorations de compatibilité Node.js. The New Stack rappelle que des développeurs ont signalé des fuites mémoire et un retard de tickets depuis le rachat par Anthropic.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous empaquetez des outils JavaScript en binaires ou en images de conteneur, bun compile peut réduire démarrage et empreinte mémoire. Testez avec vos dépendances avant toute adoption. Les chiffres cités concernent Claude Code, pas votre application. La stabilité reste à vérifier, vu les réserves rapportées.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thenewstack.io/bun-javascript-aot-compiler/" rel="noopener nofollow">Bun 1.5: the compiler behind Claude Code’s 40% memory cut opens to everyone</a> <span class="feed">The New Stack</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="keycloak-cve-2026-127227" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Keycloak : CVE-2026-127227 (CVSS 9.6), prise de contrôle de comptes, exploitation suspectée</h3>
+
+<p>Une faille critique de contournement d&#39;authentification touche Keycloak, la plateforme open source de gestion des identités et des accès. Référencée CVE-2026-127227 (CVSS 9.6), elle a été signalée à Red Hat le 12 novembre et divulguée le 15 décembre avec les correctifs. Elle vient de la gestion des connexions via des fournisseurs d&#39;identité externes (identity brokering) : Keycloak enregistre qu&#39;une authentification a réussi, mais pas quel utilisateur a été authentifié. Un attaquant se connecte avec son propre compte externe, puis fait en sorte d&#39;être connecté en tant qu&#39;un autre utilisateur, administrateur compris, sans mot de passe ni MFA. Il lui faut un compte valide chez un fournisseur externe configuré, facile à obtenir si l&#39;instance accepte des fournisseurs publics ou l&#39;inscription libre. Un exploit de preuve de concept est public. Selon BleepingComputer, des équipes de réponse à incident enquêtent sur des attaques où la faille serait le point d&#39;entrée, mais les limites de la journalisation de Keycloak empêchent de le confirmer. Le CERT-EU cite Red Hat build of Keycloak 26.4 et 26.6 et Red Hat Single Sign-On 7.6. Le correctif amont est Keycloak 26.8.3 ; la liste complète des versions amont touchées n&#39;est pas établie.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez Keycloak avec des fournisseurs d&#39;identité externes (Google, GitHub, Entra ID), mettez à jour sans attendre, car un exploit public existe. Un compte administrateur de realm compromis donne accès à tout ce que Keycloak protège. Comme les journaux sont limités, examinez aussi les connexions récentes via fournisseurs externes et les changements de configuration.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" rel="noopener nofollow">Critical Keycloak flaw reportedly exploited to hijack accounts</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="linux-tcp-cve-2026-98432-sans-mptcp" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Noyau Linux : CVE-2026-98432 (9.8) déclenchable sans Multipath TCP, selon Jann Horn</h3>
+
+<p>Jann Horn, de Google Project Zero, a publié un test montrant que CVE-2026-98432 peut être déclenchée sur une simple connexion TCP IPv4, sans Multipath TCP. La faille est une condition de concurrence dans l&#39;établissement des connexions : les options IP d&#39;une requête sont transmises au nouveau socket sans copie, et une retransmission mal synchronisée peut provoquer une lecture après libération (use-after-free). Elle est présente depuis le noyau 4.4 et notée 9,8 par l&#39;équipe noyau. En octobre, Anthropic avait présenté un exploit obtenant root sur un serveur avec un écouteur MPTCP. Red Hat indique dans un bulletin mis à jour le 5 décembre que désactiver MPTCP ne protège pas : RHEL, livré avec MPTCP désactivé, reste vulnérable. Horn a utilisé un noyau 7.2.9 modifié, avec KASAN et un délai de 200 ms ajouté pour élargir la fenêtre. Il ne revendique ni attaque pratique ni exécution de code. Les premières versions corrigées sont 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 et 7.2.10 ; le correctif amont est dans la 7.3.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un hôte jugé sûr parce que MPTCP est désactivé ne l&#39;est pas. Installez un noyau corrigé, puis redémarrez dessus : le paquet seul ne suffit pas. Repères : Ubuntu 22.04 en 5.15.0-203.213, 24.04 en 6.8.0-149.149, Debian 12 en 6.1.190-1, Debian 13 en 6.12.113-1. Sur RHEL, suivez le bulletin Red Hat.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" rel="noopener nofollow">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-mitel-micollab-cve-kev" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Mitel MiCollab, les huit CVE exploitées sont nommées et passent au KEV</h3>
+<p class="update"><a href="../2026-12-19/#mitel-micollab-huit-failles-exploitees">Mise à jour du 19 décembre</a> : Mitel a détaillé les huit CVE exploitées, les versions touchées et les correctifs, et la CISA les a ajoutées au KEV avec une échéance au 21 décembre.</p>
+<p>Mitel a mis à jour le 17 décembre son avis, publié le 2 décembre sans détail, et nomme les huit failles exploitées : CVE-2026-146857, -146859, -146868, -146879, -146888, -155111, -155112 et -155117. La plus grave est CVE-2026-146868 (CVSS 9,9), un téléversement de fichier arbitraire dans le MiCollab Client Service, qui permet une exécution de code après authentification. CVE-2026-146888 (9,0) est une injection de commandes distante sans authentification, qui exige de connaître l&#39;identifiant d&#39;une conférence active. CVE-2026-146879 (6,5) tient à des identifiants de service codés en dur dans le composant AWV. Les autres sont des injections de commandes ou des élévations de privilèges. Les versions MiCollab 10.3.0.18 et antérieures, et MiVB SVI R2.1.0.9-5 et antérieures, sont touchées. Les correctifs sont MiCollab 10.3 HF1 (10.3.0.105) et MiVB SVI R2.1.0.9-6. La mise à jour corrige aussi sept autres failles, dont deux injections de commandes de gravité maximale (CVE-2026-155120 et CVE-2026-155121) sans authentification, dont Mitel ne confirme pas l&#39;exploitation. La CISA a ajouté les huit failles au KEV vendredi, avec une échéance fédérale au 21 décembre.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous administrez MiCollab ou MiVB SVI, surtout exposés à des réseaux non fiables, appliquez 10.3 HF1 ou R2.1.0.9-6. Mitel fournit aussi un guide de configuration et un script de durcissement. Ces failles s&#39;ajoutent à cinq autres MiCollab déjà au KEV en novembre : le produit est une cible récurrente.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" rel="noopener nofollow">Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</a> <span class="feed">SecurityWeek</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="compiler-explorer-intrusion-noyau-ia" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Compiler Explorer : intrusion par exploits noyau du 17 au 19 décembre, attaquant probablement assisté par IA</h3>
+
+<p>Les mainteneurs de Compiler Explorer publient le postmortem de trois jours d&#39;attaques. Le 17 décembre, un nouvel exploit noyau a servi à entrer. Il a fallu près d&#39;une journée pour le repérer. Les attaquants avaient alors monté un nœud GPU coûteux pour y faire tourner DeepSeek via un tunnel. Ils ont accédé à la machine d&#39;administration et lu la plupart des secrets stockés. Ils avaient aussi accès aux tables des liens courts et aux buckets S3 associés, mais l&#39;équipe n&#39;a aucune preuve de lecture et ne peut l&#39;exclure pour des liens isolés. Après le verrouillage et la rotation des identifiants, l&#39;attaquant est revenu avec un second exploit noyau, plus ancien et non corrigé dans le noyau Ubuntu utilisé. Il a obtenu root sur quelques nœuds de compilation pendant au plus une demi-heure. Une chaîne de bugs dans la configuration Conan lui a ensuite permis de fuiter des identifiants et d&#39;entrer sur le nœud Conan, coupé en quelques minutes. Les attaques ont duré jusqu&#39;au 19 vers 23 h UTC. Selon l&#39;équipe, compilateurs, bibliothèques et code n&#39;ont pas été altérés. Les programmes exécutés sur le site ne peuvent plus ouvrir de sockets ni utiliser io_uring. Coût estimé : 700 $ de GPU AWS et 100 $ de crédits Claude Explain volés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cas concret d&#39;enchaînement d&#39;exploits noyau contre un service qui exécute du code utilisateur, avec un attaquant automatisé. Pour toute plateforme de bac à sable ou de CI, les restrictions réseau et io_uring, la rotation rapide des secrets et la surveillance des ressources cloud inhabituelles (nœud GPU) sont des pistes à copier.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593" rel="noopener nofollow">Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19</a> <span class="feed">Lobsters</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="github-fausses-corrections-powershell" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>GitHub : de faux correctifs dans les issues de Codex et Claude Code diffusent un malware</h3>
+
+<p>Des attaquants répondent à des rapports de bugs GitHub avec de faux correctifs sur mesure qui poussent à exécuter une commande PowerShell. Un chercheur anonyme a recensé, selon BleepingComputer, 50 commentaires malveillants de 36 comptes dans 45 dépôts. BleepingComputer a vu des cas sur Codex d&#39;OpenAI, Claude Code d&#39;Anthropic, Bambu Studio et v2rayN, tous pointant vers le même domaine ; un cas sur Audacity a été supprimé. Chaque réponse reprend les messages d&#39;erreur et les versions du rapport initial. Le chercheur soupçonne une génération par IA, sans confirmation. La commande reconstitue le domaine à partir de fragments, puis télécharge et exécute le contenu en mémoire. Le domaine ne répond qu&#39;à un agent utilisateur PowerShell et sert un chargeur qui récupère une archive contenant runtime.exe, déguisé en utilitaire WinObj de Sysinternals. La charge finale n&#39;est pas déterminée. Sur VirusTotal, sept fournisseurs signalent le domaine, plus de 50 le jugent sain. Sur une issue de Claude Code, l&#39;auteur du rapport semble avoir exécuté la commande. GitHub, Anthropic et OpenAI ont été sollicités.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ne collez jamais une commande trouvée dans une issue sans la lire. Si un poste l&#39;a exécutée, traitez-le comme compromis et faites tourner identifiants et jetons depuis une machine saine. Côté mainteneurs, signalez et masquez ces commentaires vite. Les réponses sur mesure rendent le piège plus crédible que le spam classique.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" rel="noopener nofollow">Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-nestle-1-million-comptes-hibp" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Nestlé, l&#39;annuaire Entra ID publié par The Cabal ajouté à Have I Been Pwned</h3>
+<p class="update"><a href="../2026-12-11/#nestle-confirme-fuite-donnees">Mise à jour du 11 décembre</a> : La copie publiée de l&#39;annuaire Entra ID est chiffrée : 1 048 287 comptes, avec noms, postes, téléphones et localisations, désormais dans Have I Been Pwned.</p>
+<p>Have I Been Pwned a ajouté la fuite de Nestlé : 1 048 287 comptes. Selon la description, le groupe d&#39;extorsion The Cabal a publié une copie de l&#39;annuaire Microsoft Entra ID de Nestlé, avec près d&#39;un million de comptes d&#39;employés et d&#39;invités externes. Les données comprennent plus d&#39;un million d&#39;adresses e-mail uniques, des noms, des intitulés de poste, des numéros de téléphone, des employeurs et des localisations. Dans sa déclaration, Nestlé indique que la brèche contenait des « informations sur les employés ainsi que certaines données de consommateurs et de partenaires ». L&#39;ampleur de la publication était jusque-là inconnue.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un annuaire d&#39;entreprise public sert de base à du phishing ciblé et à de l&#39;usurpation d&#39;identité. Si vous travaillez avec Nestlé comme partenaire ou invité, attendez-vous à des messages ciblés. Vérifiez votre adresse sur Have I Been Pwned et renforcez la vigilance sur les demandes d&#39;identifiants.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://haveibeenpwned.com/Breach/Nestle" rel="noopener nofollow">Nestlé - 1,048,287 breached accounts</a> <span class="feed">HaveIBeenPwned</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-deloitte-390000-employes" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Deloitte, les données de paie de près de 390 000 employés volées en septembre</h3>
+<p class="update"><a href="../2026-12-13/#deloitte-fuite-employes-us">Mise à jour du 13 décembre</a> : Deloitte confirme que les données de paie de près de 390 000 employés ont été volées lors d&#39;une intrusion de septembre détectée le 21 septembre, et notifie les personnes concernées.</p>
+<p>Deloitte a révélé cette semaine que des attaquants ont volé les données de paie de près de 390 000 employés lors d&#39;un piratage survenu en septembre, selon un extrait relayé par DataBreaches.net d&#39;après BleepingComputer. Le cabinet dit avoir détecté l&#39;intrusion le 21 septembre et a envoyé vendredi des lettres de notification aux employés concernés. Nous n&#39;avons que cet extrait, sans détail sur les champs de données ni sur l&#39;origine de l&#39;attaque.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La première mention de Deloitte reposait sur des titres seulement ; le chiffre et la date de détection sont maintenant confirmés par l&#39;entreprise. Si vous êtes ou avez été employé, surveillez vos comptes bancaires et les tentatives de phishing. Le délai de près de trois mois entre détection et notification mérite d&#39;être noté.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://databreaches.net/2026/12/19/deloitte-data-breach-exposed-info-of-nearly-390000-employees/" rel="noopener nofollow">Deloitte data breach exposed info of nearly 390,000 employees</a> <span class="feed">DataBreaches.net</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Bonjour à toutes et à tous, on est le lundi 21 décembre, et c&#39;est La veille. Au programme aujourd&#39;hui : Keycloak, des noyaux Linux, une intrusion assistée par IA, des fuites de données, et un peu de nouveautés pour finir.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Une semaine de Noël bien chargée côté sécu, hein. On commence par Keycloak ?</p>
+<p><strong>Camille</strong> <em>(serious but calm)</em> : Oui, c&#39;est le plus urgent. Une faille critique de contournement d&#39;authentification, la CVE 2026 tiret 127227, CVSS 9,6. Elle a été signalée à Red Hat le 12 novembre et divulguée le 15 décembre avec les correctifs.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça vient d&#39;où exactement ? Parce que contourner l&#39;authentification sur un outil d&#39;identité, c&#39;est le pire endroit.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ça vient de la gestion des connexions via des fournisseurs d&#39;identité externes, ce qu&#39;on appelle l&#39;identity brokering. Keycloak enregistre qu&#39;une authentification a réussi, mais pas quel utilisateur a été authentifié.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, donc il sait que quelqu&#39;un s&#39;est connecté, mais pas qui ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Voilà. Un attaquant se connecte avec son propre compte externe, puis s&#39;arrange pour être connecté en tant qu&#39;un autre utilisateur, administrateur compris. Sans mot de passe ni MFA. Il lui faut juste un compte valide chez un fournisseur externe configuré, donc c&#39;est facile si l&#39;instance accepte des fournisseurs publics ou l&#39;inscription libre.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et il y a un exploit public, c&#39;est ça ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Oui, une preuve de concept est publique. Et selon BleepingComputer, des équipes de réponse à incident enquêtent sur des attaques où la faille serait le point d&#39;entrée. Mais les limites de la journalisation de Keycloak empêchent de le confirmer.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc en plus de patcher, il faut aller regarder les connexions récentes via fournisseurs externes et les changements de configuration. Le correctif amont, c&#39;est Keycloak 26.8.3. Côté Red Hat, le CERT-EU cite les builds 26.4 et 26.6 et Red Hat Single Sign-On 7.6. Perso, je ne traînerais pas.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Pareil. Bon, on enchaîne avec le noyau Linux : la CVE 2026 tiret 98432, notée 9,8.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Celle où Anthropic avait montré en octobre un exploit root avec un écouteur MPTCP, c&#39;est ça ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement. Et là, Jann Horn de Google Project Zero a publié un test qui montre qu&#39;on peut la déclencher sur une simple connexion TCP IPv4, sans Multipath TCP. C&#39;est une condition de concurrence dans l&#39;établissement des connexions : les options IP d&#39;une requête sont transmises au nouveau socket sans copie, et une retransmission mal synchronisée provoque un use-after-free.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc désactiver MPTCP ne protège pas.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Non. Red Hat le dit dans un bulletin mis à jour le 5 décembre : RHEL, livré avec MPTCP désactivé, reste vulnérable. La faille est là depuis le noyau 4.4. Par contre, Horn a utilisé un noyau 7.2.9 modifié, avec KASAN et un délai de 200 millisecondes pour élargir la fenêtre, et il ne revendique ni attaque pratique ni exécution de code.</p>
+<p><strong>Max</strong> <em>(relaxed, practical)</em> : Ça nuance un peu, mais ça reste un 9,8. Côté correctifs, la 7.2.10, la 6.12.113, la 6.6.159, et d&#39;autres branches plus anciennes. Pour les distributions : Ubuntu 22.04 en 5.15.0-203.213, la 24.04 en 6.8.0-149.149, Debian 12 en 6.1.190-1, Debian 13 en 6.12.113-1. Et surtout, il faut redémarrer sur le nouveau noyau, le paquet seul ne suffit pas.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Le classique du « j&#39;ai mis à jour » sans reboot. Allez, une suite : Mitel MiCollab. Tu te souviens, les huit failles exploitées de samedi ?</p>
+<p><strong>Max</strong> <em>(curious)</em> : Oui, l&#39;avis était resté assez vague au départ.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Mitel a mis à jour son avis le 17 décembre et nomme enfin les huit CVE. La plus grave, la CVE 2026 tiret 146868, 9,9 : un téléversement de fichier arbitraire dans le MiCollab Client Service, qui permet une exécution de code après authentification. Et la 146888, notée 9,0, est une injection de commandes distante sans authentification, mais il faut connaître l&#39;identifiant d&#39;une conférence active.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et il y a aussi des identifiants de service codés en dur, non ?</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Oui, la 146879, dans le composant AWV. Les versions touchées sont MiCollab 10.3.0.18 et antérieures, et MiVB SVI R2.1.0.9-5 et antérieures. Les correctifs : 10.3 HF1 et R2.1.0.9-6. La mise à jour corrige aussi sept autres failles, dont deux injections de commandes de gravité maximale sans authentification, mais Mitel ne confirme pas leur exploitation.</p>
+<p><strong>Max</strong> <em>(matter-of-fact)</em> : Et la CISA a ajouté les huit au KEV vendredi, avec une échéance fédérale aujourd&#39;hui même. Ça s&#39;ajoute à cinq autres failles MiCollab déjà au KEV en novembre. Cible récurrente, clairement. Mitel fournit aussi un guide de configuration et un script de durcissement.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Bon, on reste dans l&#39;intrusion avec Compiler Explorer. Les mainteneurs ont publié le postmortem de trois jours d&#39;attaques.</p>
+<p><strong>Max</strong> <em>(intrigued)</em> : Raconte, ça a l&#39;air d&#39;être un bon.</p>
+<p><strong>Camille</strong> <em>(calm, storytelling)</em> : Le 17 décembre, un nouvel exploit noyau a servi à entrer. Il a fallu près d&#39;une journée pour le repérer. Entre-temps, les attaquants avaient monté un nœud GPU coûteux pour y faire tourner DeepSeek via un tunnel. Ils ont accédé à la machine d&#39;administration et lu la plupart des secrets stockés.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Aïe. Et les liens courts ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ils avaient accès aux tables des liens courts et aux buckets S3 associés. L&#39;équipe n&#39;a aucune preuve de lecture, mais ne peut pas l&#39;exclure pour des liens isolés. Ensuite, verrouillage et rotation des identifiants, et l&#39;attaquant est revenu avec un second exploit noyau, plus ancien, non corrigé dans le noyau Ubuntu utilisé.</p>
+<p><strong>Max</strong> <em>(amused, impressed)</em> : Il revient direct après la rotation, quand même. Ça sent l&#39;automatisation.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Le titre parle d&#39;un attaquant probablement assisté par IA. Il a obtenu root sur quelques nœuds de compilation pendant au plus une demi-heure, puis une chaîne de bugs dans la configuration Conan lui a permis de fuiter des identifiants et d&#39;entrer sur le nœud Conan, coupé en quelques minutes. Les attaques ont duré jusqu&#39;au 19 vers 23 heures UTC.</p>
+<p><strong>Max</strong> <em>(relieved)</em> : Et côté intégrité ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Selon l&#39;équipe, compilateurs, bibliothèques et code n&#39;ont pas été altérés. Désormais, les programmes exécutés sur le site ne peuvent plus ouvrir de sockets ni utiliser io_uring. Le coût estimé : 700 dollars de GPU AWS et 100 dollars de crédits Claude Explain volés.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Pour n&#39;importe quelle plateforme de bac à sable ou de CI, c&#39;est un bon cas d&#39;école : restrictions réseau, io_uring, rotation rapide des secrets, et surveillance des ressources inhabituelles, comme un nœud GPU qui sort de nulle part.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Autre arnaque, côté GitHub : de faux correctifs dans les issues, par exemple sur Codex et Claude Code.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Des faux correctifs ? Comment ça marche ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des attaquants répondent à des rapports de bugs avec des réponses sur mesure, qui reprennent les messages d&#39;erreur et les versions du rapport initial, et qui poussent à exécuter une commande PowerShell. Un chercheur anonyme a recensé, selon BleepingComputer, 50 commentaires malveillants de 36 comptes dans 45 dépôts. Il soupçonne une génération par IA, sans confirmation.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et la commande fait quoi ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Elle reconstitue un domaine à partir de fragments, puis télécharge et exécute le contenu en mémoire. Le domaine ne répond qu&#39;à un agent utilisateur PowerShell, et sert un chargeur qui récupère une archive avec un runtime.exe déguisé en utilitaire WinObj de Sysinternals. La charge finale n&#39;est pas déterminée.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Sur VirusTotal, sept fournisseurs signalent le domaine, mais plus de 50 le jugent sain. Et sur une issue de Claude Code, l&#39;auteur du rapport semble avoir exécuté la commande. Règle simple : on ne colle jamais une commande trouvée dans une issue sans la lire. Si un poste l&#39;a lancée, on le traite comme compromis et on fait tourner identifiants et jetons depuis une machine saine.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Passons aux fuites. Deux suites. D&#39;abord Nestlé : tu te souviens de la confirmation d&#39;un accès non autorisé, le 11 décembre ?</p>
+<p><strong>Max</strong> <em>(curious)</em> : Oui, mais on ne savait pas l&#39;ampleur.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Have I Been Pwned vient d&#39;ajouter la fuite : 1 048 287 comptes. Le groupe d&#39;extorsion The Cabal a publié une copie de l&#39;annuaire Microsoft Entra ID de Nestlé, avec près d&#39;un million de comptes d&#39;employés et d&#39;invités externes. Il y a des adresses e-mail, des noms, des intitulés de poste, des téléphones, des employeurs et des localisations.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Un annuaire d&#39;entreprise complet, c&#39;est du rêve pour du phishing ciblé. Si tu bosses avec Nestlé comme partenaire ou invité, tu peux t&#39;attendre à des messages bien ficelés. Vérifie ton adresse sur Have I Been Pwned.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Et l&#39;autre suite : Deloitte. Le 13 décembre, on n&#39;avait que des titres. Maintenant, le cabinet confirme que des attaquants ont volé les données de paie de près de 390 000 employés lors d&#39;un piratage en septembre. Détecté le 21 septembre, avec des lettres de notification envoyées vendredi.</p>
+<p><strong>Max</strong> <em>(raised eyebrow)</em> : Donc près de trois mois entre la détection et la notification. C&#39;est long. Et on n&#39;a pas de détail sur les champs de données ni sur l&#39;origine de l&#39;attaque. Si tu es ou as été employé, surveille tes comptes bancaires et le phishing.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : On termine plus léger, avec Linux 7.4. Linus Torvalds a publié la dernière version de 2026.</p>
+<p><strong>Max</strong> <em>(upbeat)</em> : Et c&#39;est une version record, d&#39;après LWN : près de 24 000 changesets hors fusions, près de 3 500 contributeurs, dont plus de 1 000 nouveaux.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Dans les nouveautés ?</p>
+<p><strong>Max</strong> <em>(relaxed, explaining)</em> : De nouvelles options pour close_range(), la préemption paresseuse et l&#39;exécution par proxy pour sched-ext, un gouverneur fondé sur le steal time pour l&#39;ordonnancement des VM, une meilleure vérification des boucles BPF, et l&#39;algorithme de congestion TCP ROCCET. Phoronix ajoute le HDMI 2.1 par défaut dans AMDGPU, un support initial des SoC Apple M4 et A18 Pro, et un gain moyen de 24 % entre les LTS 5.10 et 7.4.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Et le cycle a été chargé par des rapports de bugs et des correctifs générés par IA, toujours selon Phoronix. Pour le LTS 2026, Greg KH a laissé entendre que ce serait la 7.3. Donc pour la plupart des parcs, on suit le noyau de sa distribution.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Dernier sujet : Bun 1.5, qui stabilise la compilation anticipée, l&#39;AOT, de JavaScript et TypeScript en code machine natif. La commande bun compile produit des exécutables autonomes, dépendances npm comprises.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Mais Bun faisait déjà des exécutables autonomes, non ?</p>
+<p><strong>Max</strong> <em>(calm, explaining)</em> : Depuis 2023, oui, mais fondés sur le compilateur JIT. Là, c&#39;est de la vraie compilation anticipée. Jarred Sumner a indiqué que pour Claude Code, ça a réduit mémoire et CPU de 40 % chacun, amélioré le démarrage de 20 % et réduit le binaire de 22 %. La version ajoute aussi un vérificateur de types, un linter et un formateur, et le lanceur de tests sait exécuter des tests écrits pour Vitest.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Ces chiffres concernent Claude Code, pas ton appli, donc on teste avec ses dépendances. Et The New Stack rappelle que des développeurs ont signalé des fuites mémoire et un retard de tickets depuis le rachat par Anthropic.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Prudence, donc. Voilà pour aujourd&#39;hui. Patchez Keycloak, rebootez vos noyaux.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Merci d&#39;avoir écouté La veille. Bonne journée, et à demain.</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-19/">← 19 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>

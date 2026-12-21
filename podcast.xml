@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sat, 19 Dec 2026 06:04:44 &#43;0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 06:05:57 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Keycloak sous pression, le noyau sans MPTCP et une intrusion assistée par IA</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-21/</link>
+<guid isPermaLink="false">ep-2026-12-21</guid>
+<pubDate>Mon, 21 Dec 2026 06:05:57 &#43;0000</pubDate>
+<description>- Keycloak : CVE-2026-127227 (CVSS 9.6), prise de contrôle de comptes, exploitation suspectée
+- Noyau Linux : CVE-2026-98432 (9.8) déclenchable sans Multipath TCP, selon Jann Horn
+- Mise à jour : Mitel MiCollab, les huit CVE exploitées sont nommées et passent au KEV
+- Compiler Explorer : intrusion par exploits noyau du 17 au 19 décembre, attaquant probablement assisté par IA
+- GitHub : de faux correctifs dans les issues de Codex et Claude Code diffusent un malware
+- Mise à jour : Nestlé, l&#39;annuaire Entra ID publié par The Cabal ajouté à Have I Been Pwned
+- Mise à jour : Deloitte, les données de paie de près de 390 000 employés volées en septembre
+- Linux 7.4 : version record, BPF, sched-ext, ROCCET et gains de performance
+- Bun 1.5 : la compilation anticipée devient stable, avec vérificateur de types et linter
+https://elohyrr.github.io/veille/jours/2026-12-21/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-21/veille-2026-12-21.mp3" length="5610285" type="audio/mpeg"/>
+<itunes:duration>00:11:41</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Failles sur les passerelles, faux recruteur et Azure en cause</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-19/</link>
