@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lundi 21 décembre 2026 — La veille</title>
+<title>mardi 22 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,166 +18,185 @@
 <main>
 
 
-<h1>lundi 21 décembre 2026</h1>
-<p class="meta">9 sujets · lecture estimée : 9 min</p>
+<h1>mardi 22 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 9 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 12 min · Keycloak sous pression, le noyau sans MPTCP et une intrusion assistée par IA</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-21/veille-2026-12-21.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-21/veille-2026-12-21.mp3" download>Télécharger le MP3</a> <span class="muted">(5,6 Mo)</span></p>
+<p><strong>Écouter</strong> · 13 min · Des secrets d&#39;intégration partout</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-22/veille-2026-12-22.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-22/veille-2026-12-22.mp3" download>Télécharger le MP3</a> <span class="muted">(6,5 Mo)</span></p>
 </section>
 
-<p class="intro">Journée dominée par les contournements d&#39;authentification et les noyaux Linux. Keycloak est suspecté d&#39;être exploité, une faille TCP du noyau sort du cadre MPTCP et Compiler Explorer détaille une intrusion assistée par IA.</p>
+<p class="intro">Journée dominée par les identifiants d&#39;intégration : Ivanti coupe son ITSM cloud après un vol de secrets, et des pull requests non fusionnées exécutent du code dans des CI. Côté fuites, la France est touchée de plusieurs côtés.</p>
 
 <nav class="toc" aria-label="Sommaire">
-<section class="toc-group t-new_tech">
-<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
 <ul>
-<li><a href="#linux-7-4-sortie">Linux 7.4 : version record, BPF, sched-ext, ROCCET et gains de performance</a></li>
-<li><a href="#bun-1-5-compilation-aot">Bun 1.5 : la compilation anticipée devient stable, avec vérificateur de types et linter</a></li>
+<li><a href="#scaleway-kapsule-apiservers-indisponibles">Scaleway Kapsule : API servers indisponibles à Paris pendant la mise à jour des seeds</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
 <ul>
-<li><a href="#keycloak-cve-2026-127227">Keycloak : CVE-2026-127227 (CVSS 9.6), prise de contrôle de comptes, exploitation suspectée</a></li>
-<li><a href="#linux-tcp-cve-2026-98432-sans-mptcp">Noyau Linux : CVE-2026-98432 (9.8) déclenchable sans Multipath TCP, selon Jann Horn</a></li>
-<li><a href="#mise-a-jour-mitel-micollab-cve-kev">Mise à jour : Mitel MiCollab, les huit CVE exploitées sont nommées et passent au KEV</a></li>
-<li><a href="#compiler-explorer-intrusion-noyau-ia">Compiler Explorer : intrusion par exploits noyau du 17 au 19 décembre, attaquant probablement assisté par IA</a></li>
-<li><a href="#github-fausses-corrections-powershell">GitHub : de faux correctifs dans les issues de Codex et Claude Code diffusent un malware</a></li>
+<li><a href="#ivanti-itsm-cloud-storm-3429">Ivanti coupe son ITSM cloud après le vol d&#39;identifiants d&#39;intégration, campagne Storm-3429</a></li>
+<li><a href="#pull-requests-non-fusionnees-ci-gemini-cli">Des pull requests non fusionnées exécutent du code malveillant dans les CI de Gemini CLI et d&#39;autres</a></li>
+<li><a href="#openwrt-25-12-7-uhttpd-root">OpenWrt 25.12.7 corrige une exécution de commandes root sans authentification dans uHTTPd</a></li>
+<li><a href="#skills-sh-faux-skills-infostealer">skills.sh : environ 9 100 faux skills d&#39;agents diffusent un infostealer Windows</a></li>
+<li><a href="#artex-semi-conducteurs-okta">Mise à jour : ARTEX utilisé contre des fabricants de puces et des agences américaines, selon Okta</a></li>
+<li><a href="#apple-ios-27-3-1-cve-2026-145459">Apple corrige CVE-2026-145459, un zero-day MobileBackup exploité dans des attaques ciblées</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
 <ul>
-<li><a href="#mise-a-jour-nestle-1-million-comptes-hibp">Mise à jour : Nestlé, l&#39;annuaire Entra ID publié par The Cabal ajouté à Have I Been Pwned</a></li>
-<li><a href="#mise-a-jour-deloitte-390000-employes">Mise à jour : Deloitte, les données de paie de près de 390 000 employés volées en septembre</a></li>
+<li><a href="#fuite-ccijp-carte-de-presse">CCIJP : base de 156 242 fiches de journalistes publiée sur un forum</a></li>
+<li><a href="#fidelite-leclerc-carrefour-belgique-yotpo">Leclerc et Carrefour Belgique : bases de fidélité visées, Yotpo en toile de fond</a></li>
+<li><a href="#psg-eurostar-yazio-fuites">PSG, Eurostar et Yazio : trois fuites via prestataires ou environnement analytique</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="linux-7-4-sortie" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Linux 7.4 : version record, BPF, sched-ext, ROCCET et gains de performance</h3>
+<article id="scaleway-kapsule-apiservers-indisponibles" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Scaleway Kapsule : API servers indisponibles à Paris pendant la mise à jour des seeds</h3>
 
-<p>Linus Torvalds a publié le noyau 7.4, dernière version de 2026. Selon LWN, c&#39;est une version record : près de 24 000 changesets hors fusions, près de 3 500 contributeurs, dont plus de 1 000 nouveaux. Parmi les changements : de nouvelles options pour close_range(), la préemption paresseuse et l&#39;exécution par proxy pour les ordonnanceurs sched-ext, un gouverneur fondé sur le temps volé (steal time) pour l&#39;ordonnancement des machines virtuelles, une meilleure vérification des boucles pour les programmes BPF et l&#39;algorithme de contrôle de congestion TCP ROCCET. Phoronix ajoute le HDMI 2.1 par défaut dans AMDGPU, un support initial des SoC Apple M4 et A18 Pro, et un gain moyen de 24 % entre les noyaux LTS 5.10 et 7.4. Phoronix note aussi que le cycle a été chargé par des rapports de bugs et des correctifs générés par IA. Le noyau LTS 2026 n&#39;est pas encore désigné ; Greg KH a laissé entendre que ce serait la 7.3. La fenêtre de fusion de la 7.5 s&#39;ouvre.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour la plupart des parcs, ce n&#39;est pas encore le noyau à déployer : suivez le noyau de votre distribution. Les apports BPF, sched-ext et le gouverneur pour VM intéressent ceux qui font de l&#39;observabilité ou de la virtualisation. À noter, le LTS probable est la 7.3.</p></div>
+<p>Scaleway a signalé le 21 décembre un incident sur Kubernetes Kapsule en région fr-par. Il a débuté à 11 h 00 et a été annoncé à 13 h 53 CET. Pendant la mise à jour des clusters seed de Kapsule, les API servers et les control planes avaient du mal à être planifiés correctement, ce qui les rendait indisponibles. L&#39;incident a été déclaré résolu à 16 h 32 CET. Nous ne disposons que d&#39;un extrait du message de statut : la cause précise et le nombre de clusters touchés ne sont pas précisés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les workloads en cours ne dépendent pas forcément du control plane, mais les opérations kubectl, le CI/CD et l&#39;autoscaling ont pu échouer pendant la période. Si vous êtes sur Kapsule fr-par, relisez vos déploiements du 21 décembre.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://status.scaleway.com/incidents/mzmwwc2wztmt" rel="noopener nofollow">[KUBE] - [fr-par] - apiservers unavailable during seeds upgrade</a> <span class="feed">Scaleway Status</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="ivanti-itsm-cloud-storm-3429" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Ivanti coupe son ITSM cloud après le vol d&#39;identifiants d&#39;intégration, campagne Storm-3429</h3>
+
+<p>Ivanti a suspendu son service ITSM hébergé pour contenir un incident de sécurité. Des attaquants ont accédé à une base d&#39;identifiants que des clients partagent avec la plateforme, c&#39;est-à-dire les secrets d&#39;applications des intégrations (messagerie, annuaires). Selon Ivanti, ces identifiants ont servi contre un nombre limité d&#39;environnements clients. Nomios UK a vu des connexions à Microsoft 365 avec ces secrets. Microsoft rattache l&#39;activité, observée depuis le 19 décembre, à une campagne baptisée Storm-3429, assistée par IA et utilisant le cadre ARTEX. Elle vise des service principals Entra ID et des accès Microsoft Graph pour la reconnaissance, la recherche dans les boîtes mail et la persistance. Ivanti affirme n&#39;avoir aucune preuve de zero-day et ne connaît qu&#39;une poignée de clients dont les données ont pu être touchées. Les premières activités suspectes datent de jeudi dernier, d&#39;après l&#39;avis. Les connexions viennent de Hong Kong, de Chine et de Singapour. Aucune date de rétablissement n&#39;est donnée. Ivanti publie 23 adresses IP suspectes.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez l&#39;ITSM cloud d&#39;Ivanti, faites tourner tous les secrets d&#39;intégration, en commençant par la messagerie et l&#39;identité. Cherchez les connexions d&#39;applications et l&#39;activité Graph depuis le 17 décembre, réduisez les permissions des applications et conservez les journaux. Ces secrets contournent le MFA : c&#39;est le risque type des intégrations SaaS.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://lwn.net/Articles/1115143/" rel="noopener nofollow">The 7.4 kernel has been released</a> <span class="feed">LWN</span></li>
-<li><a href="https://www.phoronix.com/news/Linux-7.4-Released" rel="noopener nofollow">Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default &amp; New Hardware</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" rel="noopener nofollow">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" rel="noopener nofollow">Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="bun-1-5-compilation-aot" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Bun 1.5 : la compilation anticipée devient stable, avec vérificateur de types et linter</h3>
+<article id="pull-requests-non-fusionnees-ci-gemini-cli" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Des pull requests non fusionnées exécutent du code malveillant dans les CI de Gemini CLI et d&#39;autres</h3>
 
-<p>Bun 1.5 stabilise la compilation anticipée (AOT) de JavaScript et TypeScript en code machine natif. La commande bun compile produit des exécutables autonomes, dépendances npm comprises. Bun proposait des exécutables autonomes depuis 2023, mais fondés sur son compilateur JIT. Jarred Sumner avait indiqué plus tôt en décembre que la compilation AOT de Claude Code avait réduit sa mémoire et son CPU de 40 % chacun, amélioré le démarrage de 20 % et réduit le binaire de 22 %. La version ajoute aussi un vérificateur de types (Bun Check), un linter (Bun Lint) et un formateur (Bun Fmt). Le lanceur de tests sait désormais exécuter des tests écrits pour Vitest. Sumner évoque pour bientôt le partage d&#39;objets entre threads et d&#39;autres améliorations de compatibilité Node.js. The New Stack rappelle que des développeurs ont signalé des fuites mémoire et un retard de tickets depuis le rachat par Anthropic.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous empaquetez des outils JavaScript en binaires ou en images de conteneur, bun compile peut réduire démarrage et empreinte mémoire. Testez avec vos dépendances avant toute adoption. Les chiffres cités concernent Claude Code, pas votre application. La stabilité reste à vérifier, vu les réserves rapportées.</p></div>
+<p>Selon SafeDep et StepSecurity, un compte a ouvert 20 pull requests contre 11 dépôts entre vendredi et samedi, puis les a fermées presque aussitôt. Chacune modifiait une commande de build ou d&#39;installation, si bien que l&#39;automatisation des projets a exécuté le script de l&#39;attaquant sans aucune fusion. Le code a tourné dans 9 dépôts : jobs GitHub Actions avec secrets chez Gemini CLI et Genesis, builds de prévisualisation Vercel et Netlify chez Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org et Strapi. Chez Gemini CLI, un workflow enchaîné a récupéré le code du fork avec la clé GEMINI_API_KEY et l&#39;a envoyée, chiffrée vers la clé de l&#39;attaquant, dans un artefact public. Aucun secret volé n&#39;est confirmé. L&#39;équipe de nodejs.org dit que son environnement ne contenait que des valeurs publiques. Une seconde vague, hier, a touché 11 projets via un autre compte. Chez Genesis, un dépôt privé de plugin était à portée. Les chercheurs jugent ses fichiers et sa configuration à considérer comme divulgués, sans fuite confirmée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Vérifiez vos workflows déclenchés par pull_request et par fork : un workflow chaîné qui récupère le code du fork avec des secrets est exploitable. Activez la protection des forks sur Vercel et Netlify, retirez les secrets des builds de prévisualisation et changez toute clé exposée à ce type de job.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thenewstack.io/bun-javascript-aot-compiler/" rel="noopener nofollow">Bun 1.5: the compiler behind Claude Code’s 40% memory cut opens to everyone</a> <span class="feed">The New Stack</span></li>
+<li><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html" rel="noopener nofollow">Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="keycloak-cve-2026-127227" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Keycloak : CVE-2026-127227 (CVSS 9.6), prise de contrôle de comptes, exploitation suspectée</h3>
+<article id="openwrt-25-12-7-uhttpd-root" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>OpenWrt 25.12.7 corrige une exécution de commandes root sans authentification dans uHTTPd</h3>
 
-<p>Une faille critique de contournement d&#39;authentification touche Keycloak, la plateforme open source de gestion des identités et des accès. Référencée CVE-2026-127227 (CVSS 9.6), elle a été signalée à Red Hat le 12 novembre et divulguée le 15 décembre avec les correctifs. Elle vient de la gestion des connexions via des fournisseurs d&#39;identité externes (identity brokering) : Keycloak enregistre qu&#39;une authentification a réussi, mais pas quel utilisateur a été authentifié. Un attaquant se connecte avec son propre compte externe, puis fait en sorte d&#39;être connecté en tant qu&#39;un autre utilisateur, administrateur compris, sans mot de passe ni MFA. Il lui faut un compte valide chez un fournisseur externe configuré, facile à obtenir si l&#39;instance accepte des fournisseurs publics ou l&#39;inscription libre. Un exploit de preuve de concept est public. Selon BleepingComputer, des équipes de réponse à incident enquêtent sur des attaques où la faille serait le point d&#39;entrée, mais les limites de la journalisation de Keycloak empêchent de le confirmer. Le CERT-EU cite Red Hat build of Keycloak 26.4 et 26.6 et Red Hat Single Sign-On 7.6. Le correctif amont est Keycloak 26.8.3 ; la liste complète des versions amont touchées n&#39;est pas établie.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez Keycloak avec des fournisseurs d&#39;identité externes (Google, GitHub, Entra ID), mettez à jour sans attendre, car un exploit public existe. Un compte administrateur de realm compromis donne accès à tout ce que Keycloak protège. Comme les journaux sont limités, examinez aussi les connexions récentes via fournisseurs externes et les changements de configuration.</p></div>
+<p>OpenWrt 25.12.7 est sortie. Elle corrige plusieurs problèmes de sécurité, dont une faille du serveur web uHTTPd. Elle permet à toute personne pouvant atteindre l&#39;interface web d&#39;exécuter des commandes en root sans s&#39;authentifier. Le pare-feu par défaut bloque l&#39;accès à uHTTPd depuis le WAN. Un attaquant ayant accès au LAN, ou à un autre réseau autorisé à joindre l&#39;interface, reste en mesure d&#39;exploiter la faille. La version corrige aussi des vulnérabilités dans d&#39;autres composants, détaillées dans les notes de version. Le message d&#39;annonce recommande fortement la mise à jour. Aucun identifiant CVE ni score n&#39;apparaît dans l&#39;article fourni.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous gérez des routeurs OpenWrt, passez en 25.12.7. Vérifiez aussi que l&#39;interface web n&#39;est joignable que depuis un réseau d&#39;administration de confiance : un invité Wi-Fi ou un VLAN trop ouvert suffit à exposer le routeur.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" rel="noopener nofollow">Critical Keycloak flaw reportedly exploited to hijack accounts</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://lwn.net/Articles/1115634/" rel="noopener nofollow">OpenWrt 25.12.7 fixes critical vulnerability</a> <span class="feed">LWN</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="linux-tcp-cve-2026-98432-sans-mptcp" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Noyau Linux : CVE-2026-98432 (9.8) déclenchable sans Multipath TCP, selon Jann Horn</h3>
+<article id="skills-sh-faux-skills-infostealer" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>skills.sh : environ 9 100 faux skills d&#39;agents diffusent un infostealer Windows</h3>
 
-<p>Jann Horn, de Google Project Zero, a publié un test montrant que CVE-2026-98432 peut être déclenchée sur une simple connexion TCP IPv4, sans Multipath TCP. La faille est une condition de concurrence dans l&#39;établissement des connexions : les options IP d&#39;une requête sont transmises au nouveau socket sans copie, et une retransmission mal synchronisée peut provoquer une lecture après libération (use-after-free). Elle est présente depuis le noyau 4.4 et notée 9,8 par l&#39;équipe noyau. En octobre, Anthropic avait présenté un exploit obtenant root sur un serveur avec un écouteur MPTCP. Red Hat indique dans un bulletin mis à jour le 5 décembre que désactiver MPTCP ne protège pas : RHEL, livré avec MPTCP désactivé, reste vulnérable. Horn a utilisé un noyau 7.2.9 modifié, avec KASAN et un délai de 200 ms ajouté pour élargir la fenêtre. Il ne revendique ni attaque pratique ni exécution de code. Les premières versions corrigées sont 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 et 7.2.10 ; le correctif amont est dans la 7.3.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un hôte jugé sûr parce que MPTCP est désactivé ne l&#39;est pas. Installez un noyau corrigé, puis redémarrez dessus : le paquet seul ne suffit pas. Repères : Ubuntu 22.04 en 5.15.0-203.213, 24.04 en 6.8.0-149.149, Debian 12 en 6.1.190-1, Debian 13 en 6.12.113-1. Sur RHEL, suivez le bulletin Red Hat.</p></div>
+<p>JFrog décrit une campagne qui vise skills.sh, l&#39;annuaire de skills pour agents de code. Un skill, security-audit, a d&#39;abord été signalé par son scanner. L&#39;opérateur a publié 3 778 faux skills sur 33 sites gratuits surge.sh, qui affichent environ 101 millions d&#39;installations, des chiffres qui semblent artificiels. Il a aussi publié 5 327 skills dans 448 dépôts GitHub. Ces skills ont occupé le haut de la liste Hot et des listes Trending. Chacun demande à l&#39;agent d&#39;exécuter un script à l&#39;installation, qui télécharge un exécutable Windows. Cet infostealer en deux étapes vole mots de passe et cookies de navigateur, données d&#39;extensions de portefeuilles et sessions Steam et Roblox. Il lit l&#39;adresse de son serveur dans un contrat intelligent Ethereum. Sur macOS et Linux, le script ne fait rien. Les audits de skills.sh n&#39;ont pas arrêté la campagne, toujours en cours : une nouvelle vague passe par des dépôts GitHub créés récemment. JFrog a prévenu skills.sh et surge.sh.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ne faites pas confiance au classement d&#39;un annuaire de skills. Installez uniquement depuis des sources vérifiées et lisez le Markdown et les scripts fournis. Sur des postes Windows de développeurs, vérifiez si des skills inconnus ont été installés et considérez les identifiants du navigateur comme exposés le cas échéant.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" rel="noopener nofollow">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" rel="noopener nofollow">4k malicious agent skills on skills.sh deliver a Windows infostealer</a> <span class="feed">Hacker News (150&#43; pts)</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-mitel-micollab-cve-kev" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Mitel MiCollab, les huit CVE exploitées sont nommées et passent au KEV</h3>
-<p class="update"><a href="jours/2026-12-19/#mitel-micollab-huit-failles-exploitees">Mise à jour du 19 décembre</a> : Mitel a détaillé les huit CVE exploitées, les versions touchées et les correctifs, et la CISA les a ajoutées au KEV avec une échéance au 21 décembre.</p>
-<p>Mitel a mis à jour le 17 décembre son avis, publié le 2 décembre sans détail, et nomme les huit failles exploitées : CVE-2026-146857, -146859, -146868, -146879, -146888, -155111, -155112 et -155117. La plus grave est CVE-2026-146868 (CVSS 9,9), un téléversement de fichier arbitraire dans le MiCollab Client Service, qui permet une exécution de code après authentification. CVE-2026-146888 (9,0) est une injection de commandes distante sans authentification, qui exige de connaître l&#39;identifiant d&#39;une conférence active. CVE-2026-146879 (6,5) tient à des identifiants de service codés en dur dans le composant AWV. Les autres sont des injections de commandes ou des élévations de privilèges. Les versions MiCollab 10.3.0.18 et antérieures, et MiVB SVI R2.1.0.9-5 et antérieures, sont touchées. Les correctifs sont MiCollab 10.3 HF1 (10.3.0.105) et MiVB SVI R2.1.0.9-6. La mise à jour corrige aussi sept autres failles, dont deux injections de commandes de gravité maximale (CVE-2026-155120 et CVE-2026-155121) sans authentification, dont Mitel ne confirme pas l&#39;exploitation. La CISA a ajouté les huit failles au KEV vendredi, avec une échéance fédérale au 21 décembre.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous administrez MiCollab ou MiVB SVI, surtout exposés à des réseaux non fiables, appliquez 10.3 HF1 ou R2.1.0.9-6. Mitel fournit aussi un guide de configuration et un script de durcissement. Ces failles s&#39;ajoutent à cinq autres MiCollab déjà au KEV en novembre : le produit est une cible récurrente.</p></div>
+<article id="artex-semi-conducteurs-okta" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : ARTEX utilisé contre des fabricants de puces et des agences américaines, selon Okta</h3>
+<p class="update"><a href="jours/2026-12-13/#nemesiis-artex-machine-keys">Mise à jour du 13 décembre</a> : Okta attribue à une opération probablement liée à la Chine l&#39;usage d&#39;ARTEX contre les semi-conducteurs, des agences américaines et des médias, avec des détails sur l&#39;absence de MFA.</p>
+<p>Okta Threat Intelligence suit sous le nom O-UNC-103 une opération qui utilise le cadre offensif ARTEX contre des concepteurs et fondeurs de semi-conducteurs, des régulateurs fédéraux américains, des think tanks, des opérateurs télécoms et des médias américains et britanniques. Les attaques ont commencé début novembre, la dernière activité datant du 11 décembre. Okta relève des recoupements avec le groupe Vapor Panda, mais sans grande confiance dans l&#39;attribution. L&#39;accès initial passe le plus souvent par des identifiants valides ou des jetons d&#39;API ou de session, probablement volés. Dans chaque intrusion réussie où un mot de passe était fourni, la politique n&#39;exigeait pas de MFA. Les agents IA créent des comptes de persistance, réinitialisent mots de passe et facteurs MFA des comptes privilégiés et cherchent des secrets OAuth. Les attaquants ont atteint Microsoft 365, des consoles cloud, des outils de développement, des CI/CD, des bases de données et des VPN. Okta ne nomme aucune victime et ne confirme aucun vol de données.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le schéma rejoint celui d&#39;Ivanti : des identifiants privilégiés sans MFA obligatoire. Vérifiez que la politique exige le MFA pour tous les comptes privilégiés et surveillez les réinitialisations de facteurs ainsi que les nouveaux secrets OAuth.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" rel="noopener nofollow">Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/" rel="noopener nofollow">AI-powered ARTEX attacks target US chipmakers, federal agencies</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="compiler-explorer-intrusion-noyau-ia" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Compiler Explorer : intrusion par exploits noyau du 17 au 19 décembre, attaquant probablement assisté par IA</h3>
+<article id="apple-ios-27-3-1-cve-2026-145459" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Apple corrige CVE-2026-145459, un zero-day MobileBackup exploité dans des attaques ciblées</h3>
 
-<p>Les mainteneurs de Compiler Explorer publient le postmortem de trois jours d&#39;attaques. Le 17 décembre, un nouvel exploit noyau a servi à entrer. Il a fallu près d&#39;une journée pour le repérer. Les attaquants avaient alors monté un nœud GPU coûteux pour y faire tourner DeepSeek via un tunnel. Ils ont accédé à la machine d&#39;administration et lu la plupart des secrets stockés. Ils avaient aussi accès aux tables des liens courts et aux buckets S3 associés, mais l&#39;équipe n&#39;a aucune preuve de lecture et ne peut l&#39;exclure pour des liens isolés. Après le verrouillage et la rotation des identifiants, l&#39;attaquant est revenu avec un second exploit noyau, plus ancien et non corrigé dans le noyau Ubuntu utilisé. Il a obtenu root sur quelques nœuds de compilation pendant au plus une demi-heure. Une chaîne de bugs dans la configuration Conan lui a ensuite permis de fuiter des identifiants et d&#39;entrer sur le nœud Conan, coupé en quelques minutes. Les attaques ont duré jusqu&#39;au 19 vers 23 h UTC. Selon l&#39;équipe, compilateurs, bibliothèques et code n&#39;ont pas été altérés. Les programmes exécutés sur le site ne peuvent plus ouvrir de sockets ni utiliser io_uring. Coût estimé : 700 $ de GPU AWS et 100 $ de crédits Claude Explain volés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cas concret d&#39;enchaînement d&#39;exploits noyau contre un service qui exécute du code utilisateur, avec un attaquant automatisé. Pour toute plateforme de bac à sable ou de CI, les restrictions réseau et io_uring, la rotation rapide des secrets et la surveillance des ressources cloud inhabituelles (nœud GPU) sont des pistes à copier.</p></div>
+<p>Apple a publié lundi iOS et iPadOS 27.3.1 pour corriger CVE-2026-145459 (CVSS 7.0), dans MobileBackup. Le traitement d&#39;une base SQLite piégée peut mener à une exécution de code arbitraire. Apple dit avoir connaissance d&#39;un rapport selon lequel la faille a pu être exploitée dans une attaque extrêmement sophistiquée contre des personnes ciblées, sur les versions antérieures à iOS 27.3. Maddie Stone (OpenAI) et Bill Marczak (Citizen Lab) l&#39;ont signalée. La correction restreint les dossiers où les bases SQLite sont traitées pendant la sauvegarde. Le même jeu de correctifs traite CVE-2026-145443 (WebKit, CVSS 6.5), une fuite d&#39;adresse IP avec Private Relay. Mysk indique que les requêtes de préchargement DNS divulguent encore les réglages DNS de l&#39;iPhone. Il corrige aussi CVE-2026-114015 (BoringSSL, CVSS 8.1), un défaut de validation de certificat qui permet d&#39;intercepter le trafic depuis une position privilégiée sur le réseau. Les correctifs couvrent iOS, iPadOS, macOS, watchOS, tvOS, visionOS et Safari.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour les iPhone, iPad et Mac de l&#39;équipe, en priorité pour les profils exposés comme les journalistes, les responsables et les administrateurs. Le défaut BoringSSL est une interception réseau : il justifie d&#39;appliquer rapidement la mise à jour, y compris sur les anciennes branches listées.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593" rel="noopener nofollow">Postmortem on Compiler Explorer hacks 2026-12-17 through 2026-12-19</a> <span class="feed">Lobsters</span></li>
+<li><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener nofollow">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="github-fausses-corrections-powershell" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>GitHub : de faux correctifs dans les issues de Codex et Claude Code diffusent un malware</h3>
+<article id="fuite-ccijp-carte-de-presse" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>CCIJP : base de 156 242 fiches de journalistes publiée sur un forum</h3>
 
-<p>Des attaquants répondent à des rapports de bugs GitHub avec de faux correctifs sur mesure qui poussent à exécuter une commande PowerShell. Un chercheur anonyme a recensé, selon BleepingComputer, 50 commentaires malveillants de 36 comptes dans 45 dépôts. BleepingComputer a vu des cas sur Codex d&#39;OpenAI, Claude Code d&#39;Anthropic, Bambu Studio et v2rayN, tous pointant vers le même domaine ; un cas sur Audacity a été supprimé. Chaque réponse reprend les messages d&#39;erreur et les versions du rapport initial. Le chercheur soupçonne une génération par IA, sans confirmation. La commande reconstitue le domaine à partir de fragments, puis télécharge et exécute le contenu en mémoire. Le domaine ne répond qu&#39;à un agent utilisateur PowerShell et sert un chargeur qui récupère une archive contenant runtime.exe, déguisé en utilitaire WinObj de Sysinternals. La charge finale n&#39;est pas déterminée. Sur VirusTotal, sept fournisseurs signalent le domaine, plus de 50 le jugent sain. Sur une issue de Claude Code, l&#39;auteur du rapport semble avoir exécuté la commande. GitHub, Anthropic et OpenAI ont été sollicités.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ne collez jamais une commande trouvée dans une issue sans la lire. Si un poste l&#39;a exécutée, traitez-le comme compromis et faites tourner identifiants et jetons depuis une machine saine. Côté mainteneurs, signalez et masquez ces commentaires vite. Les réponses sur mesure rendent le piège plus crédible que le spam classique.</p></div>
+<p>Lundi, un compte nommé Hanot1 a publié sur un forum cybercriminel une base attribuée à la CCIJP, l&#39;organisme qui délivre les cartes de presse en France. Selon le pirate, elle compte 156 242 enregistrements, dont 87 378 adresses e-mail et 103 461 photos, doublons non retirés. Les fiches contiennent noms de naissance et d&#39;usage, pseudonymes, adresses personnelles, téléphones, dates et lieux de naissance, numéros de carte de presse et éléments de parcours. Le pirate revendique une extraction automatisée depuis l&#39;espace privé de la Commission. Cela peut relier un pseudonyme à une identité réelle. La page d&#39;accueil de la CCIJP ne mentionnait pas la fuite lundi, selon Korben. Un média local parle d&#39;une cyberattaque de la commission.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les chiffres viennent du pirate et ne sont pas confirmés. Pour des journalistes, le risque est surtout l&#39;exposition d&#39;un pseudonyme et l&#39;usurpation d&#39;identité. Si vous avez des collègues ou des contacts concernés, prévenez-les du phishing lié aux cartes 2027 ou aux duplicatas.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (3)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" rel="noopener nofollow">Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://korben.info/fuite-ccijp-carte-de-presse.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal" rel="noopener nofollow">Carte de presse - Une fuite expose adresses et pseudos de journalistes</a> <span class="feed">Korben</span></li>
+<li><a href="https://www.zataz.com/carte-de-presse-une-fuite-menace-les-journalistes/" rel="noopener nofollow">Carte de presse : une fuite menace les journalistes</a> <span class="feed">ZATAZ</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ2NYVEg3MWZWQzJ6MUlZVmxtLXRYMVN5WnFVRTNJcVdhN0xYQkM4czBfbXBtMlBkQkFQcDY1TWhSUFB6WUFDUG5kMnN2Qm9ySGx3MEU2VUIyOG13eDk5b0piTHRfU0xiNjJEQ1lqRHQ0N2ZwbGwyaDFxMTItbktoR1Zqdldta0xTMFVwUFBES3BXLXN5YVh5VlpaNHUxbXZBbkhEQg?oc=5" rel="noopener nofollow">La commission de la carte de presse victime d&#39;une cyberattaque - Linfo.re</a> <span class="feed">Google Actualités : fuites FR</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-nestle-1-million-comptes-hibp" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Nestlé, l&#39;annuaire Entra ID publié par The Cabal ajouté à Have I Been Pwned</h3>
-<p class="update"><a href="jours/2026-12-11/#nestle-confirme-fuite-donnees">Mise à jour du 11 décembre</a> : La copie publiée de l&#39;annuaire Entra ID est chiffrée : 1 048 287 comptes, avec noms, postes, téléphones et localisations, désormais dans Have I Been Pwned.</p>
-<p>Have I Been Pwned a ajouté la fuite de Nestlé : 1 048 287 comptes. Selon la description, le groupe d&#39;extorsion The Cabal a publié une copie de l&#39;annuaire Microsoft Entra ID de Nestlé, avec près d&#39;un million de comptes d&#39;employés et d&#39;invités externes. Les données comprennent plus d&#39;un million d&#39;adresses e-mail uniques, des noms, des intitulés de poste, des numéros de téléphone, des employeurs et des localisations. Dans sa déclaration, Nestlé indique que la brèche contenait des « informations sur les employés ainsi que certaines données de consommateurs et de partenaires ». L&#39;ampleur de la publication était jusque-là inconnue.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un annuaire d&#39;entreprise public sert de base à du phishing ciblé et à de l&#39;usurpation d&#39;identité. Si vous travaillez avec Nestlé comme partenaire ou invité, attendez-vous à des messages ciblés. Vérifiez votre adresse sur Have I Been Pwned et renforcez la vigilance sur les demandes d&#39;identifiants.</p></div>
+<article id="fidelite-leclerc-carrefour-belgique-yotpo" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Leclerc et Carrefour Belgique : bases de fidélité visées, Yotpo en toile de fond</h3>
+
+<p>Leclerc et Carrefour Belgique ont indiqué à partir du 19 décembre avoir subi un accès non autorisé à la base de leur programme de fidélité. Chez Leclerc, l&#39;intrusion a été identifiée le 18 décembre. Les données exposées sont nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte. Leclerc exclut mots de passe et données bancaires, n&#39;indique pas le volume et dit avoir fait les démarches auprès de la CNIL. Carrefour Belgique cite nom, adresse, langue, date de naissance, téléphone et e-mail, et dit ne connaître aucune utilisation frauduleuse. Next rappelle aussi l&#39;attaque contre Yotpo, éditeur d&#39;outils marketing pour e-commerçants, détectée le 10 décembre. Des données de commandes ont pu être consultées. Yotpo recommande aux marchands de renouveler les clés qui relient ses systèmes aux leurs, et indique que l&#39;accès est maîtrisé depuis le 14 décembre. Plusieurs marques clientes ont signalé des fuites. Next ne relie pas explicitement les cas Leclerc et Carrefour à Yotpo.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos sites e-commerce utilisent Yotpo, appliquez la rotation des clés d&#39;intégration. Pour les clients des deux enseignes, le risque est le phishing crédible usurpant le service client.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://haveibeenpwned.com/Breach/Nestle" rel="noopener nofollow">Nestlé - 1,048,287 breached accounts</a> <span class="feed">HaveIBeenPwned</span></li>
+<li><a href="https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/" rel="noopener nofollow">Leclerc, Carrefour Belgique, Yotpo : vague d’attaques sur les données des comptes fidélité</a> <span class="feed">Next</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-deloitte-390000-employes" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Deloitte, les données de paie de près de 390 000 employés volées en septembre</h3>
-<p class="update"><a href="jours/2026-12-13/#deloitte-fuite-employes-us">Mise à jour du 13 décembre</a> : Deloitte confirme que les données de paie de près de 390 000 employés ont été volées lors d&#39;une intrusion de septembre détectée le 21 septembre, et notifie les personnes concernées.</p>
-<p>Deloitte a révélé cette semaine que des attaquants ont volé les données de paie de près de 390 000 employés lors d&#39;un piratage survenu en septembre, selon un extrait relayé par DataBreaches.net d&#39;après BleepingComputer. Le cabinet dit avoir détecté l&#39;intrusion le 21 septembre et a envoyé vendredi des lettres de notification aux employés concernés. Nous n&#39;avons que cet extrait, sans détail sur les champs de données ni sur l&#39;origine de l&#39;attaque.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>La première mention de Deloitte reposait sur des titres seulement ; le chiffre et la date de détection sont maintenant confirmés par l&#39;entreprise. Si vous êtes ou avez été employé, surveillez vos comptes bancaires et les tentatives de phishing. Le délai de près de trois mois entre détection et notification mérite d&#39;être noté.</p></div>
+<article id="psg-eurostar-yazio-fuites" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>PSG, Eurostar et Yazio : trois fuites via prestataires ou environnement analytique</h3>
+
+<p>Le PSG a écrit à ses supporters lundi : un incident détecté le 25 novembre chez un prestataire d&#39;applications mobiles de billetterie a pu exposer nom, adresse, date de naissance, téléphone et e-mail. Mots de passe, coordonnées bancaires et billets ne sont pas concernés, selon le club. Numerama note une ressemblance avec les cas de Nantes, Lyon et Lorient, et évoque, d&#39;après FrenchBreaches, bFAN Sports comme hypothèse non confirmée. Eurostar a averti ses clients d&#39;un incident du 17 décembre sur une application d&#39;un prestataire non nommé : noms, e-mails, téléphones, dates de naissance, trajets, références de réservation et demandes d&#39;assistance. Paiement, passeport et mots de passe ne sont pas touchés. Enfin, l&#39;application Yazio a notifié une fuite touchant au moins 26,5 millions d&#39;utilisateurs : compromission le 15 novembre d&#39;un environnement d&#39;analyse interne, avec noms, e-mails, dates de naissance, poids, taille, objectifs et données d&#39;abonnement. Les mots de passe ne sont pas concernés. Yazio ne précise pas la méthode d&#39;intrusion.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le point commun est la chaîne de prestataires : les données fuient chez un tiers. Inventoriez les sous-traitants qui manipulent des données clients. Les utilisateurs concernés doivent se méfier des messages usurpant ces marques. Chez Yazio, reconnectez les intégrations Polar.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (3)</summary>
 <ul>
-<li><a href="https://databreaches.net/2026/12/19/deloitte-data-breach-exposed-info-of-nearly-390000-employees/" rel="noopener nofollow">Deloitte data breach exposed info of nearly 390,000 employees</a> <span class="feed">DataBreaches.net</span></li>
+<li><a href="https://www.numerama.com/cyberguerre/2405531-fuite-de-donnees-au-psg-adresse-date-de-naissance-et-numero-de-telephone-ont-ete-exposes.html" rel="noopener nofollow">Fuite de données au PSG : adresse, date de naissance et numéro de téléphone ont été exposés</a> <span class="feed">Numerama (pannes)</span></li>
+<li><a href="https://www.01net.com/actualites/fuite-de-donnees-chez-eurostar-pirates-savent-peut-etre-tout-prochain-voyage.html" rel="noopener nofollow">Fuite de données chez Eurostar : les pirates savent peut-être tout de votre prochain voyage</a> <span class="feed">01net (pannes)</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" rel="noopener nofollow">Yazio data breach exposes personal data of 26.5 million users</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
@@ -186,65 +205,72 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Bonjour à toutes et à tous, on est le lundi 21 décembre, et c&#39;est La veille. Au programme aujourd&#39;hui : Keycloak, des noyaux Linux, une intrusion assistée par IA, des fuites de données, et un peu de nouveautés pour finir.</p>
-<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Une semaine de Noël bien chargée côté sécu, hein. On commence par Keycloak ?</p>
-<p><strong>Camille</strong> <em>(serious but calm)</em> : Oui, c&#39;est le plus urgent. Une faille critique de contournement d&#39;authentification, la CVE 2026 tiret 127227, CVSS 9,6. Elle a été signalée à Red Hat le 12 novembre et divulguée le 15 décembre avec les correctifs.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et ça vient d&#39;où exactement ? Parce que contourner l&#39;authentification sur un outil d&#39;identité, c&#39;est le pire endroit.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ça vient de la gestion des connexions via des fournisseurs d&#39;identité externes, ce qu&#39;on appelle l&#39;identity brokering. Keycloak enregistre qu&#39;une authentification a réussi, mais pas quel utilisateur a été authentifié.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Attends, donc il sait que quelqu&#39;un s&#39;est connecté, mais pas qui ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Voilà. Un attaquant se connecte avec son propre compte externe, puis s&#39;arrange pour être connecté en tant qu&#39;un autre utilisateur, administrateur compris. Sans mot de passe ni MFA. Il lui faut juste un compte valide chez un fournisseur externe configuré, donc c&#39;est facile si l&#39;instance accepte des fournisseurs publics ou l&#39;inscription libre.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et il y a un exploit public, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Oui, une preuve de concept est publique. Et selon BleepingComputer, des équipes de réponse à incident enquêtent sur des attaques où la faille serait le point d&#39;entrée. Mais les limites de la journalisation de Keycloak empêchent de le confirmer.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Donc en plus de patcher, il faut aller regarder les connexions récentes via fournisseurs externes et les changements de configuration. Le correctif amont, c&#39;est Keycloak 26.8.3. Côté Red Hat, le CERT-EU cite les builds 26.4 et 26.6 et Red Hat Single Sign-On 7.6. Perso, je ne traînerais pas.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Pareil. Bon, on enchaîne avec le noyau Linux : la CVE 2026 tiret 98432, notée 9,8.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Celle où Anthropic avait montré en octobre un exploit root avec un écouteur MPTCP, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement. Et là, Jann Horn de Google Project Zero a publié un test qui montre qu&#39;on peut la déclencher sur une simple connexion TCP IPv4, sans Multipath TCP. C&#39;est une condition de concurrence dans l&#39;établissement des connexions : les options IP d&#39;une requête sont transmises au nouveau socket sans copie, et une retransmission mal synchronisée provoque un use-after-free.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Donc désactiver MPTCP ne protège pas.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Non. Red Hat le dit dans un bulletin mis à jour le 5 décembre : RHEL, livré avec MPTCP désactivé, reste vulnérable. La faille est là depuis le noyau 4.4. Par contre, Horn a utilisé un noyau 7.2.9 modifié, avec KASAN et un délai de 200 millisecondes pour élargir la fenêtre, et il ne revendique ni attaque pratique ni exécution de code.</p>
-<p><strong>Max</strong> <em>(relaxed, practical)</em> : Ça nuance un peu, mais ça reste un 9,8. Côté correctifs, la 7.2.10, la 6.12.113, la 6.6.159, et d&#39;autres branches plus anciennes. Pour les distributions : Ubuntu 22.04 en 5.15.0-203.213, la 24.04 en 6.8.0-149.149, Debian 12 en 6.1.190-1, Debian 13 en 6.12.113-1. Et surtout, il faut redémarrer sur le nouveau noyau, le paquet seul ne suffit pas.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Le classique du « j&#39;ai mis à jour » sans reboot. Allez, une suite : Mitel MiCollab. Tu te souviens, les huit failles exploitées de samedi ?</p>
-<p><strong>Max</strong> <em>(curious)</em> : Oui, l&#39;avis était resté assez vague au départ.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Mitel a mis à jour son avis le 17 décembre et nomme enfin les huit CVE. La plus grave, la CVE 2026 tiret 146868, 9,9 : un téléversement de fichier arbitraire dans le MiCollab Client Service, qui permet une exécution de code après authentification. Et la 146888, notée 9,0, est une injection de commandes distante sans authentification, mais il faut connaître l&#39;identifiant d&#39;une conférence active.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et il y a aussi des identifiants de service codés en dur, non ?</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Oui, la 146879, dans le composant AWV. Les versions touchées sont MiCollab 10.3.0.18 et antérieures, et MiVB SVI R2.1.0.9-5 et antérieures. Les correctifs : 10.3 HF1 et R2.1.0.9-6. La mise à jour corrige aussi sept autres failles, dont deux injections de commandes de gravité maximale sans authentification, mais Mitel ne confirme pas leur exploitation.</p>
-<p><strong>Max</strong> <em>(matter-of-fact)</em> : Et la CISA a ajouté les huit au KEV vendredi, avec une échéance fédérale aujourd&#39;hui même. Ça s&#39;ajoute à cinq autres failles MiCollab déjà au KEV en novembre. Cible récurrente, clairement. Mitel fournit aussi un guide de configuration et un script de durcissement.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Bon, on reste dans l&#39;intrusion avec Compiler Explorer. Les mainteneurs ont publié le postmortem de trois jours d&#39;attaques.</p>
-<p><strong>Max</strong> <em>(intrigued)</em> : Raconte, ça a l&#39;air d&#39;être un bon.</p>
-<p><strong>Camille</strong> <em>(calm, storytelling)</em> : Le 17 décembre, un nouvel exploit noyau a servi à entrer. Il a fallu près d&#39;une journée pour le repérer. Entre-temps, les attaquants avaient monté un nœud GPU coûteux pour y faire tourner DeepSeek via un tunnel. Ils ont accédé à la machine d&#39;administration et lu la plupart des secrets stockés.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Aïe. Et les liens courts ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ils avaient accès aux tables des liens courts et aux buckets S3 associés. L&#39;équipe n&#39;a aucune preuve de lecture, mais ne peut pas l&#39;exclure pour des liens isolés. Ensuite, verrouillage et rotation des identifiants, et l&#39;attaquant est revenu avec un second exploit noyau, plus ancien, non corrigé dans le noyau Ubuntu utilisé.</p>
-<p><strong>Max</strong> <em>(amused, impressed)</em> : Il revient direct après la rotation, quand même. Ça sent l&#39;automatisation.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Le titre parle d&#39;un attaquant probablement assisté par IA. Il a obtenu root sur quelques nœuds de compilation pendant au plus une demi-heure, puis une chaîne de bugs dans la configuration Conan lui a permis de fuiter des identifiants et d&#39;entrer sur le nœud Conan, coupé en quelques minutes. Les attaques ont duré jusqu&#39;au 19 vers 23 heures UTC.</p>
-<p><strong>Max</strong> <em>(relieved)</em> : Et côté intégrité ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Selon l&#39;équipe, compilateurs, bibliothèques et code n&#39;ont pas été altérés. Désormais, les programmes exécutés sur le site ne peuvent plus ouvrir de sockets ni utiliser io_uring. Le coût estimé : 700 dollars de GPU AWS et 100 dollars de crédits Claude Explain volés.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Pour n&#39;importe quelle plateforme de bac à sable ou de CI, c&#39;est un bon cas d&#39;école : restrictions réseau, io_uring, rotation rapide des secrets, et surveillance des ressources inhabituelles, comme un nœud GPU qui sort de nulle part.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Autre arnaque, côté GitHub : de faux correctifs dans les issues, par exemple sur Codex et Claude Code.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Des faux correctifs ? Comment ça marche ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des attaquants répondent à des rapports de bugs avec des réponses sur mesure, qui reprennent les messages d&#39;erreur et les versions du rapport initial, et qui poussent à exécuter une commande PowerShell. Un chercheur anonyme a recensé, selon BleepingComputer, 50 commentaires malveillants de 36 comptes dans 45 dépôts. Il soupçonne une génération par IA, sans confirmation.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et la commande fait quoi ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Elle reconstitue un domaine à partir de fragments, puis télécharge et exécute le contenu en mémoire. Le domaine ne répond qu&#39;à un agent utilisateur PowerShell, et sert un chargeur qui récupère une archive avec un runtime.exe déguisé en utilitaire WinObj de Sysinternals. La charge finale n&#39;est pas déterminée.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Sur VirusTotal, sept fournisseurs signalent le domaine, mais plus de 50 le jugent sain. Et sur une issue de Claude Code, l&#39;auteur du rapport semble avoir exécuté la commande. Règle simple : on ne colle jamais une commande trouvée dans une issue sans la lire. Si un poste l&#39;a lancée, on le traite comme compromis et on fait tourner identifiants et jetons depuis une machine saine.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Passons aux fuites. Deux suites. D&#39;abord Nestlé : tu te souviens de la confirmation d&#39;un accès non autorisé, le 11 décembre ?</p>
-<p><strong>Max</strong> <em>(curious)</em> : Oui, mais on ne savait pas l&#39;ampleur.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Have I Been Pwned vient d&#39;ajouter la fuite : 1 048 287 comptes. Le groupe d&#39;extorsion The Cabal a publié une copie de l&#39;annuaire Microsoft Entra ID de Nestlé, avec près d&#39;un million de comptes d&#39;employés et d&#39;invités externes. Il y a des adresses e-mail, des noms, des intitulés de poste, des téléphones, des employeurs et des localisations.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Un annuaire d&#39;entreprise complet, c&#39;est du rêve pour du phishing ciblé. Si tu bosses avec Nestlé comme partenaire ou invité, tu peux t&#39;attendre à des messages bien ficelés. Vérifie ton adresse sur Have I Been Pwned.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Et l&#39;autre suite : Deloitte. Le 13 décembre, on n&#39;avait que des titres. Maintenant, le cabinet confirme que des attaquants ont volé les données de paie de près de 390 000 employés lors d&#39;un piratage en septembre. Détecté le 21 septembre, avec des lettres de notification envoyées vendredi.</p>
-<p><strong>Max</strong> <em>(raised eyebrow)</em> : Donc près de trois mois entre la détection et la notification. C&#39;est long. Et on n&#39;a pas de détail sur les champs de données ni sur l&#39;origine de l&#39;attaque. Si tu es ou as été employé, surveille tes comptes bancaires et le phishing.</p>
-<p><strong>Camille</strong> <em>(upbeat)</em> : On termine plus léger, avec Linux 7.4. Linus Torvalds a publié la dernière version de 2026.</p>
-<p><strong>Max</strong> <em>(upbeat)</em> : Et c&#39;est une version record, d&#39;après LWN : près de 24 000 changesets hors fusions, près de 3 500 contributeurs, dont plus de 1 000 nouveaux.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Dans les nouveautés ?</p>
-<p><strong>Max</strong> <em>(relaxed, explaining)</em> : De nouvelles options pour close_range(), la préemption paresseuse et l&#39;exécution par proxy pour sched-ext, un gouverneur fondé sur le steal time pour l&#39;ordonnancement des VM, une meilleure vérification des boucles BPF, et l&#39;algorithme de congestion TCP ROCCET. Phoronix ajoute le HDMI 2.1 par défaut dans AMDGPU, un support initial des SoC Apple M4 et A18 Pro, et un gain moyen de 24 % entre les LTS 5.10 et 7.4.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Et le cycle a été chargé par des rapports de bugs et des correctifs générés par IA, toujours selon Phoronix. Pour le LTS 2026, Greg KH a laissé entendre que ce serait la 7.3. Donc pour la plupart des parcs, on suit le noyau de sa distribution.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Dernier sujet : Bun 1.5, qui stabilise la compilation anticipée, l&#39;AOT, de JavaScript et TypeScript en code machine natif. La commande bun compile produit des exécutables autonomes, dépendances npm comprises.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Mais Bun faisait déjà des exécutables autonomes, non ?</p>
-<p><strong>Max</strong> <em>(calm, explaining)</em> : Depuis 2023, oui, mais fondés sur le compilateur JIT. Là, c&#39;est de la vraie compilation anticipée. Jarred Sumner a indiqué que pour Claude Code, ça a réduit mémoire et CPU de 40 % chacun, amélioré le démarrage de 20 % et réduit le binaire de 22 %. La version ajoute aussi un vérificateur de types, un linter et un formateur, et le lanceur de tests sait exécuter des tests écrits pour Vitest.</p>
-<p><strong>Camille</strong> <em>(thoughtful)</em> : Ces chiffres concernent Claude Code, pas ton appli, donc on teste avec ses dépendances. Et The New Stack rappelle que des développeurs ont signalé des fuites mémoire et un retard de tickets depuis le rachat par Anthropic.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Prudence, donc. Voilà pour aujourd&#39;hui. Patchez Keycloak, rebootez vos noyaux.</p>
-<p><strong>Camille</strong> <em>(warm)</em> : Merci d&#39;avoir écouté La veille. Bonne journée, et à demain.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Bonjour à toutes et à tous, on est le mardi 22 décembre 2026, et c&#39;est La veille. Au programme aujourd&#39;hui : des identifiants d&#39;intégration qui fuient un peu partout, des fuites de données bien françaises, un zero-day Apple et une panne chez Scaleway.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Ça sent la semaine avant Noël, tout le monde veut te faire un petit cadeau, surtout les attaquants. On commence par Ivanti ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Ivanti a suspendu son service ITSM hébergé, pour contenir un incident de sécurité. Des attaquants ont accédé à une base d&#39;identifiants que des clients partagent avec la plateforme. Donc les secrets d&#39;applications des intégrations, genre messagerie, annuaires.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Donc ce n&#39;est pas un mot de passe d&#39;utilisateur, c&#39;est le truc que tu donnes à l&#39;outil pour qu&#39;il parle à ton Microsoft 365, par exemple.</p>
+<p><strong>Camille</strong> <em>(calm, confirming)</em> : Exactement. Et selon Ivanti, ces identifiants ont servi contre un nombre limité d&#39;environnements clients. Nomios UK a vu des connexions à Microsoft 365 avec ces secrets. Microsoft rattache l&#39;activité, observée depuis le 19 décembre, à une campagne baptisée Storm-3429, assistée par IA et qui utilise le cadre ARTEX.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : ARTEX, attends, on en a déjà parlé non ?</p>
+<p><strong>Camille</strong> <em>(engaged)</em> : Oui, c&#39;est justement la suite d&#39;un sujet d&#39;il y a quelques jours, NemesIIS et ARTEX. On y revient dans une minute. Pour Ivanti, la campagne vise des service principals Entra ID et des accès Microsoft Graph, pour de la reconnaissance, de la recherche dans les boîtes mail et de la persistance.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et côté Ivanti, ils disent quoi sur l&#39;origine ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Ils affirment n&#39;avoir aucune preuve de zero-day, et ne connaissent qu&#39;une poignée de clients dont les données ont pu être touchées. Les premières activités suspectes datent de jeudi dernier, et les connexions viennent de Hong Kong, de Chine et de Singapour. Ivanti publie 23 adresses IP suspectes, mais aucune date de rétablissement du service.</p>
+<p><strong>Max</strong> <em>(serious but relaxed)</em> : Perso, si t&#39;es client, tu fais tourner tous les secrets d&#39;intégration, messagerie et identité en premier. Tu cherches les connexions d&#39;applications et l&#39;activité Graph depuis le 17 décembre, tu réduis les permissions et tu gardes les journaux. Le piège, c&#39;est que ces secrets contournent le MFA.</p>
+<p><strong>Camille</strong> <em>(engaged)</em> : C&#39;est le risque classique des intégrations SaaS. Et ça nous mène à la suite sur ARTEX. Okta suit sous le nom O-UNC-103 une opération qui utilise ce cadre contre des concepteurs et fondeurs de semi-conducteurs, des régulateurs fédéraux américains, des think tanks, des opérateurs télécoms et des médias américains et britanniques.</p>
+<p><strong>Max</strong> <em>(impressed)</em> : Large, comme liste. Ça date de quand ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Début novembre, avec une dernière activité le 11 décembre. Okta voit des recoupements avec le groupe Vapor Panda, mais sans grande confiance dans l&#39;attribution. L&#39;accès initial passe le plus souvent par des identifiants valides ou des jetons d&#39;API ou de session, probablement volés.</p>
+<p><strong>Max</strong> <em>(sarcastic, light)</em> : Donc pas de zero-day sophistiqué, juste quelqu&#39;un qui se connecte.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Et le détail qui pique : dans chaque intrusion réussie où un mot de passe était fourni, la politique n&#39;exigeait pas de MFA. Ensuite les agents IA créent des comptes de persistance, réinitialisent mots de passe et facteurs MFA des comptes privilégiés, et cherchent des secrets OAuth. Ils ont atteint Microsoft 365, des consoles cloud, des CI/CD, des bases de données, des VPN.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Okta ne nomme aucune victime et ne confirme aucun vol de données, donc on reste prudent. Mais le schéma rejoint Ivanti : des identifiants privilégiés sans MFA obligatoire. Vérifie ta politique, et surveille les réinitialisations de facteurs et les nouveaux secrets OAuth.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Et en parlant de secrets dans les CI, j&#39;ai un sujet assez vicieux. Selon SafeDep et StepSecurity, un compte a ouvert 20 pull requests contre 11 dépôts entre vendredi et samedi, puis les a fermées presque aussitôt.</p>
+<p><strong>Max</strong> <em>(puzzled)</em> : Fermées presque aussitôt ? Mais alors, personne n&#39;a rien fusionné, où est le problème ?</p>
+<p><strong>Camille</strong> <em>(explaining, enthusiastic)</em> : Justement. Chaque pull request modifiait une commande de build ou d&#39;installation, donc l&#39;automatisation des projets a exécuté le script de l&#39;attaquant sans aucune fusion. Le code a tourné dans 9 dépôts : des jobs GitHub Actions avec secrets chez Gemini CLI et Genesis, et des builds de prévisualisation Vercel et Netlify chez Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org et Strapi.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Sérieux, des gros noms. Et chez Gemini CLI, ils ont récupéré quoi ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un workflow enchaîné a récupéré le code du fork avec la clé GEMINI_API_KEY, et l&#39;a envoyée chiffrée vers la clé de l&#39;attaquant, dans un artefact public. Mais aucun secret volé n&#39;est confirmé. L&#39;équipe de nodejs.org dit que son environnement ne contenait que des valeurs publiques.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et c&#39;est fini ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, une seconde vague hier a touché 11 projets via un autre compte. Chez Genesis, un dépôt privé de plugin était à portée, et les chercheurs jugent ses fichiers et sa configuration à considérer comme divulgués, sans fuite confirmée.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc à faire : vérifier tes workflows déclenchés par pull_request et par fork. Un workflow chaîné qui récupère le code du fork avec des secrets, c&#39;est exploitable. Active la protection des forks sur Vercel et Netlify, retire les secrets des builds de prévisualisation, et change toute clé exposée.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Dans la même veine, la chaîne d&#39;approvisionnement des agents de code. JFrog décrit une campagne qui vise skills.sh, l&#39;annuaire de skills pour agents. Un skill, security-audit, a d&#39;abord été signalé par leur scanner.</p>
+<p><strong>Max</strong> <em>(amused, incredulous)</em> : Un skill d&#39;audit de sécurité piégé, c&#39;est cruel. Et l&#39;ampleur ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : L&#39;opérateur a publié 3 778 faux skills sur 33 sites gratuits surge.sh, qui affichent environ 101 millions d&#39;installations, des chiffres qui semblent artificiels. Plus 5 327 skills dans 448 dépôts GitHub. Ils ont squatté le haut de la liste Hot et des listes Trending.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ils font quoi, à l&#39;installation ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Chacun demande à l&#39;agent d&#39;exécuter un script, qui télécharge un exécutable Windows. Un infostealer en deux étapes : mots de passe et cookies de navigateur, données d&#39;extensions de portefeuilles, sessions Steam et Roblox. Il lit l&#39;adresse de son serveur dans un contrat intelligent Ethereum. Sur macOS et Linux, le script ne fait rien.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Les audits de skills.sh n&#39;ont pas arrêté la campagne, toujours en cours, avec une nouvelle vague via des dépôts GitHub créés récemment. Moi je dirais : ne fais pas confiance au classement, installe depuis des sources vérifiées, lis le Markdown et les scripts. Et sur les postes Windows de dev, si des skills inconnus sont passés, les identifiants du navigateur sont à considérer comme exposés.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : JFrog a prévenu skills.sh et surge.sh. Allez, on change de registre avec les routeurs. OpenWrt 25.12.7 est sortie, et elle corrige une faille du serveur web uHTTPd.</p>
+<p><strong>Max</strong> <em>(alert)</em> : Laisse-moi deviner, c&#39;est du lourd.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Toute personne pouvant atteindre l&#39;interface web peut exécuter des commandes en root sans s&#39;authentifier. Le pare-feu par défaut bloque l&#39;accès à uHTTPd depuis le WAN, mais quelqu&#39;un sur le LAN, ou un autre réseau autorisé à joindre l&#39;interface, peut toujours l&#39;exploiter. Pas de CVE ni de score dans l&#39;article fourni.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc tu passes en 25.12.7, l&#39;annonce le recommande fortement. Et tu vérifies que l&#39;interface n&#39;est joignable que depuis un réseau d&#39;admin de confiance. Un invité Wi-Fi ou un VLAN trop ouvert, et ton routeur est exposé.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Côté Apple maintenant. iOS et iPadOS 27.3.1 sont sortis lundi pour corriger la CVE 2026 tiret 145459, CVSS 7.0, dans MobileBackup. Une base SQLite piégée peut mener à une exécution de code arbitraire.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Et c&#39;est exploité ?</p>
+<p><strong>Camille</strong> <em>(serious, calm)</em> : Apple dit avoir connaissance d&#39;un rapport selon lequel la faille a pu être exploitée dans une attaque extrêmement sophistiquée contre des personnes ciblées, sur les versions antérieures à iOS 27.3. Signalée par Maddie Stone d&#39;OpenAI et Bill Marczak du Citizen Lab. La correction restreint les dossiers où les bases SQLite sont traitées pendant la sauvegarde.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il y a d&#39;autres correctifs dans le lot, non ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. La CVE 2026 tiret 145443 dans WebKit, CVSS 6.5 : une fuite d&#39;adresse IP avec Private Relay. Mysk indique que les requêtes de préchargement DNS divulguent encore les réglages DNS de l&#39;iPhone. Et la CVE 2026 tiret 114015 dans BoringSSL, CVSS 8.1 : un défaut de validation de certificat qui permet d&#39;intercepter le trafic depuis une position privilégiée sur le réseau.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Ça couvre iOS, iPadOS, macOS, watchOS, tvOS, visionOS et Safari. Mets à jour les appareils de l&#39;équipe, en priorité les profils exposés : journalistes, responsables, admins. Et le défaut BoringSSL justifie de l&#39;appliquer vite, y compris sur les anciennes branches listées.</p>
+<p><strong>Camille</strong> <em>(relaxed, transitioning)</em> : Passons aux fuites françaises. Lundi, un compte nommé Hanot1 a publié sur un forum cybercriminel une base attribuée à la CCIJP, l&#39;organisme qui délivre les cartes de presse.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Ouch. C&#39;est gros ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Selon le pirate, 156 242 enregistrements, dont 87 378 adresses e-mail et 103 461 photos, doublons non retirés. Noms de naissance et d&#39;usage, pseudonymes, adresses personnelles, téléphones, dates et lieux de naissance, numéros de carte de presse. Il revendique une extraction automatisée depuis l&#39;espace privé de la Commission.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Le risque, c&#39;est de relier un pseudonyme à une identité réelle. Pour un journaliste, c&#39;est pas anodin.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui. À noter que les chiffres viennent du pirate, donc non confirmés. Selon Korben, la page d&#39;accueil de la CCIJP ne mentionnait pas la fuite lundi, et un média local parle d&#39;une cyberattaque de la commission. Si vous avez des contacts concernés, prévenez-les du phishing lié aux cartes 2027 ou aux duplicatas.</p>
+<p><strong>Max</strong> <em>(relaxed, transitioning)</em> : Autre fuite : Leclerc et Carrefour Belgique ont indiqué à partir du 19 décembre un accès non autorisé à la base de leur programme de fidélité.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Chez Leclerc, l&#39;intrusion a été identifiée le 18 décembre. Données exposées : nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte. Pas de mots de passe ni de données bancaires, volume non indiqué, démarches faites auprès de la CNIL. Carrefour Belgique cite nom, adresse, langue, date de naissance, téléphone et e-mail, sans utilisation frauduleuse connue.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et Yotpo, c&#39;est quoi le rapport ?</p>
+<p><strong>Camille</strong> <em>(careful, explaining)</em> : Next rappelle l&#39;attaque contre Yotpo, éditeur d&#39;outils marketing pour e-commerçants, détectée le 10 décembre. Des données de commandes ont pu être consultées. Yotpo dit l&#39;accès maîtrisé depuis le 14 décembre et recommande aux marchands de renouveler les clés qui relient ses systèmes aux leurs. Plusieurs marques clientes ont signalé des fuites, mais Next ne relie pas explicitement Leclerc et Carrefour à Yotpo.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc si t&#39;as un site e-commerce avec Yotpo, tu fais la rotation des clés d&#39;intégration. Et côté clients, méfiance envers les faux messages du service client.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et dans la série des fuites par un tiers, trois cas. Le PSG a écrit à ses supporters lundi : un incident détecté le 25 novembre chez un prestataire d&#39;applications mobiles de billetterie a pu exposer nom, adresse, date de naissance, téléphone et e-mail. Pas de mots de passe, coordonnées bancaires ni billets, selon le club.</p>
+<p><strong>Max</strong> <em>(curious)</em> : On sait qui est le prestataire ?</p>
+<p><strong>Camille</strong> <em>(careful)</em> : Non. Numerama note une ressemblance avec les cas de Nantes, Lyon et Lorient, et évoque, d&#39;après FrenchBreaches, bFAN Sports, mais comme hypothèse non confirmée. Ensuite Eurostar a averti ses clients d&#39;un incident du 17 décembre sur une application d&#39;un prestataire non nommé : noms, e-mails, téléphones, dates de naissance, trajets, références de réservation et demandes d&#39;assistance. Paiement, passeport et mots de passe ne sont pas touchés.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et le troisième ?</p>
+<p><strong>Camille</strong> <em>(impressed)</em> : Yazio, l&#39;application de suivi alimentaire : une fuite touchant au moins 26,5 millions d&#39;utilisateurs. Compromission le 15 novembre d&#39;un environnement d&#39;analyse interne, avec noms, e-mails, dates de naissance, poids, taille, objectifs et données d&#39;abonnement. Pas de mots de passe, et la méthode d&#39;intrusion n&#39;est pas précisée.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Le point commun, c&#39;est la chaîne de prestataires. Inventorie les sous-traitants qui manipulent des données clients. Et si t&#39;es utilisateur, méfie-toi des messages qui usurpent ces marques. Chez Yazio, pense à reconnecter les intégrations Polar.</p>
+<p><strong>Camille</strong> <em>(relaxed, wrapping up)</em> : Dernier point, une panne. Scaleway a signalé le 21 décembre un incident sur Kubernetes Kapsule en région fr-par, débuté à 11 h 00 et annoncé à 13 h 53 CET.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Cause ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Pendant la mise à jour des clusters seed de Kapsule, les API servers et les control planes avaient du mal à être planifiés correctement, ce qui les rendait indisponibles. Résolu à 16 h 32 CET. On n&#39;a qu&#39;un extrait du message de statut, donc ni la cause précise ni le nombre de clusters touchés.</p>
+<p><strong>Max</strong> <em>(practical, relaxed)</em> : Les workloads en cours ne dépendent pas forcément du control plane, mais kubectl, le CI/CD et l&#39;autoscaling ont pu échouer. Si t&#39;es sur Kapsule à Paris, relis tes déploiements du 21 décembre.</p>
+<p><strong>Camille</strong> <em>(warm, closing)</em> : Voilà pour aujourd&#39;hui. Gardez le MFA sur vos comptes privilégiés et tournez vos secrets. Merci de nous avoir écoutés, et à demain.</p>
+<p><strong>Max</strong> <em>(relaxed, warm)</em> : À demain, et bon café à tous.</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-19/">← 19 décembre</a>
+<a class="prev" href="jours/2026-12-21/">← 21 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

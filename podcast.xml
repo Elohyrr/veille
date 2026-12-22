@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Mon, 21 Dec 2026 06:05:57 &#43;0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 06:06:21 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Des secrets d&#39;intégration partout</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-22/</link>
+<guid isPermaLink="false">ep-2026-12-22</guid>
+<pubDate>Tue, 22 Dec 2026 06:06:21 &#43;0000</pubDate>
+<description>- Ivanti coupe son ITSM cloud après le vol d&#39;identifiants d&#39;intégration, campagne Storm-3429
+- Des pull requests non fusionnées exécutent du code malveillant dans les CI de Gemini CLI et d&#39;autres
+- OpenWrt 25.12.7 corrige une exécution de commandes root sans authentification dans uHTTPd
+- skills.sh : environ 9 100 faux skills d&#39;agents diffusent un infostealer Windows
+- Mise à jour : ARTEX utilisé contre des fabricants de puces et des agences américaines, selon Okta
+- Apple corrige CVE-2026-145459, un zero-day MobileBackup exploité dans des attaques ciblées
+- CCIJP : base de 156 242 fiches de journalistes publiée sur un forum
+- Leclerc et Carrefour Belgique : bases de fidélité visées, Yotpo en toile de fond
+- PSG, Eurostar et Yazio : trois fuites via prestataires ou environnement analytique
+- Scaleway Kapsule : API servers indisponibles à Paris pendant la mise à jour des seeds
+https://elohyrr.github.io/veille/jours/2026-12-22/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-22/veille-2026-12-22.mp3" length="6472941" type="audio/mpeg"/>
+<itunes:duration>00:13:29</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Keycloak sous pression, le noyau sans MPTCP et une intrusion assistée par IA</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-21/</link>

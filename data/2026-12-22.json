@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T06:06:21Z",
+  "intro": "Journée dominée par les identifiants d'intégration : Ivanti coupe son ITSM cloud après un vol de secrets, et des pull requests non fusionnées exécutent du code dans des CI. Côté fuites, la France est touchée de plusieurs côtés.",
+  "topics": [
+    {
+      "id": "2026-12-22/ivanti-itsm-cloud-storm-3429",
+      "slug": "ivanti-itsm-cloud-storm-3429",
+      "theme": "breach",
+      "title": "Ivanti coupe son ITSM cloud après le vol d'identifiants d'intégration, campagne Storm-3429",
+      "summary": "Ivanti a suspendu son service ITSM hébergé pour contenir un incident de sécurité. Des attaquants ont accédé à une base d'identifiants que des clients partagent avec la plateforme, c'est-à-dire les secrets d'applications des intégrations (messagerie, annuaires). Selon Ivanti, ces identifiants ont servi contre un nombre limité d'environnements clients. Nomios UK a vu des connexions à Microsoft 365 avec ces secrets. Microsoft rattache l'activité, observée depuis le 19 décembre, à une campagne baptisée Storm-3429, assistée par IA et utilisant le cadre ARTEX. Elle vise des service principals Entra ID et des accès Microsoft Graph pour la reconnaissance, la recherche dans les boîtes mail et la persistance. Ivanti affirme n'avoir aucune preuve de zero-day et ne connaît qu'une poignée de clients dont les données ont pu être touchées. Les premières activités suspectes datent de jeudi dernier, d'après l'avis. Les connexions viennent de Hong Kong, de Chine et de Singapour. Aucune date de rétablissement n'est donnée. Ivanti publie 23 adresses IP suspectes.",
+      "why_it_matters": "Si vous utilisez l'ITSM cloud d'Ivanti, faites tourner tous les secrets d'intégration, en commençant par la messagerie et l'identité. Cherchez les connexions d'applications et l'activité Graph depuis le 17 décembre, réduisez les permissions des applications et conservez les journaux. Ces secrets contournent le MFA : c'est le risque type des intégrations SaaS.",
+      "sources": [
+        {
+          "article_id": "c026",
+          "feed": "The Hacker News",
+          "title": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+          "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+          "key": "link:https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+        },
+        {
+          "article_id": "c086",
+          "feed": "The Hacker News",
+          "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+          "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "key": "link:https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/pull-requests-non-fusionnees-ci-gemini-cli",
+      "slug": "pull-requests-non-fusionnees-ci-gemini-cli",
+      "theme": "breach",
+      "title": "Des pull requests non fusionnées exécutent du code malveillant dans les CI de Gemini CLI et d'autres",
+      "summary": "Selon SafeDep et StepSecurity, un compte a ouvert 20 pull requests contre 11 dépôts entre vendredi et samedi, puis les a fermées presque aussitôt. Chacune modifiait une commande de build ou d'installation, si bien que l'automatisation des projets a exécuté le script de l'attaquant sans aucune fusion. Le code a tourné dans 9 dépôts : jobs GitHub Actions avec secrets chez Gemini CLI et Genesis, builds de prévisualisation Vercel et Netlify chez Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org et Strapi. Chez Gemini CLI, un workflow enchaîné a récupéré le code du fork avec la clé GEMINI_API_KEY et l'a envoyée, chiffrée vers la clé de l'attaquant, dans un artefact public. Aucun secret volé n'est confirmé. L'équipe de nodejs.org dit que son environnement ne contenait que des valeurs publiques. Une seconde vague, hier, a touché 11 projets via un autre compte. Chez Genesis, un dépôt privé de plugin était à portée. Les chercheurs jugent ses fichiers et sa configuration à considérer comme divulgués, sans fuite confirmée.",
+      "why_it_matters": "Vérifiez vos workflows déclenchés par pull_request et par fork : un workflow chaîné qui récupère le code du fork avec des secrets est exploitable. Activez la protection des forks sur Vercel et Netlify, retirez les secrets des builds de prévisualisation et changez toute clé exposée à ce type de job.",
+      "sources": [
+        {
+          "article_id": "c152",
+          "feed": "The Hacker News",
+          "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+          "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+          "key": "link:https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/openwrt-25-12-7-uhttpd-root",
+      "slug": "openwrt-25-12-7-uhttpd-root",
+      "theme": "breach",
+      "title": "OpenWrt 25.12.7 corrige une exécution de commandes root sans authentification dans uHTTPd",
+      "summary": "OpenWrt 25.12.7 est sortie. Elle corrige plusieurs problèmes de sécurité, dont une faille du serveur web uHTTPd. Elle permet à toute personne pouvant atteindre l'interface web d'exécuter des commandes en root sans s'authentifier. Le pare-feu par défaut bloque l'accès à uHTTPd depuis le WAN. Un attaquant ayant accès au LAN, ou à un autre réseau autorisé à joindre l'interface, reste en mesure d'exploiter la faille. La version corrige aussi des vulnérabilités dans d'autres composants, détaillées dans les notes de version. Le message d'annonce recommande fortement la mise à jour. Aucun identifiant CVE ni score n'apparaît dans l'article fourni.",
+      "why_it_matters": "Si vous gérez des routeurs OpenWrt, passez en 25.12.7. Vérifiez aussi que l'interface web n'est joignable que depuis un réseau d'administration de confiance : un invité Wi-Fi ou un VLAN trop ouvert suffit à exposer le routeur.",
+      "sources": [
+        {
+          "article_id": "c076",
+          "feed": "LWN",
+          "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+          "url": "https://lwn.net/Articles/1115634/",
+          "key": "link:https://lwn.net/Articles/1115634"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/skills-sh-faux-skills-infostealer",
+      "slug": "skills-sh-faux-skills-infostealer",
+      "theme": "breach",
+      "title": "skills.sh : environ 9 100 faux skills d'agents diffusent un infostealer Windows",
+      "summary": "JFrog décrit une campagne qui vise skills.sh, l'annuaire de skills pour agents de code. Un skill, security-audit, a d'abord été signalé par son scanner. L'opérateur a publié 3 778 faux skills sur 33 sites gratuits surge.sh, qui affichent environ 101 millions d'installations, des chiffres qui semblent artificiels. Il a aussi publié 5 327 skills dans 448 dépôts GitHub. Ces skills ont occupé le haut de la liste Hot et des listes Trending. Chacun demande à l'agent d'exécuter un script à l'installation, qui télécharge un exécutable Windows. Cet infostealer en deux étapes vole mots de passe et cookies de navigateur, données d'extensions de portefeuilles et sessions Steam et Roblox. Il lit l'adresse de son serveur dans un contrat intelligent Ethereum. Sur macOS et Linux, le script ne fait rien. Les audits de skills.sh n'ont pas arrêté la campagne, toujours en cours : une nouvelle vague passe par des dépôts GitHub créés récemment. JFrog a prévenu skills.sh et surge.sh.",
+      "why_it_matters": "Ne faites pas confiance au classement d'un annuaire de skills. Installez uniquement depuis des sources vérifiées et lisez le Markdown et les scripts fournis. Sur des postes Windows de développeurs, vérifiez si des skills inconnus ont été installés et considérez les identifiants du navigateur comme exposés le cas échéant.",
+      "sources": [
+        {
+          "article_id": "c112",
+          "feed": "Hacker News (150+ pts)",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "key": "link:https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/artex-semi-conducteurs-okta",
+      "slug": "artex-semi-conducteurs-okta",
+      "theme": "breach",
+      "title": "Mise à jour : ARTEX utilisé contre des fabricants de puces et des agences américaines, selon Okta",
+      "summary": "Okta Threat Intelligence suit sous le nom O-UNC-103 une opération qui utilise le cadre offensif ARTEX contre des concepteurs et fondeurs de semi-conducteurs, des régulateurs fédéraux américains, des think tanks, des opérateurs télécoms et des médias américains et britanniques. Les attaques ont commencé début novembre, la dernière activité datant du 11 décembre. Okta relève des recoupements avec le groupe Vapor Panda, mais sans grande confiance dans l'attribution. L'accès initial passe le plus souvent par des identifiants valides ou des jetons d'API ou de session, probablement volés. Dans chaque intrusion réussie où un mot de passe était fourni, la politique n'exigeait pas de MFA. Les agents IA créent des comptes de persistance, réinitialisent mots de passe et facteurs MFA des comptes privilégiés et cherchent des secrets OAuth. Les attaquants ont atteint Microsoft 365, des consoles cloud, des outils de développement, des CI/CD, des bases de données et des VPN. Okta ne nomme aucune victime et ne confirme aucun vol de données.",
+      "why_it_matters": "Le schéma rejoint celui d'Ivanti : des identifiants privilégiés sans MFA obligatoire. Vérifiez que la politique exige le MFA pour tous les comptes privilégiés et surveillez les réinitialisations de facteurs ainsi que les nouveaux secrets OAuth.",
+      "update_of": "2026-12-13/nemesiis-artex-machine-keys",
+      "what_is_new": "Okta attribue à une opération probablement liée à la Chine l'usage d'ARTEX contre les semi-conducteurs, des agences américaines et des médias, avec des détails sur l'absence de MFA.",
+      "sources": [
+        {
+          "article_id": "c084",
+          "feed": "BleepingComputer",
+          "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+          "key": "link:https://bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/apple-ios-27-3-1-cve-2026-145459",
+      "slug": "apple-ios-27-3-1-cve-2026-145459",
+      "theme": "breach",
+      "title": "Apple corrige CVE-2026-145459, un zero-day MobileBackup exploité dans des attaques ciblées",
+      "summary": "Apple a publié lundi iOS et iPadOS 27.3.1 pour corriger CVE-2026-145459 (CVSS 7.0), dans MobileBackup. Le traitement d'une base SQLite piégée peut mener à une exécution de code arbitraire. Apple dit avoir connaissance d'un rapport selon lequel la faille a pu être exploitée dans une attaque extrêmement sophistiquée contre des personnes ciblées, sur les versions antérieures à iOS 27.3. Maddie Stone (OpenAI) et Bill Marczak (Citizen Lab) l'ont signalée. La correction restreint les dossiers où les bases SQLite sont traitées pendant la sauvegarde. Le même jeu de correctifs traite CVE-2026-145443 (WebKit, CVSS 6.5), une fuite d'adresse IP avec Private Relay. Mysk indique que les requêtes de préchargement DNS divulguent encore les réglages DNS de l'iPhone. Il corrige aussi CVE-2026-114015 (BoringSSL, CVSS 8.1), un défaut de validation de certificat qui permet d'intercepter le trafic depuis une position privilégiée sur le réseau. Les correctifs couvrent iOS, iPadOS, macOS, watchOS, tvOS, visionOS et Safari.",
+      "why_it_matters": "Mettez à jour les iPhone, iPad et Mac de l'équipe, en priorité pour les profils exposés comme les journalistes, les responsables et les administrateurs. Le défaut BoringSSL est une interception réseau : il justifie d'appliquer rapidement la mise à jour, y compris sur les anciennes branches listées.",
+      "sources": [
+        {
+          "article_id": "c021",
+          "feed": "The Hacker News",
+          "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "key": "link:https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/fuite-ccijp-carte-de-presse",
+      "slug": "fuite-ccijp-carte-de-presse",
+      "theme": "leak",
+      "title": "CCIJP : base de 156 242 fiches de journalistes publiée sur un forum",
+      "summary": "Lundi, un compte nommé Hanot1 a publié sur un forum cybercriminel une base attribuée à la CCIJP, l'organisme qui délivre les cartes de presse en France. Selon le pirate, elle compte 156 242 enregistrements, dont 87 378 adresses e-mail et 103 461 photos, doublons non retirés. Les fiches contiennent noms de naissance et d'usage, pseudonymes, adresses personnelles, téléphones, dates et lieux de naissance, numéros de carte de presse et éléments de parcours. Le pirate revendique une extraction automatisée depuis l'espace privé de la Commission. Cela peut relier un pseudonyme à une identité réelle. La page d'accueil de la CCIJP ne mentionnait pas la fuite lundi, selon Korben. Un média local parle d'une cyberattaque de la commission.",
+      "why_it_matters": "Les chiffres viennent du pirate et ne sont pas confirmés. Pour des journalistes, le risque est surtout l'exposition d'un pseudonyme et l'usurpation d'identité. Si vous avez des collègues ou des contacts concernés, prévenez-les du phishing lié aux cartes 2027 ou aux duplicatas.",
+      "sources": [
+        {
+          "article_id": "c101",
+          "feed": "Korben",
+          "title": "Carte de presse - Une fuite expose adresses et pseudos de journalistes",
+          "url": "https://korben.info/fuite-ccijp-carte-de-presse.html?utm_source=rss\u0026utm_medium=feed\u0026utm_campaign=flux-principal",
+          "key": "link:https://korben.info/fuite-ccijp-carte-de-presse.html"
+        },
+        {
+          "article_id": "c113",
+          "feed": "ZATAZ",
+          "title": "Carte de presse : une fuite menace les journalistes",
+          "url": "https://www.zataz.com/carte-de-presse-une-fuite-menace-les-journalistes/",
+          "key": "link:https://zataz.com/carte-de-presse-une-fuite-menace-les-journalistes"
+        },
+        {
+          "article_id": "c014",
+          "feed": "Google Actualités : fuites FR",
+          "title": "La commission de la carte de presse victime d'une cyberattaque - Linfo.re",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ2NYVEg3MWZWQzJ6MUlZVmxtLXRYMVN5WnFVRTNJcVdhN0xYQkM4czBfbXBtMlBkQkFQcDY1TWhSUFB6WUFDUG5kMnN2Qm9ySGx3MEU2VUIyOG13eDk5b0piTHRfU0xiNjJEQ1lqRHQ0N2ZwbGwyaDFxMTItbktoR1Zqdldta0xTMFVwUFBES3BXLXN5YVh5VlpaNHUxbXZBbkhEQg?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ2NYVEg3MWZWQzJ6MUlZVmxtLXRYMVN5WnFVRTNJcVdhN0xYQkM4czBfbXBtMlBkQkFQcDY1TWhSUFB6WUFDUG5kMnN2Qm9ySGx3MEU2VUIyOG13eDk5b0piTHRfU0xiNjJEQ1lqRHQ0N2ZwbGwyaDFxMTItbktoR1Zqdldta0xTMFVwUFBES3BXLXN5YVh5VlpaNHUxbXZBbkhEQg?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/fidelite-leclerc-carrefour-belgique-yotpo",
+      "slug": "fidelite-leclerc-carrefour-belgique-yotpo",
+      "theme": "leak",
+      "title": "Leclerc et Carrefour Belgique : bases de fidélité visées, Yotpo en toile de fond",
+      "summary": "Leclerc et Carrefour Belgique ont indiqué à partir du 19 décembre avoir subi un accès non autorisé à la base de leur programme de fidélité. Chez Leclerc, l'intrusion a été identifiée le 18 décembre. Les données exposées sont nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte. Leclerc exclut mots de passe et données bancaires, n'indique pas le volume et dit avoir fait les démarches auprès de la CNIL. Carrefour Belgique cite nom, adresse, langue, date de naissance, téléphone et e-mail, et dit ne connaître aucune utilisation frauduleuse. Next rappelle aussi l'attaque contre Yotpo, éditeur d'outils marketing pour e-commerçants, détectée le 10 décembre. Des données de commandes ont pu être consultées. Yotpo recommande aux marchands de renouveler les clés qui relient ses systèmes aux leurs, et indique que l'accès est maîtrisé depuis le 14 décembre. Plusieurs marques clientes ont signalé des fuites. Next ne relie pas explicitement les cas Leclerc et Carrefour à Yotpo.",
+      "why_it_matters": "Si vos sites e-commerce utilisent Yotpo, appliquez la rotation des clés d'intégration. Pour les clients des deux enseignes, le risque est le phishing crédible usurpant le service client.",
+      "sources": [
+        {
+          "article_id": "c176",
+          "feed": "Next",
+          "title": "Leclerc, Carrefour Belgique, Yotpo : vague d’attaques sur les données des comptes fidélité",
+          "url": "https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/",
+          "key": "link:https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/psg-eurostar-yazio-fuites",
+      "slug": "psg-eurostar-yazio-fuites",
+      "theme": "leak",
+      "title": "PSG, Eurostar et Yazio : trois fuites via prestataires ou environnement analytique",
+      "summary": "Le PSG a écrit à ses supporters lundi : un incident détecté le 25 novembre chez un prestataire d'applications mobiles de billetterie a pu exposer nom, adresse, date de naissance, téléphone et e-mail. Mots de passe, coordonnées bancaires et billets ne sont pas concernés, selon le club. Numerama note une ressemblance avec les cas de Nantes, Lyon et Lorient, et évoque, d'après FrenchBreaches, bFAN Sports comme hypothèse non confirmée. Eurostar a averti ses clients d'un incident du 17 décembre sur une application d'un prestataire non nommé : noms, e-mails, téléphones, dates de naissance, trajets, références de réservation et demandes d'assistance. Paiement, passeport et mots de passe ne sont pas touchés. Enfin, l'application Yazio a notifié une fuite touchant au moins 26,5 millions d'utilisateurs : compromission le 15 novembre d'un environnement d'analyse interne, avec noms, e-mails, dates de naissance, poids, taille, objectifs et données d'abonnement. Les mots de passe ne sont pas concernés. Yazio ne précise pas la méthode d'intrusion.",
+      "why_it_matters": "Le point commun est la chaîne de prestataires : les données fuient chez un tiers. Inventoriez les sous-traitants qui manipulent des données clients. Les utilisateurs concernés doivent se méfier des messages usurpant ces marques. Chez Yazio, reconnectez les intégrations Polar.",
+      "sources": [
+        {
+          "article_id": "c124",
+          "feed": "Numerama (pannes)",
+          "title": "Fuite de données au PSG : adresse, date de naissance et numéro de téléphone ont été exposés",
+          "url": "https://www.numerama.com/cyberguerre/2405531-fuite-de-donnees-au-psg-adresse-date-de-naissance-et-numero-de-telephone-ont-ete-exposes.html",
+          "key": "link:https://numerama.com/cyberguerre/2405531-fuite-de-donnees-au-psg-adresse-date-de-naissance-et-numero-de-telephone-ont-ete-exposes.html"
+        },
+        {
+          "article_id": "c167",
+          "feed": "01net (pannes)",
+          "title": "Fuite de données chez Eurostar : les pirates savent peut-être tout de votre prochain voyage",
+          "url": "https://www.01net.com/actualites/fuite-de-donnees-chez-eurostar-pirates-savent-peut-etre-tout-prochain-voyage.html",
+          "key": "link:https://01net.com/actualites/fuite-de-donnees-chez-eurostar-pirates-savent-peut-etre-tout-prochain-voyage.html"
+        },
+        {
+          "article_id": "c061",
+          "feed": "BleepingComputer",
+          "title": "Yazio data breach exposes personal data of 26.5 million users",
+          "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+          "key": "link:https://bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22/scaleway-kapsule-apiservers-indisponibles",
+      "slug": "scaleway-kapsule-apiservers-indisponibles",
+      "theme": "outage",
+      "title": "Scaleway Kapsule : API servers indisponibles à Paris pendant la mise à jour des seeds",
+      "summary": "Scaleway a signalé le 21 décembre un incident sur Kubernetes Kapsule en région fr-par. Il a débuté à 11 h 00 et a été annoncé à 13 h 53 CET. Pendant la mise à jour des clusters seed de Kapsule, les API servers et les control planes avaient du mal à être planifiés correctement, ce qui les rendait indisponibles. L'incident a été déclaré résolu à 16 h 32 CET. Nous ne disposons que d'un extrait du message de statut : la cause précise et le nombre de clusters touchés ne sont pas précisés.",
+      "why_it_matters": "Les workloads en cours ne dépendent pas forcément du control plane, mais les opérations kubectl, le CI/CD et l'autoscaling ont pu échouer pendant la période. Si vous êtes sur Kapsule fr-par, relisez vos déploiements du 21 décembre.",
+      "sources": [
+        {
+          "article_id": "c114",
+          "feed": "Scaleway Status",
+          "title": "[KUBE] - [fr-par] - apiservers unavailable during seeds upgrade",
+          "url": "https://status.scaleway.com/incidents/mzmwwc2wztmt",
+          "key": "link:https://status.scaleway.com/incidents/mzmwwc2wztmt"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Des secrets d'intégration partout",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le mardi 22 décembre 2026, et c'est La veille. Au programme aujourd'hui : des identifiants d'intégration qui fuient un peu partout, des fuites de données bien françaises, un zero-day Apple et une panne chez Scaleway.",
+      "style": "relaxed, warm morning tone"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Ça sent la semaine avant Noël, tout le monde veut te faire un petit cadeau, surtout les attaquants. On commence par Ivanti ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Ivanti a suspendu son service ITSM hébergé, pour contenir un incident de sécurité. Des attaquants ont accédé à une base d'identifiants que des clients partagent avec la plateforme. Donc les secrets d'applications des intégrations, genre messagerie, annuaires.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc ce n'est pas un mot de passe d'utilisateur, c'est le truc que tu donnes à l'outil pour qu'il parle à ton Microsoft 365, par exemple.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Et selon Ivanti, ces identifiants ont servi contre un nombre limité d'environnements clients. Nomios UK a vu des connexions à Microsoft 365 avec ces secrets. Microsoft rattache l'activité, observée depuis le 19 décembre, à une campagne baptisée Storm-3429, assistée par IA et qui utilise le cadre ARTEX.",
+      "style": "calm, confirming"
+    },
+    {
+      "speaker": "Max",
+      "text": "ARTEX, attends, on en a déjà parlé non ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, c'est justement la suite d'un sujet d'il y a quelques jours, NemesIIS et ARTEX. On y revient dans une minute. Pour Ivanti, la campagne vise des service principals Entra ID et des accès Microsoft Graph, pour de la reconnaissance, de la recherche dans les boîtes mail et de la persistance.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté Ivanti, ils disent quoi sur l'origine ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ils affirment n'avoir aucune preuve de zero-day, et ne connaissent qu'une poignée de clients dont les données ont pu être touchées. Les premières activités suspectes datent de jeudi dernier, et les connexions viennent de Hong Kong, de Chine et de Singapour. Ivanti publie 23 adresses IP suspectes, mais aucune date de rétablissement du service.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, si t'es client, tu fais tourner tous les secrets d'intégration, messagerie et identité en premier. Tu cherches les connexions d'applications et l'activité Graph depuis le 17 décembre, tu réduis les permissions et tu gardes les journaux. Le piège, c'est que ces secrets contournent le MFA.",
+      "style": "serious but relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "C'est le risque classique des intégrations SaaS. Et ça nous mène à la suite sur ARTEX. Okta suit sous le nom O-UNC-103 une opération qui utilise ce cadre contre des concepteurs et fondeurs de semi-conducteurs, des régulateurs fédéraux américains, des think tanks, des opérateurs télécoms et des médias américains et britanniques.",
+      "style": "engaged"
+    },
+    {
+      "speaker": "Max",
+      "text": "Large, comme liste. Ça date de quand ?",
+      "style": "impressed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Début novembre, avec une dernière activité le 11 décembre. Okta voit des recoupements avec le groupe Vapor Panda, mais sans grande confiance dans l'attribution. L'accès initial passe le plus souvent par des identifiants valides ou des jetons d'API ou de session, probablement volés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc pas de zero-day sophistiqué, juste quelqu'un qui se connecte.",
+      "style": "sarcastic, light"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et le détail qui pique : dans chaque intrusion réussie où un mot de passe était fourni, la politique n'exigeait pas de MFA. Ensuite les agents IA créent des comptes de persistance, réinitialisent mots de passe et facteurs MFA des comptes privilégiés, et cherchent des secrets OAuth. Ils ont atteint Microsoft 365, des consoles cloud, des CI/CD, des bases de données, des VPN.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Okta ne nomme aucune victime et ne confirme aucun vol de données, donc on reste prudent. Mais le schéma rejoint Ivanti : des identifiants privilégiés sans MFA obligatoire. Vérifie ta politique, et surveille les réinitialisations de facteurs et les nouveaux secrets OAuth.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et en parlant de secrets dans les CI, j'ai un sujet assez vicieux. Selon SafeDep et StepSecurity, un compte a ouvert 20 pull requests contre 11 dépôts entre vendredi et samedi, puis les a fermées presque aussitôt.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Fermées presque aussitôt ? Mais alors, personne n'a rien fusionné, où est le problème ?",
+      "style": "puzzled"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Justement. Chaque pull request modifiait une commande de build ou d'installation, donc l'automatisation des projets a exécuté le script de l'attaquant sans aucune fusion. Le code a tourné dans 9 dépôts : des jobs GitHub Actions avec secrets chez Gemini CLI et Genesis, et des builds de prévisualisation Vercel et Netlify chez Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org et Strapi.",
+      "style": "explaining, enthusiastic"
+    },
+    {
+      "speaker": "Max",
+      "text": "Sérieux, des gros noms. Et chez Gemini CLI, ils ont récupéré quoi ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un workflow enchaîné a récupéré le code du fork avec la clé GEMINI_API_KEY, et l'a envoyée chiffrée vers la clé de l'attaquant, dans un artefact public. Mais aucun secret volé n'est confirmé. L'équipe de nodejs.org dit que son environnement ne contenait que des valeurs publiques.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est fini ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, une seconde vague hier a touché 11 projets via un autre compte. Chez Genesis, un dépôt privé de plugin était à portée, et les chercheurs jugent ses fichiers et sa configuration à considérer comme divulgués, sans fuite confirmée.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc à faire : vérifier tes workflows déclenchés par pull_request et par fork. Un workflow chaîné qui récupère le code du fork avec des secrets, c'est exploitable. Active la protection des forks sur Vercel et Netlify, retire les secrets des builds de prévisualisation, et change toute clé exposée.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans la même veine, la chaîne d'approvisionnement des agents de code. JFrog décrit une campagne qui vise skills.sh, l'annuaire de skills pour agents. Un skill, security-audit, a d'abord été signalé par leur scanner.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un skill d'audit de sécurité piégé, c'est cruel. Et l'ampleur ?",
+      "style": "amused, incredulous"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'opérateur a publié 3 778 faux skills sur 33 sites gratuits surge.sh, qui affichent environ 101 millions d'installations, des chiffres qui semblent artificiels. Plus 5 327 skills dans 448 dépôts GitHub. Ils ont squatté le haut de la liste Hot et des listes Trending.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ils font quoi, à l'installation ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Chacun demande à l'agent d'exécuter un script, qui télécharge un exécutable Windows. Un infostealer en deux étapes : mots de passe et cookies de navigateur, données d'extensions de portefeuilles, sessions Steam et Roblox. Il lit l'adresse de son serveur dans un contrat intelligent Ethereum. Sur macOS et Linux, le script ne fait rien.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les audits de skills.sh n'ont pas arrêté la campagne, toujours en cours, avec une nouvelle vague via des dépôts GitHub créés récemment. Moi je dirais : ne fais pas confiance au classement, installe depuis des sources vérifiées, lis le Markdown et les scripts. Et sur les postes Windows de dev, si des skills inconnus sont passés, les identifiants du navigateur sont à considérer comme exposés.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "JFrog a prévenu skills.sh et surge.sh. Allez, on change de registre avec les routeurs. OpenWrt 25.12.7 est sortie, et elle corrige une faille du serveur web uHTTPd.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Laisse-moi deviner, c'est du lourd.",
+      "style": "alert"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Toute personne pouvant atteindre l'interface web peut exécuter des commandes en root sans s'authentifier. Le pare-feu par défaut bloque l'accès à uHTTPd depuis le WAN, mais quelqu'un sur le LAN, ou un autre réseau autorisé à joindre l'interface, peut toujours l'exploiter. Pas de CVE ni de score dans l'article fourni.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc tu passes en 25.12.7, l'annonce le recommande fortement. Et tu vérifies que l'interface n'est joignable que depuis un réseau d'admin de confiance. Un invité Wi-Fi ou un VLAN trop ouvert, et ton routeur est exposé.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté Apple maintenant. iOS et iPadOS 27.3.1 sont sortis lundi pour corriger la CVE 2026 tiret 145459, CVSS 7.0, dans MobileBackup. Une base SQLite piégée peut mener à une exécution de code arbitraire.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est exploité ?",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Apple dit avoir connaissance d'un rapport selon lequel la faille a pu être exploitée dans une attaque extrêmement sophistiquée contre des personnes ciblées, sur les versions antérieures à iOS 27.3. Signalée par Maddie Stone d'OpenAI et Bill Marczak du Citizen Lab. La correction restreint les dossiers où les bases SQLite sont traitées pendant la sauvegarde.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il y a d'autres correctifs dans le lot, non ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. La CVE 2026 tiret 145443 dans WebKit, CVSS 6.5 : une fuite d'adresse IP avec Private Relay. Mysk indique que les requêtes de préchargement DNS divulguent encore les réglages DNS de l'iPhone. Et la CVE 2026 tiret 114015 dans BoringSSL, CVSS 8.1 : un défaut de validation de certificat qui permet d'intercepter le trafic depuis une position privilégiée sur le réseau.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça couvre iOS, iPadOS, macOS, watchOS, tvOS, visionOS et Safari. Mets à jour les appareils de l'équipe, en priorité les profils exposés : journalistes, responsables, admins. Et le défaut BoringSSL justifie de l'appliquer vite, y compris sur les anciennes branches listées.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Passons aux fuites françaises. Lundi, un compte nommé Hanot1 a publié sur un forum cybercriminel une base attribuée à la CCIJP, l'organisme qui délivre les cartes de presse.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ouch. C'est gros ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon le pirate, 156 242 enregistrements, dont 87 378 adresses e-mail et 103 461 photos, doublons non retirés. Noms de naissance et d'usage, pseudonymes, adresses personnelles, téléphones, dates et lieux de naissance, numéros de carte de presse. Il revendique une extraction automatisée depuis l'espace privé de la Commission.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le risque, c'est de relier un pseudonyme à une identité réelle. Pour un journaliste, c'est pas anodin.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. À noter que les chiffres viennent du pirate, donc non confirmés. Selon Korben, la page d'accueil de la CCIJP ne mentionnait pas la fuite lundi, et un média local parle d'une cyberattaque de la commission. Si vous avez des contacts concernés, prévenez-les du phishing lié aux cartes 2027 ou aux duplicatas.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Autre fuite : Leclerc et Carrefour Belgique ont indiqué à partir du 19 décembre un accès non autorisé à la base de leur programme de fidélité.",
+      "style": "relaxed, transitioning"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Chez Leclerc, l'intrusion a été identifiée le 18 décembre. Données exposées : nom, prénom, date de naissance, adresse postale, téléphone, e-mail et numéro de carte. Pas de mots de passe ni de données bancaires, volume non indiqué, démarches faites auprès de la CNIL. Carrefour Belgique cite nom, adresse, langue, date de naissance, téléphone et e-mail, sans utilisation frauduleuse connue.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et Yotpo, c'est quoi le rapport ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Next rappelle l'attaque contre Yotpo, éditeur d'outils marketing pour e-commerçants, détectée le 10 décembre. Des données de commandes ont pu être consultées. Yotpo dit l'accès maîtrisé depuis le 14 décembre et recommande aux marchands de renouveler les clés qui relient ses systèmes aux leurs. Plusieurs marques clientes ont signalé des fuites, mais Next ne relie pas explicitement Leclerc et Carrefour à Yotpo.",
+      "style": "careful, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si t'as un site e-commerce avec Yotpo, tu fais la rotation des clés d'intégration. Et côté clients, méfiance envers les faux messages du service client.",
+      "style": "practical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et dans la série des fuites par un tiers, trois cas. Le PSG a écrit à ses supporters lundi : un incident détecté le 25 novembre chez un prestataire d'applications mobiles de billetterie a pu exposer nom, adresse, date de naissance, téléphone et e-mail. Pas de mots de passe, coordonnées bancaires ni billets, selon le club.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "On sait qui est le prestataire ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non. Numerama note une ressemblance avec les cas de Nantes, Lyon et Lorient, et évoque, d'après FrenchBreaches, bFAN Sports, mais comme hypothèse non confirmée. Ensuite Eurostar a averti ses clients d'un incident du 17 décembre sur une application d'un prestataire non nommé : noms, e-mails, téléphones, dates de naissance, trajets, références de réservation et demandes d'assistance. Paiement, passeport et mots de passe ne sont pas touchés.",
+      "style": "careful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le troisième ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Yazio, l'application de suivi alimentaire : une fuite touchant au moins 26,5 millions d'utilisateurs. Compromission le 15 novembre d'un environnement d'analyse interne, avec noms, e-mails, dates de naissance, poids, taille, objectifs et données d'abonnement. Pas de mots de passe, et la méthode d'intrusion n'est pas précisée.",
+      "style": "impressed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le point commun, c'est la chaîne de prestataires. Inventorie les sous-traitants qui manipulent des données clients. Et si t'es utilisateur, méfie-toi des messages qui usurpent ces marques. Chez Yazio, pense à reconnecter les intégrations Polar.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernier point, une panne. Scaleway a signalé le 21 décembre un incident sur Kubernetes Kapsule en région fr-par, débuté à 11 h 00 et annoncé à 13 h 53 CET.",
+      "style": "relaxed, wrapping up"
+    },
+    {
+      "speaker": "Max",
+      "text": "Cause ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pendant la mise à jour des clusters seed de Kapsule, les API servers et les control planes avaient du mal à être planifiés correctement, ce qui les rendait indisponibles. Résolu à 16 h 32 CET. On n'a qu'un extrait du message de statut, donc ni la cause précise ni le nombre de clusters touchés.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les workloads en cours ne dépendent pas forcément du control plane, mais kubectl, le CI/CD et l'autoscaling ont pu échouer. Si t'es sur Kapsule à Paris, relis tes déploiements du 21 décembre.",
+      "style": "practical, relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Gardez le MFA sur vos comptes privilégiés et tournez vos secrets. Merci de nous avoir écoutés, et à demain.",
+      "style": "warm, closing"
+    },
+    {
+      "speaker": "Max",
+      "text": "À demain, et bon café à tous.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Des secrets d'intégration partout",
+    "release_tag": "ep-2026-12-22",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-22/veille-2026-12-22.mp3",
+    "bytes": 6472941,
+    "duration_s": 809,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 100599,
+      "out": 13324,
+      "cost_usd": 0.3572654
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7911,
+      "out": 7559,
+      "cost_usd": 0.10722999999999999
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 47198,
+      "out": 6582,
+      "cost_usd": 0.012730400000000003
+    }
+  }
+}
