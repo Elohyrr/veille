@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Tue, 22 Dec 2026 06:06:21 &#43;0000</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 06:05:44 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>W3C, PyMilvus, OpenWrt et compagnie : les chaînes de confiance trinquent</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-23/</link>
+<guid isPermaLink="false">ep-2026-12-23</guid>
+<pubDate>Wed, 23 Dec 2026 06:05:44 &#43;0000</pubDate>
+<description>- W3C : intrusion via le validateur HTML Nu, hachés de mots de passe copiés
+- PyMilvus 3.0.6 : paquet PyPI piégé via le pipeline de release, Open Interpreter aussi visé
+- Mise à jour : OpenWrt, la faille uhttpd (CVSS 9.8) détaillée, contournements et fins de support
+- Mise à jour : Ivanti ITSM cloud, identifiants volés réutilisés, Microsoft attribue à Storm-3429
+- Forgejo : faille non corrigée dans Forgejo Actions, désactivation recommandée
+- Mise à jour : skills.sh, Vercel retire 9 100 skills malveillants, campagne LeaderboardCoup
+- Fnac Darty : fuite de données de contact de clients après l&#39;exploitation d&#39;une faille
+- Sompo Japan : jusqu&#39;à 27,57 millions d&#39;enregistrements exposés via le prestataire Scala
+- AdvancedMD : plateforme de santé coupée depuis le 17 décembre après une activité non autorisée
+- Kubernetes 1.38 : profils seccomp récupérés depuis un registre OCI (alpha)
+https://elohyrr.github.io/veille/jours/2026-12-23/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-23/veille-2026-12-23.mp3" length="5331309" type="audio/mpeg"/>
+<itunes:duration>00:11:06</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Des secrets d&#39;intégration partout</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-22/</link>
