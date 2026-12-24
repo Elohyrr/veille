@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Wed, 23 Dec 2026 06:05:44 &#43;0000</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 06:04:51 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Proxmox root, MongoDB, DNSSEC et pannes en cascade</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-24/</link>
+<guid isPermaLink="false">ep-2026-12-24</guid>
+<pubDate>Thu, 24 Dec 2026 06:04:51 &#43;0000</pubDate>
+<description>- Proxmox VE : un droit d&#39;accès console suffisait pour devenir root sur l&#39;hôte
+- MongoDB Ops Manager : CVE-2026-155101 (CVSS 9.8), réinitialisation du mot de passe admin
+- Mise à jour : Ivanti, les attaquants ont créé leurs propres secrets dans les tenants Microsoft
+- DNSSEC : BIND, Knot Resolver et PowerDNS validaient des réponses forgées
+- CISA KEV : Quantum CatDV Server (deux failles) et Movable Type exploitées
+- Cegid : deux plateformes bancaires coupées, tentatives de test sur des comptes professionnels
+- Casio : 1,35 million d&#39;enregistrements clients exposés via Yotpo
+- Belgique : 143 communes listées après le piratage de Total Waste Solutions
+- Roissy et Orly : panne nationale du système de la PAF, jusqu&#39;à 90 minutes d&#39;attente
+- Mise à jour : Kubernetes 1.38 : limites de PID par Pod en alpha
+https://elohyrr.github.io/veille/jours/2026-12-24/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-24/veille-2026-12-24.mp3" length="5530923" type="audio/mpeg"/>
+<itunes:duration>00:11:31</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>W3C, PyMilvus, OpenWrt et compagnie : les chaînes de confiance trinquent</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-23/</link>

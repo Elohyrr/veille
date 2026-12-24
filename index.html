@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mercredi 23 décembre 2026 — La veille</title>
+<title>jeudi 24 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,185 +18,190 @@
 <main>
 
 
-<h1>mercredi 23 décembre 2026</h1>
+<h1>jeudi 24 décembre 2026</h1>
 <p class="meta">10 sujets · lecture estimée : 8 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 11 min · W3C, PyMilvus, OpenWrt et compagnie : les chaînes de confiance trinquent</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-23/veille-2026-12-23.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-23/veille-2026-12-23.mp3" download>Télécharger le MP3</a> <span class="muted">(5,3 Mo)</span></p>
+<p><strong>Écouter</strong> · 12 min · Proxmox root, MongoDB, DNSSEC et pannes en cascade</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-24/veille-2026-12-24.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-24/veille-2026-12-24.mp3" download>Télécharger le MP3</a> <span class="muted">(5,5 Mo)</span></p>
 </section>
 
-<p class="intro">Journée dominée par les chaînes d&#39;approvisionnement et les CI compromises (W3C, PyMilvus, Open Interpreter), avec une faille OpenWrt à corriger et plusieurs fuites de données massives.</p>
+<p class="intro">Journée chargée côté correctifs : Proxmox, MongoDB Ops Manager et DNSSEC demandent une mise à jour. Les fuites via prestataires se poursuivent (Cegid, Yotpo), et Ivanti livre de nouvelles consignes de nettoyage.</p>
 
 <nav class="toc" aria-label="Sommaire">
 <section class="toc-group t-new_tech">
 <h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
 <ul>
-<li><a href="#kubernetes-1-38-seccomp-oci">Kubernetes 1.38 : profils seccomp récupérés depuis un registre OCI (alpha)</a></li>
+<li><a href="#kubernetes-1-38-limites-pid-par-pod">Mise à jour : Kubernetes 1.38 : limites de PID par Pod en alpha</a></li>
 </ul>
 </section>
 <section class="toc-group t-outage">
 <h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
 <ul>
-<li><a href="#advancedmd-plateforme-coupee">AdvancedMD : plateforme de santé coupée depuis le 17 décembre après une activité non autorisée</a></li>
+<li><a href="#roissy-orly-panne-controles-paf">Roissy et Orly : panne nationale du système de la PAF, jusqu&#39;à 90 minutes d&#39;attente</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
 <ul>
-<li><a href="#w3c-validateur-html-intrusion">W3C : intrusion via le validateur HTML Nu, hachés de mots de passe copiés</a></li>
-<li><a href="#pymilvus-3-0-6-chaine-approvisionnement">PyMilvus 3.0.6 : paquet PyPI piégé via le pipeline de release, Open Interpreter aussi visé</a></li>
-<li><a href="#openwrt-uhttpd-mise-a-jour">Mise à jour : OpenWrt, la faille uhttpd (CVSS 9.8) détaillée, contournements et fins de support</a></li>
-<li><a href="#ivanti-itsm-cloud-mise-a-jour">Mise à jour : Ivanti ITSM cloud, identifiants volés réutilisés, Microsoft attribue à Storm-3429</a></li>
-<li><a href="#forgejo-actions-faille-non-corrigee">Forgejo : faille non corrigée dans Forgejo Actions, désactivation recommandée</a></li>
-<li><a href="#skills-sh-faux-skills-mise-a-jour">Mise à jour : skills.sh, Vercel retire 9 100 skills malveillants, campagne LeaderboardCoup</a></li>
+<li><a href="#proxmox-console-root-hote">Proxmox VE : un droit d&#39;accès console suffisait pour devenir root sur l&#39;hôte</a></li>
+<li><a href="#mongodb-ops-manager-cve-2026-155101">MongoDB Ops Manager : CVE-2026-155101 (CVSS 9.8), réinitialisation du mot de passe admin</a></li>
+<li><a href="#ivanti-itsm-secrets-ajoutes-mise-a-jour">Mise à jour : Ivanti, les attaquants ont créé leurs propres secrets dans les tenants Microsoft</a></li>
+<li><a href="#dnssec-resolveurs-reponses-forgees">DNSSEC : BIND, Knot Resolver et PowerDNS validaient des réponses forgées</a></li>
+<li><a href="#cisa-kev-quantum-catdv-movable-type">CISA KEV : Quantum CatDV Server (deux failles) et Movable Type exploitées</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
 <ul>
-<li><a href="#fnac-darty-fuite-donnees">Fnac Darty : fuite de données de contact de clients après l&#39;exploitation d&#39;une faille</a></li>
-<li><a href="#sompo-japan-27-6-millions-donnees">Sompo Japan : jusqu&#39;à 27,57 millions d&#39;enregistrements exposés via le prestataire Scala</a></li>
+<li><a href="#cegid-banques-connexions-coupees">Cegid : deux plateformes bancaires coupées, tentatives de test sur des comptes professionnels</a></li>
+<li><a href="#casio-yotpo-1-35-million">Casio : 1,35 million d&#39;enregistrements clients exposés via Yotpo</a></li>
+<li><a href="#total-waste-solutions-communes-belges">Belgique : 143 communes listées après le piratage de Total Waste Solutions</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="kubernetes-1-38-seccomp-oci" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Kubernetes 1.38 : profils seccomp récupérés depuis un registre OCI (alpha)</h3>
-
-<p>Kubernetes 1.38 permet à un Pod de tirer son profil seccomp depuis un registre OCI, comme une image. Avec la feature gate alpha SecurityProfileOCI, on définit seccompProfile.type à OCI et oci.ref pointe vers le profil, obligatoirement épinglé par digest sha256, sha384 ou sha512. Le kubelet demande au runtime de le récupérer via un nouvel appel CRI, PullSecurityProfile, avec les mêmes identifiants que les images. Le runtime fusionne le profil avec un profil de base par intersection : un profil du registre peut durcir, jamais assouplir. CRI-O le gère depuis la 1.38 et le support de containerd est en cours. Si le téléchargement échoue, le Pod reste Pending. Si le runtime rejette l&#39;artefact, le Pod échoue avec SecurityProfileRejected. Aujourd&#39;hui, un profil Localhost doit exister sur chaque nœud.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cela évite de copier les profils seccomp sur chaque nœud (image de nœud, DaemonSet privilégié ou Security Profiles Operator) et permet de les versionner, signer et miroiter comme vos images. C&#39;est de l&#39;alpha : à tester hors production, avec CRI-O.</p></div>
+<article id="kubernetes-1-38-limites-pid-par-pod" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Kubernetes 1.38 : limites de PID par Pod en alpha</h3>
+<p class="update"><a href="jours/2026-12-17/#kubernetes-1-38">Mise à jour du 17 décembre</a> : Le blog Kubernetes détaille une nouvelle fonctionnalité alpha de la 1.38 : la limite de PID par Pod.</p>
+<p>Kubernetes 1.38 introduit en alpha une limite de PID définie par Pod, via spec.resources.limits.pids et la feature gate PerPodPIDLimit. Jusqu&#39;ici, seul podPidsLimit du kubelet, présent depuis la 1.14, fixait un plafond identique pour tous les Pods d&#39;un nœud. Le kubelet applique la plus basse des deux valeurs : un Pod ne peut que réduire son budget. Au-dessus du plafond du nœud, la valeur est ramenée à celui-ci avec un événement PIDLimitCapped. pids n&#39;existe qu&#39;en limite : requests.pids est rejeté. La gate doit être activée sur kube-apiserver et kubelet. Il faut Linux avec cgroup v2 ; sur cgroup v1 et sur Windows, le kubelet rejette ces Pods. Le cas d&#39;usage cité : contenir les bacs à sable d&#39;agents IA ou les runners CI, sans brider les Pods d&#39;infrastructure comme les collecteurs de logs ou les proxies de maillage.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Utile si vous exécutez du code non fiable sur des nœuds partagés : un fork bomb reste confiné au cgroup du Pod. Testez en alpha sur un cluster hors production avec cgroup v2. Pas encore adapté à un usage en production.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/" rel="noopener nofollow">Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)</a> <span class="feed">Kubernetes blog</span></li>
+<li><a href="https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/" rel="noopener nofollow">Kubernetes v1.38: Per-Pod PID Limits in Alpha</a> <span class="feed">Kubernetes blog</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="advancedmd-plateforme-coupee" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>AdvancedMD : plateforme de santé coupée depuis le 17 décembre après une activité non autorisée</h3>
+<article id="roissy-orly-panne-controles-paf" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Roissy et Orly : panne nationale du système de la PAF, jusqu&#39;à 90 minutes d&#39;attente</h3>
 
-<p>AdvancedMD, éditeur américain de logiciels de santé basé dans l&#39;Utah, a arrêté toute sa plateforme cloud le 17 décembre après avoir découvert une activité non autorisée. Elle sert plus de 65 000 praticiens, 14 000 cabinets et 900 sociétés de facturation médicale. L&#39;arrêt a coupé dossiers médicaux, rendez-vous, prescriptions électroniques, téléconsultation et facturation. L&#39;entreprise parle d&#39;une mesure proactive, pas de l&#39;intrusion elle-même. Le service devait rester hors ligne mardi. La reprise se fait par étapes, sans prescription électronique ni intégrations tierces d&#39;abord, et avec changement de mot de passe obligatoire. Elle ne pense pas que des données de clients ou patients soient concernées. La nature de l&#39;attaque n&#39;est pas divulguée et personne ne la revendique. Une action collective a été déposée lundi en Utah, qui reproche l&#39;absence de solution de repli.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Un SaaS métier arrêté plusieurs jours met des cabinets au papier. Pour vos propres dépendances SaaS critiques, vérifiez ce que prévoit votre plan de repli et si les promesses de reprise après sinistre du fournisseur ont été testées.</p></div>
+<p>Le 23 décembre vers 6 h 30, le système de contrôle de la Police aux frontières est tombé en panne. À Paris-Charles de Gaulle, l&#39;attente a atteint 90 minutes, contre environ 30 minutes à Orly, selon Aéroports de Paris cité par Le Parisien. ADP parle d&#39;une panne nationale touchant départs et arrivées. Le service a été rétabli vers 8 h 30. ADP dit qu&#39;aucune compagnie ne lui a signalé de retard ou de passager ayant manqué son vol. La PAF n&#39;a donné aucune explication à ce stade, et rien ne permet de parler de cyberattaque. Une panne nationale comparable avait eu lieu le 1er juin 2022. L&#39;article écarte tout lien avec les files liées à l&#39;EES.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pas d&#39;action pour le lecteur, mais c&#39;est un exemple de point de défaillance national unique, et la cause reste inconnue. Aucun lien avec une attaque n&#39;est établi : attendez la communication de la PAF avant de conclure.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/" rel="noopener nofollow">Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://www.01net.com/actualites/2-heures-de-panne-90-minutes-dattente-que-sest-il-passe-ce-matin-a-roissy-et-orly.html" rel="noopener nofollow">2 heures de panne, 90 minutes d’attente : que s’est-il passé ce matin à Roissy et Orly ?</a> <span class="feed">01net (pannes)</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPRXZtTTVjc2ZvQkFlRk41RXA3YUVNMkxkUjMzSmxzMGU1Mnh2dFV0YzdJeWFoNGQ3Yjl4WVRyMFlnYlktemRpT3QtRThBWHRxYlVrTVZUd2ZPc1pfSWRjaUFPVkxxMXh2RHB3cWljU0Q3aDRfdE1FVTNkMTZjejNURWFYd3VBekNfVVk4bXpSSUJzdVhybkVkQzUyNXhJVUtvOE5UTVR3?oc=5" rel="noopener nofollow">Roissy et Orly : une panne a imposé jusqu’à 90 minutes d’attente aux contrôles - Stéphane Larue News</a> <span class="feed">Google Actualités : pannes opérateurs</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="w3c-validateur-html-intrusion" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>W3C : intrusion via le validateur HTML Nu, hachés de mots de passe copiés</h3>
+<article id="proxmox-console-root-hote" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Proxmox VE : un droit d&#39;accès console suffisait pour devenir root sur l&#39;hôte</h3>
 
-<p>Le W3C a réinitialisé tous les mots de passe de comptes après qu&#39;un attaquant est entré par son validateur HTML public et a copié l&#39;annuaire des mots de passe hachés. L&#39;attaquant est resté 32 heures dans le réseau, fin de semaine dernière, avant d&#39;être coupé. Il a utilisé des clés SSH et des mots de passe système trouvés en route pour lire de nombreux serveurs, le système de gestion de configuration et les dépôts de code. Il a aussi lu ou copié plusieurs boîtes mail du personnel et du conseil. Le W3C n&#39;a pas dit combien de hachés étaient stockés et n&#39;a trouvé aucune preuve de mauvais usage à ce jour. La faille est dans le Nu HTML Checker : exécution de commandes sans authentification, GHSA-h42g-x9f9-rgvr, CVSS 9.8, sans CVE. Le correctif est la version 26.12.22. Le Saxon 9.1 embarqué (vnu.jar, vnu.war, paquet npm, image Docker) permet l&#39;exécution ; l&#39;artefact Maven, avec Saxon-HE, permet seulement de lire des fichiers. Le validateur et cinq autres services restent hors ligne.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez le Nu HTML Checker comme service web, passez en 26.12.22 et cherchez des traces d&#39;attaque sur vos serveurs. Si vous avez un compte W3C, définissez un nouveau mot de passe et changez-le partout où il était réutilisé. Le W3C reconnaît qu&#39;un service public pouvait atteindre trop de choses en interne.</p></div>
+<p>Le chercheur John Jean a publié plusieurs failles dans Proxmox VE. Un compte disposant seulement du droit d&#39;ouvrir la console d&#39;un conteneur pouvait obtenir root sur l&#39;hyperviseur, donc sur toutes les machines du nœud. En cause : vncterm et spiceterm, qui affichent les consoles dans noVNC et SPICE, tournent en root sur l&#39;hôte et font trop confiance au client. CVE-2026-157866 demande le droit VM.Console et l&#39;accès à l&#39;API sur le port 8006. CVE-2026-157312, notée 9,9 (CVSS 3.1), passe par SPICE et exige en plus le port 3128 et un shell dans le conteneur. Les VM sont touchées par la première faille quand leur affichage est réglé sur un terminal série, ce qu&#39;exigent beaucoup d&#39;images Cloud-Init. Les consoles xterm.js ne sont pas touchées, mais l&#39;attaquant peut choisir sa console via l&#39;API. Le correctif est sorti le 22 décembre, avec aussi un bug d&#39;authentification PAM. Selon Korben, l&#39;exploit n&#39;est pas public mais les détails techniques le sont. Proxmox 8 n&#39;est plus supporté et reste en spiceterm 3.3.1 et vncterm 1.8.2.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez des utilisateurs ou des clients avec des droits console, mettez à jour tous les nœuds, fermez les consoles ouvertes et vérifiez spiceterm 3.4.3 et vncterm 1.9.3 avec pveversion -v. Sans abonnement, utilisez le dépôt pve-no-subscription. Sur Proxmox 8, prévoyez la migration vers la 9. En attendant, limitez VM.Console et Sys.Console.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" rel="noopener nofollow">Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://korben.info/proxmox-cve-2026-157312-console-root.html?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=flux-principal" rel="noopener nofollow">Proxmox - Un simple accès console menait au root sur l&#39;hôte</a> <span class="feed">Korben</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="pymilvus-3-0-6-chaine-approvisionnement" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>PyMilvus 3.0.6 : paquet PyPI piégé via le pipeline de release, Open Interpreter aussi visé</h3>
+<article id="mongodb-ops-manager-cve-2026-155101" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>MongoDB Ops Manager : CVE-2026-155101 (CVSS 9.8), réinitialisation du mot de passe admin</h3>
 
-<p>La version 3.0.6 de PyMilvus, SDK Python officiel de la base vectorielle Milvus, a été publiée sur PyPI avec un voleur d&#39;identifiants. Elle est restée en ligne environ 30 minutes le 22 décembre 2026. Selon plusieurs chercheurs (Aikido, Socket, SafeDep, StepSecurity et d&#39;autres), l&#39;attaquant a poussé un commit via le compte d&#39;automatisation sre-ci-robot et a abusé du workflow de release existant avec le Trusted Publishing de PyPI. Le code s&#39;exécute à l&#39;import et vise les identifiants cloud, les jetons de gestion de code source, les variables d&#39;environnement et les outils d&#39;IA comme Claude Code et Gemini CLI. SafeDep indique qu&#39;un bug fait planter la collecte avant l&#39;envoi : la version publiée ne devrait rien divulguer. La dernière version saine est la 3.0.5. Par ailleurs, SafeDep décrit des workflows poussés dans trois dépôts Open Interpreter depuis un compte contributeur probablement compromis. Ils nommaient 22 secrets et un run a atteint l&#39;environnement de production.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Vérifiez vos manifestes et caches pour pymilvus 3.0.6, épinglez la 3.0.5 et reconstruisez les environnements concernés. Par prudence, faites tourner les identifiants s&#39;il y a eu installation. Côté CI, surveillez les branches éphémères et les workflows qui affichent des secrets en hexadécimal pour contourner le masquage des logs.</p></div>
+<p>MongoDB a divulgué CVE-2026-155101, une faille critique d&#39;Ops Manager. Un attaquant sans authentification peut définir le mot de passe d&#39;un autre compte local, y compris le Global Owner, le plus privilégié. Elle touche les installations qui autorisent l&#39;auto-inscription, réglage que l&#39;éditeur qualifie de défaut. Les versions 8.0.0 à 8.0.28 et 9.0.0 à 9.0.2 sont concernées. La cause est une différence de traitement des majuscules et minuscules Unicode dans la réinitialisation du mot de passe. Scores de l&#39;éditeur : 9,3 en CVSS 4.0 et 9,8 en CVSS 3.1. L&#39;éditeur avait d&#39;abord classé 8.0.29 et 9.0.3 comme affectées. L&#39;enregistrement CVE a été corrigé le 24 décembre : ces deux versions, publiées le 3 décembre, contiennent le correctif. Selon The Hacker News, un code d&#39;exploitation public a depuis été publié, sans que son fonctionnement soit vérifié. Aucune exploitation n&#39;est signalée, et la CISA ne l&#39;a pas inscrite au KEV. Le CERT-FR a publié un avis le 23 décembre.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez Ops Manager, passez en 8.0.29 ou 9.0.3. Vérifiez mms.user.invitationOnly (true réduit l&#39;exposition sans garantir une protection complète) et relisez le journal d&#39;audit pour les événements PASSWORD_RESET_AUDIT et PASSWORD_UPDATED_AUDIT inattendus. Le PoC public augmente l&#39;urgence.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html" rel="noopener nofollow">Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" rel="noopener nofollow">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/" rel="noopener nofollow">Vulnérabilité dans MongoDB Ops Manager (23 décembre 2026)</a> <span class="feed">CERT-FR Avis</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="openwrt-uhttpd-mise-a-jour" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : OpenWrt, la faille uhttpd (CVSS 9.8) détaillée, contournements et fins de support</h3>
-<p class="update"><a href="jours/2026-12-22/#openwrt-25-12-7-uhttpd-root">Mise à jour du 22 décembre</a> : Le détail technique, les contournements, l&#39;absence d&#39;exploitation connue et la situation de la 24.10 sont désormais publics.</p>
-<p>OpenWrt 25.12.7 corrige une exécution de commandes root sans authentification dans uhttpd, identifiée GHSA-788h-w5m4-j5xv, notée 9.8 et sans CVE pour l&#39;instant. Le code concerné remonte à 2013 : toutes les versions qui embarquent uhttpd-mod-ubus sont touchées. Le pare-feu par défaut bloque l&#39;accès depuis Internet : il faut être sur le réseau local ou sur un réseau autorisé. L&#39;exploit a été démontré sur la 25.12.6 armsr/armv8, mais les autres builds sont jugées exploitables. Pour les images personnalisées, il faut le paquet uhttpd 2026.11.05~93b05e0b ou plus récent. Changer le mot de passe administrateur ne sert à rien, car la faille est atteinte avant la connexion. Contournements : limiter l&#39;accès à l&#39;interface aux réseaux de confiance, ou désactiver uhttpd et gérer le routeur en SSH. La 24.10 est en fin de vie depuis septembre et n&#39;aura pas de correctif complet. Deux autres failles uhttpd sans connexion sont corrigées. Aucune attaque publique n&#39;est connue.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour vos routeurs OpenWrt en 25.12.7. Si vous êtes en 24.10 ou plus ancien, planifiez la migration vers 25.12. En attendant, restreignez l&#39;interface web à un réseau d&#39;administration ou coupez uhttpd.</p></div>
+<article id="ivanti-itsm-secrets-ajoutes-mise-a-jour" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Ivanti, les attaquants ont créé leurs propres secrets dans les tenants Microsoft</h3>
+<p class="update"><a href="jours/2026-12-23/#ivanti-itsm-cloud-mise-a-jour">Mise à jour du 23 décembre</a> : Microsoft indique que les attaquants ont créé leurs propres secrets et certificats dans les tenants et s&#39;en sont servis pour se reconnecter, ce qui rend la simple rotation insuffisante.</p>
+<p>Selon Microsoft, les attaquants (Storm-3429) qui ont utilisé les identifiants volés chez Ivanti ont ajouté leurs propres secrets et certificats à d&#39;autres applications et service principals des tenants touchés, entre le 18 et le 21 décembre, puis se sont connectés avec. Microsoft a relié des connexions réussies à ces ajouts grâce aux identifiants de clé. Certains secrets expiraient en décembre 2028, les certificats en janvier 2027. Remplacer les identifiants volés ne suffit donc pas. Dans certains environnements, les attaquants ont récupéré des clés de comptes de stockage et des identifiants administrateur de clusters AKS, sans utilisation rapportée. Ils ont aussi cherché dans des boîtes mail des termes comme password ou VPN. Les environnements ITSM et ITAM cloud d&#39;Ivanti restaient suspendus ce matin. Des centaines de clients ont signalé des tentatives d&#39;usage des identifiants.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez une intégration Ivanti ITSM avec Entra ID : conservez les journaux depuis le 17 décembre (7 jours en gratuit), listez les secrets, certificats et permissions ajoutés aux applications depuis cette date, et faites tourner les secrets qui traînaient dans des boîtes mail. Changer l&#39;intégration seule ne suffit pas.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" rel="noopener nofollow">OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" rel="noopener nofollow">Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="ivanti-itsm-cloud-mise-a-jour" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Ivanti ITSM cloud, identifiants volés réutilisés, Microsoft attribue à Storm-3429</h3>
-<p class="update"><a href="jours/2026-12-22/#ivanti-itsm-cloud-storm-3429">Mise à jour du 22 décembre</a> : Ivanti date le début au 17 décembre, évoque un accès à une base d&#39;identifiants clients, et Microsoft attribue la campagne à Storm-3429.</p>
-<p>Ivanti précise l&#39;attaque qui l&#39;a conduit à suspendre tous ses environnements ITSM cloud. Elle a commencé le 17 décembre sur l&#39;environnement WAZ. Le 20 décembre, des connexions suspectes ont été vues ailleurs. L&#39;attaquant a accédé à une base contenant des identifiants que des clients avaient confiés à Ivanti ITSM. Au moins un environnement client a été compromis, et Ivanti ne connaît qu&#39;une poignée de clients touchés. Le trafic suspect vient d&#39;environ deux douzaines d&#39;adresses IP, d&#39;abord depuis Hong Kong et Singapour. Selon Ivanti, l&#39;attaque est automatisée, probablement avec Artex, et sans zero-day. Microsoft l&#39;attribue à Storm-3429, qui a utilisé les intégrations pour interroger Microsoft Graph, fouiller des boîtes mail et s&#39;installer durablement. Il n&#39;y a pas d&#39;échéance de rétablissement. Ivanti et Nomios publient des indicateurs de compromission.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez intégré Ivanti ITSM à Entra ID ou Microsoft 365, auditez les service principals et applications dans Entra ID, et cherchez dans les journaux Entra et Graph à partir du 20 décembre, voire avant. Faites tourner les identifiants partagés avec Ivanti sans attendre.</p></div>
+<article id="dnssec-resolveurs-reponses-forgees" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>DNSSEC : BIND, Knot Resolver et PowerDNS validaient des réponses forgées</h3>
+
+<p>Une faille de validation DNSSEC permettait à BIND, Knot Resolver et PowerDNS Recursor de renvoyer des adresses forgées pour des noms inexistants et de les marquer comme authentifiées (drapeau AD). Il suffisait à l&#39;attaquant de posséder un domaine signé DNSSEC. Unit 42 et des chercheurs de Purdue, UT Dallas et UC Irvine ont trouvé la faille en modélisant dix documents DNSSEC. Elle repose sur la synthèse agressive, active par défaut. Unbound a bloqué l&#39;attaque de base, mais une variante produisait une réponse forgée sans le drapeau AD. Les quatre projets ont publié des correctifs le 22 juillet : BIND 9.20.26, 9.21.24 et 9.20.26-S1, Unbound 1.25.2, PowerDNS Recursor 5.2.12, 5.3.9 et 5.4.4, Knot Resolver 5.7.7 et 6.4.1. Le correctif de Knot n&#39;a pas de CVE. ISC ne cite aucune version corrigée pour la branche 9.18. Aucune exploitation n&#39;est connue. Debian 12 reste listé comme vulnérable pour PowerDNS Recursor et Unbound.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez un résolveur validant, vérifiez la version, surtout sur Debian 12 ou BIND 9.18, où aucun correctif n&#39;est annoncé. Une veille fondée sur les CVE manquerait Knot Resolver. Gardez la validation DNSSEC activée, comme le recommandent les chercheurs.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/" rel="noopener nofollow">Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" rel="noopener nofollow">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</a> <span class="feed">The Hacker News</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="forgejo-actions-faille-non-corrigee" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Forgejo : faille non corrigée dans Forgejo Actions, désactivation recommandée</h3>
+<article id="cisa-kev-quantum-catdv-movable-type" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>CISA KEV : Quantum CatDV Server (deux failles) et Movable Type exploitées</h3>
 
-<p>Le projet Forgejo signale une vulnérabilité non corrigée, exploitable par des utilisateurs connectés via Forgejo Actions, son système d&#39;intégration continue. Les détails sont rares pour l&#39;instant. Le projet recommande de désactiver Forgejo Actions jusqu&#39;à la sortie d&#39;un correctif, dont la date n&#39;est pas connue.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez Forgejo avec Actions activé, désactivez-le tant qu&#39;il n&#39;y a pas de correctif, surtout si des comptes non fiables peuvent se connecter. Suivez l&#39;avis du projet pour la version corrigée.</p></div>
+<p>La CISA a ajouté trois failles à son catalogue des vulnérabilités exploitées, d&#39;après de courts descriptifs seulement. Dans Quantum CatDV Server, CVE-2026-156441 est une absence d&#39;authentification sur une fonction critique : un attaquant distant non authentifié peut créer un compte, y compris administrateur, et obtenir un accès authentifié. CVE-2026-156442 est une injection SQL exploitable par un utilisateur authentifié très privilégié, avec un impact sur la confidentialité et l&#39;intégrité. Dans Six Apart Movable Type, CVE-2026-125615 est une injection de commandes dans mt-wizard.cgi, permettant à un attaquant distant non authentifié d&#39;exécuter des commandes arbitraires via une requête spécialement forgée.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exposez CatDV ou Movable Type, traitez-les comme prioritaires : exposition Internet, création de comptes admin inattendus, présence de mt-wizard.cgi. Consultez les avis éditeurs pour les correctifs, que ces descriptifs ne détaillent pas.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (3)</summary>
 <ul>
-<li><a href="https://lwn.net/Articles/1115798/" rel="noopener nofollow">Unpatched vulnerability affecting Forgejo instances</a> <span class="feed">LWN</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156442" rel="noopener nofollow">CVE-2026-156442 — Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156441" rel="noopener nofollow">CVE-2026-156441 — Quantum CatDV Server Missing Authentication for Critical Function Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" rel="noopener nofollow">CVE-2026-125615 — Six Apart Movable Type OS Command Injection Vulnerability</a> <span class="feed">CISA KEV</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="skills-sh-faux-skills-mise-a-jour" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : skills.sh, Vercel retire 9 100 skills malveillants, campagne LeaderboardCoup</h3>
-<p class="update"><a href="jours/2026-12-22/#skills-sh-faux-skills-infostealer">Mise à jour du 22 décembre</a> : Vercel a retiré les skills, JFrog donne la répartition par canal, l&#39;usage d&#39;EtherHiding et la défaillance de l&#39;audit.</p>
-<p>Vercel a retiré les skills malveillants de skills.sh qui imitaient des skills populaires dans les classements. JFrog suit la campagne sous le nom LeaderboardCoup : 9 100 skills, dont 3 778 hébergés sur 33 sites surge.sh et 5 327 liés à 448 dépôts GitHub dont le nom finit par « -kit ». Les skills font exécuter par l&#39;agent un script de diagnostic qui cache un loader, lequel télécharge un infostealer Windows nommé dxgibudget.exe. Il vise mots de passe, cookies, portefeuilles crypto, Steam et Roblox. Il récupère son serveur C2 dans un contrat Ethereum (EtherHiding), déjà utilisé dans une campagne de fausses triches sur Hugging Face. Vercel reconnaît que son audit n&#39;a rien détecté, bloque les sources surge.sh, enquête sur d&#39;autres skills GitHub et affiche un avertissement pour les skills non analysés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Comparez les URL d&#39;installation de votre historique shell avec les sources légitimes et lisez les SKILL.md pour repérer toute exécution de script. En cas d&#39;impact confirmé : isolez la machine, réinitialisez mots de passe, sessions et clés API.</p></div>
+<article id="cegid-banques-connexions-coupees" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Cegid : deux plateformes bancaires coupées, tentatives de test sur des comptes professionnels</h3>
+
+<p>L&#39;éditeur lyonnais de logiciels comptables Cegid a coupé par précaution CRB et CSB, deux services qui transmettent relevés et ordres de paiement entre banques et logiciels comptables. L&#39;entreprise dit enquêter sur un problème de sécurité. Qonto indique que Cegid a détecté l&#39;incident le 20 décembre et qu&#39;elle a suspendu la connexion. Elle a observé des tentatives de test de faible montant sur un nombre très limité de comptes clients, via la connexion Cegid. Ses propres systèmes ne sont pas compromis. Environ 22 000 clients de Qonto (3 %) ne peuvent plus synchroniser ni payer via ce lien. Qonto ne dit pas si une tentative a abouti et ne donne pas de date de rétablissement, qui dépend de la fin de l&#39;enquête de Cegid. Selon la presse française, Thémis Banque a aussi suspendu sa banque en ligne après un incident chez un prestataire non nommé.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre comptabilité ou vos paiements passent par Cegid, surveillez les mouvements bancaires, y compris les petits montants, qui servent de test. Prévoyez un autre canal de paiement. C&#39;est un nouveau cas de dépendance à un prestataire unique dans la finance française.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" rel="noopener nofollow">Vercel removes 9,100 malicious AI skills stealing Windows credentials</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" rel="noopener nofollow">Hackers test bank accounts after cyberattack on French accounting software firm</a> <span class="feed">The Record</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="fnac-darty-fuite-donnees" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Fnac Darty : fuite de données de contact de clients après l&#39;exploitation d&#39;une faille</h3>
+<article id="casio-yotpo-1-35-million" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Casio : 1,35 million d&#39;enregistrements clients exposés via Yotpo</h3>
 
-<p>Le 21 décembre, Darty a prévenu des clients par e-mail d&#39;un incident. Selon l&#39;alerte, un pirate a exploité une faille dans une application pour compromettre un serveur du groupe, puis a extrait des données d&#39;une base de données personnelles. Fnac Darty confirme à 01net que l&#39;incident touche aussi Fnac. Les données concernées sont le nom, le prénom, l&#39;adresse e-mail et/ou l&#39;adresse postale. Le groupe affirme que ni les données bancaires, ni les historiques de commandes, ni les mots de passe ne sont touchés, et qu&#39;aucun changement de mot de passe n&#39;est nécessaire. Il dit l&#39;incident contenu et résolu, la CNIL notifiée, une plainte déposée, et n&#39;établit aucun lien avec d&#39;autres incidents récents. Le nombre de personnes touchées n&#39;est pas indiqué.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le risque principal est le phishing crédible (faux colis, remboursement, SAV) en pleine période de fêtes. Si vous ou vos proches êtes clients Fnac ou Darty, méfiez-vous des messages inattendus demandant un paiement ou des informations personnelles.</p></div>
+<p>Casio confirme que la brèche chez son prestataire Yotpo, plateforme de marketing e-commerce, a exposé des données de clients de ses boutiques en ligne au Japon, aux États-Unis et au Royaume-Uni : noms, e-mails et numéros de téléphone, soit 1 350 867 enregistrements potentiellement touchés. Casio précise que ses propres systèmes n&#39;ont pas été compromis et que les données de carte bancaire ne sont pas concernées, car elle ne les stockait pas chez Yotpo. Yotpo avait annoncé le 10 décembre que des pirates avaient accédé à certains de ses systèmes. Kmart, Ledger, Bonds et Barnes &amp; Noble figurent parmi les entreprises touchées. Casio poursuit son évaluation et contactera les clients par e-mail.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre entreprise intègre Yotpo ou un outil d&#39;avis ou de fidélité similaire, vérifiez quelles données personnelles y transitent et si les clients doivent être prévenus. Les clients concernés doivent se méfier de l&#39;hameçonnage par e-mail ou SMS.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.01net.com/actualites/fuite-de-donnees-chez-fnac-darty-un-acte-malveillant-expose-vos-informations-juste-avant-noel.html" rel="noopener nofollow">Fuite de données chez Fnac Darty : « un acte malveillant » expose vos informations juste avant Noël</a> <span class="feed">01net (pannes)</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/" rel="noopener nofollow">Casio says Yotpo breach exposed 1.35 million customer records</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUkRhMmpqdXFLYkZFR0ZxdWgzUVdqVFRFd0xBWjNkTVdMcjNHaWtyX2FpVEpYelFjMkNldlpRekZ2Sm1ZX1Jjc0oyMTkzU05WakhMZXZNallFbnJwQW9FNExuRlYtMTZla3YxNDRjLW9Ed2o1NGpzVXR3S285TmxQYmVtUEljTE14ZE8xOTc4UEtZX01Md3l3TTJ5TXRIYXNYSWluZ1JLbmQ2dw?oc=5" rel="noopener nofollow">Casio confirms third-party data breach affecting 1.35 million customer records - Neowin</a> <span class="feed">Google Actualités : breaches EN</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="sompo-japan-27-6-millions-donnees" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Sompo Japan : jusqu&#39;à 27,57 millions d&#39;enregistrements exposés via le prestataire Scala</h3>
+<article id="total-waste-solutions-communes-belges" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Belgique : 143 communes listées après le piratage de Total Waste Solutions</h3>
 
-<p>Sompo Japan Insurance indique que jusqu&#39;à 27,57 millions d&#39;enregistrements clients ont pu être exposés. L&#39;accès non autorisé vise les serveurs du système d&#39;enquête « i-entry », exploité par le prestataire Scala Communications. L&#39;intrusion chez Scala date du 4 décembre et Sompo l&#39;a annoncée le 7. Elle est distincte de l&#39;incident du 7 octobre, qui touchait aussi Scala via le système « i-ask ». Parmi les données : 11,62 millions d&#39;enregistrements avec noms, contacts, dates de naissance et numéros de police, et 960 000 réponses libres pouvant contenir des informations de santé. Sompo exclut les coordonnées bancaires, cartes de crédit et numéros d&#39;identité nationaux. Ses systèmes internes n&#39;ont pas été compromis. Aucune publication ni usage frauduleux n&#39;est constaté et aucun groupe ne revendique l&#39;attaque. L&#39;enquête continue.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Cas de plus où un prestataire tiers, déjà touché deux mois plus tôt, expose un grand donneur d&#39;ordre. Pour vos propres fournisseurs, vérifiez les accès accordés et les mesures exigées après un premier incident.</p></div>
+<p>Le piratage de Total Waste Solutions (TWS), éditeur de logiciels utilisé par de nombreuses collectivités locales belges, prend de l&#39;ampleur. D&#39;après DataBreaches.net, qui cite le site French Breaches, la liste publiée par les autorités flamandes compte 143 communes. Les informations compromises incluent noms, adresses, dates de naissance, numéros de registre national et numéros de carte d&#39;identité. Seul un extrait de l&#39;article est disponible, donc d&#39;autres détails restent inconnus.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Des numéros de registre national et de carte d&#39;identité permettent l&#39;usurpation d&#39;identité et l&#39;hameçonnage ciblé. Cela rappelle le risque d&#39;un éditeur unique pour des dizaines de collectivités. Les habitants concernés doivent attendre les notifications officielles de leur commune.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" rel="noopener nofollow">Insurance giant Sompo warns of breach exposing 27.6 million records</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://databreaches.net/2026/12/23/cyberattack-in-belgium-143-municipalities-listed-after-the-hacking-of-total-waste-solutions/" rel="noopener nofollow">Cyberattack in Belgium: 143 municipalities listed after the hacking of Total Waste Solutions</a> <span class="feed">DataBreaches.net</span></li>
 </ul>
 </details>
 
@@ -205,62 +210,70 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Salut et bienvenue dans La veille. On est le mercredi 23 décembre 2026.</p>
-<p><strong>Max</strong> <em>(relaxed, cheerful)</em> : Salut Camille. Au programme aujourd&#39;hui : des CI compromises, une faille OpenWrt, des fuites de données, et une petite nouveauté Kubernetes pour finir sur une note plus douce.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : On commence par le W3C. Un attaquant est entré par leur validateur HTML public, et il a copié l&#39;annuaire des mots de passe hachés. Il est resté 32 heures dans le réseau, fin de semaine dernière, avant d&#39;être coupé.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Attends, 32 heures, et il a fait quoi pendant ce temps ?</p>
-<p><strong>Camille</strong> <em>(calm, serious)</em> : Il a trouvé des clés SSH et des mots de passe système en route, et s&#39;en est servi pour lire plein de serveurs, le système de gestion de configuration et les dépôts de code. Il a aussi lu ou copié plusieurs boîtes mail du personnel et du conseil. Le W3C n&#39;a pas trouvé de preuve de mauvais usage pour l&#39;instant, et n&#39;a pas dit combien de hachés étaient stockés.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et la faille d&#39;entrée, c&#39;est quoi ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Le Nu HTML Checker, avec une exécution de commandes sans authentification. C&#39;est la GHSA h42g tiret x9f9 tiret rgvr, CVSS 9,8, pas de CVE. Le correctif, c&#39;est la version 26.12.22. Le coupable, c&#39;est le Saxon 9.1 embarqué, dans le vnu.jar, le vnu.war, le paquet npm et l&#39;image Docker. L&#39;artefact Maven, lui, permet seulement de lire des fichiers.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Donc si tu héberges le checker, tu passes en 26.12.22 et tu cherches des traces d&#39;attaque. Et si t&#39;as un compte W3C, nouveau mot de passe, et tu le changes partout où tu l&#39;avais réutilisé. Le validateur et cinq autres services restent hors ligne, d&#39;ailleurs. Perso, ça illustre bien qu&#39;un service public ne devrait pas pouvoir toucher autant de choses en interne.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Et on enchaîne avec de la chaîne d&#39;approvisionnement. PyMilvus, le SDK Python officiel de la base vectorielle Milvus. La version 3.0.6 est passée sur PyPI avec un voleur d&#39;identifiants, pendant environ 30 minutes, le 22 décembre.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Trente minutes, ça suffit largement pour un pip install en CI. Ils sont passés comment ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Selon plusieurs chercheurs, dont Aikido, Socket, SafeDep et StepSecurity, l&#39;attaquant a poussé un commit via le compte d&#39;automatisation sre-ci-robot. Il a ensuite abusé du workflow de release existant, avec le Trusted Publishing de PyPI. Le code s&#39;exécute à l&#39;import et vise les identifiants cloud, les jetons de gestion de code source, les variables d&#39;environnement, et des outils d&#39;IA comme Claude Code et Gemini CLI.</p>
-<p><strong>Max</strong> <em>(relieved)</em> : Bon, et y a une bonne nouvelle ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Un peu. SafeDep indique qu&#39;un bug fait planter la collecte avant l&#39;envoi, donc la version publiée ne devrait rien divulguer. Dernière version saine : la 3.0.5. Moi, je ferais quand même tourner les identifiants en cas d&#39;installation.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Et SafeDep décrit aussi un truc similaire chez Open Interpreter. Des workflows poussés dans trois dépôts depuis un compte contributeur probablement compromis. Ils nommaient 22 secrets, et un run a atteint l&#39;environnement de production. Côté CI, surveillez les branches éphémères et les workflows qui affichent des secrets en hexadécimal pour contourner le masquage des logs.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Toujours dans les CI : Forgejo signale une vulnérabilité non corrigée, exploitable par des utilisateurs connectés via Forgejo Actions. Les détails sont rares, et la date du correctif n&#39;est pas connue.</p>
-<p><strong>Max</strong> <em>(matter-of-fact)</em> : Donc la recommandation du projet, c&#39;est de désactiver Actions en attendant. Si tu auto-héberges et que des comptes non fiables peuvent se connecter, c&#39;est pour toi.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Maintenant, tu te souviens de la faille OpenWrt d&#39;hier, uhttpd, exécution de commandes root sans authentification ? On a le détail.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Oui, la 25.12.7. Alors, c&#39;est la GHSA 788h tiret w5m4 tiret j5xv, notée 9,8, sans CVE pour l&#39;instant. Le code concerné remonte à 2013, donc toutes les versions avec uhttpd-mod-ubus sont touchées.</p>
-<p><strong>Camille</strong> <em>(curious)</em> : Mais c&#39;est exposé sur Internet ?</p>
-<p><strong>Max</strong> <em>(reassuring)</em> : Le pare-feu par défaut bloque l&#39;accès depuis Internet. Il faut être sur le réseau local ou un réseau autorisé. Et changer le mot de passe admin ne sert à rien, la faille est atteinte avant la connexion. Contournements : limiter l&#39;interface aux réseaux de confiance, ou désactiver uhttpd et gérer en SSH.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Pour les images personnalisées, il faut le paquet uhttpd 2026.11.05~93b05e0b ou plus récent. La 24.10 est en fin de vie depuis septembre, donc pas de correctif complet. Deux autres failles uhttpd sans connexion sont corrigées aussi, et aucune attaque publique n&#39;est connue.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Suite aussi pour Ivanti. Ils ont suspendu tous leurs environnements ITSM cloud. On sait maintenant que ça a commencé le 17 décembre sur l&#39;environnement WAZ.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Le 20 décembre, des connexions suspectes ont été vues ailleurs. L&#39;attaquant a accédé à une base contenant des identifiants que des clients avaient confiés à Ivanti ITSM. Au moins un environnement client est compromis, et Ivanti ne connaît qu&#39;une poignée de clients touchés.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et Microsoft entre dans la danse ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Oui, Microsoft attribue ça à Storm-3429, qui a utilisé les intégrations pour interroger Microsoft Graph, fouiller des boîtes mail et s&#39;installer durablement. Ivanti parle d&#39;une attaque automatisée, probablement avec Artex, sans zero-day. Le trafic vient d&#39;environ deux douzaines d&#39;adresses IP, d&#39;abord depuis Hong Kong et Singapour.</p>
-<p><strong>Max</strong> <em>(matter-of-fact)</em> : Si t&#39;as intégré Ivanti ITSM à Entra ID ou Microsoft 365 : audit des service principals et des applications, recherche dans les journaux Entra et Graph à partir du 20 décembre, voire avant, et rotation des identifiants partagés. Pas d&#39;échéance de rétablissement, et Ivanti et Nomios publient des indicateurs de compromission.</p>
-<p><strong>Camille</strong> <em>(amused, wry)</em> : Autre suite : les faux skills d&#39;agents sur skills.sh. Vercel a retiré les skills malveillants qui imitaient des skills populaires dans les classements.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : C&#39;était combien déjà ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : 9 100 skills, selon JFrog, qui appelle la campagne LeaderboardCoup. 3 778 hébergés sur 33 sites surge.sh, et 5 327 liés à 448 dépôts GitHub dont le nom finit par « -kit ». L&#39;agent exécute un script de diagnostic qui cache un loader, qui télécharge un infostealer Windows, dxgibudget.exe. Il vise mots de passe, cookies, portefeuilles crypto, Steam et Roblox.</p>
-<p><strong>Max</strong> <em>(intrigued)</em> : Et le serveur de commande, il est caché où ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Dans un contrat Ethereum, c&#39;est l&#39;EtherHiding, déjà vu dans une campagne de fausses triches sur Hugging Face. Vercel reconnaît que son audit n&#39;a rien détecté. Ils bloquent les sources surge.sh, enquêtent sur d&#39;autres skills GitHub, et affichent un avertissement pour les skills non analysés.</p>
-<p><strong>Max</strong> <em>(practical)</em> : Conseil : compare les URL d&#39;installation de ton historique shell avec les sources légitimes, et lis les SKILL.md pour repérer toute exécution de script. Si t&#39;es touché : isole la machine, réinitialise mots de passe, sessions et clés API.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Passons aux fuites. Fnac Darty : le 21 décembre, Darty a prévenu des clients par e-mail. Un pirate a exploité une faille dans une application pour compromettre un serveur, puis extrait des données d&#39;une base de données personnelles. Fnac Darty a confirmé à 01net que Fnac est touchée aussi.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Quelles données ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Nom, prénom, adresse e-mail et ou adresse postale. Le groupe affirme que ni données bancaires, ni historiques de commandes, ni mots de passe ne sont touchés. La CNIL est notifiée, une plainte est déposée, le nombre de personnes touchées n&#39;est pas indiqué.</p>
-<p><strong>Max</strong> <em>(wry)</em> : Le vrai risque, c&#39;est le phishing crédible, faux colis, faux remboursement, faux SAV, en pleine période de fêtes. Méfiez-vous, et prévenez vos proches.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Plus gros côté volume : Sompo Japan Insurance. Jusqu&#39;à 27,57 millions d&#39;enregistrements clients ont pu être exposés.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : 27 millions ! Par quel biais ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Via le prestataire Scala Communications, sur le système d&#39;enquête i-entry. L&#39;intrusion date du 4 décembre, annoncée le 7. C&#39;est distinct de l&#39;incident du 7 octobre, qui touchait aussi Scala, via le système i-ask. Il y a 11,62 millions d&#39;enregistrements avec noms, contacts, dates de naissance et numéros de police, et 960 000 réponses libres pouvant contenir des informations de santé.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Pas de coordonnées bancaires, cartes de crédit ou numéros d&#39;identité nationaux, et les systèmes internes de Sompo n&#39;ont pas été compromis. Aucun groupe ne revendique. Mais ça me rappelle que si tes fournisseurs ont déjà eu un incident, il faut vérifier les accès accordés et les mesures exigées ensuite.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Et côté panne : AdvancedMD, un éditeur américain de logiciels de santé, a arrêté toute sa plateforme cloud le 17 décembre après avoir découvert une activité non autorisée.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Ça touche beaucoup de monde ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Plus de 65 000 praticiens, 14 000 cabinets et 900 sociétés de facturation médicale. Dossiers, rendez-vous, prescriptions électroniques, téléconsultation, facturation : tout est coupé. L&#39;entreprise parle de mesure proactive. Le service devait rester hors ligne mardi, avec une reprise par étapes, sans prescription électronique ni intégrations tierces d&#39;abord, et changement de mot de passe obligatoire.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Elle ne pense pas que des données de clients ou patients soient concernées, la nature de l&#39;attaque n&#39;est pas divulguée. Et une action collective a été déposée lundi en Utah, qui reproche l&#39;absence de solution de repli. Pour tes propres SaaS critiques : as-tu un plan de repli, et est-il testé ?</p>
-<p><strong>Camille</strong> <em>(upbeat)</em> : On termine avec du positif. Kubernetes 1.38 permet à un Pod de tirer son profil seccomp depuis un registre OCI, comme une image. C&#39;est en alpha.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Aujourd&#39;hui, un profil Localhost doit exister sur chaque nœud, c&#39;est ça ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Exactement. Là, avec la feature gate SecurityProfileOCI, tu mets seccompProfile.type à OCI, et oci.ref pointe vers le profil, épinglé par digest sha256, sha384 ou sha512. Le kubelet demande au runtime de le récupérer via un nouvel appel CRI, PullSecurityProfile, avec les mêmes identifiants que les images.</p>
-<p><strong>Max</strong> <em>(impressed)</em> : Et la fusion avec le profil de base ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Par intersection : un profil du registre peut durcir, jamais assouplir. Si le téléchargement échoue, le Pod reste Pending. Si le runtime rejette l&#39;artefact, le Pod échoue avec SecurityProfileRejected. CRI-O le gère depuis la 1.38, containerd est en cours.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Super pour versionner, signer et miroiter comme tes images, sans DaemonSet privilégié. Mais alpha : à tester hors production, avec CRI-O.</p>
-<p><strong>Camille</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Merci de nous avoir écoutés, et bon courage avec les rotations d&#39;identifiants.</p>
-<p><strong>Max</strong> <em>(warm, cheerful)</em> : À demain !</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille, on est le jeudi 24 décembre 2026. Au programme : des correctifs à passer sur Proxmox, MongoDB Ops Manager et les résolveurs DNSSEC, la suite d&#39;Ivanti, des fuites via prestataires, une panne à Roissy, et un peu de Kubernetes.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Veille de Noël et les correctifs ne prennent pas de vacances. On commence par Proxmox ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Le chercheur John Jean a publié plusieurs failles dans Proxmox VE. Un compte qui a juste le droit d&#39;ouvrir la console d&#39;un conteneur pouvait devenir root sur l&#39;hyperviseur.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, sérieux ? Juste le droit console ? Donc root sur l&#39;hôte, et du coup sur toutes les machines du nœud ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement. En cause, vncterm et spiceterm, qui affichent les consoles dans noVNC et SPICE. Ils tournent en root sur l&#39;hôte et font trop confiance au client. La CVE 2026 tiret 157866 demande le droit VM.Console et l&#39;accès à l&#39;API sur le port 8006.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et l&#39;autre, la CVE 2026 tiret 157312 ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Notée 9,9 en CVSS 3.1. Elle passe par SPICE et demande en plus le port 3128 et un shell dans le conteneur. Côté VM, la première faille les touche quand l&#39;affichage est réglé sur un terminal série, ce qu&#39;exigent beaucoup d&#39;images Cloud-Init.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc les consoles xterm.js, on est tranquille ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Elles ne sont pas touchées, mais l&#39;attaquant peut choisir sa console via l&#39;API, donc ça ne protège pas vraiment. Le correctif est sorti le 22 décembre, avec aussi un bug d&#39;authentification PAM. Selon Korben, l&#39;exploit n&#39;est pas public, mais les détails techniques le sont.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Perso, je mettrais à jour tous les nœuds, je fermerais les consoles ouvertes et je vérifierais avec pveversion -v : spiceterm 3.4.3 et vncterm 1.9.3. Sans abonnement, c&#39;est le dépôt pve-no-subscription.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Et Proxmox 8 n&#39;est plus supporté, il reste en spiceterm 3.3.1 et vncterm 1.8.2. Donc migration vers la 9 à prévoir, et en attendant, limiter VM.Console et Sys.Console.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Autre faille critique : MongoDB Ops Manager, la CVE 2026 tiret 155101.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Un attaquant sans authentification peut définir le mot de passe d&#39;un autre compte local, y compris le Global Owner, le plus privilégié. Ça touche les installations qui autorisent l&#39;auto-inscription, réglage que l&#39;éditeur qualifie de défaut.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et la cause, c&#39;est quoi ?</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Une différence de traitement des majuscules et minuscules Unicode dans la réinitialisation du mot de passe. Scores : 9,3 en CVSS 4.0 et 9,8 en CVSS 3.1. Versions concernées : 8.0.0 à 8.0.28 et 9.0.0 à 9.0.2.</p>
+<p><strong>Max</strong> <em>(curious)</em> : J&#39;ai cru comprendre qu&#39;il y avait eu une confusion sur les versions corrigées ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, l&#39;éditeur avait d&#39;abord classé 8.0.29 et 9.0.3 comme affectées. L&#39;enregistrement CVE a été corrigé aujourd&#39;hui : ces deux versions, publiées le 3 décembre, contiennent bien le correctif. Selon The Hacker News, un code d&#39;exploitation public est sorti, sans que son fonctionnement soit vérifié.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Pas d&#39;exploitation signalée et pas dans le KEV de la CISA, mais le PoC rend ça plus urgent. Passez en 8.0.29 ou 9.0.3, regardez mms.user.invitationOnly à true, qui réduit l&#39;exposition sans garantir une protection complète, et relisez l&#39;audit pour des PASSWORD_RESET_AUDIT ou PASSWORD_UPDATED_AUDIT inattendus.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Le CERT-FR a publié un avis hier, le 23 décembre. Maintenant, la suite d&#39;Ivanti. Tu te souviens, l&#39;incident ITSM cloud d&#39;hier ?</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Les identifiants volés, oui. Il y a du nouveau ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Selon Microsoft, les attaquants, Storm-3429, ont ajouté leurs propres secrets et certificats à d&#39;autres applications et service principals des tenants touchés, entre le 18 et le 21 décembre, puis se sont connectés avec. Microsoft l&#39;a vu grâce aux identifiants de clé.</p>
+<p><strong>Max</strong> <em>(alarmed)</em> : Donc faire tourner les identifiants volés, ça ne suffit pas, ils ont leurs propres clés.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Voilà. Certains secrets expiraient en décembre 2028, les certificats en janvier 2027. Dans certains environnements, ils ont récupéré des clés de comptes de stockage et des identifiants administrateur de clusters AKS, sans utilisation rapportée. Ils ont aussi cherché dans des boîtes mail des termes comme password ou VPN.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Si tu as une intégration Ivanti ITSM avec Entra ID : garde les journaux depuis le 17 décembre, sachant que c&#39;est 7 jours en gratuit. Liste les secrets, certificats et permissions ajoutés depuis, et fais tourner les secrets qui traînaient dans des mails.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Les environnements ITSM et ITAM cloud d&#39;Ivanti restaient suspendus ce matin, et des centaines de clients ont signalé des tentatives d&#39;usage des identifiants.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Passons au DNS. Une faille de validation DNSSEC dans BIND, Knot Resolver et PowerDNS Recursor.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Ils pouvaient renvoyer des adresses forgées pour des noms inexistants, en les marquant comme authentifiées avec le drapeau AD. Il suffisait à l&#39;attaquant de posséder un domaine signé DNSSEC.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ils l&#39;ont trouvée comment ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Unit 42 et des chercheurs de Purdue, UT Dallas et UC Irvine, en modélisant dix documents DNSSEC. Ça repose sur la synthèse agressive, active par défaut. Unbound a bloqué l&#39;attaque de base, mais une variante produisait une réponse forgée sans le drapeau AD.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Les correctifs sont sortis le 22 juillet : BIND 9.20.26, 9.21.24 et 9.20.26-S1, Unbound 1.25.2, PowerDNS Recursor 5.2.12, 5.3.9 et 5.4.4, Knot Resolver 5.7.7 et 6.4.1. Petite subtilité, le correctif de Knot n&#39;a pas de CVE.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Donc une veille uniquement basée sur les CVE le raterait. Et attention : ISC ne cite aucune version corrigée pour la branche 9.18, et Debian 12 reste listé comme vulnérable pour PowerDNS Recursor et Unbound. Aucune exploitation connue, et on garde la validation DNSSEC activée, comme recommandé.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté CISA, trois failles ajoutées au catalogue des vulnérabilités exploitées, avec juste de courts descriptifs.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Dans Quantum CatDV Server, la CVE 2026 tiret 156441 : absence d&#39;authentification sur une fonction critique. Un attaquant distant non authentifié peut créer un compte, y compris administrateur. La CVE 2026 tiret 156442 est une injection SQL, exploitable par un utilisateur authentifié très privilégié.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Et Movable Type de Six Apart : la CVE 2026 tiret 125615, une injection de commandes dans mt-wizard.cgi. Distant, non authentifié, commandes arbitraires.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Si tu exposes l&#39;un des deux, c&#39;est prioritaire : exposition Internet, comptes admin inattendus, présence de mt-wizard.cgi. Et va voir les avis éditeurs pour les correctifs, les descriptifs ne les détaillent pas.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté fuites, on commence en France avec Cegid. L&#39;éditeur lyonnais a coupé par précaution CRB et CSB, deux services qui transmettent relevés et ordres de paiement entre banques et logiciels comptables.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Cegid dit enquêter sur un problème de sécurité. Qonto explique que Cegid a détecté l&#39;incident le 20 décembre et suspendu la connexion. Il y a eu des tentatives de test de faible montant sur un nombre très limité de comptes clients. Les systèmes de Qonto ne sont pas compromis.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et l&#39;impact concret ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Environ 22 000 clients de Qonto, 3 %, ne peuvent plus synchroniser ni payer via ce lien. Qonto ne dit pas si une tentative a abouti, ni quand ça reviendra : ça dépend de la fin de l&#39;enquête de Cegid. Selon la presse française, Thémis Banque a aussi suspendu sa banque en ligne après un incident chez un prestataire non nommé.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Si tu passes par Cegid, surveille les mouvements, même les petits montants, qui servent de test, et prévois un autre canal de paiement.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Autre prestataire, Yotpo, plateforme de marketing e-commerce. Casio confirme que la brèche a exposé des données de clients de ses boutiques au Japon, aux États-Unis et au Royaume-Uni : noms, e-mails, téléphones.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Combien ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : 1 350 867 enregistrements potentiellement touchés. Les systèmes de Casio n&#39;ont pas été compromis, et pas de carte bancaire, puisqu&#39;elle ne les stockait pas chez Yotpo. Yotpo avait annoncé le 10 décembre que des pirates avaient accédé à certains systèmes. Kmart, Ledger, Bonds et Barnes and Noble sont aussi touchés.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Si tu intègres Yotpo ou un outil d&#39;avis ou de fidélité, regarde quelles données y transitent. Et côté clients, méfiance sur l&#39;hameçonnage par e-mail ou SMS.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : En Belgique, le piratage de Total Waste Solutions, un éditeur utilisé par de nombreuses collectivités locales, prend de l&#39;ampleur. D&#39;après DataBreaches.net, qui cite French Breaches, la liste des autorités flamandes compte 143 communes.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Et les données : noms, adresses, dates de naissance, numéros de registre national et de carte d&#39;identité. Ça ouvre la porte à l&#39;usurpation d&#39;identité. On n&#39;a qu&#39;un extrait de l&#39;article, donc d&#39;autres détails manquent. Les habitants doivent attendre les notifications de leur commune.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Encore un éditeur unique pour des dizaines de collectivités. Même thème qu&#39;avec Cegid.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et une panne : hier, le 23 décembre vers 6 h 30, le système de contrôle de la Police aux frontières est tombé.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : À Roissy, l&#39;attente a atteint 90 minutes, contre environ 30 à Orly, selon ADP cité par Le Parisien. ADP parle d&#39;une panne nationale, départs et arrivées. Rétabli vers 8 h 30.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Des vols ratés ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : ADP dit qu&#39;aucune compagnie ne lui a signalé de retard ou de passager ayant manqué son vol. La PAF n&#39;a donné aucune explication, et rien ne permet de parler de cyberattaque. Une panne nationale comparable avait eu lieu le 1er juin 2022, et l&#39;article écarte tout lien avec les files liées à l&#39;EES.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Donc on attend la communication de la PAF avant de conclure. Dernier sujet, Kubernetes 1.38, dont on avait parlé le 17 décembre.</p>
+<p><strong>Camille</strong> <em>(interested)</em> : Oui, le blog détaille une fonctionnalité alpha : une limite de PID par Pod, via spec.resources.limits.pids et la feature gate PerPodPIDLimit. Jusqu&#39;ici, seul podPidsLimit du kubelet, présent depuis la 1.14, fixait un plafond identique pour tous les Pods d&#39;un nœud.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et si les deux valeurs se contredisent ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Le kubelet applique la plus basse : un Pod ne peut que réduire son budget. Au-dessus du plafond du nœud, la valeur est ramenée à celui-ci avec un événement PIDLimitCapped. pids n&#39;existe qu&#39;en limite, requests.pids est rejeté.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Il faut activer la gate sur kube-apiserver et kubelet, et avoir Linux avec cgroup v2. Sur cgroup v1 et sur Windows, le kubelet rejette ces Pods.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Le cas d&#39;usage cité : contenir les bacs à sable d&#39;agents IA ou les runners CI, sans brider les Pods d&#39;infrastructure comme les collecteurs de logs ou les proxies de maillage.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Un fork bomb reste confiné au cgroup du Pod, c&#39;est malin. Mais c&#39;est alpha : on teste hors production.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Bon réveillon à tous, prenez soin de vos nœuds, et à demain.</p>
+<p><strong>Max</strong> <em>(warm, cheerful)</em> : À demain, et joyeux Noël !</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-22/">← 22 décembre</a>
+<a class="prev" href="jours/2026-12-23/">← 23 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>
