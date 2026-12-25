@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 24 Dec 2026 06:04:51 &#43;0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 06:06:19 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Noël sous tension : anacron, PaperCut, Trellix et les fuites</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-25/</link>
+<guid isPermaLink="false">ep-2026-12-25</guid>
+<pubDate>Fri, 25 Dec 2026 06:06:19 &#43;0000</pubDate>
+<description>- anacron : porte dérobée root dans les versions 2.3-46 à 2.3-53 du paquet Debian
+- PaperCut NG/MF : zero-days exploités par des attaques assistées par IA, correctif attendu
+- Trellix HX : trois failles critiques exploitées, dont une SSRF notée CVSS 10.0
+- Windows SMB : CVE-2026-126983 non corrigée, contournements de signature AES-GMAC
+- Argo CD : deux failles CVSS 9.9 corrigées en 3.4.19, 3.5.13 et 3.6.7
+- Mise à jour : IKEA prévient ses clients français, fuite liée à Yotpo
+- Antai et amendes.gouv.fr : service suspendu, 2,7 millions d&#39;enregistrements revendiqués
+- MaQuestionMedicale : une base avec numéros de Sécurité sociale revendiquée
+- Singapour : NHG Health signale une fuite touchant 1,1 million de personnes
+- Scaleway : incident réseau à fr-par-1 le 24 décembre, Block Storage touché
+https://elohyrr.github.io/veille/jours/2026-12-25/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-25/veille-2026-12-25.mp3" length="6050667" type="audio/mpeg"/>
+<itunes:duration>00:12:36</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Proxmox root, MongoDB, DNSSEC et pannes en cascade</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-24/</link>

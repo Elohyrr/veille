@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-25",
+  "published_at": "2026-12-25T06:06:19Z",
+  "intro": "Noël chargé côté sécurité : PaperCut, Trellix HX et une porte dérobée dans anacron exigent une action rapide. Côté fuites, la vague Yotpo s'étend à IKEA et les revendications visent des services publics français.",
+  "topics": [
+    {
+      "id": "2026-12-25/anacron-porte-derobee-debian",
+      "slug": "anacron-porte-derobee-debian",
+      "theme": "breach",
+      "title": "anacron : porte dérobée root dans les versions 2.3-46 à 2.3-53 du paquet Debian",
+      "summary": "Des chercheurs ont signalé sur oss-security une porte dérobée dans anacron, découverte lors d'un audit de paquets Debian. Elle affecte les versions 2.3-46 à 2.3-53 et daterait de décembre 2025. Elle a été introduite par un commit censé corriger un bug, qui ajoute la vérification de hachages de fichiers et cache le code malveillant dans ce nouveau code. Si un fichier /tmp/anacron-XXXXXXX de 4 Ko existe et correspond à un hachage SHA-256 précis, son contenu est exécuté comme commande de messagerie, donc en root. Un seul contenu est accepté, dont le hachage est publié. Les chercheurs ignorent sa nature, mais pensent à un stager qui lancerait du code supplémentaire. Ils ont confirmé le fonctionnement en remplaçant le hachage par le leur pour exécuter une commande de test. Le billet est repris sur Hacker News.",
+      "why_it_matters": "Si vous avez des hôtes Debian ou dérivés, vérifiez la version d'anacron installée et mettez-la à jour dès qu'un paquet corrigé existe. Cherchez des fichiers /tmp/anacron-* de 4 Ko. C'est un nouvel exemple d'attaque de la chaîne d'approvisionnement via un correctif d'apparence légitime.",
+      "sources": [
+        {
+          "article_id": "c045",
+          "feed": "Hacker News (150+ pts)",
+          "title": "Backdoor in upstream anacron since Dec 2025",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "key": "link:https://openwall.com/lists/oss-security/2026/12/24/12"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/papercut-zero-days-exploites",
+      "slug": "papercut-zero-days-exploites",
+      "theme": "breach",
+      "title": "PaperCut NG/MF : zero-days exploités par des attaques assistées par IA, correctif attendu",
+      "summary": "PaperCut avertit que plusieurs failles zero-day de PaperCut NG/MF sont exploitées activement sur des serveurs exposés à Internet, via des attaques multi-étapes générées par IA. L'éditeur dit avoir reçu des alertes de groupes de renseignement et du laboratoire de recherche en sécurité d'Anthropic. Ni les CVE ni le nombre de serveurs compromis ne sont publiés. Les correctifs, versions 26.0.8 et 25.0.15, sont annoncés pour fin décembre. The Hacker News cite le 28 décembre à 23 h UTC, le CERT-FR le 29 décembre. Les versions 26.0.7 et 25.0.14 ne suffisent pas. Les correctifs ne seront pas rétroportés en version 24 ou antérieure : il faut passer à la 26. D'ici là, l'éditeur demande de bloquer l'accès Internet aux serveurs, y compris via reverse proxy, et de chercher des indicateurs : comptes admin inconnus, plugins inattendus dans server/lib-ext, server.log modifié, connexions sortantes inconnues. Hive, Pocket, Mobility Print et Print Deploy ne sont pas concernés.",
+      "why_it_matters": "Si vous exploitez PaperCut NG ou MF, coupez dès maintenant l'accès public, même derrière un reverse proxy, et passez par un VPN. Recherchez les indicateurs listés. Prévoyez la mise à jour en 26.0.8 ou 25.0.15 pendant les fêtes, période visée selon l'éditeur.",
+      "sources": [
+        {
+          "article_id": "c063",
+          "feed": "The Hacker News",
+          "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+          "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+          "key": "link:https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+        },
+        {
+          "article_id": "c133",
+          "feed": "CERT-FR Alertes",
+          "title": "Multiples vulnérabilités dans les produits Papercut (24 décembre 2026)",
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/",
+          "key": "link:https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/trellix-hx-trois-failles-exploitees",
+      "slug": "trellix-hx-trois-failles-exploitees",
+      "theme": "breach",
+      "title": "Trellix HX : trois failles critiques exploitées, dont une SSRF notée CVSS 10.0",
+      "summary": "Des agences européennes alertent sur l'exploitation de trois failles critiques des appliances Trellix HX. CVE-2026-107101 (9.2) est un contournement d'authentification par injection d'en-tête Host. CVE-2026-107105 (9.2) est un contournement d'authentification permettant d'envoyer des fichiers dans le répertoire des mises à jour de contenu. CVE-2026-13403 (10.0) est une SSRF permettant à un attaquant non authentifié d'exécuter des commandes sur la console HX. Le NCSC-NL indique que l'exploitation est connue de sources fiables. Les trois failles figurent dans le catalogue européen EUVD depuis le 16 décembre. Trellix dit avoir corrigé un zero-day exploité chez un petit nombre de clients, confirmé le 5 décembre. L'éditeur demande de déconnecter les appliances HX-DMZ et d'appliquer le correctif HX-DMZ HF1. Il recommande aussi de lui demander les IOC, de renouveler les clés PKI et de redéployer les agents en cas de compromission, et de limiter l'accès Internet, WebUI, SSH et port 3000.",
+      "why_it_matters": "Si vous exploitez des appliances Trellix HX, appliquez le correctif sans attendre, surtout en DMZ. Placez l'interface de gestion sur un réseau d'administration dédié, restreignez SSH et le port 3000, et recherchez des traces de compromission avant de vous fier à l'appliance.",
+      "sources": [
+        {
+          "article_id": "c123",
+          "feed": "The Hacker News",
+          "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+          "key": "link:https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/smb-aes-gmac-cve-2026-126983",
+      "slug": "smb-aes-gmac-cve-2026-126983",
+      "theme": "breach",
+      "title": "Windows SMB : CVE-2026-126983 non corrigée, contournements de signature AES-GMAC",
+      "summary": "Microsoft signale une faille non corrigée de SMB 3.1.1, CVE-2026-126983, liée à une réutilisation de nonce. Un attaquant en position d'interception, sur une session ayant négocié la signature AES-GMAC, peut forger des requêtes et réponses signées, puis lire, modifier ou supprimer les fichiers accessibles à l'utilisateur. Aucun compte sur le serveur n'est requis, mais l'attaque est jugée complexe. Les systèmes qui ne négocient pas AES-GMAC ne sont pas exposés. L'équipe Samba, qui a rapporté la faille, a publié début décembre les versions 4.25.3, 4.24.10 et 4.23.14. Elle précise que le défaut vient du protocole et touche donc d'autres implémentations, dont Windows. Les correctifs Windows (clients 23H2 ou plus, Windows Server 2022 et 2025) sont en préparation. Trois contournements existent : imposer le chiffrement SMB, retirer AES-GMAC de l'ordre des algorithmes, ou désactiver SMB Multichannel. Repasser à AES-CMAC provoque un écran bleu 0x27 sur les systèmes RDMA.",
+      "why_it_matters": "Pour les serveurs de fichiers Windows ou Samba, mettez Samba à jour et choisissez un contournement adapté. Sur les systèmes SMB over RDMA, seul le chiffrement SMB convient. Limitez le port TCP 445 aux segments de confiance en attendant le correctif Microsoft.",
+      "sources": [
+        {
+          "article_id": "c116",
+          "feed": "BleepingComputer",
+          "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+          "key": "link:https://bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/argo-cd-deux-failles-cvss-9-9",
+      "slug": "argo-cd-deux-failles-cvss-9-9",
+      "theme": "breach",
+      "title": "Argo CD : deux failles CVSS 9.9 corrigées en 3.4.19, 3.5.13 et 3.6.7",
+      "summary": "La NVD publie deux vulnérabilités critiques d'Argo CD, toutes deux notées 9.9. CVE-2026-159564 est une injection d'argument touchant les versions de la 2.1.0 à avant 3.4.19, 3.5.13 et 3.6.7. Un utilisateur authentifié disposant de la permission applications,get peut exécuter des commandes dans le repo-server via le releaseName d'un helmCharts Kustomize, en le réglant sur --post-renderer=/bin/sh. Cela peut exposer le contenu des dépôts et des identifiants. CVE-2026-159562 concerne le repo-server et, si le Source Hydrator est activé, le commit-server. Ils suivent des liens symboliques commités vers le répertoire .git du clone. Un attaquant pouvant pousser sur un dépôt suivi peut ainsi écraser HEAD. Le détail de la fin d'exploitation n'est pas disponible dans les extraits. Les versions corrigées sont 3.4.19, 3.5.13 et 3.6.7.",
+      "why_it_matters": "Argo CD est courant dans les stacks GitOps Kubernetes, et le repo-server détient des accès aux dépôts. Mettez à jour vers 3.4.19, 3.5.13 ou 3.6.7. En attendant, limitez les droits applications,get et l'accès en écriture aux dépôts suivis.",
+      "sources": [
+        {
+          "article_id": "c038",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-159564 (CVSS 9.9) — Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows a…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-159564"
+        },
+        {
+          "article_id": "c039",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-159562 (CVSS 9.9) — Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-159562"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/yotpo-ikea-clients-francais",
+      "slug": "yotpo-ikea-clients-francais",
+      "theme": "leak",
+      "title": "Mise à jour : IKEA prévient ses clients français, fuite liée à Yotpo",
+      "summary": "IKEA informe depuis le 23 décembre une partie de ses clients français d'une fuite, selon FrenchBreaches repris par 01net. L'intrusion vient de Yotpo, prestataire qui gère les avis clients, et non des systèmes d'IKEA. Sont concernées les personnes invitées à noter un produit acheté en 2024 ou avant, même sans avoir publié d'avis. Les données comprennent le nom ou pseudonyme, l'adresse e-mail et les informations de commande. Le nombre de Français touchés n'est pas connu. Ingka Group a confirmé le 17 décembre une violation chez le prestataire. En Belgique, environ 935 000 clients sont alertés, et 723 000 en Suisse. Yotpo affirme l'incident maîtrisé, avec l'accès coupé et la sécurité renforcée. Ledger figure aussi parmi les marques touchées.",
+      "why_it_matters": "Si vous utilisez ou intégrez des services tiers d'avis ou de marketing, cet incident montre que leurs données clients sont une cible. Inventoriez ces prestataires et leurs accès. Pour les clients, la prudence s'impose face au phishing par e-mail, SMS ou téléphone.",
+      "update_of": "2026-12-24/casio-yotpo-1-35-million",
+      "what_is_new": "IKEA confirme que ses clients français sont touchés, après la Belgique et la Suisse, avec des données de noms, e-mails et commandes.",
+      "sources": [
+        {
+          "article_id": "c050",
+          "feed": "01net (pannes)",
+          "title": "Fuite de données chez IKEA : des clients français sont touchés",
+          "url": "https://www.01net.com/actualites/fuite-de-donnees-chez-ikea-des-clients-francais-sont-touches.html",
+          "key": "link:https://01net.com/actualites/fuite-de-donnees-chez-ikea-des-clients-francais-sont-touches.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/antai-amendes-gouv-fuite-revendiquee",
+      "slug": "antai-amendes-gouv-fuite-revendiquee",
+      "theme": "leak",
+      "title": "Antai et amendes.gouv.fr : service suspendu, 2,7 millions d'enregistrements revendiqués",
+      "summary": "RMC indique que le service de paiement en ligne des contraventions de l'Antai est suspendu après une possible cyberattaque. Selon ZATAZ, le pirate Angel_Batista a revendiqué le 24 décembre la diffusion de 2,7 millions d'enregistrements issus d'amendes.gouv.fr. Son échantillon montre une contravention de 2013 avec numéro d'amende, dates, statut de règlement, moyen de paiement, référence de transaction et carte bancaire partiellement masquée. Il affirme avoir pu extraire 10 milliards de lignes et publie une chaîne présentée comme un mot de passe de l'Antai. ZATAZ souligne que ces affirmations restent à authentifier. Le volume ne correspond pas forcément à des personnes distinctes, et la validité du secret n'est pas établie. L'échantillon ne montre ni nom, ni adresse, ni plaque d'immatriculation.",
+      "why_it_matters": "Le lien entre la suspension du service et la revendication n'est pas établi. Les données de contraventions peuvent rendre crédibles de faux messages de paiement d'amende : prévenez les utilisateurs. Évitez de cliquer sur les liens reçus et passez par le site officiel.",
+      "sources": [
+        {
+          "article_id": "c001",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Le service de paiement des contraventions en ligne, l'Antai, suspendu après une possible cyberattaque - RMC",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOV0Vad2p5eTNkRUNtemVXTkpJeWNrUTJPZXRpYVlzMzcwTFQxUzBVSHVoVFlMR01Qd0s1ZWpTRFdvMnNVY2JKSVp4VVNhd1dsMEpZWWg3TzV0Wkk5M2JNRWF3RDg3am9Rb2w3MUJIUTRqejlfaHFfbkFjOEVqUERWNVRjaGM0cXRrY3J4cENxLUtOUE9JN3Z2ZWFERmdBeENDSjNEQmxEV3ZNVk8xUGJ3NUQyUjA3NUhNQkQ3VHg4akhDOXduUWlrYklJOTY5MW5xY3ZaTHNsZURnYjRhNGd6dTBmdjBPWmgxTEs0OEp5UQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMi7wFBVV95cUxOV0Vad2p5eTNkRUNtemVXTkpJeWNrUTJPZXRpYVlzMzcwTFQxUzBVSHVoVFlMR01Qd0s1ZWpTRFdvMnNVY2JKSVp4VVNhd1dsMEpZWWg3TzV0Wkk5M2JNRWF3RDg3am9Rb2w3MUJIUTRqejlfaHFfbkFjOEVqUERWNVRjaGM0cXRrY3J4cENxLUtOUE9JN3Z2ZWFERmdBeENDSjNEQmxEV3ZNVk8xUGJ3NUQyUjA3NUhNQkQ3VHg4akhDOXduUWlrYklJOTY5MW5xY3ZaTHNsZURnYjRhNGd6dTBmdjBPWmgxTEs0OEp5UQ?oc=5"
+        },
+        {
+          "article_id": "c065",
+          "feed": "ZATAZ",
+          "title": "Amendes.gouv.fr : 2,7 millions d’amendes dans la nature ?",
+          "url": "https://www.zataz.com/amendes-gouv-fr-27-millions-damendes-dans-la-nature/",
+          "key": "link:https://zataz.com/amendes-gouv-fr-27-millions-damendes-dans-la-nature"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/maquestionmedicale-fuite-revendiquee",
+      "slug": "maquestionmedicale-fuite-revendiquee",
+      "theme": "leak",
+      "title": "MaQuestionMedicale : une base avec numéros de Sécurité sociale revendiquée",
+      "summary": "Selon ZATAZ, un pirate a annoncé le 24 décembre la diffusion d'une base associée à MaQuestionMedicale et à des pharmacies liées. L'archive compterait 564 fichiers et 421 134 lignes. Il revendique 158 463 personnes distinctes, 96 382 adresses e-mail, 159 870 numéros de Sécurité sociale (NIR), 162 072 identifiants de téléconsultation et près de 60 000 URL de documents. Côté pharmacies, il cite 279 comptes, 276 SIRET et 271 IBAN. Il affirme avoir eu un accès administratif le 13 octobre, soit 72 jours avant la publication. Le périmètre réel, le vecteur initial et la présence de documents n'ont pas été confirmés. ZATAZ rappelle que la présence d'URL ne prouve pas que les documents aient été récupérés.",
+      "why_it_matters": "La revendication reste non vérifiée, mais l'association d'un NIR, d'une pharmacie et de références bancaires permettrait des escroqueries très crédibles. Les personnes concernées et les pharmacies partenaires doivent se méfier des faux remboursements, des changements de coordonnées bancaires et des usurpations de professionnels de santé.",
+      "sources": [
+        {
+          "article_id": "c056",
+          "feed": "ZATAZ",
+          "title": "MaQuestionMedicale : une fuite de données revendiquée",
+          "url": "https://www.zataz.com/maquestionmedicale-une-fuite-de-donnees-revendiquee/",
+          "key": "link:https://zataz.com/maquestionmedicale-une-fuite-de-donnees-revendiquee"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/nhg-health-singapour-1-1-million",
+      "slug": "nhg-health-singapour-1-1-million",
+      "theme": "leak",
+      "title": "Singapour : NHG Health signale une fuite touchant 1,1 million de personnes",
+      "summary": "NHG Health et Synapxe ont annoncé jeudi une fuite touchant environ 1,1 million de personnes, découverte le 22 décembre. L'analyse des journaux montre trois intrusions dans le CRM en août et septembre 2026, via une application de questionnaires de retour. Selon l'enquête, l'attaque combine une faiblesse applicative et l'usage d'une clé de session, ce qui la rend difficile à distinguer d'un accès légitime. Les données exposées sont les noms, coordonnées, numéros NRIC, âges et codes administratifs de maladies chroniques. Le CRM est hébergé dans un cloud externe isolé des dossiers médicaux et financiers, non touchés. Le ministre de la Santé Ong Ye Kung dit n'avoir vu aucune preuve de modification ou d'exfiltration ni de demande de rançon, et évoque une attaque opportuniste avec des outils d'IA. Aucune nouvelle intrusion n'a été vue depuis une mise à jour en octobre.",
+      "why_it_matters": "Le cas illustre l'abus de clés de session sur une application périphérique, difficile à repérer dans les journaux. Vérifiez la durée de vie et la révocation de vos jetons de session, et surveillez les applications annexes connectées à vos CRM.",
+      "sources": [
+        {
+          "article_id": "c040",
+          "feed": "BleepingComputer",
+          "title": "Singapore healthcare data breach impacts 1.1 million people",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "key": "link:https://bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25/scaleway-fr-par-evenement-reseau",
+      "slug": "scaleway-fr-par-evenement-reseau",
+      "theme": "outage",
+      "title": "Scaleway : incident réseau à fr-par-1 le 24 décembre, Block Storage touché",
+      "summary": "Scaleway a signalé le 24 décembre un événement réseau survenu à 9 h 55 UTC dans la zone fr-par-1. Il a touché l'infrastructure Block Storage et d'autres produits. L'enquête s'est poursuivie dans la matinée, et l'incident a été déclaré résolu à 14 h 52 CET. Les extraits ne donnent ni la cause ni la liste des produits touchés. Le même jour, Scaleway a aussi signalé l'indisponibilité du switch public d'un rack de DC3, salle 46, depuis 1 h 07 locale, ce qui a touché des serveurs Dedibox. Le switch a été remplacé, mais la liaison montante ne remontait pas, même après le changement du transceiver. L'incident a été résolu à 17 h 47 CET.",
+      "why_it_matters": "Si vos workloads sont en fr-par-1, notamment avec du Block Storage, vérifiez leur état et vos alertes sur cette période. La cause n'étant pas publiée, attendez le post-mortem éventuel avant de conclure sur la résilience de votre architecture.",
+      "sources": [
+        {
+          "article_id": "c089",
+          "feed": "Scaleway Status",
+          "title": "[fr-par-1] Network event affected multiple products",
+          "url": "https://status.scaleway.com/incidents/7kwz296k0vbm",
+          "key": "link:https://status.scaleway.com/incidents/7kwz296k0vbm"
+        },
+        {
+          "article_id": "c055",
+          "feed": "Scaleway Status",
+          "title": "[Network infrastructure] - DC3 - Room 46 - Rack B5 - Public switch unavailable",
+          "url": "https://status.scaleway.com/incidents/wgq87xr4m86h",
+          "key": "link:https://status.scaleway.com/incidents/wgq87xr4m86h"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Noël sous tension : anacron, PaperCut, Trellix et les fuites",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, et joyeux Noël ! On est le vendredi 25 décembre 2026, et dans La veille d'aujourd'hui : une porte dérobée dans anacron, des failles à patcher pendant les fêtes, et pas mal de fuites de données.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille, joyeux Noël. Alors que les autres déballent des cadeaux, nous on déballe des CVE. Bon, on commence par le plus croustillant : anacron.",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Des chercheurs ont signalé sur oss-security une porte dérobée dans le paquet Debian anacron, versions 2.3-46 à 2.3-53. Ça daterait de décembre 2025, et c'est découvert pendant un audit de paquets.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça s'est glissé comment ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Via un commit censé corriger un bug. Il ajoute une vérification de hachages de fichiers, et le code malveillant est caché dans ce nouveau code. Si un fichier /tmp/anacron- suivi de caractères, de 4 Ko, correspond à un hachage SHA-256 précis, son contenu est exécuté comme commande de messagerie, donc en root.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, donc un seul contenu est accepté, et son hachage est publié ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Les chercheurs ignorent ce que fait ce contenu, ils pensent à un stager qui lancerait du code supplémentaire. Ils ont confirmé que ça marche en remplaçant le hachage par le leur, pour exécuter une commande de test.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso ça me rappelle que les attaques de chaîne d'approvisionnement les plus vicieuses ressemblent à un correctif tout à fait légitime. Donc : vérifiez la version d'anacron sur vos hôtes Debian et dérivés, cherchez des fichiers tmp anacron de 4 Ko, et mettez à jour dès qu'un paquet corrigé existe.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Parfait. Passons aux correctifs de fêtes, à commencer par PaperCut NG et MF. L'éditeur prévient que plusieurs zero-days sont exploités activement sur des serveurs exposés à Internet, avec des attaques multi-étapes générées par IA.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Générées par IA, rien que ça. Et l'alerte vient d'où ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "De groupes de renseignement et du laboratoire de recherche en sécurité d'Anthropic, selon PaperCut. Par contre, ni les CVE ni le nombre de serveurs compromis ne sont publiés. Les correctifs, 26.0.8 et 25.0.15, sont annoncés pour fin décembre. The Hacker News cite le 28 décembre, le CERT-FR le 29.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et en attendant ? Les versions 26.0.7 et 25.0.14 ne suffisent pas, j'imagine.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, elles ne suffisent pas. Et pas de rétroportage en version 24 ou avant : il faut passer en 26. D'ici là, on bloque l'accès Internet aux serveurs, même via reverse proxy, et on cherche des indicateurs : comptes admin inconnus, plugins inattendus dans server/lib-ext, server.log modifié, connexions sortantes inconnues.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et Hive, Pocket, Mobility Print et Print Deploy ne sont pas concernés. Perso, je passerais par un VPN le temps que ça passe.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Même ambiance avec Trellix HX. Des agences européennes alertent sur trois failles critiques exploitées sur les appliances.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Trois, ça fait un joli bouquet. Elles font quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Deux contournements d'authentification, la CVE 2026 tiret 107101 par injection d'en-tête Host, et la CVE 2026 tiret 107105 qui permet d'envoyer des fichiers dans le répertoire des mises à jour de contenu. Les deux sont à 9.2. Et la CVE 2026 tiret 13403, une SSRF notée 10.0, permet à un attaquant non authentifié d'exécuter des commandes sur la console HX.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un 10.0, non authentifié... ça pique. C'est exploité pour de vrai ?",
+      "style": "alarmed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, le NCSC des Pays-Bas dit que l'exploitation est connue de sources fiables. Trellix parle d'un zero-day corrigé, exploité chez un petit nombre de clients, confirmé le 5 décembre. Il demande de déconnecter les appliances HX-DMZ et d'appliquer le correctif HX-DMZ HF1.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et en cas de compromission, ils recommandent de demander les IOC à l'éditeur, de renouveler les clés PKI et de redéployer les agents. Plus de limiter l'accès Internet, WebUI, SSH et le port 3000. Donc réseau d'administration dédié, et on cherche des traces avant de refaire confiance à l'appliance.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Troisième dossier côté correctifs : SMB. Microsoft signale une faille non corrigée de SMB 3.1.1, la CVE 2026 tiret 126983, liée à une réutilisation de nonce.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Réutilisation de nonce, ça sent la crypto qui déraille. Concrètement ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un attaquant en position d'interception, sur une session qui a négocié la signature AES-GMAC, peut forger des requêtes et réponses signées. Il peut ensuite lire, modifier ou supprimer les fichiers accessibles à l'utilisateur. Pas besoin de compte sur le serveur, mais l'attaque est jugée complexe. Et si AES-GMAC n'est pas négocié, pas d'exposition.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté correctifs ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'équipe Samba, qui a rapporté la faille, a publié début décembre les versions 4.25.3, 4.24.10 et 4.23.14. Elle précise que le défaut vient du protocole, donc d'autres implémentations sont touchées, Windows compris. Les correctifs Windows sont en préparation, pour les clients 23H2 ou plus, Windows Server 2022 et 2025.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Trois contournements : imposer le chiffrement SMB, retirer AES-GMAC de l'ordre des algorithmes, ou désactiver SMB Multichannel. Mais attention, repasser à AES-CMAC provoque un écran bleu 0x27 sur les systèmes RDMA. Là, seul le chiffrement SMB convient. Et on limite le port 445 aux segments de confiance.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dernier de la série patch : Argo CD, deux failles notées 9.9 publiées par la NVD.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Deux 9.9 d'un coup. Vas-y.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La CVE 2026 tiret 159564 est une injection d'argument, des versions 2.1.0 jusqu'avant 3.4.19, 3.5.13 et 3.6.7. Un utilisateur authentifié avec la permission applications,get peut exécuter des commandes dans le repo-server via le releaseName d'un helmCharts Kustomize, en le réglant sur --post-renderer=/bin/sh. Ça peut exposer le contenu des dépôts et des identifiants.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Une simple permission de lecture qui donne l'exécution de commandes, c'est pas rassurant. Et la deuxième ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La CVE 2026 tiret 159562. Le repo-server et, si le Source Hydrator est activé, le commit-server, suivent des liens symboliques commités vers le répertoire .git du clone. Quelqu'un qui peut pousser sur un dépôt suivi peut ainsi écraser HEAD. Le détail de la fin d'exploitation n'est pas dispo dans les extraits.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc mise à jour en 3.4.19, 3.5.13 ou 3.6.7, et en attendant on serre les droits applications,get et l'écriture sur les dépôts suivis.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On bascule côté fuites. Tu te souviens de la fuite Yotpo d'hier, avec Casio ? Eh bien ça continue : IKEA prévient depuis le 23 décembre une partie de ses clients français.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est IKEA qui s'est fait pirater ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, l'intrusion vient de Yotpo, le prestataire qui gère les avis clients. Sont concernées les personnes invitées à noter un produit acheté en 2024 ou avant, même sans avoir publié d'avis. Données : nom ou pseudo, e-mail, informations de commande.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est déjà sorti ailleurs ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, environ 935 000 clients alertés en Belgique, 723 000 en Suisse. Le nombre de Français n'est pas connu. Yotpo dit l'incident maîtrisé, accès coupé, sécurité renforcée. Ledger figure aussi parmi les marques touchées.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Leçon pour les équipes : inventoriez vos prestataires d'avis ou de marketing et leurs accès. Et pour les clients, méfiance face au phishing par e-mail, SMS ou téléphone.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre sujet français : l'Antai. RMC indique que le service de paiement en ligne des contraventions est suspendu après une possible cyberattaque.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et il y a une revendication, je crois.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon ZATAZ, un pirate nommé Angel_Batista a revendiqué le 24 décembre la diffusion de 2,7 millions d'enregistrements issus d'amendes.gouv.fr. Son échantillon montre une contravention de 2013 avec numéro d'amende, dates, statut de règlement, moyen de paiement, référence de transaction et carte bancaire partiellement masquée.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Il dit quoi d'autre ?",
+      "style": "skeptical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Qu'il aurait pu extraire 10 milliards de lignes, et il publie une chaîne présentée comme un mot de passe de l'Antai. Mais tout reste à authentifier : le volume ne correspond pas forcément à des personnes distinctes, la validité du secret n'est pas établie. Pas de nom, d'adresse ni de plaque dans l'échantillon.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le lien entre la suspension et la revendication n'est pas établi non plus. Mais côté pratique, ces données rendent crédibles de faux messages de paiement d'amende. On prévient les utilisateurs : pas de clic sur les liens, on passe par le site officiel.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Autre revendication, plus sensible : MaQuestionMedicale. Selon ZATAZ, un pirate a annoncé le 24 décembre la diffusion d'une base associée à ce service et à des pharmacies liées.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Elle contiendrait quoi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "564 fichiers et 421 134 lignes. Il revendique 158 463 personnes distinctes, 96 382 adresses e-mail, 159 870 numéros de Sécurité sociale, 162 072 identifiants de téléconsultation et près de 60 000 URL de documents. Côté pharmacies : 279 comptes, 276 SIRET et 271 IBAN.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Les numéros de Sécu avec les IBAN de pharmacies, ça donne des arnaques très crédibles.",
+      "style": "alarmed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, mais rien n'est vérifié. Il affirme un accès administratif le 13 octobre, soit 72 jours avant la publication. Le périmètre réel et le vecteur initial ne sont pas confirmés. Et ZATAZ rappelle que la présence d'URL ne prouve pas que les documents aient été récupérés.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "En attendant, méfiance pour les personnes concernées et les pharmacies : faux remboursements, changements de coordonnées bancaires, usurpation de professionnels de santé.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On part à Singapour. NHG Health et Synapxe ont annoncé jeudi une fuite touchant environ 1,1 million de personnes, découverte le 22 décembre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ils ont retracé ça comment ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "L'analyse des journaux montre trois intrusions dans le CRM en août et septembre 2026, via une application de questionnaires de retour. L'attaque combine une faiblesse applicative et l'usage d'une clé de session, ce qui la rend difficile à distinguer d'un accès légitime.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc l'appli annexe est la porte d'entrée. Et les données ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Noms, coordonnées, numéros NRIC, âges et codes administratifs de maladies chroniques. Le CRM est hébergé dans un cloud externe isolé, et les dossiers médicaux et financiers ne sont pas touchés. Le ministre Ong Ye Kung dit n'avoir vu aucune preuve de modification, d'exfiltration ni de rançon, et évoque une attaque opportuniste avec des outils d'IA. Aucune nouvelle intrusion depuis une mise à jour en octobre.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moi je retiens : regardez la durée de vie et la révocation de vos jetons de session, et gardez un œil sur les applis annexes branchées sur vos CRM.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pour finir, côté pannes : Scaleway a signalé le 24 décembre un événement réseau à 9 h 55 UTC dans la zone fr-par-1. Il a touché l'infrastructure Block Storage et d'autres produits, et l'incident a été déclaré résolu à 14 h 52, heure de Paris.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Cause ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Pas donnée, ni la liste des produits touchés. Et le même jour, un switch public d'un rack du DC3, salle 46, est tombé depuis 1 h 07 locale, ce qui a touché des serveurs Dedibox. Switch remplacé, mais la liaison montante ne remontait pas, même après changement du transceiver. Résolu à 17 h 47.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Si vous êtes en fr-par-1, vérifiez l'état de vos workloads et vos alertes sur la période, et attendez un éventuel post-mortem avant de conclure sur votre résilience.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Patchez ce qui doit l'être, mais profitez quand même de Noël.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Joyeux Noël à tous, et à demain !",
+      "style": "warm, relaxed"
+    }
+  ],
+  "episode": {
+    "title": "Noël sous tension : anacron, PaperCut, Trellix et les fuites",
+    "release_tag": "ep-2026-12-25",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-25/veille-2026-12-25.mp3",
+    "bytes": 6050667,
+    "duration_s": 756,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 40210,
+      "out": 5960,
+      "cost_usd": 0.220436
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7587,
+      "out": 6463,
+      "cost_usd": 0.094974
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 40989,
+      "out": 6717,
+      "cost_usd": 0.0115561
+    }
+  }
+}
