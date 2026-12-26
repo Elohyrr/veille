@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Fri, 25 Dec 2026 06:06:19 &#43;0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 06:04:59 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Anacron corrigé, clé Adoptium fuitée et Ruby 4.1</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-26/</link>
+<guid isPermaLink="false">ep-2026-12-26</guid>
+<pubDate>Sat, 26 Dec 2026 06:04:59 &#43;0000</pubDate>
+<description>- Adminer 6.3.4 corrige une RCE avant authentification, l&#39;image Docker officielle reste vulnérable
+- Adoptium : clé de signature fuitée, lien de téléchargement Temurin 17 modifié quatre minutes
+- Mise à jour : anacron, CVE-2026-159651 attribuée, correctifs Debian 2.3-53.1 et Ubuntu
+- wolfSSL : trois contournements de l&#39;authentification par certificat client, corrigés sans CVE
+- authentik : CVE-2026-160086 (CVSS 9.1), contournement d&#39;authentification du proxy outpost nginx
+- Fuites signalées : Atol, Betrail, KLM, HelloFresh, La Ciotat, un cabinet d&#39;avocats et KFC Japan
+- Scaleway : switch public en panne en DC3, salle 44, remplacé dans la soirée du 25 décembre
+- Ruby 4.1 : ZJIT prêt pour la production, moins de mémoire, cryptographie post-quantique
+- Distrobox 2.0 : réécriture en Go, un seul binaire, meilleure intégration NVIDIA et ROCm
+https://elohyrr.github.io/veille/jours/2026-12-26/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-26/veille-2026-12-26.mp3" length="5157291" type="audio/mpeg"/>
+<itunes:duration>00:10:45</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Noël sous tension : anacron, PaperCut, Trellix et les fuites</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-25/</link>
