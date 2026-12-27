@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dimanche 27 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-27/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>dimanche 27 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 7 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 10 min · Blackboard coupé, Coinbase braqué et ARTEX à l&#39;hôpital</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-27/veille-2026-12-27.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-27/veille-2026-12-27.mp3" download>Télécharger le MP3</a> <span class="muted">(4,8 Mo)</span></p>
+</section>
+
+<p class="intro">Journée dominée par des incidents à fort impact : Blackboard coupé dans le monde entier, un exploit chez Coinbase et la vague ARTEX. Côté correctifs, plusieurs failles critiques touchent des outils auto-hébergés.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#kali-linux-2026-4">Kali Linux 2026.4 : cinq outils, GNOME 51, noyau 7.2 et correctif anacron</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
+<ul>
+<li><a href="#blackboard-panne-mondiale">Blackboard coupe sa plateforme LMS dans le monde entier après un incident de sécurité</a></li>
+<li><a href="#academie-versailles-panne">Académie de Versailles : messagerie, Arena et Colibris indisponibles</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
+<ul>
+<li><a href="#coinbase-exploit-depots">Coinbase confirme un bug de traitement des dépôts exploité le jour de Noël</a></li>
+<li><a href="#orlando-health-artex">Mise à jour : Orlando Health confirme que ARTEX est à l&#39;origine de sa panne informatique</a></li>
+<li><a href="#apinizer-api-gw-trois-contournements">Apinizer API GW : trois contournements d&#39;authentification critiques avant 2027.01.02</a></li>
+<li><a href="#volumio-cve-2026-160415">Volumio avant 4.264 : CVE-2026-160415 (CVSS 9.8), injection de commandes via Socket.IO</a></li>
+<li><a href="#ycode-opensign-contournements-auth">Ycode et OpenSign : deux contournements d&#39;authentification critiques publiés à la NVD</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<ul>
+<li><a href="#nexi-42000-transactions">Nexi : données de cartes de 42 000 transactions volées, CVV inclus dans certains cas</a></li>
+<li><a href="#fuites-yazio-coree-poste-mobile">Fuites signalées : Yazio, douanes coréennes, Millet, La Poste Mobile, Michelin et Danone</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="kali-linux-2026-4" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Kali Linux 2026.4 : cinq outils, GNOME 51, noyau 7.2 et correctif anacron</h3>
+
+<p>Kali Linux publie 2026.4, sa dernière version de l&#39;année. Elle ajoute cinq outils : cryptolyzer (analyse de protocoles cryptographiques), koi (gestionnaire de reverse shells multi-sessions), rekono (découverte de surfaces d&#39;attaque), scrappy (listes de mots ciblées à partir de PDF) et zeditor (éditeur collaboratif). Le noyau passe de 7.1.5 à 7.2.15, avec 148 mises à jour de paquets. GNOME 51 apporte la configuration des domaines de recherche DNS, les serveurs SSH activés par socket et Kerberos dans GNOME Remote Desktop. Le support WEP est retiré des réglages réseau. NetHunter gère les montres rondes et l&#39;injection de paquets Wi-Fi sur deux nouveaux téléphones. Après la sortie, Kali a aussi publié un paquet anacron mis à jour qui supprime la porte dérobée récemment découverte. Les utilisateurs existants peuvent le récupérer sans nouvelle ISO.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous avez une machine Kali, lancez sudo apt update puis sudo apt install --only-upgrade anacron pour retirer la porte dérobée root. Le reste est une mise à jour courante pour les équipes de tests d&#39;intrusion.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" rel="noopener nofollow">Kali Linux 2026.4 released with 5 new tools, GNOME 51</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="blackboard-panne-mondiale" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Blackboard coupe sa plateforme LMS dans le monde entier après un incident de sécurité</h3>
+
+<p>Selon CASRAI, relayé par DataBreaches.net, Blackboard a mis sa plateforme d&#39;apprentissage hors ligne dans le monde entier le 26 décembre 2026. L&#39;éditeur enquête sur un incident de sécurité touchant Blackboard LMS. La coupure prive les universités de l&#39;accès à leurs supports de cours. En Belgique, des étudiants de KU Leuven, d&#39;Anvers et de Hasselt sont touchés, en pleine période de révision avant les examens. Nous n&#39;avons qu&#39;un extrait de l&#39;article : la nature de l&#39;incident, son origine et la durée prévue de l&#39;interruption ne sont pas précisées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre établissement ou vos clients utilisent Blackboard, prévoyez un mode dégradé pour les cours et les examens. Cet incident rappelle aussi qu&#39;un SaaS coupé par son éditeur par précaution peut vous isoler sans préavis, sans que vous puissiez agir.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://databreaches.net/2026/12/26/blackboard-takes-its-learning-platform-offline-worldwide-over-security-incident-cutting-off-universities/" rel="noopener nofollow">Blackboard takes its learning platform offline worldwide over security incident, cutting off universities</a> <span class="feed">DataBreaches.net</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="academie-versailles-panne" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Académie de Versailles : messagerie, Arena et Colibris indisponibles</h3>
+
+<p>Selon un titre de Stéphane Larue News, l&#39;académie de Versailles subit une panne qui bloque la messagerie, Arena et Colibris. Nous ne disposons que de ce titre : la cause, l&#39;étendue exacte et l&#39;heure de rétablissement ne sont pas connues.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ces services sont des outils de gestion de l&#39;Éducation nationale. Cet incident est à suivre, sans action pour la plupart des lecteurs, sauf si vous intervenez sur ces services.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNdFdKSG14Z1VSTVNveXFtb0t2MGtDVlplTzFVbURyblZ3dmpZMG00bjcxdWhHV092YXZTekhpWDNYU1FGbHQ2WWY1UkthN2cwR0pjOFdHM2R3WGFXTm1MN0Fkc1VSTTZROF9hd01yU2stVDB4bEJnbjEtd295MU45Z3FxWHZYZnZnVFQydWpSRDRuWUVTUVZKVWF3OA?oc=5" rel="noopener nofollow">Académie de Versailles en panne : messagerie, Arena et Colibris bloqués - Stéphane Larue News</a> <span class="feed">Google Actualités : pannes opérateurs</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="coinbase-exploit-depots" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Coinbase confirme un bug de traitement des dépôts exploité le jour de Noël</h3>
+
+<p>Coinbase confirme que des attaquants ont exploité le 25 décembre un bug de sa plateforme pour prendre des fonds de l&#39;entreprise. Des chercheurs en blockchain ont rapporté des retraits suspects de 80 à 86 millions de dollars, surtout en USDC et en cbBTC, via 40 portefeuilles. Selon Coinbase, il n&#39;y a eu aucun accès à ses systèmes ou comptes, et ni les fonds clients ni les opérations ne sont touchés. Son responsable sécurité situe le bug dans le traitement des dépôts. Le bug est corrigé. Coinbase parle d&#39;un « petit montant » mais n&#39;a pas dit combien a été pris ni si les retraits rapportés y correspondent. Un chercheur indique qu&#39;environ 604 000 dollars d&#39;USDC ont été envoyés vers Bybit, qui coopère pour les geler. Il estime aussi que la préparation a pu commencer plus de deux mois avant.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pas d&#39;action pour les clients selon Coinbase. Pour les équipes qui construisent des flux de paiement ou de dépôt, c&#39;est un rappel : la logique métier (crédit d&#39;un dépôt avant confirmation, par exemple) est une surface d&#39;attaque, et la supervision doit alerter sur des retraits anormaux, y compris les jours fériés.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" rel="noopener nofollow">Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="orlando-health-artex" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Orlando Health confirme que ARTEX est à l&#39;origine de sa panne informatique</h3>
+<p class="update"><a href="../2026-12-22/#artex-semi-conducteurs-okta">Mise à jour du 22 décembre</a> : Orlando Health confirme que ARTEX est à l&#39;origine de sa panne depuis le 20 décembre. L&#39;attaque est jugée contenue, mais la restauration complète n&#39;a pas commencé.</p>
+<p>Orlando Health, système de santé de Floride, attribue explicitement ses perturbations à ARTEX, un outil de piratage assisté par IA. Il a retiré des systèmes du réseau le soir du 20 décembre. Le retour à la normale peut prendre de quelques jours à plusieurs semaines. Les urgences restent ouvertes, mais le personnel travaille sur papier. Le portail MyChart est partiellement rétabli, sans prise de rendez-vous, paiement ni renouvellement d&#39;ordonnance. Les employés doivent changer leur mot de passe. Epic fournit 400 Chromebooks. Samedi, l&#39;établissement dit croire l&#39;attaque contenue et vérifie ses systèmes avant de relancer le dossier médical Epic. Il n&#39;a pas dit comment les attaquants sont entrés, ni si des données ont été volées. BleepingComputer rappelle que le FBI a alerté sur ARTEX, framework open source de juillet 2026, et cite le PDG de ThreatLocker : environ trente fois plus d&#39;alertes d&#39;exploits bloqués sur des serveurs.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>ARTEX automatise la découverte et l&#39;exploitation, donc le délai entre publication d&#39;une faille et attaque se réduit. Priorisez le correctif des services exposés, fermez les ports inutiles et automatisez votre réponse à incident, comme le recommande le FBI.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" rel="noopener nofollow">Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="apinizer-api-gw-trois-contournements" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Apinizer API GW : trois contournements d&#39;authentification critiques avant 2027.01.02</h3>
+
+<p>La NVD publie trois failles critiques dans PruvaSoft Apinizer API GW, passerelle d&#39;API, toutes corrigées dans la version 2027.01.02. CVE-2026-160191 (CVSS 9.8) vient d&#39;une clé cryptographique codée en dur. CVE-2026-160190 (CVSS 9.4) est une absence d&#39;authentification sur une fonction critique. CVE-2026-160189 (CVSS 9.1) est une vérification incorrecte de signature cryptographique. Les trois permettent un contournement d&#39;authentification. Les descriptions sont courtes et ne disent ni les conditions d&#39;exploitation ni si ces failles sont exploitées.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Une passerelle d&#39;API protège d&#39;autres services : un contournement d&#39;authentification peut ouvrir tout ce qui se trouve derrière. Si vous utilisez Apinizer, passez à 2027.01.02 ou plus et vérifiez que l&#39;administration n&#39;est pas exposée sur Internet.</p></div>
+<details class="sources">
+<summary>Sources (3)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160191" rel="noopener nofollow">CVE-2026-160191 (CVSS 9.8) — Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass.
+
+…</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160190" rel="noopener nofollow">CVE-2026-160190 (CVSS 9.4) — Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication …</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160189" rel="noopener nofollow">CVE-2026-160189 (CVSS 9.1) — Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authenticat…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="volumio-cve-2026-160415" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Volumio avant 4.264 : CVE-2026-160415 (CVSS 9.8), injection de commandes via Socket.IO</h3>
+
+<p>La NVD publie CVE-2026-160415 (CVSS 9.8) pour Volumio, avant la version 4.264. Un attaquant non authentifié qui atteint le port 3000 peut appeler des méthodes de plugins via le gestionnaire d&#39;événement Socket.IO callMethod. Il peut y injecter des commandes shell, par exemple dans setTimezone() ou setHostname(), exécutées avec execSync sous l&#39;utilisateur volumio ou en root.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Volumio tourne souvent sur des Raspberry Pi à la maison ou en auto-hébergement. Mettez à jour vers 4.264 ou plus et ne laissez pas le port 3000 accessible hors du réseau local de confiance.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160415" rel="noopener nofollow">CVE-2026-160415 (CVSS 9.8) — Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated attackers to i…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="ycode-opensign-contournements-auth" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Ycode et OpenSign : deux contournements d&#39;authentification critiques publiés à la NVD</h3>
+
+<p>Deux failles de contournement d&#39;authentification sont publiées. CVE-2026-160235 (CVSS 9.8) touche Ycode de 1.8.0 à avant 1.43.0 : verifyApiAuth() dans proxy.ts échoue en mode ouvert quand getSupabaseEnvConfig() renvoie null. Un attaquant non authentifié peut appeler les routes /ycode/api/* des instances en connexion directe, créer des clés d&#39;API, publier du contenu, téléverser des fichiers et prendre le contrôle du site builder. CVE-2026-160414 (CVSS 9.1) touche OpenSign jusqu&#39;à 3.3.3 : on peut se connecter comme un contact en utilisant son adresse e-mail à la fois comme identifiant et mot de passe. L&#39;attaquant peut lire, télécharger et modifier les documents à signer, puis changer le mot de passe pour prendre le compte.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ycode : passez à 1.43.0 ou plus. OpenSign : les sources fournies ne donnent pas de version corrigée, surveillez l&#39;avis de l&#39;éditeur et restreignez l&#39;accès à l&#39;instance, car les documents à signer sont sensibles.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160235" rel="noopener nofollow">CVE-2026-160235 (CVSS 9.8) — Ycode 1.8.0 before 1.43.0 contains an authentication bypass vulnerability in verifyApiAuth() in proxy.ts that …</a> <span class="feed">NVD critiques</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160414" rel="noopener nofollow">CVE-2026-160414 (CVSS 9.1) — OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers t…</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="nexi-42000-transactions" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Nexi : données de cartes de 42 000 transactions volées, CVV inclus dans certains cas</h3>
+
+<p>Le groupe italien de paiement Nexi a détecté le 10 décembre 2026 un accès non autorisé à ses systèmes. Les attaquants ont récupéré des données de transactions de paiement, dont des détails de cartes. Dans un petit nombre de cas, des CVV ont aussi été consultés, et plus rarement des coordonnées. Nexi estime que l&#39;incident concerne environ 42 000 transactions, soit 0,0001 % des quelque 42 milliards traitées par an. Il dit avoir informé les réseaux de paiement et tous les clients concernés, renforcé sa surveillance antifraude et notifié les autorités, dont l&#39;autorité italienne de protection des données. Selon Nexi, l&#39;authentification forte (notifications sur smartphone, biométrie) empêche d&#39;utiliser ces seules données pour les transactions qui l&#39;exigent. Il invite à signaler toute opération suspecte à la banque émettrice.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez une passerelle de paiement ou travaillez avec Nexi, vérifiez les notifications reçues et la liste des cartes concernées. Le stockage de CVV est normalement interdit après autorisation : sa présence ici mérite attention dans vos propres audits.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" rel="noopener nofollow">Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQemk2RWhvOGxIWmNXaEN2U29NckZCam5rdHY4Q0ZmOHJSbGZGRE5kcHpkeEhMZXd6MEhjN3R0dUE1R2k1WHBXbTRlX3E0NEJmTV8xY2lwXzNoRURQX0o4alpBT2JNNFVucUttNXBIT1ZoVXlFbHFvbjZiUVg3ZGtkZng0Yy1aVG9QNGFBa3JUTVRfX043VzlrWQ?oc=5" rel="noopener nofollow">Nexi reconnaît le vol de données de cartes sur 42 000 transactions, cryptogramme compris dans certains cas - IT Social</a> <span class="feed">Google Actualités : fuites FR</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="fuites-yazio-coree-poste-mobile" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Fuites signalées : Yazio, douanes coréennes, Millet, La Poste Mobile, Michelin et Danone</h3>
+
+<p>Plusieurs fuites sont signalées, toutes connues par des titres seulement. Selon eSecurity Planet, une faille chez Yazio exposerait les données de santé et personnelles de 26,5 millions d&#39;utilisateurs, ce qui fait suite à notre sujet du 22 décembre. Le Korea JoongAng Daily et French Breaches rapportent une cyberattaque contre les douanes sud-coréennes, avec une possible assistance par IA, touchant potentiellement 860 000 voyageurs. Fuites Infos signale deux incidents : des données de clients de Millet via son partenaire Yotpo, et des données de livraison de La Poste Mobile chez Infflux. French Breaches cite aussi Michelin, Danone et Sanofi dans une fuite présumée. Aucun détail sur les données touchées ni sur les causes n&#39;est disponible, et ces informations restent à confirmer.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le fournisseur Yotpo revient dans plusieurs fuites récentes : si vous l&#39;intégrez, vérifiez vos jetons d&#39;API et les données qui lui sont transmises. Les autres cas sont à suivre, sans action immédiate.</p></div>
+<details class="sources">
+<summary>Sources (6)</summary>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOGtBa2ZVQlNQWW1LM2JfNDJfZmtYR2Vub1Zwb2s4SVZwbXlTZmxqSWwybC1DOFFzTk1nWG1Ja2RCaGphZ1ladFFhRUxwZlFIeHpFMHljU2hNa1BabnU5YnZoaE9LcFdEVk9HMm92QXJNT3gzNjBpdXNuRDlVc1piZi0zUUpzMXJpU0VVcExMZTlIb05oQ3hoMDhyMnhSTDZoWGp6YlhNNmdyY3hmWENoTGJnb2N0NWRMQmt3OFRYcTI2aXBHdkRCeXVOSXBVckRRSlN6amN4OA?oc=5" rel="noopener nofollow">Une faille chez Yazio expose les données de santé et personnelles de 26,5 millions d’utilisateurs - eSecurity Planet</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPNmxmNHk1ekV1NFlLWkhrTUdtanVmcWp3aWVuSFVGQ1M4Uld0eW1WQnVfRXdnZFM0S2FiUjI0UkE3a2Iyc25BUzBtMU5IS0oxbDhrNDFXWW42eUhlNnF0MHh5Uy1TOFlieGlIMERjbUstdVUyVV9KZEI2OUllZjItWHdISTd6NHJWTmJHTTZyMWhJdDRGT25WSFVvTlkta0wxM0xzTXdobFdaa1Zra2JOSlFkTTBPcjBmajhiVFpOb0RQZFhpYV9henptblBhTm8?oc=5" rel="noopener nofollow">Korea Customs Service suffers suspected AI-assisted breach affecting 860,000 travelers - Korea JoongAng Daily</a> <span class="feed">Google Actualités : breaches EN</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOb0ctODlha3ZDeTRyV3FLMDRKLUVYMzd4amNUQ255VzVBNWlRM1lMeWUzOGFYT0JLT0draGVoOUhQeWFfNmFUcmVqeWdCazltbHhhUWZZQmRHeUJBX29UeDE1Z3RHY0xqWFhCbGVHZHZZbERzV1RQYVpHRzF1VEJJUDRGWWJRaWdFLVNxb0s1akpEVFJ4ZEtYOWNpX18?oc=5" rel="noopener nofollow">Cyberattaque en Corée du Sud : les données de 860 000 voyageurs potentiellement dérobées - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE5oSlg3MUdtRjA3MXZvZ0VmTnI5T0dRUjhZSTlUdjNBdC1YN09JcndxZnl5TkhBLWN2R1RRRno5Wk9HRmJ4R3NneFo4WEx1OVNFNzFsa29xY0xXdFhq?oc=5" rel="noopener nofollow">Millet : fuite de données de clients chez son partenaire Yotpo - Fuites Infos</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5XUnFuMjZack0ySXBKWkRJOGtoSjlpWFlMQW94dG4ycHYyTkoySHYzeVlDelY3eGRsMlQ0VDViNWR3U0dCOHhfdG9oY29LMW5wNWJFeEs1Wjg1RHgtTURWLTA2SExkZUdV?oc=5" rel="noopener nofollow">La Poste Mobile : fuite de données de livraison chez Infflux - Fuites Infos</a> <span class="feed">Google Actualités : fuites FR</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPMzA1WHV1V1ByN2c5NzRjUS16M1pCUVRsY3FhY25Sb2lLLXdndEtmWndyanA1cVc3RGpJRExERFNhenlkU0w3LXVwTDEwSUVTeFlMNmd0aUtrS214T2pYdlRYZXBTUGgwc0NWVW5JRnBoZHo2Qlg3WmNOYlVLUlowd0w0TS1fMl9KM3F2QnJ6Z1lBZGRLWk92Uw?oc=5" rel="noopener nofollow">Michelin, Danone, Sanofi : des géants français cités dans une fuite présumée de données - French Breaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Bonjour et bienvenue dans La veille, on est le dimanche 27 décembre 2026. Au programme aujourd&#39;hui : Blackboard coupé, un exploit chez Coinbase, la suite de l&#39;affaire ARTEX, et une pelletée de failles critiques.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un dimanche entre Noël et le Nouvel An, et les attaquants, eux, ne prennent pas de vacances. On commence par Blackboard ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui. Le 26 décembre, Blackboard a mis sa plateforme d&#39;apprentissage hors ligne dans le monde entier. L&#39;éditeur parle d&#39;un incident de sécurité qui touche Blackboard LMS. Résultat, les universités n&#39;ont plus accès à leurs supports de cours.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça tombe en pleine période de révisions, j&#39;imagine.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Exactement. En Belgique, des étudiants de KU Leuven, d&#39;Anvers et de Hasselt sont touchés, juste avant les examens. Par contre, on n&#39;a qu&#39;un extrait de l&#39;article. On ne sait ni la nature de l&#39;incident, ni son origine, ni combien de temps ça va durer.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Moi ce que j&#39;en retiens, c&#39;est qu&#39;un SaaS que l&#39;éditeur coupe par précaution, tu ne peux rien y faire. Donc un mode dégradé pour les cours et les examens, ça se prépare avant.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Dans le même registre, l&#39;académie de Versailles a une panne qui bloque la messagerie, Arena et Colibris. Là aussi, on n&#39;a qu&#39;un titre. On ne connaît ni la cause, ni l&#39;étendue, ni l&#39;heure de rétablissement.</p>
+<p><strong>Max</strong> <em>(neutral)</em> : Donc à suivre, et pas d&#39;action pour la plupart des gens, sauf si tu interviens sur ces services.</p>
+<p><strong>Camille</strong> <em>(energetic)</em> : Passons à Coinbase. Ils confirment que des attaquants ont exploité le 25 décembre un bug de leur plateforme pour prendre des fonds de l&#39;entreprise.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Le jour de Noël, quand même. Ils ont pris combien ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Bonne question, parce que Coinbase parle d&#39;un petit montant, sans dire combien. Des chercheurs en blockchain, eux, ont rapporté des retraits suspects de 80 à 86 millions de dollars, surtout en USDC et en cbBTC, via 40 portefeuilles. On ne sait pas si ça correspond.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et côté clients ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Selon Coinbase, aucun accès à leurs systèmes ou comptes, et ni les fonds clients ni les opérations ne sont touchés. Leur responsable sécurité situe le bug dans le traitement des dépôts. Il est corrigé. Un chercheur dit qu&#39;environ 604 000 dollars d&#39;USDC sont partis vers Bybit, qui coopère pour les geler. Il pense aussi que la préparation a pu commencer plus de deux mois avant.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Perso, ça me rappelle que la logique métier est une surface d&#39;attaque. Si tu construis des flux de paiement, il faut aussi une supervision qui alerte sur les retraits anormaux, même un 25 décembre.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Tout à fait. Et on enchaîne avec une suite. Tu te souviens de l&#39;affaire ARTEX, l&#39;outil de piratage assisté par IA, dont on avait parlé le 22 décembre avec Okta ?</p>
+<p><strong>Max</strong> <em>(curious)</em> : Oui, les fabricants de puces et les agences américaines. Il y a du nouveau ?</p>
+<p><strong>Camille</strong> <em>(serious, calm)</em> : Orlando Health, un système de santé de Floride, confirme que ARTEX est à l&#39;origine de sa panne depuis le 20 décembre. Ils ont retiré des systèmes du réseau ce soir-là. Les urgences restent ouvertes, mais le personnel travaille sur papier.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Sur papier, en 2026. Et le retour à la normale, c&#39;est pour quand ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Quelques jours à plusieurs semaines. Le portail MyChart est partiellement rétabli, mais sans prise de rendez-vous, paiement ni renouvellement d&#39;ordonnance. Les employés doivent changer leur mot de passe, et Epic fournit 400 Chromebooks. Samedi, l&#39;établissement a dit croire l&#39;attaque contenue, et il vérifie ses systèmes avant de relancer le dossier médical Epic.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : On sait comment ils sont entrés ? Et si des données ont été volées ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, rien là-dessus. BleepingComputer rappelle que le FBI a alerté sur ARTEX, un framework open source de juillet 2026. Le PDG de ThreatLocker cite environ trente fois plus d&#39;alertes d&#39;exploits bloqués sur des serveurs.</p>
+<p><strong>Max</strong> <em>(relaxed, serious)</em> : Trente fois, ça fait réfléchir. ARTEX automatise la découverte et l&#39;exploitation, donc le délai entre la publication d&#39;une faille et l&#39;attaque se réduit. Je patcherais vite les services exposés, je fermerais les ports inutiles, et j&#39;automatiserais la réponse à incident, comme le recommande le FBI.</p>
+<p><strong>Camille</strong> <em>(neutral)</em> : Autre incident côté paiement : Nexi, le groupe italien, a détecté le 10 décembre un accès non autorisé à ses systèmes.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Ils ont perdu quoi ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des données de transactions de paiement, dont des détails de cartes. Dans un petit nombre de cas, des CVV ont été consultés, et plus rarement des coordonnées. Nexi estime que ça concerne environ 42 000 transactions, soit 0,0001 % des quelque 42 milliards traitées par an.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Attends, des CVV ? Normalement, on n&#39;a pas le droit de les stocker après autorisation. Ça mérite un coup d&#39;œil dans tes propres audits.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui. Nexi dit avoir informé les réseaux de paiement et tous les clients concernés, renforcé sa surveillance antifraude et notifié les autorités, dont l&#39;autorité italienne de protection des données. Selon eux, l&#39;authentification forte, notifications sur smartphone ou biométrie, empêche d&#39;utiliser ces seules données pour les transactions qui l&#39;exigent. Et on signale toute opération suspecte à sa banque.</p>
+<p><strong>Max</strong> <em>(upbeat)</em> : Bon, un peu de légèreté : Kali Linux 2026.4 est sortie, la dernière de l&#39;année.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : Cinq nouveaux outils : cryptolyzer pour analyser des protocoles cryptographiques, koi, un gestionnaire de reverse shells multi-sessions, rekono pour la découverte de surfaces d&#39;attaque, scrappy qui fait des listes de mots ciblées à partir de PDF, et zeditor, un éditeur collaboratif.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Le noyau passe de 7.1.5 à 7.2.15, avec 148 mises à jour de paquets. GNOME 51 arrive, avec les domaines de recherche DNS, les serveurs SSH activés par socket et Kerberos dans GNOME Remote Desktop.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Le support WEP disparaît des réglages réseau, enfin. Et NetHunter gère les montres rondes, plus l&#39;injection de paquets Wi-Fi sur deux nouveaux téléphones.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Mais le point important : après la sortie, Kali a publié un paquet anacron mis à jour qui supprime la porte dérobée récemment découverte. Pas besoin de nouvelle ISO.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Donc sur ta machine Kali, tu lances sudo apt update, puis sudo apt install tiret tiret only tiret upgrade anacron. Ça retire la porte dérobée root.</p>
+<p><strong>Max</strong> <em>(energetic)</em> : Maintenant, les failles critiques. Première : Apinizer API GW, une passerelle d&#39;API de PruvaSoft, avec trois contournements d&#39;authentification, tous corrigés en 2027.01.02.</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : La CVE 2026 tiret 160191, CVSS 9,8, vient d&#39;une clé cryptographique codée en dur. La CVE 2026 tiret 160190, 9,4, c&#39;est une absence d&#39;authentification sur une fonction critique. Et la CVE 2026 tiret 160189, 9,1, une vérification incorrecte de signature cryptographique.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et on sait si c&#39;est exploité ?</p>
+<p><strong>Camille</strong> <em>(neutral)</em> : Non, les descriptions sont courtes. Elles ne disent ni les conditions d&#39;exploitation, ni si c&#39;est exploité. Mais une passerelle d&#39;API protège d&#39;autres services, donc si tu l&#39;utilises, passe en 2027.01.02 ou plus et vérifie que l&#39;administration n&#39;est pas exposée sur Internet.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Ensuite, Volumio, le lecteur audio qu&#39;on met souvent sur un Raspberry Pi. La CVE 2026 tiret 160415, CVSS 9,8, avant la version 4.264.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Un attaquant non authentifié qui atteint le port 3000 peut appeler des méthodes de plugins via le gestionnaire Socket.IO callMethod. Il peut y injecter des commandes shell, par exemple dans setTimezone ou setHostname.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et ça tourne avec execSync, sous l&#39;utilisateur volumio ou en root. Mets à jour en 4.264 ou plus, et ne laisse pas le port 3000 ouvert hors de ton réseau local de confiance.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Dernier duo de failles : Ycode et OpenSign. D&#39;abord Ycode, de la 1.8.0 à avant la 1.43.0, la CVE 2026 tiret 160235, CVSS 9,8.</p>
+<p><strong>Max</strong> <em>(curious)</em> : C&#39;est quoi le mécanisme ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : La fonction verifyApiAuth échoue en mode ouvert quand getSupabaseEnvConfig renvoie null. Du coup, un attaquant non authentifié peut appeler les routes d&#39;API des instances en connexion directe, créer des clés d&#39;API, publier du contenu, téléverser des fichiers, et prendre le contrôle du site builder. Correctif : 1.43.0 ou plus.</p>
+<p><strong>Max</strong> <em>(amused, serious)</em> : Le classique échec en mode ouvert, ça pique. Et OpenSign ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : La CVE 2026 tiret 160414, CVSS 9,1, jusqu&#39;à la 3.3.3. On peut se connecter comme un contact en utilisant son adresse e-mail à la fois comme identifiant et comme mot de passe. L&#39;attaquant lit, télécharge et modifie les documents à signer, puis change le mot de passe pour prendre le compte.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et là, pas de version corrigée dans les sources. Donc surveille l&#39;avis de l&#39;éditeur, et restreins l&#39;accès à l&#39;instance, vu que les documents à signer sont sensibles.</p>
+<p><strong>Camille</strong> <em>(neutral)</em> : On finit avec les fuites signalées, mais attention, ce sont des infos connues par leurs titres seulement, donc à confirmer. Selon eSecurity Planet, une faille chez Yazio exposerait les données de santé et personnelles de 26,5 millions d&#39;utilisateurs. On en avait parlé le 22 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il y a aussi les douanes sud-coréennes, non ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui, une cyberattaque avec une possible assistance par IA, qui toucherait potentiellement 860 000 voyageurs. Ensuite, des données de clients de Millet via son partenaire Yotpo, et des données de livraison de La Poste Mobile chez Infflux. French Breaches cite aussi Michelin, Danone et Sanofi dans une fuite présumée.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : On n&#39;a aucun détail sur les données ni les causes. Le seul truc actionnable, c&#39;est Yotpo, qui revient dans plusieurs fuites récentes. Si tu l&#39;intègres, regarde tes jetons d&#39;API et ce que tu lui transmets.</p>
+<p><strong>Camille</strong> <em>(warm, relaxed)</em> : Voilà pour aujourd&#39;hui. Prends soin de tes serveurs exposés, et profite de ce dimanche.</p>
+<p><strong>Max</strong> <em>(warm, relaxed)</em> : À demain pour une nouvelle veille, et bon dimanche à tous.</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-26/">← 26 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>
