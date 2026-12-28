@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Sun, 27 Dec 2026 06:04:54 &#43;0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 06:06:08 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Halo2Shell, ActiveMQ, Vim et compagnie : un lundi de failles</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-28/</link>
+<guid isPermaLink="false">ep-2026-12-28</guid>
+<pubDate>Mon, 28 Dec 2026 06:06:08 &#43;0000</pubDate>
+<description>- HaloPSA : Halo coupe toutes ses instances hébergées après la publication d&#39;un exploit sans authentification
+- Apache ActiveMQ Classic : CVE-2026-149118, RCE sans authentification si WebSocket est actif
+- Vim : CVE-2026-160591, ouvrir un fichier piégé exécute des commandes malgré modelinestrict
+- sshpiper avant 1.6.4 : CVE-2026-160651 (CVSS 10.0), connexion avec n&#39;importe quel mot de passe
+- Mistral AI : intrusion dans des sandboxes Vibe début novembre, exposition de code et secrets non tranchée
+- Radar : CVE-2026-160639 (CVSS 9.0), exécution de code via un kubeconfig piégé, corrigée en 1.21.5
+- Easypanel jusqu&#39;à 2.32.0 : CVE-2026-160325 (CVSS 9.9), injection de commandes, exploit public
+- Rogers : intrusion détectée le 20 décembre dans un système de support internet et télévision
+- Vodafone UK : accès non autorisé du 22 décembre, moins de 25 000 clients, coordonnées bancaires
+- Mise à jour : Amendes.gouv.fr toujours fermé, délais de paiement inchangés
+https://elohyrr.github.io/veille/jours/2026-12-28/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-28/veille-2026-12-28.mp3" length="5497899" type="audio/mpeg"/>
+<itunes:duration>00:11:27</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Blackboard coupé, Coinbase braqué et ARTEX à l&#39;hôpital</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-27/</link>

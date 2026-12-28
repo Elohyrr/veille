@@ -1,0 +1,507 @@
+{
+  "date": "2026-12-28",
+  "published_at": "2026-12-28T06:06:08Z",
+  "intro": "Lundi chargé côté failles : ActiveMQ, HaloPSA, Vim et sshpiper demandent des mises à jour ou des mesures rapides. Côté incidents, Mistral Vibe, Rogers et Vodafone UK ressortent.",
+  "topics": [
+    {
+      "id": "2026-12-28/halopsa-halo2shell-plateforme-coupee",
+      "slug": "halopsa-halo2shell-plateforme-coupee",
+      "theme": "outage",
+      "title": "HaloPSA : Halo coupe toutes ses instances hébergées après la publication d'un exploit sans authentification",
+      "summary": "Halo Service Solutions a mis hors ligne toutes ses instances HaloPSA hébergées le 27 décembre à 22 h 37 UTC, par précaution. Un chercheur, Sean Bales, a publié sur GitHub une chaîne d'exploitation baptisée Halo2Shell, avec code de démonstration, vers 20 h 35 UTC selon Huntress. Aucun CVE n'est attribué. La chaîne part de l'endpoint /api/tickets, où une requête SQL non sûre permet, sans connexion, de créer une application API avec droits administrateur. Les étapes suivantes écrivent des fichiers et exécutent du code via wkhtmltoimage. Bales indique avoir atteint SYSTEM sur HaloPSA 2.250.112. Selon l'éditeur, ses journaux de pare-feu ne montrent aucune compromission, et Huntress n'a pas observé d'exploitation chez ses partenaires. Un premier correctif était en déploiement à 22 h 06, un second endpoint vulnérable est apparu à 22 h 19, et l'éditeur a confirmé d'autres failles valides. Une version bêta corrigée était prévue à 4 h UTC, sans heure de rétablissement. L'éditeur prévoit de désactiver l'accès anonyme et les fonctions non authentifiées, ce qui peut affecter certains usages. Les instances auto-hébergées n'avaient pas de version corrigée à la dernière mise à jour.",
+      "why_it_matters": "Si vous auto-hébergez HaloPSA, considérez le serveur comme vulnérable. L'éditeur conseille deux règles WAF bloquant les POST vers /api/tickets et /api/kbarticle/vote, ou l'arrêt du serveur. Les MSP clients du service hébergé subissent une indisponibilité totale. Ces outils stockent souvent des identifiants d'accès aux systèmes clients.",
+      "sources": [
+        {
+          "article_id": "c015",
+          "feed": "The Hacker News",
+          "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+          "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+          "key": "link:https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/activemq-rce-websocket-cve-2026-149118",
+      "slug": "activemq-rce-websocket-cve-2026-149118",
+      "theme": "breach",
+      "title": "Apache ActiveMQ Classic : CVE-2026-149118, RCE sans authentification si WebSocket est actif",
+      "summary": "Apache a divulgué CVE-2026-149118, une faille critique d'ActiveMQ Classic permettant d'exécuter du code sans authentification sur tout broker dont un connecteur WS ou WSS est activé et accessible. Elle touche les versions 5.14.0 à 5.19.12 et 6.0.0 à 6.4.0 ; les versions corrigées sont 5.19.13 et 6.4.1. Une requête de connexion forgée fait charger au broker une configuration contrôlée par l'attaquant, avant toute vérification d'identité. Le code s'exécute avec les droits du processus du broker. Le transport WebSocket est désactivé par défaut dans la configuration standard, mais les fichiers livrés avec 5.19.6 et 6.2.5 l'activaient sur le port 61614, sur toutes les interfaces. Un fichier de configuration conservé lors de mises à jour peut donc garder le connecteur actif. L'avis ne propose pas de contournement, mais désactiver ou restreindre le connecteur ferme la voie d'attaque. The Hacker News n'a trouvé aucune exploitation publique, et la faille n'est pas au KEV. Apache a aussi publié 16 autres CVE ActiveMQ Classic et 11 avis pour des providers Airflow ce week-end.",
+      "why_it_matters": "Mettez à jour vers 5.19.13 ou 6.4.1. En attendant, vérifiez la configuration effective (activemq.xml) et l'exposition du port du connecteur : le numéro de version ne suffit pas pour savoir si un broker est attaquable.",
+      "sources": [
+        {
+          "article_id": "c012",
+          "feed": "The Hacker News",
+          "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+          "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+          "key": "link:https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/vim-modeline-cve-2026-160591",
+      "slug": "vim-modeline-cve-2026-160591",
+      "theme": "breach",
+      "title": "Vim : CVE-2026-160591, ouvrir un fichier piégé exécute des commandes malgré modelinestrict",
+      "summary": "Le projet Vim a corrigé CVE-2026-160591 (CVSS 8.5) dans le patch 9.2.1608. Toutes les versions antérieures de Vim en terminal sur système Unix sont touchées ; la version graphique ne l'est pas. Les codes de touches du terminal n'étaient pas vérifiés par l'option modelinestrict, active par défaut. Un fichier piégé peut les redéfinir : la réponse du terminal à la requête de position du curseur, ou aux événements de focus, est alors lue comme des touches tapées et lance une commande choisie par l'auteur du fichier. Il faut un terminal qui répond à cette requête et une victime qui ouvre simplement le fichier. Désactiver les modelines ne suffit pas : la même lacune existait dans le bac à sable, et un fichier tags piégé peut exécuter des commandes. Debian désactive les modelines dans son vimrc système, mais cela ne couvre pas la voie des tags. Le patch 9.2.1611 inclut les six correctifs du lot. Aucune attaque n'est signalée. Le signalement a été fait avec assistance d'IA, selon le projet.",
+      "why_it_matters": "Mettez à jour Vim (9.2.1611 ou plus, ou le paquet de votre distribution qui reprend les CVE) sur postes et serveurs où vous ouvrez des fichiers extérieurs. En attendant, évitez d'ouvrir des fichiers ou fichiers tags non fiables dans Vim en terminal. Vérifiez :set modeline? modelinestrict?.",
+      "sources": [
+        {
+          "article_id": "c018",
+          "feed": "The Hacker News",
+          "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+          "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+          "key": "link:https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/sshpiper-contournement-auth-cve-2026-160651",
+      "slug": "sshpiper-contournement-auth-cve-2026-160651",
+      "theme": "breach",
+      "title": "sshpiper avant 1.6.4 : CVE-2026-160651 (CVSS 10.0), connexion avec n'importe quel mot de passe",
+      "summary": "La NVD publie CVE-2026-160651, notée 10.0, pour sshpiper avant la version 1.6.4. Dans les plugins kubernetes et yaml, les fonctions TestPassword() renvoient true lorsqu'aucun htpasswd ou authorized_keys n'est configuré. Un attaquant distant non authentifié qui se connecte avec un nom d'utilisateur correspondant peut ouvrir une session avec n'importe quel mot de passe. Il atteint alors les hôtes en amont ou les pods, en utilisant les clés stockées, les secrets ou l'accès pods/exec. Le descriptif de la NVD est le seul élément disponible ici ; il n'indique ni exploitation ni détail supplémentaire.",
+      "why_it_matters": "Si vous utilisez sshpiper comme proxy SSH avec le plugin kubernetes ou yaml, passez à la 1.6.4 et vérifiez que chaque entrée a bien un htpasswd ou des authorized_keys. Le risque est un accès direct à des pods ou hôtes en amont.",
+      "sources": [
+        {
+          "article_id": "c022",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-160651 (CVSS 10.0) — sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whos…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/mistral-vibe-bacs-a-sable-intrusion",
+      "slug": "mistral-vibe-bacs-a-sable-intrusion",
+      "theme": "breach",
+      "title": "Mistral AI : intrusion dans des sandboxes Vibe début novembre, exposition de code et secrets non tranchée",
+      "summary": "Mistral AI a écrit à ses clients concernés qu'un intrus inconnu a accédé à un nombre limité de sandboxes Vibe début novembre. Seules les sandboxes créées les 3 et 4 novembre et actives pendant l'attaque ont pu être atteintes ; rien de ce qui a été partagé après le 4 novembre n'est touché. Elles ont pu contenir du code issu de dépôts GitHub, des fichiers téléversés et l'historique des sessions. L'entreprise dit ne pas pouvoir confirmer ce qui a été copié. Elle affirme avoir contenu l'accès en quelques heures, révoqué des identifiants système volés et fermé les sandboxes concernées. Elle recommande de révoquer et remplacer tout secret qui y aurait été stocké. Elle n'a publié aucun avis de sécurité, ni précisé la date de découverte, le mode d'intrusion ou le nombre de clients. Selon The Hacker News, les journaux Git de GitHub, conservés sept jours, ne couvrent plus ces dates ; les événements d'organisation restent disponibles 180 jours.",
+      "why_it_matters": "Si vos équipes ont lancé des tâches Vibe les 3 et 4 novembre, listez les dépôts et secrets concernés, renouvelez-les chez le service émetteur et contrôlez les accès de la GitHub App Mistral. Un historique GitHub propre ne prouve pas que la copie locale n'a pas été lue.",
+      "sources": [
+        {
+          "article_id": "c009",
+          "feed": "The Hacker News",
+          "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+          "key": "link:https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/radar-kubeconfig-rce-cve-2026-160639",
+      "slug": "radar-kubeconfig-rce-cve-2026-160639",
+      "theme": "breach",
+      "title": "Radar : CVE-2026-160639 (CVSS 9.0), exécution de code via un kubeconfig piégé, corrigée en 1.21.5",
+      "summary": "La NVD publie CVE-2026-160639 (CVSS 9.0) pour Radar, versions 1.4.4 avant 1.21.5. Un utilisateur capable d'éditer des Secrets peut exécuter des commandes via des plugins exec de kubeconfig non fiables, dans handleCAPIClusterConnect(). L'attaquant dépose un Secret Cluster API nommé \u003ccluster\u003e-kubeconfig dont le plugin exec s'exécute sur le poste de l'opérateur lorsqu'il clique sur Connect. Le kubeconfig et les identifiants cloud de l'opérateur sont alors exposés. Seul un court descriptif de la NVD est disponible.",
+      "why_it_matters": "Si vous utilisez Radar pour piloter des clusters, passez à la 1.21.5. Le risque touche le poste de l'opérateur et ses identifiants cloud, à partir d'un simple droit d'édition de Secrets : revoyez aussi qui détient ce droit dans vos clusters.",
+      "sources": [
+        {
+          "article_id": "c026",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-160639 (CVSS 9.0) — Radar 1.4.4 before 1.21.5 contains a remote code execution vulnerability that allows users who can edit Secret…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160639",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-160639"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/easypanel-injection-commandes-cve-2026-160325",
+      "slug": "easypanel-injection-commandes-cve-2026-160325",
+      "theme": "breach",
+      "title": "Easypanel jusqu'à 2.32.0 : CVE-2026-160325 (CVSS 9.9), injection de commandes, exploit public",
+      "summary": "La NVD publie CVE-2026-160325 (CVSS 9.9) pour Easypanel jusqu'à la version 2.32.0. Les procédures tRPC services.wordpress.activatePlugin, createUser, optionAdd et installPlugin permettent une injection de commandes système via les arguments name, roles, display_name ou value. L'attaque est possible à distance et l'exploit est décrit comme public. Le descriptif, tronqué dans notre source, ne donne pas de version corrigée.",
+      "why_it_matters": "Easypanel est un panneau d'auto-hébergement : si vous l'utilisez, limitez son accès réseau et cherchez une version supérieure à 2.32.0. Un exploit public augmente le risque.",
+      "sources": [
+        {
+          "article_id": "c033",
+          "feed": "NVD critiques",
+          "title": "CVE-2026-160325 (CVSS 9.9) — A vulnerability was identified in Easypanel up to 2.32.0. This issue affects the function services.wordpress.a…",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160325",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-160325"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/rogers-seconde-fuite-2026",
+      "slug": "rogers-seconde-fuite-2026",
+      "theme": "leak",
+      "title": "Rogers : intrusion détectée le 20 décembre dans un système de support internet et télévision",
+      "summary": "Rogers Communications a détecté le 20 décembre une intrusion dans un système interne utilisé pour le support des clients internet et télévision, résidentiels et professionnels, en Ontario, au Nouveau-Brunswick et à Terre-Neuve-et-Labrador. Peuvent être exposés : noms, adresses postales et e-mail, téléphones et numéros de compte Rogers. Selon l'opérateur, ni données financières, ni mots de passe, ni dates de naissance. Des clients ont été prévenus le 26 décembre. Rogers a sécurisé la plateforme et alerté les forces de l'ordre. Il n'a indiqué ni le nombre de clients touchés, ni le mode d'accès, ni si des données ont été volées. Aucun groupe n'a revendiqué l'attaque, selon SecurityWeek. C'est la deuxième fuite publique de Rogers en 2026 ; l'opérateur ignore si elle est liée à celle de mars.",
+      "why_it_matters": "Pour les clients concernés, le risque principal est l'hameçonnage ciblé avec des numéros de compte réels. Pour les équipes sécurité, c'est un rappel : les outils internes de support, accessibles à de nombreux agents, restent une cible fréquente.",
+      "sources": [
+        {
+          "article_id": "c070",
+          "feed": "BleepingComputer",
+          "title": "Rogers warns of data breach impacting internet and TV customers",
+          "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+          "key": "link:https://bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers"
+        },
+        {
+          "article_id": "c002",
+          "feed": "SecurityWeek",
+          "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+          "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+          "key": "link:https://securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/vodafone-uk-25000-clients",
+      "slug": "vodafone-uk-25000-clients",
+      "theme": "leak",
+      "title": "Vodafone UK : accès non autorisé du 22 décembre, moins de 25 000 clients, coordonnées bancaires",
+      "summary": "Vodafone confirme avoir découvert le 22 décembre un accès non autorisé à ses systèmes, aussitôt mis hors ligne. Moins de 25 000 clients britanniques sont touchés. Selon une notification partagée sur Reddit, les données concernées sont les e-mails et coordonnées, des numéros de carte partiels, numéros de compte bancaire et sort codes, et des informations de compte dont les achats récents d'appareils. Les PIN, identifiants bancaires en ligne et mots de passe ne seraient pas concernés. Vodafone indique n'avoir détecté aucune activité suspecte depuis, avoir prévenu les clients et l'ICO, et que les services de communication n'ont pas été affectés. L'opérateur n'a pas précisé comment l'accès a eu lieu ni si les données ont été exfiltrées.",
+      "why_it_matters": "Les clients concernés s'exposent à la fraude bancaire et à l'hameçonnage mêlant détails de compte et achats réels. À surveiller, sans action technique pour la plupart des lecteurs, sauf si vous gérez des abonnements Vodafone UK pour votre organisation.",
+      "sources": [
+        {
+          "article_id": "c060",
+          "feed": "BleepingComputer",
+          "title": "Vodafone data breach exposes banking details of some UK customers",
+          "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+          "key": "link:https://bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28/mise-a-jour-amendes-gouv-fermeture-prolongee",
+      "slug": "mise-a-jour-amendes-gouv-fermeture-prolongee",
+      "theme": "outage",
+      "title": "Mise à jour : Amendes.gouv.fr toujours fermé, délais de paiement inchangés",
+      "summary": "Le portail est fermé depuis le 24 décembre au soir, sans date de réouverture. Le ministère de l'Intérieur affirme qu'aucune donnée personnelle n'est concernée à ce stade et que les fichiers étaient chez un prestataire de télépaiement non nommé. Selon FrenchBreaches, plus de 1,1 million de dossiers contiennent un numéro de carte partiel et sa date d'expiration. Selon le parquet de Paris, l'ANSSI a confirmé la compromission et une enquête est ouverte. Aucun report d'échéance n'a été annoncé : le délai est de 45 jours, 60 en télépaiement par téléphone. Le ministère maintient le paiement par téléphone, chez un buraliste agréé ou par chèque.",
+      "why_it_matters": "Le risque principal est l'hameçonnage avec de vraies références d'amendes. Les SMS réclamant une amende se signalent au 33700. Cela montre aussi l'effet d'une compromission chez un prestataire de paiement sur un service public.",
+      "update_of": "2026-12-25/antai-amendes-gouv-fuite-revendiquee",
+      "what_is_new": "Le portail reste fermé trois jours après, sans report des délais. Le ministère nie que des données personnelles soient concernées, tandis que FrenchBreaches compte plus d'un million de dossiers avec numéro de carte partiel.",
+      "sources": [
+        {
+          "article_id": "c049",
+          "feed": "Frandroid (pannes)",
+          "title": "Amendes.gouv.fr toujours fermé trois jours après, mais les délais de paiement courent encore",
+          "url": "https://www.frandroid.com/culture-tech/securite-applications/3378143_amendes-gouv-fr-toujours-ferme-trois-jours-apres-mais-les-delais-de-paiement-courent-encore",
+          "key": "link:https://frandroid.com/culture-tech/securite-applications/3378143_amendes-gouv-fr-toujours-ferme-trois-jours-apres-mais-les-delais-de-paiement-courent-encore"
+        }
+      ]
+    }
+  ],
+  "episode_title": "Halo2Shell, ActiveMQ, Vim et compagnie : un lundi de failles",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Bonjour à toutes et à tous, on est le lundi 28 décembre 2026, et c'est La veille. Au programme aujourd'hui : beaucoup de failles, quelques fuites de données, et une plateforme qui s'est coupée d'elle-même.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Un lundi de reprise molle, et le digest, lui, n'a pas fait de pause. On commence par quoi ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Par HaloPSA, le plus chaud. Hier soir, le 27 décembre à 22 h 37 UTC, l'éditeur Halo a mis hors ligne toutes ses instances hébergées, par précaution.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Toutes ? Attends, c'est pas courant ça. Qu'est-ce qui s'est passé ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Un chercheur, Sean Bales, a publié sur GitHub une chaîne d'exploitation baptisée Halo2Shell, avec du code de démonstration. Selon Huntress, c'était vers 20 h 35 UTC. Ça part de l'endpoint /api/tickets, où une requête SQL non sûre permet, sans être connecté, de créer une application API avec les droits administrateur.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc sans authentification, tu te fabriques un admin. Et après ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les étapes suivantes écrivent des fichiers et exécutent du code via wkhtmltoimage. Bales dit avoir atteint SYSTEM sur HaloPSA 2.250.112. Pas de CVE attribué pour l'instant.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et côté éditeur, ils disent quoi ? Ils ont vu de l'exploitation ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon eux, leurs journaux de pare-feu ne montrent aucune compromission, et Huntress n'a rien observé chez ses partenaires. Mais le correctif a été laborieux : un premier était en déploiement à 22 h 06, un second endpoint vulnérable est apparu à 22 h 19, et l'éditeur a confirmé d'autres failles valides. Une bêta corrigée était prévue à 4 h UTC, sans heure de rétablissement.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Du coup les MSP qui sont sur le service hébergé sont complètement à l'arrêt. Et ces outils-là, souvent, ils contiennent des identifiants d'accès aux systèmes des clients, donc c'est pas anodin.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Et pour ceux qui auto-hébergent, il n'y avait pas de version corrigée à la dernière mise à jour. Considère ton serveur comme vulnérable. L'éditeur conseille deux règles WAF qui bloquent les POST vers /api/tickets et /api/kbarticle/vote, ou alors tu l'arrêtes. Et ils prévoient de désactiver l'accès anonyme, ce qui peut casser certains usages.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je couperais, ou au minimum je mettrais les règles tout de suite. Bon, restons dans le critique : ActiveMQ.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, la CVE 2026 tiret 149118. Exécution de code sans authentification sur ActiveMQ Classic, si un connecteur WS ou WSS est activé et accessible. Ça touche les versions 5.14.0 à 5.19.12, et 6.0.0 à 6.4.0. Corrigé en 5.19.13 et 6.4.1.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le WebSocket, c'est pas désactivé par défaut ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Si, dans la config standard. Mais les fichiers livrés avec la 5.19.6 et la 6.2.5 l'activaient sur le port 61614, sur toutes les interfaces. Et si tu as gardé ton fichier de configuration pendant les mises à jour, le connecteur peut être resté actif.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le numéro de version ne suffit pas. Faut regarder activemq.xml et voir si le port est exposé.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà. Une requête de connexion forgée fait charger au broker une configuration contrôlée par l'attaquant, avant toute vérification d'identité. Le code tourne avec les droits du processus du broker. Pas d'exploitation publique trouvée par The Hacker News, et ce n'est pas au KEV. Apache a aussi sorti 16 autres CVE ActiveMQ Classic et 11 avis pour des providers Airflow ce week-end.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Un week-end de Noël bien rempli chez Apache. Allez, Vim maintenant, parce que celle-là me concerne personnellement.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Moi aussi. CVE 2026 tiret 160591, score 8,5, corrigée dans le patch 9.2.1608. Toutes les versions antérieures de Vim en terminal sur Unix sont touchées. La version graphique, non.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et le principe ? Parce que modelinestrict est actif par défaut, il devait justement protéger.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les codes de touches du terminal n'étaient pas vérifiés par cette option. Un fichier piégé peut les redéfinir. Ensuite, la réponse du terminal à la requête de position du curseur, ou aux événements de focus, est lue comme des touches tapées, et ça lance une commande choisie par l'auteur du fichier.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc la réponse du terminal devient une saisie clavier. Et il suffit d'ouvrir le fichier ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, avec un terminal qui répond à cette requête. Et désactiver les modelines ne suffit pas : la même lacune existait dans le bac à sable, et un fichier tags piégé peut exécuter des commandes. Debian désactive les modelines dans son vimrc système, mais ça ne couvre pas la voie des tags.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ok. Mise à jour vers la 9.2.1611 ou plus, qui inclut les six correctifs du lot, ou le paquet de ta distrib. Et d'ici là, pas de fichiers louches dans Vim en terminal. Tu peux vérifier avec set modeline point d'interrogation, et pareil pour modelinestrict.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Petite anecdote : le signalement a été fait avec assistance d'IA, selon le projet. Aucune attaque signalée en tout cas.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Suite des failles, et celle-ci a un score de 10. sshpiper, avant la 1.6.4.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "La CVE 2026 tiret 160651, publiée par la NVD. Dans les plugins kubernetes et yaml, les fonctions TestPassword renvoient true quand aucun htpasswd ou authorized_keys n'est configuré.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu oublies de configurer, la porte est grande ouverte ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "À peu près. Un attaquant distant, avec un nom d'utilisateur correspondant, ouvre une session avec n'importe quel mot de passe. Il atteint ensuite les hôtes en amont ou les pods, avec les clés stockées, les secrets ou l'accès pods/exec. On n'a que le descriptif de la NVD, rien sur une exploitation. Passe à la 1.6.4 et vérifie chaque entrée.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dans le même registre Kubernetes, il y a Radar.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, la CVE 2026 tiret 160639, score 9,0, versions 1.4.4 avant la 1.21.5. Quelqu'un qui peut éditer des Secrets dépose un Secret Cluster API nommé cluster tiret kubeconfig, dont le plugin exec s'exécute sur le poste de l'opérateur quand il clique sur Connect.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc l'attaque vise le poste de l'admin, avec son kubeconfig et ses identifiants cloud. Un simple droit d'édition de Secrets, c'est pas énorme comme prérequis.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "D'où l'intérêt de revoir qui a ce droit chez toi, en plus de passer à la 1.21.5.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Dernière faille, Easypanel, jusqu'à la 2.32.0. Et là, exploit public.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "CVE 2026 tiret 160325, score 9,9. Quatre procédures tRPC liées à WordPress, activatePlugin, createUser, optionAdd et installPlugin, permettent une injection de commandes système via des arguments comme name, roles, display_name ou value. À distance. Le descriptif est tronqué dans la source, donc pas de version corrigée indiquée.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu l'utilises : tu limites l'accès réseau, et tu cherches une version supérieure à la 2.32.0. Avec un exploit public, je ne traînerais pas.",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On passe aux incidents. Mistral AI a écrit à ses clients concernés : un intrus inconnu a accédé à un nombre limité de sandboxes Vibe début novembre.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Quelles sandboxes ? Et qu'est-ce qu'il y avait dedans ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Seulement celles créées les 3 et 4 novembre et actives pendant l'attaque. Elles ont pu contenir du code issu de dépôts GitHub, des fichiers téléversés et l'historique des sessions. Mistral dit ne pas pouvoir confirmer ce qui a été copié. Ils affirment avoir contenu l'accès en quelques heures, révoqué des identifiants système volés et fermé les sandboxes.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et pas d'avis de sécurité, j'imagine. Ni date de découverte, ni mode d'intrusion, ni nombre de clients.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Exactement. Ils recommandent de révoquer et remplacer tout secret stocké là. Et petit piège : selon The Hacker News, les journaux Git de GitHub, conservés sept jours, ne couvrent plus ces dates. Les événements d'organisation restent dispo 180 jours.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tes équipes ont lancé du Vibe ces jours-là, tu listes les dépôts et secrets, tu renouvelles, tu contrôles la GitHub App Mistral. Un historique propre ne prouve pas que la copie locale n'a pas été lue.",
+      "style": "relaxed, serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Côté opérateurs, deux fuites. D'abord Rogers, au Canada. Intrusion détectée le 20 décembre dans un système interne de support des clients internet et télévision, résidentiels et pros, en Ontario, au Nouveau-Brunswick et à Terre-Neuve-et-Labrador.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qu'est-ce qui a pu fuiter ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Noms, adresses postales et e-mail, téléphones, numéros de compte Rogers. Selon l'opérateur, pas de données financières, ni mots de passe, ni dates de naissance. Des clients ont été prévenus le 26 décembre. On ne sait ni combien, ni comment, ni si des données ont été volées, et personne n'a revendiqué, selon SecurityWeek.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est la deuxième fuite publique de Rogers cette année. Ils ignorent si elle est liée à celle de mars. Le risque, c'est l'hameçonnage ciblé avec de vrais numéros de compte, et pour nous, le rappel que les outils de support, accessibles à plein d'agents, sont une cible classique.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Puis Vodafone UK. Accès non autorisé découvert le 22 décembre, systèmes mis hors ligne aussitôt. Moins de 25 000 clients britanniques touchés.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et là, c'est plus sensible, non ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon une notification partagée sur Reddit : e-mails et coordonnées, numéros de carte partiels, numéros de compte bancaire et sort codes, et des infos de compte dont les achats récents d'appareils. PIN, identifiants bancaires en ligne et mots de passe ne seraient pas concernés. Vodafone n'a détecté aucune activité suspecte depuis, a prévenu les clients et l'ICO, et les services de communication n'ont pas été affectés. On ne sait pas comment l'accès a eu lieu, ni si les données ont été exfiltrées.",
+      "style": "serious, calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Des détails de compte mêlés à de vrais achats, ça fait une très bonne base pour une arnaque crédible.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et pour finir, une suite. Tu te souviens de la fuite revendiquée autour d'Amendes.gouv.fr, vendredi ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, l'Antai. Alors, ça en est où ?",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le portail est toujours fermé depuis le 24 décembre au soir, sans date de réouverture. Le ministère de l'Intérieur affirme qu'aucune donnée personnelle n'est concernée à ce stade, et que les fichiers étaient chez un prestataire de télépaiement non nommé.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Mais de l'autre côté, FrenchBreaches parle de plus de 1,1 million de dossiers avec un numéro de carte partiel et sa date d'expiration.",
+      "style": "skeptical"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, et selon le parquet de Paris, l'ANSSI a confirmé la compromission, avec une enquête ouverte. Surtout, aucun report d'échéance n'a été annoncé : 45 jours, 60 en télépaiement par téléphone. Le ministère maintient le paiement par téléphone, chez un buraliste agréé ou par chèque.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et attention aux SMS qui réclament une amende, avec potentiellement de vraies références. On les signale au 33700.",
+      "style": "serious, relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà pour aujourd'hui. Mets à jour ce qui peut l'être, surtout Vim, ActiveMQ et sshpiper.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et coupe ton HaloPSA si tu l'auto-héberges. Bonne reprise à tous, et à demain.",
+      "style": "relaxed, warm"
+    }
+  ],
+  "episode": {
+    "title": "Halo2Shell, ActiveMQ, Vim et compagnie : un lundi de failles",
+    "release_tag": "ep-2026-12-28",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-28/veille-2026-12-28.mp3",
+    "bytes": 5497899,
+    "duration_s": 687,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 35795,
+      "out": 5828,
+      "cost_usd": 0.201456
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 7469,
+      "out": 6165,
+      "cost_usd": 0.09152199999999999
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 35614,
+      "out": 5424,
+      "cost_usd": 0.0098346
+    }
+  }
+}
