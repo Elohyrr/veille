@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lundi 28 décembre 2026 — La veille</title>
+<title>mardi 29 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,181 +18,190 @@
 <main>
 
 
-<h1>lundi 28 décembre 2026</h1>
-<p class="meta">10 sujets · lecture estimée : 8 min</p>
+<h1>mardi 29 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 9 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 11 min · Halo2Shell, ActiveMQ, Vim et compagnie : un lundi de failles</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-28/veille-2026-12-28.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-28/veille-2026-12-28.mp3" download>Télécharger le MP3</a> <span class="muted">(5,5 Mo)</span></p>
+<p><strong>Écouter</strong> · 13 min · mailcow, Galaxy, Cacti : la veille du 29 décembre</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-29/veille-2026-12-29.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-29/veille-2026-12-29.mp3" download>Télécharger le MP3</a> <span class="muted">(6,1 Mo)</span></p>
 </section>
 
-<p class="intro">Lundi chargé côté failles : ActiveMQ, HaloPSA, Vim et sshpiper demandent des mises à jour ou des mesures rapides. Côté incidents, Mistral Vibe, Rogers et Vodafone UK ressortent.</p>
+<p class="intro">Journée chargée côté auto-hébergement : mailcow/SOGo et Cacti exposés, Ansible Galaxy compromis, PaperCut patché. Springer Nature et l&#39;université d&#39;Arizona restent partiellement hors ligne.</p>
 
 <nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#openssh-10-7-ia-et-cryptographie-post-quantique">OpenSSH 10.7 : nombre record de correctifs, ECDSA P-384 par défaut, cap post-quantique</a></li>
+</ul>
+</section>
 <section class="toc-group t-outage">
 <h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
 <ul>
-<li><a href="#halopsa-halo2shell-plateforme-coupee">HaloPSA : Halo coupe toutes ses instances hébergées après la publication d&#39;un exploit sans authentification</a></li>
-<li><a href="#mise-a-jour-amendes-gouv-fermeture-prolongee">Mise à jour : Amendes.gouv.fr toujours fermé, délais de paiement inchangés</a></li>
+<li><a href="#mise-a-jour-blackboard-sso-restauration">Mise à jour : Blackboard confirme une intrusion via une configuration SSO, restauration en cours</a></li>
+<li><a href="#springer-nature-cyberattaque-plateformes-coupees">Springer Nature : plateformes Nature, Link et BioMed Central coupées après une cyberattaque</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
 <h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
 <ul>
-<li><a href="#activemq-rce-websocket-cve-2026-149118">Apache ActiveMQ Classic : CVE-2026-149118, RCE sans authentification si WebSocket est actif</a></li>
-<li><a href="#vim-modeline-cve-2026-160591">Vim : CVE-2026-160591, ouvrir un fichier piégé exécute des commandes malgré modelinestrict</a></li>
-<li><a href="#sshpiper-contournement-auth-cve-2026-160651">sshpiper avant 1.6.4 : CVE-2026-160651 (CVSS 10.0), connexion avec n&#39;importe quel mot de passe</a></li>
-<li><a href="#mistral-vibe-bacs-a-sable-intrusion">Mistral AI : intrusion dans des sandboxes Vibe début novembre, exposition de code et secrets non tranchée</a></li>
-<li><a href="#radar-kubeconfig-rce-cve-2026-160639">Radar : CVE-2026-160639 (CVSS 9.0), exécution de code via un kubeconfig piégé, corrigée en 1.21.5</a></li>
-<li><a href="#easypanel-injection-commandes-cve-2026-160325">Easypanel jusqu&#39;à 2.32.0 : CVE-2026-160325 (CVSS 9.9), injection de commandes, exploit public</a></li>
+<li><a href="#mailcow-sogo-lecture-fichiers">mailcow : faille SOGo exploitée, toutes les boîtes exposées, mise à jour 2026-12b requise</a></li>
+<li><a href="#ansible-galaxy-compromission">Ansible Galaxy compromis : code malveillant exécuté côté serveur, hors ligne depuis samedi</a></li>
+<li><a href="#cacti-bypass-nginx-admin">Cacti 1.2.0 à 1.2.31 : création d&#39;un admin sans login derrière nginx, pas de correctif</a></li>
+<li><a href="#mise-a-jour-papercut-correctifs-26-0-8">Mise à jour : PaperCut publie 26.0.8 et 25.0.15 contre des attaques enchaînant jusqu&#39;à 4 failles</a></li>
+<li><a href="#mise-a-jour-halopsa-exploitation-halo2shell">Mise à jour : HaloPSA, Halo2Shell exploitée sur des instances auto-hébergées non patchées</a></li>
+<li><a href="#mise-a-jour-sonicwall-sma1000-kev">Mise à jour : SonicWall SMA1000 CVE-2026-152654 ajoutée au catalogue KEV de la CISA</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">1</span></h2>
 <ul>
-<li><a href="#rogers-seconde-fuite-2026">Rogers : intrusion détectée le 20 décembre dans un système de support internet et télévision</a></li>
-<li><a href="#vodafone-uk-25000-clients">Vodafone UK : accès non autorisé du 22 décembre, moins de 25 000 clients, coordonnées bancaires</a></li>
+<li><a href="#cadastre-bercy-vol-de-donnees">Bercy : vol de données sur le service du plan cadastral, intrusion du 23 au 24 décembre</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="halopsa-halo2shell-plateforme-coupee" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>HaloPSA : Halo coupe toutes ses instances hébergées après la publication d&#39;un exploit sans authentification</h3>
+<article id="openssh-10-7-ia-et-cryptographie-post-quantique" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>OpenSSH 10.7 : nombre record de correctifs, ECDSA P-384 par défaut, cap post-quantique</h3>
 
-<p>Halo Service Solutions a mis hors ligne toutes ses instances HaloPSA hébergées le 27 décembre à 22 h 37 UTC, par précaution. Un chercheur, Sean Bales, a publié sur GitHub une chaîne d&#39;exploitation baptisée Halo2Shell, avec code de démonstration, vers 20 h 35 UTC selon Huntress. Aucun CVE n&#39;est attribué. La chaîne part de l&#39;endpoint /api/tickets, où une requête SQL non sûre permet, sans connexion, de créer une application API avec droits administrateur. Les étapes suivantes écrivent des fichiers et exécutent du code via wkhtmltoimage. Bales indique avoir atteint SYSTEM sur HaloPSA 2.250.112. Selon l&#39;éditeur, ses journaux de pare-feu ne montrent aucune compromission, et Huntress n&#39;a pas observé d&#39;exploitation chez ses partenaires. Un premier correctif était en déploiement à 22 h 06, un second endpoint vulnérable est apparu à 22 h 19, et l&#39;éditeur a confirmé d&#39;autres failles valides. Une version bêta corrigée était prévue à 4 h UTC, sans heure de rétablissement. L&#39;éditeur prévoit de désactiver l&#39;accès anonyme et les fonctions non authentifiées, ce qui peut affecter certains usages. Les instances auto-hébergées n&#39;avaient pas de version corrigée à la dernière mise à jour.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez HaloPSA, considérez le serveur comme vulnérable. L&#39;éditeur conseille deux règles WAF bloquant les POST vers /api/tickets et /api/kbarticle/vote, ou l&#39;arrêt du serveur. Les MSP clients du service hébergé subissent une indisponibilité totale. Ces outils stockent souvent des identifiants d&#39;accès aux systèmes clients.</p></div>
+<p>OpenSSH 10.7 est publiée avec ce que le projet décrit comme un nombre sans précédent de correctifs. Les mainteneurs disent avoir reçu beaucoup de rapports de sécurité issus de l&#39;IA, dont beaucoup sans impact réel, et prévoient des versions plus fréquentes plutôt que des lots. Selon The New Stack, ils ont commis plus de changements en dix semaines que sur toute l&#39;année 2025, avec l&#39;aide de l&#39;OSS Scanner d&#39;Anthropic, crédité dans les notes. Une use-after-free exploitable à distance est citée, côté client en multiplexage de session en mode -O proxy vers un serveur hostile. Hors les trois premières failles listées, les mainteneurs jugent l&#39;impact limité. La clé par défaut de ssh-keygen passe d&#39;Ed25519 à ECDSA sur NIST P-384, considérée comme intermédiaire. ES384 est ajouté pour les clés FIDO/U2F, ainsi que des signatures composites. Le projet veut accélérer le passage au post-quantique et la dépréciation des algorithmes classiques.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour vos clients et serveurs OpenSSH, surtout si vous utilisez le multiplexage. Attention : les nouvelles clés générées seront en ECDSA P-384, ce qui peut compter pour vos politiques de clés. Attendez-vous à des versions OpenSSH plus rapprochées.</p></div>
 <details class="sources">
-<summary>Sources (1)</summary>
+<summary>Sources (3)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" rel="noopener nofollow">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://lwn.net/Articles/1116736/" rel="noopener nofollow">OpenSSH 10.7 released</a> <span class="feed">LWN</span></li>
+<li><a href="https://www.phoronix.com/news/OpenSSH-10.7-Released" rel="noopener nofollow">OpenSSH 10.7 Released, More Frequent Releases Expected Due To AI Security Reports</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://thenewstack.io/openssh-ai-vulnerability-scanner/" rel="noopener nofollow">OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI</a> <span class="feed">The New Stack</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-amendes-gouv-fermeture-prolongee" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Amendes.gouv.fr toujours fermé, délais de paiement inchangés</h3>
-<p class="update"><a href="jours/2026-12-25/#antai-amendes-gouv-fuite-revendiquee">Mise à jour du 25 décembre</a> : Le portail reste fermé trois jours après, sans report des délais. Le ministère nie que des données personnelles soient concernées, tandis que FrenchBreaches compte plus d&#39;un million de dossiers avec numéro de carte partiel.</p>
-<p>Le portail est fermé depuis le 24 décembre au soir, sans date de réouverture. Le ministère de l&#39;Intérieur affirme qu&#39;aucune donnée personnelle n&#39;est concernée à ce stade et que les fichiers étaient chez un prestataire de télépaiement non nommé. Selon FrenchBreaches, plus de 1,1 million de dossiers contiennent un numéro de carte partiel et sa date d&#39;expiration. Selon le parquet de Paris, l&#39;ANSSI a confirmé la compromission et une enquête est ouverte. Aucun report d&#39;échéance n&#39;a été annoncé : le délai est de 45 jours, 60 en télépaiement par téléphone. Le ministère maintient le paiement par téléphone, chez un buraliste agréé ou par chèque.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le risque principal est l&#39;hameçonnage avec de vraies références d&#39;amendes. Les SMS réclamant une amende se signalent au 33700. Cela montre aussi l&#39;effet d&#39;une compromission chez un prestataire de paiement sur un service public.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://www.frandroid.com/culture-tech/securite-applications/3378143_amendes-gouv-fr-toujours-ferme-trois-jours-apres-mais-les-delais-de-paiement-courent-encore" rel="noopener nofollow">Amendes.gouv.fr toujours fermé trois jours après, mais les délais de paiement courent encore</a> <span class="feed">Frandroid (pannes)</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="activemq-rce-websocket-cve-2026-149118" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Apache ActiveMQ Classic : CVE-2026-149118, RCE sans authentification si WebSocket est actif</h3>
-
-<p>Apache a divulgué CVE-2026-149118, une faille critique d&#39;ActiveMQ Classic permettant d&#39;exécuter du code sans authentification sur tout broker dont un connecteur WS ou WSS est activé et accessible. Elle touche les versions 5.14.0 à 5.19.12 et 6.0.0 à 6.4.0 ; les versions corrigées sont 5.19.13 et 6.4.1. Une requête de connexion forgée fait charger au broker une configuration contrôlée par l&#39;attaquant, avant toute vérification d&#39;identité. Le code s&#39;exécute avec les droits du processus du broker. Le transport WebSocket est désactivé par défaut dans la configuration standard, mais les fichiers livrés avec 5.19.6 et 6.2.5 l&#39;activaient sur le port 61614, sur toutes les interfaces. Un fichier de configuration conservé lors de mises à jour peut donc garder le connecteur actif. L&#39;avis ne propose pas de contournement, mais désactiver ou restreindre le connecteur ferme la voie d&#39;attaque. The Hacker News n&#39;a trouvé aucune exploitation publique, et la faille n&#39;est pas au KEV. Apache a aussi publié 16 autres CVE ActiveMQ Classic et 11 avis pour des providers Airflow ce week-end.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour vers 5.19.13 ou 6.4.1. En attendant, vérifiez la configuration effective (activemq.xml) et l&#39;exposition du port du connecteur : le numéro de version ne suffit pas pour savoir si un broker est attaquable.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" rel="noopener nofollow">Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="vim-modeline-cve-2026-160591" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Vim : CVE-2026-160591, ouvrir un fichier piégé exécute des commandes malgré modelinestrict</h3>
-
-<p>Le projet Vim a corrigé CVE-2026-160591 (CVSS 8.5) dans le patch 9.2.1608. Toutes les versions antérieures de Vim en terminal sur système Unix sont touchées ; la version graphique ne l&#39;est pas. Les codes de touches du terminal n&#39;étaient pas vérifiés par l&#39;option modelinestrict, active par défaut. Un fichier piégé peut les redéfinir : la réponse du terminal à la requête de position du curseur, ou aux événements de focus, est alors lue comme des touches tapées et lance une commande choisie par l&#39;auteur du fichier. Il faut un terminal qui répond à cette requête et une victime qui ouvre simplement le fichier. Désactiver les modelines ne suffit pas : la même lacune existait dans le bac à sable, et un fichier tags piégé peut exécuter des commandes. Debian désactive les modelines dans son vimrc système, mais cela ne couvre pas la voie des tags. Le patch 9.2.1611 inclut les six correctifs du lot. Aucune attaque n&#39;est signalée. Le signalement a été fait avec assistance d&#39;IA, selon le projet.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour Vim (9.2.1611 ou plus, ou le paquet de votre distribution qui reprend les CVE) sur postes et serveurs où vous ouvrez des fichiers extérieurs. En attendant, évitez d&#39;ouvrir des fichiers ou fichiers tags non fiables dans Vim en terminal. Vérifiez :set modeline? modelinestrict?.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" rel="noopener nofollow">Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="sshpiper-contournement-auth-cve-2026-160651" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>sshpiper avant 1.6.4 : CVE-2026-160651 (CVSS 10.0), connexion avec n&#39;importe quel mot de passe</h3>
-
-<p>La NVD publie CVE-2026-160651, notée 10.0, pour sshpiper avant la version 1.6.4. Dans les plugins kubernetes et yaml, les fonctions TestPassword() renvoient true lorsqu&#39;aucun htpasswd ou authorized_keys n&#39;est configuré. Un attaquant distant non authentifié qui se connecte avec un nom d&#39;utilisateur correspondant peut ouvrir une session avec n&#39;importe quel mot de passe. Il atteint alors les hôtes en amont ou les pods, en utilisant les clés stockées, les secrets ou l&#39;accès pods/exec. Le descriptif de la NVD est le seul élément disponible ici ; il n&#39;indique ni exploitation ni détail supplémentaire.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez sshpiper comme proxy SSH avec le plugin kubernetes ou yaml, passez à la 1.6.4 et vérifiez que chaque entrée a bien un htpasswd ou des authorized_keys. Le risque est un accès direct à des pods ou hôtes en amont.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160651" rel="noopener nofollow">CVE-2026-160651 (CVSS 10.0) — sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whos…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="mistral-vibe-bacs-a-sable-intrusion" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mistral AI : intrusion dans des sandboxes Vibe début novembre, exposition de code et secrets non tranchée</h3>
-
-<p>Mistral AI a écrit à ses clients concernés qu&#39;un intrus inconnu a accédé à un nombre limité de sandboxes Vibe début novembre. Seules les sandboxes créées les 3 et 4 novembre et actives pendant l&#39;attaque ont pu être atteintes ; rien de ce qui a été partagé après le 4 novembre n&#39;est touché. Elles ont pu contenir du code issu de dépôts GitHub, des fichiers téléversés et l&#39;historique des sessions. L&#39;entreprise dit ne pas pouvoir confirmer ce qui a été copié. Elle affirme avoir contenu l&#39;accès en quelques heures, révoqué des identifiants système volés et fermé les sandboxes concernées. Elle recommande de révoquer et remplacer tout secret qui y aurait été stocké. Elle n&#39;a publié aucun avis de sécurité, ni précisé la date de découverte, le mode d&#39;intrusion ou le nombre de clients. Selon The Hacker News, les journaux Git de GitHub, conservés sept jours, ne couvrent plus ces dates ; les événements d&#39;organisation restent disponibles 180 jours.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos équipes ont lancé des tâches Vibe les 3 et 4 novembre, listez les dépôts et secrets concernés, renouvelez-les chez le service émetteur et contrôlez les accès de la GitHub App Mistral. Un historique GitHub propre ne prouve pas que la copie locale n&#39;a pas été lue.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" rel="noopener nofollow">Intruder Breached Mistral AI&#39;s Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="radar-kubeconfig-rce-cve-2026-160639" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Radar : CVE-2026-160639 (CVSS 9.0), exécution de code via un kubeconfig piégé, corrigée en 1.21.5</h3>
-
-<p>La NVD publie CVE-2026-160639 (CVSS 9.0) pour Radar, versions 1.4.4 avant 1.21.5. Un utilisateur capable d&#39;éditer des Secrets peut exécuter des commandes via des plugins exec de kubeconfig non fiables, dans handleCAPIClusterConnect(). L&#39;attaquant dépose un Secret Cluster API nommé &lt;cluster&gt;-kubeconfig dont le plugin exec s&#39;exécute sur le poste de l&#39;opérateur lorsqu&#39;il clique sur Connect. Le kubeconfig et les identifiants cloud de l&#39;opérateur sont alors exposés. Seul un court descriptif de la NVD est disponible.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez Radar pour piloter des clusters, passez à la 1.21.5. Le risque touche le poste de l&#39;opérateur et ses identifiants cloud, à partir d&#39;un simple droit d&#39;édition de Secrets : revoyez aussi qui détient ce droit dans vos clusters.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160639" rel="noopener nofollow">CVE-2026-160639 (CVSS 9.0) — Radar 1.4.4 before 1.21.5 contains a remote code execution vulnerability that allows users who can edit Secret…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="easypanel-injection-commandes-cve-2026-160325" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Easypanel jusqu&#39;à 2.32.0 : CVE-2026-160325 (CVSS 9.9), injection de commandes, exploit public</h3>
-
-<p>La NVD publie CVE-2026-160325 (CVSS 9.9) pour Easypanel jusqu&#39;à la version 2.32.0. Les procédures tRPC services.wordpress.activatePlugin, createUser, optionAdd et installPlugin permettent une injection de commandes système via les arguments name, roles, display_name ou value. L&#39;attaque est possible à distance et l&#39;exploit est décrit comme public. Le descriptif, tronqué dans notre source, ne donne pas de version corrigée.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Easypanel est un panneau d&#39;auto-hébergement : si vous l&#39;utilisez, limitez son accès réseau et cherchez une version supérieure à 2.32.0. Un exploit public augmente le risque.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160325" rel="noopener nofollow">CVE-2026-160325 (CVSS 9.9) — A vulnerability was identified in Easypanel up to 2.32.0. This issue affects the function services.wordpress.a…</a> <span class="feed">NVD critiques</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="rogers-seconde-fuite-2026" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Rogers : intrusion détectée le 20 décembre dans un système de support internet et télévision</h3>
-
-<p>Rogers Communications a détecté le 20 décembre une intrusion dans un système interne utilisé pour le support des clients internet et télévision, résidentiels et professionnels, en Ontario, au Nouveau-Brunswick et à Terre-Neuve-et-Labrador. Peuvent être exposés : noms, adresses postales et e-mail, téléphones et numéros de compte Rogers. Selon l&#39;opérateur, ni données financières, ni mots de passe, ni dates de naissance. Des clients ont été prévenus le 26 décembre. Rogers a sécurisé la plateforme et alerté les forces de l&#39;ordre. Il n&#39;a indiqué ni le nombre de clients touchés, ni le mode d&#39;accès, ni si des données ont été volées. Aucun groupe n&#39;a revendiqué l&#39;attaque, selon SecurityWeek. C&#39;est la deuxième fuite publique de Rogers en 2026 ; l&#39;opérateur ignore si elle est liée à celle de mars.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour les clients concernés, le risque principal est l&#39;hameçonnage ciblé avec des numéros de compte réels. Pour les équipes sécurité, c&#39;est un rappel : les outils internes de support, accessibles à de nombreux agents, restent une cible fréquente.</p></div>
+<article id="mise-a-jour-blackboard-sso-restauration" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Blackboard confirme une intrusion via une configuration SSO, restauration en cours</h3>
+<p class="update"><a href="jours/2026-12-27/#blackboard-panne-mondiale">Mise à jour du 27 décembre</a> : Blackboard confirme une intrusion liée au SSO, une compromission limitée à certains établissements, et la restauration a commencé le 27 décembre.</p>
+<p>Blackboard confirme que la coupure mondiale de son LMS, lancée le 26 décembre à 2 h 30 EST, fait suite à un accès non autorisé lié à un problème de configuration SSO. Un nombre limité d&#39;établissements ont vu leurs données compromises et ont été prévenus. Blackboard a renouvelé les identifiants compromis, renforcé la connexion et la surveillance. La restauration a commencé le 27 décembre à 18 h 30 ET, avec un retour complet attendu sous 24 à 36 heures. Certains clients doivent modifier leur configuration d&#39;authentification. L&#39;éditeur recommande d&#39;imposer le MFA et de vérifier que les fournisseurs d&#39;identité signent les réponses et les assertions SAML. Le nombre d&#39;établissements touchés et la nature des données ne sont pas précisés. Boston University, Syracuse, KU Leuven et l&#39;université d&#39;Anvers ont été affectées. Aucun groupe n&#39;a revendiqué.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre établissement ou vos clients utilisent Blackboard en SSO, vérifiez la signature SAML des réponses et assertions et imposez le MFA. Plus largement, une mauvaise configuration SSO côté SaaS peut ouvrir des environnements de plusieurs clients à la fois.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" rel="noopener nofollow">Rogers warns of data breach impacting internet and TV customers</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/" rel="noopener nofollow">Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/" rel="noopener nofollow">Blackboard confirms security breach behind global LMS outage</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" rel="noopener nofollow">Blackboard Breach Triggers Global Learning Platform Outage</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="vodafone-uk-25000-clients" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Vodafone UK : accès non autorisé du 22 décembre, moins de 25 000 clients, coordonnées bancaires</h3>
+<article id="springer-nature-cyberattaque-plateformes-coupees" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Springer Nature : plateformes Nature, Link et BioMed Central coupées après une cyberattaque</h3>
 
-<p>Vodafone confirme avoir découvert le 22 décembre un accès non autorisé à ses systèmes, aussitôt mis hors ligne. Moins de 25 000 clients britanniques sont touchés. Selon une notification partagée sur Reddit, les données concernées sont les e-mails et coordonnées, des numéros de carte partiels, numéros de compte bancaire et sort codes, et des informations de compte dont les achats récents d&#39;appareils. Les PIN, identifiants bancaires en ligne et mots de passe ne seraient pas concernés. Vodafone indique n&#39;avoir détecté aucune activité suspecte depuis, avoir prévenu les clients et l&#39;ICO, et que les services de communication n&#39;ont pas été affectés. L&#39;opérateur n&#39;a pas précisé comment l&#39;accès a eu lieu ni si les données ont été exfiltrées.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les clients concernés s&#39;exposent à la fraude bancaire et à l&#39;hameçonnage mêlant détails de compte et achats réels. À surveiller, sans action technique pour la plupart des lecteurs, sauf si vous gérez des abonnements Vodafone UK pour votre organisation.</p></div>
+<p>Springer Nature a détecté un incident de cybersécurité le 24 décembre et a coupé par précaution plusieurs systèmes et plateformes. Nature, Springer Nature Link, BioMed Central et SNAPP, la plateforme de traitement des articles, sont concernés. Les visiteurs voient des erreurs 503, ou un message indiquant que le « backend is unhealthy ». Les chercheurs ne peuvent plus soumettre ni relire d&#39;articles. L&#39;éditeur affirme que les données clients et les dossiers de recherche ne semblent pas touchés. Il ne dit pas si ses systèmes ont été accédés ni si des données ont été volées, et n&#39;attribue pas l&#39;attaque. Il annonce un retour progressif à partir de la semaine prochaine, sans calendrier précis. Aucun groupe n&#39;a revendiqué, et le groupe n&#39;a pas répondu sur une éventuelle demande de rançon.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos équipes dépendent de ces plateformes pour publier ou relire, prévoyez un délai. L&#39;épisode s&#39;ajoute aux attaques sur le secteur de l&#39;enseignement et de la recherche en fin d&#39;année, dont l&#39;université d&#39;Arizona.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/" rel="noopener nofollow">Academic publishing giant Springer Nature hit by cyberattack</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://therecord.media/cyberattack-disrupts-access-to-science-journals" rel="noopener nofollow">Cyberattack disrupts access to hundreds of scientific journals</a> <span class="feed">The Record</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mailcow-sogo-lecture-fichiers" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>mailcow : faille SOGo exploitée, toutes les boîtes exposées, mise à jour 2026-12b requise</h3>
+
+<p>Le projet mailcow avertit que des attaquants exploitent une faille de SOGo, le webmail activé par défaut. Elle permet de lire sans authentification des fichiers du conteneur SOGo, ce qui peut donner accès à toutes les boîtes du serveur, car SOGo dispose d&#39;un identifiant maître interne pour Dovecot. Seule la version mailcow 2026-12b, publiée le 28 décembre, contient le correctif. Les versions 2026-12 et 2026-12a ne l&#39;ont pas, et le numéro SOGo 5.12.14 est identique : la différence est dans les images sogo (5.12.14-2) et dovecot (2.3.21.1-7). Contournements possibles : SKIP_SOGO=y, qui coupe webmail, CalDAV, CardDAV et ActiveSync, ou trois règles nginx fournies dans les notes de version. Un DOVECOT_MASTER_PASS défini à la main doit être changé après la mise à jour. Alinto, mainteneur de SOGo, n&#39;a publié aucune version avec ces correctifs. La faille n&#39;a pas de CVE. Le projet ne donne ni nombre de serveurs touchés, ni indicateurs de compromission.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez mailcow, lancez ./update.sh dès maintenant vers 2026-12b, même si vous êtes en 2026-12a. Changez le mot de passe maître Dovecot s&#39;il est défini manuellement. Les serveurs SOGo hors mailcow n&#39;ont pas de version corrigée : appliquez des règles de filtrage en amont.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/" rel="noopener nofollow">Vodafone data breach exposes banking details of some UK customers</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html" rel="noopener nofollow">mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="ansible-galaxy-compromission" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Ansible Galaxy compromis : code malveillant exécuté côté serveur, hors ligne depuis samedi</h3>
+
+<p>Selon StepSecurity, des attaquants ont compromis Ansible Galaxy, le registre public de collections Ansible. Ils ont envoyé des collections conçues pour s&#39;exécuter sur les serveurs de Galaxy et voler des identifiants. La dernière interroge la base pour récupérer les jetons OAuth GitHub des utilisateurs. Rien ne prouve à ce jour qu&#39;un jeton ait été pris ou utilisé. L&#39;attaque date du 7 décembre : 14 collections ont été déposées depuis un même espace de noms en onze minutes. Le worker d&#39;import exécute ansible-doc, activé par défaut. Lava Security a découvert l&#39;incident samedi et prévenu Red Hat. L&#39;équipe communautaire a mis Galaxy hors ligne, renouvelé des identifiants et clos toutes les sessions. Le site était toujours hors ligne aujourd&#39;hui. Red Hat a désactivé le réglage dans son code dimanche, sans publier de cause racine. Les chercheurs ont récupéré 1 026 versions de collections publiées entre le 7 décembre et l&#39;arrêt.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Révoquez l&#39;accès « Ansible Galaxy » dans vos applications OAuth GitHub et changez vos jetons de publication. Listez ce que vos CI ont téléchargé depuis le 7 décembre, sans purger caches ni miroirs. Pour galaxy_ng ou Private Automation Hub, mettez run_ansible_doc = False dans galaxy-importer.cfg.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" rel="noopener nofollow">Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="cacti-bypass-nginx-admin" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Cacti 1.2.0 à 1.2.31 : création d&#39;un admin sans login derrière nginx, pas de correctif</h3>
+
+<p>Un avis publié sur GitHub décrit une faille critique de Cacti, notée 9.8 (8.1 si la configuration compte comme obstacle). Elle permet de créer un compte administrateur permanent sans authentification. Elle touche les versions 1.2.0 à 1.2.31, sans version corrigée, et un code d&#39;exploitation est public. Le contournement ne fonctionne que si nginx transmet les requêtes à PHP-FPM sans vérifier que le fichier existe : une requête vers /cacti/user_admin.php/logout.php/ exécute user_admin.php alors que Cacti croit servir logout.php. Le chercheur musicurgy l&#39;a reproduit sur Cacti 1.2.31 avec Rocky Linux 9 et avec la configuration PHP de CentOS Stream. Trois configurations bloquaient l&#39;attaque : nginx avec contrôle du fichier, cgi.fix_pathinfo=0, et le paquet EPEL 1.2.30-2.el9. La même technique révélerait la chaîne SNMP d&#39;un équipement. Aucune attaque confirmée n&#39;est connue, et il n&#39;y a pas encore de CVE.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exposez Cacti derrière nginx, limitez l&#39;accès réseau et ajoutez dans chaque location PHP : if (!-f $document_root$fastcgi_script_name) { return 404; }. Vérifiez aussi les sites par défaut. Contrôlez la liste des comptes et changez les chaînes SNMP potentiellement vues.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" rel="noopener nofollow">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-papercut-correctifs-26-0-8" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : PaperCut publie 26.0.8 et 25.0.15 contre des attaques enchaînant jusqu&#39;à 4 failles</h3>
+<p class="update"><a href="jours/2026-12-25/#papercut-zero-days-exploites">Mise à jour du 25 décembre</a> : Les correctifs sont disponibles (26.0.8 et 25.0.15), avec sept CVE dont deux critiques, et l&#39;éditeur précise que les attaques enchaînent jusqu&#39;à quatre failles.</p>
+<p>PaperCut a publié les versions 26.0.8 et 25.0.15 pour NG et MF, qui corrigent sept vulnérabilités dont deux critiques notées 9.2 (CVSS 4.0, selon l&#39;éditeur). CVE-2026-160619 est une désérialisation Java dans les intégrations d&#39;appareils MF, exploitable sans authentification. CVE-2026-160620 est une élévation de privilèges par normalisation du nom d&#39;utilisateur. L&#39;éditeur connaît un petit nombre d&#39;attaques ciblées enchaînant jusqu&#39;à quatre failles, sans savoir quelle combinaison a servi. Tous les NG et MF sous Windows, Linux et macOS sont concernés. Les branches 24.x et antérieures n&#39;ont pas de correctif : il faut passer en 26.0.8. Sous Linux et macOS, 25.0.15 n&#39;inclut pas les correctifs Print Provider du bulletin du 10 décembre, d&#39;où la préférence pour 26.0.8. Les Release Stations sur machines séparées cessent de se connecter si le durcissement du 10 décembre n&#39;a pas été fait.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour, puis cherchez des traces de compromission, y compris sur les serveurs déjà mis à jour ou non exposés. L&#39;éditeur conseille, en cas de doute, de reconstruire complètement le serveur d&#39;application et de restaurer une sauvegarde saine. Bloquez l&#39;accès entrant depuis Internet, reverse proxies compris, tant que ce n&#39;est pas fait.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" rel="noopener nofollow">PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-halopsa-exploitation-halo2shell" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : HaloPSA, Halo2Shell exploitée sur des instances auto-hébergées non patchées</h3>
+<p class="update"><a href="jours/2026-12-28/#halopsa-halo2shell-plateforme-coupee">Mise à jour du 28 décembre</a> : Halo observe une exploitation sur des instances auto-hébergées non patchées, publie des indicateurs de compromission, et la faille reçoit CVE-2026-160777 (CVSS 9.8).</p>
+<p>Halo confirme une exploitation limitée de Halo2Shell, faille sans CVE, sur des instances HaloPSA auto-hébergées non corrigées. Les instances hébergées sont toutes patchées et remises en ligne, sans signe de compromission. Selon Huntress, au moins une organisation a été touchée au 28 décembre. L&#39;exploit public permet de créer une clé API administrateur, de réinitialiser le mot de passe admin et d&#39;exécuter des programmes sur le serveur Windows. La NVD publie aussi CVE-2026-160777 (CVSS 9.8) : contournement d&#39;authentification sur /api/Tickets, avec exécution de SQL arbitraire. Halo recommande les versions 2.250.115 (stable) et 2.264.9 (bêta) et publie des indicateurs : User-Agent « Halo2Shell », chemins /Attachments/SentItems/, cmd.exe ou powershell.exe lancés par w3wp.exe, connexion sortante vers le port 4444. Halo précise que le correctif ne supprime pas un attaquant déjà entré.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez HaloPSA, mettez à jour, mais vérifiez aussi les indicateurs, même si le correctif est déjà appliqué. Avant la mise à jour, conservez les logs et sauvegardez la base. Retirez le rôle sysadmin du compte SQL de Halo et désactivez xp_cmdshell.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" rel="noopener nofollow">Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777" rel="noopener nofollow">CVE-2026-160777 (CVSS 9.8) — HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability …</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-sonicwall-sma1000-kev" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : SonicWall SMA1000 CVE-2026-152654 ajoutée au catalogue KEV de la CISA</h3>
+<p class="update"><a href="jours/2026-12-19/#sonicwall-sma1000-cve-2026-152654">Mise à jour du 19 décembre</a> : La CISA confirme l&#39;exploitation active en ajoutant la faille au catalogue KEV.</p>
+<p>La CISA a ajouté CVE-2026-152654 à son catalogue des vulnérabilités exploitées. Il s&#39;agit d&#39;un contournement d&#39;authentification dans l&#39;API REST de la console de gestion des appliances SonicWall SMA1000. Un attaquant distant non authentifié ayant accès à l&#39;interface de gestion peut lire la configuration de l&#39;appliance et modifier des paramètres de sécurité. Si SSH est joignable, la prise de contrôle du système sous-jacent est possible. Le correctif avait été publié par SonicWall le 17 décembre. Nous n&#39;avons ici qu&#39;un court descriptif du catalogue.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>L&#39;exploitation est désormais confirmée par la CISA. Si vous avez des SMA1000 (6210, 7210, 8200v), appliquez le correctif du 17 décembre et assurez-vous que l&#39;interface de gestion n&#39;est pas joignable depuis Internet. Limitez aussi l&#39;accès SSH.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" rel="noopener nofollow">CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability</a> <span class="feed">CISA KEV</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="cadastre-bercy-vol-de-donnees" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Bercy : vol de données sur le service du plan cadastral, intrusion du 23 au 24 décembre</h3>
+
+<p>Le ministère de l&#39;Économie a révélé le 28 décembre une attaque survenue dans la nuit du 23 au 24 décembre contre le service de consultation du plan cadastral de la DGFiP. L&#39;accès au portail a été interrompu le 24 en début d&#39;après-midi, et cadastre.gouv.fr est toujours en maintenance. Les données compromises concernent les comptes utilisateurs du cadastre en ligne et la documentation cadastrale : parcelles, locaux, propriétaires. Une plainte doit être déposée et l&#39;Anssi a été informée. Les espaces particuliers et professionnels d&#39;impots.gouv.fr ne sont pas concernés. Selon Next, la direction générale du Trésor avait été visée le 12 décembre et la CNIL avait sanctionné la DGFiP pour des manquements liés aux vols de l&#39;été.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les personnes ayant un compte cadastre ou propriétaires de biens peuvent être ciblées par du hameçonnage crédible, car les pirates disposent d&#39;informations personnelles. Méfiez-vous des messages ou appels se réclamant des impôts.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/" rel="noopener nofollow">☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral</a> <span class="feed">Next</span></li>
 </ul>
 </details>
 
@@ -201,68 +210,76 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Bonjour à toutes et à tous, on est le lundi 28 décembre 2026, et c&#39;est La veille. Au programme aujourd&#39;hui : beaucoup de failles, quelques fuites de données, et une plateforme qui s&#39;est coupée d&#39;elle-même.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Un lundi de reprise molle, et le digest, lui, n&#39;a pas fait de pause. On commence par quoi ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Par HaloPSA, le plus chaud. Hier soir, le 27 décembre à 22 h 37 UTC, l&#39;éditeur Halo a mis hors ligne toutes ses instances hébergées, par précaution.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Toutes ? Attends, c&#39;est pas courant ça. Qu&#39;est-ce qui s&#39;est passé ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Un chercheur, Sean Bales, a publié sur GitHub une chaîne d&#39;exploitation baptisée Halo2Shell, avec du code de démonstration. Selon Huntress, c&#39;était vers 20 h 35 UTC. Ça part de l&#39;endpoint /api/tickets, où une requête SQL non sûre permet, sans être connecté, de créer une application API avec les droits administrateur.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Donc sans authentification, tu te fabriques un admin. Et après ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Les étapes suivantes écrivent des fichiers et exécutent du code via wkhtmltoimage. Bales dit avoir atteint SYSTEM sur HaloPSA 2.250.112. Pas de CVE attribué pour l&#39;instant.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et côté éditeur, ils disent quoi ? Ils ont vu de l&#39;exploitation ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Selon eux, leurs journaux de pare-feu ne montrent aucune compromission, et Huntress n&#39;a rien observé chez ses partenaires. Mais le correctif a été laborieux : un premier était en déploiement à 22 h 06, un second endpoint vulnérable est apparu à 22 h 19, et l&#39;éditeur a confirmé d&#39;autres failles valides. Une bêta corrigée était prévue à 4 h UTC, sans heure de rétablissement.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Du coup les MSP qui sont sur le service hébergé sont complètement à l&#39;arrêt. Et ces outils-là, souvent, ils contiennent des identifiants d&#39;accès aux systèmes des clients, donc c&#39;est pas anodin.</p>
-<p><strong>Camille</strong> <em>(serious, calm)</em> : Exactement. Et pour ceux qui auto-hébergent, il n&#39;y avait pas de version corrigée à la dernière mise à jour. Considère ton serveur comme vulnérable. L&#39;éditeur conseille deux règles WAF qui bloquent les POST vers /api/tickets et /api/kbarticle/vote, ou alors tu l&#39;arrêtes. Et ils prévoient de désactiver l&#39;accès anonyme, ce qui peut casser certains usages.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Perso, je couperais, ou au minimum je mettrais les règles tout de suite. Bon, restons dans le critique : ActiveMQ.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, la CVE 2026 tiret 149118. Exécution de code sans authentification sur ActiveMQ Classic, si un connecteur WS ou WSS est activé et accessible. Ça touche les versions 5.14.0 à 5.19.12, et 6.0.0 à 6.4.0. Corrigé en 5.19.13 et 6.4.1.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Le WebSocket, c&#39;est pas désactivé par défaut ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Si, dans la config standard. Mais les fichiers livrés avec la 5.19.6 et la 6.2.5 l&#39;activaient sur le port 61614, sur toutes les interfaces. Et si tu as gardé ton fichier de configuration pendant les mises à jour, le connecteur peut être resté actif.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Donc le numéro de version ne suffit pas. Faut regarder activemq.xml et voir si le port est exposé.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Voilà. Une requête de connexion forgée fait charger au broker une configuration contrôlée par l&#39;attaquant, avant toute vérification d&#39;identité. Le code tourne avec les droits du processus du broker. Pas d&#39;exploitation publique trouvée par The Hacker News, et ce n&#39;est pas au KEV. Apache a aussi sorti 16 autres CVE ActiveMQ Classic et 11 avis pour des providers Airflow ce week-end.</p>
-<p><strong>Max</strong> <em>(amused)</em> : Un week-end de Noël bien rempli chez Apache. Allez, Vim maintenant, parce que celle-là me concerne personnellement.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Moi aussi. CVE 2026 tiret 160591, score 8,5, corrigée dans le patch 9.2.1608. Toutes les versions antérieures de Vim en terminal sur Unix sont touchées. La version graphique, non.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et le principe ? Parce que modelinestrict est actif par défaut, il devait justement protéger.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Les codes de touches du terminal n&#39;étaient pas vérifiés par cette option. Un fichier piégé peut les redéfinir. Ensuite, la réponse du terminal à la requête de position du curseur, ou aux événements de focus, est lue comme des touches tapées, et ça lance une commande choisie par l&#39;auteur du fichier.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Donc la réponse du terminal devient une saisie clavier. Et il suffit d&#39;ouvrir le fichier ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui, avec un terminal qui répond à cette requête. Et désactiver les modelines ne suffit pas : la même lacune existait dans le bac à sable, et un fichier tags piégé peut exécuter des commandes. Debian désactive les modelines dans son vimrc système, mais ça ne couvre pas la voie des tags.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Ok. Mise à jour vers la 9.2.1611 ou plus, qui inclut les six correctifs du lot, ou le paquet de ta distrib. Et d&#39;ici là, pas de fichiers louches dans Vim en terminal. Tu peux vérifier avec set modeline point d&#39;interrogation, et pareil pour modelinestrict.</p>
-<p><strong>Camille</strong> <em>(amused)</em> : Petite anecdote : le signalement a été fait avec assistance d&#39;IA, selon le projet. Aucune attaque signalée en tout cas.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Suite des failles, et celle-ci a un score de 10. sshpiper, avant la 1.6.4.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : La CVE 2026 tiret 160651, publiée par la NVD. Dans les plugins kubernetes et yaml, les fonctions TestPassword renvoient true quand aucun htpasswd ou authorized_keys n&#39;est configuré.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Donc si tu oublies de configurer, la porte est grande ouverte ?</p>
-<p><strong>Camille</strong> <em>(calm)</em> : À peu près. Un attaquant distant, avec un nom d&#39;utilisateur correspondant, ouvre une session avec n&#39;importe quel mot de passe. Il atteint ensuite les hôtes en amont ou les pods, avec les clés stockées, les secrets ou l&#39;accès pods/exec. On n&#39;a que le descriptif de la NVD, rien sur une exploitation. Passe à la 1.6.4 et vérifie chaque entrée.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Dans le même registre Kubernetes, il y a Radar.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Oui, la CVE 2026 tiret 160639, score 9,0, versions 1.4.4 avant la 1.21.5. Quelqu&#39;un qui peut éditer des Secrets dépose un Secret Cluster API nommé cluster tiret kubeconfig, dont le plugin exec s&#39;exécute sur le poste de l&#39;opérateur quand il clique sur Connect.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Donc l&#39;attaque vise le poste de l&#39;admin, avec son kubeconfig et ses identifiants cloud. Un simple droit d&#39;édition de Secrets, c&#39;est pas énorme comme prérequis.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : D&#39;où l&#39;intérêt de revoir qui a ce droit chez toi, en plus de passer à la 1.21.5.</p>
-<p><strong>Max</strong> <em>(serious)</em> : Dernière faille, Easypanel, jusqu&#39;à la 2.32.0. Et là, exploit public.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : CVE 2026 tiret 160325, score 9,9. Quatre procédures tRPC liées à WordPress, activatePlugin, createUser, optionAdd et installPlugin, permettent une injection de commandes système via des arguments comme name, roles, display_name ou value. À distance. Le descriptif est tronqué dans la source, donc pas de version corrigée indiquée.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Donc si tu l&#39;utilises : tu limites l&#39;accès réseau, et tu cherches une version supérieure à la 2.32.0. Avec un exploit public, je ne traînerais pas.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : On passe aux incidents. Mistral AI a écrit à ses clients concernés : un intrus inconnu a accédé à un nombre limité de sandboxes Vibe début novembre.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Quelles sandboxes ? Et qu&#39;est-ce qu&#39;il y avait dedans ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Seulement celles créées les 3 et 4 novembre et actives pendant l&#39;attaque. Elles ont pu contenir du code issu de dépôts GitHub, des fichiers téléversés et l&#39;historique des sessions. Mistral dit ne pas pouvoir confirmer ce qui a été copié. Ils affirment avoir contenu l&#39;accès en quelques heures, révoqué des identifiants système volés et fermé les sandboxes.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et pas d&#39;avis de sécurité, j&#39;imagine. Ni date de découverte, ni mode d&#39;intrusion, ni nombre de clients.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Exactement. Ils recommandent de révoquer et remplacer tout secret stocké là. Et petit piège : selon The Hacker News, les journaux Git de GitHub, conservés sept jours, ne couvrent plus ces dates. Les événements d&#39;organisation restent dispo 180 jours.</p>
-<p><strong>Max</strong> <em>(relaxed, serious)</em> : Donc si tes équipes ont lancé du Vibe ces jours-là, tu listes les dépôts et secrets, tu renouvelles, tu contrôles la GitHub App Mistral. Un historique propre ne prouve pas que la copie locale n&#39;a pas été lue.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Côté opérateurs, deux fuites. D&#39;abord Rogers, au Canada. Intrusion détectée le 20 décembre dans un système interne de support des clients internet et télévision, résidentiels et pros, en Ontario, au Nouveau-Brunswick et à Terre-Neuve-et-Labrador.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Qu&#39;est-ce qui a pu fuiter ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Noms, adresses postales et e-mail, téléphones, numéros de compte Rogers. Selon l&#39;opérateur, pas de données financières, ni mots de passe, ni dates de naissance. Des clients ont été prévenus le 26 décembre. On ne sait ni combien, ni comment, ni si des données ont été volées, et personne n&#39;a revendiqué, selon SecurityWeek.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et c&#39;est la deuxième fuite publique de Rogers cette année. Ils ignorent si elle est liée à celle de mars. Le risque, c&#39;est l&#39;hameçonnage ciblé avec de vrais numéros de compte, et pour nous, le rappel que les outils de support, accessibles à plein d&#39;agents, sont une cible classique.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Puis Vodafone UK. Accès non autorisé découvert le 22 décembre, systèmes mis hors ligne aussitôt. Moins de 25 000 clients britanniques touchés.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Et là, c&#39;est plus sensible, non ?</p>
-<p><strong>Camille</strong> <em>(serious, calm)</em> : Selon une notification partagée sur Reddit : e-mails et coordonnées, numéros de carte partiels, numéros de compte bancaire et sort codes, et des infos de compte dont les achats récents d&#39;appareils. PIN, identifiants bancaires en ligne et mots de passe ne seraient pas concernés. Vodafone n&#39;a détecté aucune activité suspecte depuis, a prévenu les clients et l&#39;ICO, et les services de communication n&#39;ont pas été affectés. On ne sait pas comment l&#39;accès a eu lieu, ni si les données ont été exfiltrées.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Des détails de compte mêlés à de vrais achats, ça fait une très bonne base pour une arnaque crédible.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Et pour finir, une suite. Tu te souviens de la fuite revendiquée autour d&#39;Amendes.gouv.fr, vendredi ?</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Oui, l&#39;Antai. Alors, ça en est où ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Le portail est toujours fermé depuis le 24 décembre au soir, sans date de réouverture. Le ministère de l&#39;Intérieur affirme qu&#39;aucune donnée personnelle n&#39;est concernée à ce stade, et que les fichiers étaient chez un prestataire de télépaiement non nommé.</p>
-<p><strong>Max</strong> <em>(skeptical)</em> : Mais de l&#39;autre côté, FrenchBreaches parle de plus de 1,1 million de dossiers avec un numéro de carte partiel et sa date d&#39;expiration.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Oui, et selon le parquet de Paris, l&#39;ANSSI a confirmé la compromission, avec une enquête ouverte. Surtout, aucun report d&#39;échéance n&#39;a été annoncé : 45 jours, 60 en télépaiement par téléphone. Le ministère maintient le paiement par téléphone, chez un buraliste agréé ou par chèque.</p>
-<p><strong>Max</strong> <em>(serious, relaxed)</em> : Et attention aux SMS qui réclament une amende, avec potentiellement de vraies références. On les signale au 33700.</p>
-<p><strong>Camille</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Mets à jour ce qui peut l&#39;être, surtout Vim, ActiveMQ et sshpiper.</p>
-<p><strong>Max</strong> <em>(relaxed, warm)</em> : Et coupe ton HaloPSA si tu l&#39;auto-héberges. Bonne reprise à tous, et à demain.</p>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Salut à tous, bienvenue dans La veille. On est le mardi 29 décembre 2026. Au programme : mailcow, Ansible Galaxy, Cacti, quelques suites de dossiers, OpenSSH et le cadastre.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Journée chargée côté auto-hébergement, hein. On commence par mailcow ?</p>
+<p><strong>Camille</strong> <em>(serious but calm)</em> : Oui, et c&#39;est la plus urgente si tu l&#39;héberges. Le projet avertit que des attaquants exploitent une faille dans SOGo, le webmail activé par défaut. Ils peuvent lire des fichiers du conteneur SOGo sans s&#39;authentifier.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Lire des fichiers, d&#39;accord, mais c&#39;est si grave que ça ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, parce que SOGo a un identifiant maître interne pour Dovecot. Du coup, ça peut donner accès à toutes les boîtes du serveur. Le correctif est dans la version 2026-12b, sortie le 28 décembre. Les versions 2026-12 et 2026-12a ne l&#39;ont pas.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, même la 12a ? Et le numéro de SOGo ne bouge pas ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement, c&#39;est le piège. SOGo reste en 5.12.14. La différence est dans les images : sogo en 5.12.14-2 et dovecot en 2.3.21.1-7. Donc lance update.sh sans te fier au numéro.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et si tu ne peux pas mettre à jour tout de suite ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Tu as deux contournements. SKIP_SOGO=y, mais ça coupe webmail, CalDAV, CardDAV et ActiveSync. Ou trois règles nginx données dans les notes de version. Et si tu as défini à la main un DOVECOT_MASTER_PASS, change-le après la mise à jour.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et les gens qui utilisent SOGo sans mailcow ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Là, c&#39;est plus embêtant. Alinto, qui maintient SOGo, n&#39;a publié aucune version avec ces correctifs. Il faut filtrer en amont. Il n&#39;y a pas de CVE, et le projet ne donne ni nombre de serveurs touchés ni indicateurs de compromission.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Bon, on enchaîne avec une autre histoire de chaîne d&#39;approvisionnement : Ansible Galaxy.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Selon StepSecurity, des attaquants ont compromis le registre public de collections Ansible. Ils ont envoyé des collections conçues pour s&#39;exécuter sur les serveurs de Galaxy eux-mêmes, afin de voler des identifiants. La dernière interroge la base pour récupérer les jetons OAuth GitHub des utilisateurs.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc ce n&#39;est pas du code qui tourne chez les utilisateurs, c&#39;est côté serveur ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Le worker d&#39;import exécute ansible-doc, activé par défaut. L&#39;attaque date du 7 décembre : 14 collections déposées depuis un même espace de noms en onze minutes. Lava Security a découvert ça samedi et prévenu Red Hat.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et là, où on en est ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : L&#39;équipe communautaire a mis Galaxy hors ligne, renouvelé des identifiants et clos toutes les sessions. Le site était toujours hors ligne aujourd&#39;hui. Red Hat a désactivé le réglage dans son code dimanche, sans publier de cause racine. Rien ne prouve à ce jour qu&#39;un jeton ait été pris.</p>
+<p><strong>Max</strong> <em>(relaxed, practical)</em> : Perso, je révoquerais quand même l&#39;accès Ansible Galaxy dans mes applications OAuth GitHub, et je changerais mes jetons de publication. Et il faut lister ce que tes CI ont téléchargé depuis le 7 décembre.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Sans purger les caches ni les miroirs, ça servira d&#39;éléments d&#39;enquête. Les chercheurs ont récupéré 1 026 versions de collections publiées entre le 7 décembre et l&#39;arrêt. Et si tu as galaxy_ng ou Private Automation Hub, mets run_ansible_doc égal False dans galaxy-importer.cfg.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Troisième du trio : Cacti. Une faille critique, notée 9.8.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, 8.1 si on considère la configuration comme un obstacle. Elle permet de créer un compte administrateur permanent sans authentification. Versions 1.2.0 à 1.2.31, pas de version corrigée, et un code d&#39;exploitation est public.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Aïe. C&#39;est quoi la combine ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Ça ne marche que si nginx transmet les requêtes à PHP-FPM sans vérifier que le fichier existe. Une requête vers cacti, user_admin.php, logout.php exécute user_admin.php alors que Cacti croit servir logout.php.</p>
+<p><strong>Max</strong> <em>(amused, impressed)</em> : Ah, le bon vieux coup du chemin qui traîne derrière le script. Et c&#39;est reproduit ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Par le chercheur musicurgy, sur Cacti 1.2.31 avec Rocky Linux 9 et la configuration PHP de CentOS Stream. Trois configurations bloquaient l&#39;attaque : nginx avec contrôle du fichier, cgi.fix_pathinfo à 0, et le paquet EPEL 1.2.30-2.el9.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc en pratique, tu limites l&#39;accès réseau et tu ajoutes dans chaque location PHP un if not file exists, return 404. Et vérifie les sites par défaut.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui, contrôle aussi la liste des comptes. La même technique révélerait la chaîne SNMP d&#39;un équipement, donc change-les si elles ont pu être vues. Aucune attaque confirmée pour l&#39;instant, et pas encore de CVE.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Passons aux suites. Tu te souviens de PaperCut, les zero-days du 25 décembre ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, et là les correctifs sont sortis : 26.0.8 et 25.0.15, pour NG et MF. Sept vulnérabilités corrigées, dont deux critiques à 9.2. La CVE 2026 tiret 160619 est une désérialisation Java dans les intégrations d&#39;appareils MF, exploitable sans authentification. La CVE 2026 tiret 160620 est une élévation de privilèges.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et côté attaques ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Un petit nombre d&#39;attaques ciblées enchaînant jusqu&#39;à quatre failles, sans que l&#39;éditeur sache quelle combinaison a servi. Les branches 24.x et antérieures n&#39;ont pas de correctif, il faut passer en 26.0.8. Sous Linux et macOS, la 25.0.15 n&#39;inclut pas les correctifs Print Provider du 10 décembre, d&#39;où la préférence pour la 26.0.8.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc tu mets à jour, tu cherches des traces de compromission, même sur les serveurs déjà à jour. Et en cas de doute, l&#39;éditeur conseille de reconstruire le serveur d&#39;application et de restaurer une sauvegarde saine.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Et bloque l&#39;accès entrant depuis Internet, reverse proxies compris, tant que ce n&#39;est pas fait. Petit piège : les Release Stations sur machines séparées cessent de se connecter si le durcissement du 10 décembre n&#39;a pas été fait.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Autre suite : HaloPSA. Lundi, Halo avait coupé ses instances hébergées.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Halo confirme maintenant une exploitation limitée de Halo2Shell sur des instances auto-hébergées non corrigées. Les instances hébergées sont toutes patchées et remises en ligne, sans signe de compromission. Selon Huntress, au moins une organisation a été touchée au 28 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Que fait l&#39;exploit ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Il permet de créer une clé API administrateur, de réinitialiser le mot de passe admin et d&#39;exécuter des programmes sur le serveur Windows. Et la NVD publie aussi la CVE 2026 tiret 160777, notée 9.8 : contournement d&#39;authentification sur /api/Tickets, avec exécution de SQL arbitraire.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Versions recommandées : 2.250.115 en stable, 2.264.9 en bêta. Et Halo précise que le correctif ne vire pas un attaquant déjà entré.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Donc vérifie les indicateurs : le User-Agent Halo2Shell, des chemins sous Attachments SentItems, cmd.exe ou powershell.exe lancés par w3wp.exe, une connexion sortante vers le port 4444. Avant la mise à jour, garde les logs et sauvegarde la base. Retire aussi le rôle sysadmin du compte SQL de Halo et désactive xp_cmdshell.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Encore une suite, SonicWall SMA1000, la faille du 19 décembre.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : La CISA a ajouté la CVE 2026 tiret 152654 à son catalogue des vulnérabilités exploitées. C&#39;est un contournement d&#39;authentification dans l&#39;API REST de la console de gestion. Un attaquant distant peut lire la configuration et modifier des paramètres de sécurité. Si SSH est joignable, il peut prendre le contrôle du système sous-jacent.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Le correctif date du 17 décembre. Donc si tu as des SMA1000, 6210, 7210 ou 8200v, tu patches, et l&#39;interface de gestion ne doit pas être joignable depuis Internet. Limite SSH aussi.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : On n&#39;a ici qu&#39;un court descriptif du catalogue, donc pas plus de détails.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté pannes, Blackboard : on a du nouveau.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Blackboard confirme que la coupure mondiale de son LMS, lancée le 26 décembre à 2 h 30 heure de l&#39;Est, fait suite à un accès non autorisé lié à un problème de configuration SSO. Un nombre limité d&#39;établissements ont vu leurs données compromises et ont été prévenus.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et la restauration ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Elle a commencé le 27 décembre à 18 h 30, avec un retour complet attendu sous 24 à 36 heures. Certains clients doivent modifier leur configuration d&#39;authentification. L&#39;éditeur recommande d&#39;imposer le MFA et de vérifier que les fournisseurs d&#39;identité signent les réponses et les assertions SAML.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Ça me fait penser qu&#39;une mauvaise config SSO côté SaaS peut ouvrir plusieurs clients d&#39;un coup. Boston University, Syracuse, KU Leuven et l&#39;université d&#39;Anvers ont été affectées. Le nombre d&#39;établissements touchés et la nature des données ne sont pas précisés, et aucun groupe n&#39;a revendiqué.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Dans le même registre, Springer Nature. L&#39;éditeur a détecté un incident le 24 décembre et coupé par précaution plusieurs systèmes : Nature, Springer Nature Link, BioMed Central et SNAPP, la plateforme de traitement des articles.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Côté utilisateurs, ça donne quoi ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Des erreurs 503, ou un message disant que le backend is unhealthy. Les chercheurs ne peuvent plus soumettre ni relire d&#39;articles. L&#39;éditeur affirme que les données clients et les dossiers de recherche ne semblent pas touchés, mais il ne dit pas si ses systèmes ont été accédés ni si des données ont été volées.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Un retour progressif est annoncé à partir de la semaine prochaine, sans calendrier précis. Aucun groupe n&#39;a revendiqué, et pas de réponse sur une éventuelle rançon. Ça s&#39;ajoute aux attaques de fin d&#39;année sur l&#39;enseignement et la recherche, dont l&#39;université d&#39;Arizona.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : On passe à OpenSSH 10.7, avec ce que le projet décrit comme un nombre sans précédent de correctifs.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Sans précédent, ça donne envie de mettre à jour vite. D&#39;où ça vient ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Les mainteneurs disent avoir reçu beaucoup de rapports de sécurité issus de l&#39;IA, dont beaucoup sans impact réel. Selon The New Stack, ils ont commis plus de changements en dix semaines que sur toute l&#39;année 2025, avec l&#39;aide de l&#39;OSS Scanner d&#39;Anthropic, crédité dans les notes. Ils prévoient des versions plus fréquentes plutôt que des lots.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il y a des failles sérieuses ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Une use-after-free exploitable à distance est citée, côté client, en multiplexage de session en mode -O proxy vers un serveur hostile. Hors les trois premières failles listées, les mainteneurs jugent l&#39;impact limité.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et la clé par défaut change aussi, non ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, ssh-keygen passe d&#39;Ed25519 à ECDSA sur NIST P-384, considérée comme intermédiaire. ES384 est ajouté pour les clés FIDO/U2F, ainsi que des signatures composites. Le projet veut accélérer le passage au post-quantique et la dépréciation des algorithmes classiques.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc mets à jour clients et serveurs, surtout si tu fais du multiplexage. Et attention à tes politiques de clés, vu que les nouvelles clés seront en P-384.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Dernier sujet, plus proche de nous : Bercy. Le ministère de l&#39;Économie a révélé le 28 décembre une attaque dans la nuit du 23 au 24 décembre contre le service de consultation du plan cadastral de la DGFiP.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Qu&#39;est-ce qui a été touché ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : L&#39;accès au portail a été interrompu le 24 en début d&#39;après-midi, et cadastre.gouv.fr est toujours en maintenance. Les données compromises concernent les comptes utilisateurs du cadastre en ligne et la documentation cadastrale : parcelles, locaux, propriétaires. Une plainte doit être déposée et l&#39;Anssi est informée. Les espaces particuliers et professionnels d&#39;impots.gouv.fr ne sont pas concernés.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Selon Next, la direction générale du Trésor avait été visée le 12 décembre, et la CNIL avait sanctionné la DGFiP pour des manquements liés aux vols de l&#39;été. Moi, je me méfierais des messages ou appels qui se réclament des impôts, le hameçonnage peut être très crédible.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Bon, voilà pour aujourd&#39;hui. Pense à patcher mailcow, et à vérifier tes nginx devant Cacti.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Courage pour les mises à jour. Merci d&#39;avoir écouté, et à demain.</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-27/">← 27 décembre</a>
+<a class="prev" href="jours/2026-12-28/">← 28 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>

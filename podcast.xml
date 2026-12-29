@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Mon, 28 Dec 2026 06:06:08 &#43;0000</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 06:05:41 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>mailcow, Galaxy, Cacti : la veille du 29 décembre</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-29/</link>
+<guid isPermaLink="false">ep-2026-12-29</guid>
+<pubDate>Tue, 29 Dec 2026 06:05:41 &#43;0000</pubDate>
+<description>- mailcow : faille SOGo exploitée, toutes les boîtes exposées, mise à jour 2026-12b requise
+- Ansible Galaxy compromis : code malveillant exécuté côté serveur, hors ligne depuis samedi
+- Cacti 1.2.0 à 1.2.31 : création d&#39;un admin sans login derrière nginx, pas de correctif
+- Mise à jour : PaperCut publie 26.0.8 et 25.0.15 contre des attaques enchaînant jusqu&#39;à 4 failles
+- Mise à jour : HaloPSA, Halo2Shell exploitée sur des instances auto-hébergées non patchées
+- Mise à jour : SonicWall SMA1000 CVE-2026-152654 ajoutée au catalogue KEV de la CISA
+- Mise à jour : Blackboard confirme une intrusion via une configuration SSO, restauration en cours
+- Springer Nature : plateformes Nature, Link et BioMed Central coupées après une cyberattaque
+- OpenSSH 10.7 : nombre record de correctifs, ECDSA P-384 par défaut, cap post-quantique
+- Bercy : vol de données sur le service du plan cadastral, intrusion du 23 au 24 décembre
+https://elohyrr.github.io/veille/jours/2026-12-29/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-29/veille-2026-12-29.mp3" length="6076587" type="audio/mpeg"/>
+<itunes:duration>00:12:40</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Halo2Shell, ActiveMQ, Vim et compagnie : un lundi de failles</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-28/</link>

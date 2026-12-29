@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mardi 29 décembre 2026 — La veille</title>
+<meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
+<link rel="canonical" href="https://elohyrr.github.io/veille/jours/2026-12-29/">
+<link rel="stylesheet" href="../../style.css">
+<link rel="alternate" type="application/rss+xml" title="La veille (audio)" href="../../podcast.xml">
+<link rel="alternate" type="application/rss+xml" title="La veille (texte)" href="../../feed.xml">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="../../">La veille</a>
+<p class="tagline">Tech, pannes, failles et fuites — digest quotidien</p>
+</header>
+<main>
+
+
+<h1>mardi 29 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 9 min</p>
+
+<section class="player" aria-label="Podcast du jour">
+<p><strong>Écouter</strong> · 13 min · mailcow, Galaxy, Cacti : la veille du 29 décembre</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-29/veille-2026-12-29.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-29/veille-2026-12-29.mp3" download>Télécharger le MP3</a> <span class="muted">(6,1 Mo)</span></p>
+</section>
+
+<p class="intro">Journée chargée côté auto-hébergement : mailcow/SOGo et Cacti exposés, Ansible Galaxy compromis, PaperCut patché. Springer Nature et l&#39;université d&#39;Arizona restent partiellement hors ligne.</p>
+
+<nav class="toc" aria-label="Sommaire">
+<section class="toc-group t-new_tech">
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<ul>
+<li><a href="#openssh-10-7-ia-et-cryptographie-post-quantique">OpenSSH 10.7 : nombre record de correctifs, ECDSA P-384 par défaut, cap post-quantique</a></li>
+</ul>
+</section>
+<section class="toc-group t-outage">
+<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">2</span></h2>
+<ul>
+<li><a href="#mise-a-jour-blackboard-sso-restauration">Mise à jour : Blackboard confirme une intrusion via une configuration SSO, restauration en cours</a></li>
+<li><a href="#springer-nature-cyberattaque-plateformes-coupees">Springer Nature : plateformes Nature, Link et BioMed Central coupées après une cyberattaque</a></li>
+</ul>
+</section>
+<section class="toc-group t-breach">
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
+<ul>
+<li><a href="#mailcow-sogo-lecture-fichiers">mailcow : faille SOGo exploitée, toutes les boîtes exposées, mise à jour 2026-12b requise</a></li>
+<li><a href="#ansible-galaxy-compromission">Ansible Galaxy compromis : code malveillant exécuté côté serveur, hors ligne depuis samedi</a></li>
+<li><a href="#cacti-bypass-nginx-admin">Cacti 1.2.0 à 1.2.31 : création d&#39;un admin sans login derrière nginx, pas de correctif</a></li>
+<li><a href="#mise-a-jour-papercut-correctifs-26-0-8">Mise à jour : PaperCut publie 26.0.8 et 25.0.15 contre des attaques enchaînant jusqu&#39;à 4 failles</a></li>
+<li><a href="#mise-a-jour-halopsa-exploitation-halo2shell">Mise à jour : HaloPSA, Halo2Shell exploitée sur des instances auto-hébergées non patchées</a></li>
+<li><a href="#mise-a-jour-sonicwall-sma1000-kev">Mise à jour : SonicWall SMA1000 CVE-2026-152654 ajoutée au catalogue KEV de la CISA</a></li>
+</ul>
+</section>
+<section class="toc-group t-leak">
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">1</span></h2>
+<ul>
+<li><a href="#cadastre-bercy-vol-de-donnees">Bercy : vol de données sur le service du plan cadastral, intrusion du 23 au 24 décembre</a></li>
+</ul>
+</section>
+</nav>
+
+<article id="openssh-10-7-ia-et-cryptographie-post-quantique" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>OpenSSH 10.7 : nombre record de correctifs, ECDSA P-384 par défaut, cap post-quantique</h3>
+
+<p>OpenSSH 10.7 est publiée avec ce que le projet décrit comme un nombre sans précédent de correctifs. Les mainteneurs disent avoir reçu beaucoup de rapports de sécurité issus de l&#39;IA, dont beaucoup sans impact réel, et prévoient des versions plus fréquentes plutôt que des lots. Selon The New Stack, ils ont commis plus de changements en dix semaines que sur toute l&#39;année 2025, avec l&#39;aide de l&#39;OSS Scanner d&#39;Anthropic, crédité dans les notes. Une use-after-free exploitable à distance est citée, côté client en multiplexage de session en mode -O proxy vers un serveur hostile. Hors les trois premières failles listées, les mainteneurs jugent l&#39;impact limité. La clé par défaut de ssh-keygen passe d&#39;Ed25519 à ECDSA sur NIST P-384, considérée comme intermédiaire. ES384 est ajouté pour les clés FIDO/U2F, ainsi que des signatures composites. Le projet veut accélérer le passage au post-quantique et la dépréciation des algorithmes classiques.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour vos clients et serveurs OpenSSH, surtout si vous utilisez le multiplexage. Attention : les nouvelles clés générées seront en ECDSA P-384, ce qui peut compter pour vos politiques de clés. Attendez-vous à des versions OpenSSH plus rapprochées.</p></div>
+<details class="sources">
+<summary>Sources (3)</summary>
+<ul>
+<li><a href="https://lwn.net/Articles/1116736/" rel="noopener nofollow">OpenSSH 10.7 released</a> <span class="feed">LWN</span></li>
+<li><a href="https://www.phoronix.com/news/OpenSSH-10.7-Released" rel="noopener nofollow">OpenSSH 10.7 Released, More Frequent Releases Expected Due To AI Security Reports</a> <span class="feed">Phoronix</span></li>
+<li><a href="https://thenewstack.io/openssh-ai-vulnerability-scanner/" rel="noopener nofollow">OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI</a> <span class="feed">The New Stack</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-blackboard-sso-restauration" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Blackboard confirme une intrusion via une configuration SSO, restauration en cours</h3>
+<p class="update"><a href="../2026-12-27/#blackboard-panne-mondiale">Mise à jour du 27 décembre</a> : Blackboard confirme une intrusion liée au SSO, une compromission limitée à certains établissements, et la restauration a commencé le 27 décembre.</p>
+<p>Blackboard confirme que la coupure mondiale de son LMS, lancée le 26 décembre à 2 h 30 EST, fait suite à un accès non autorisé lié à un problème de configuration SSO. Un nombre limité d&#39;établissements ont vu leurs données compromises et ont été prévenus. Blackboard a renouvelé les identifiants compromis, renforcé la connexion et la surveillance. La restauration a commencé le 27 décembre à 18 h 30 ET, avec un retour complet attendu sous 24 à 36 heures. Certains clients doivent modifier leur configuration d&#39;authentification. L&#39;éditeur recommande d&#39;imposer le MFA et de vérifier que les fournisseurs d&#39;identité signent les réponses et les assertions SAML. Le nombre d&#39;établissements touchés et la nature des données ne sont pas précisés. Boston University, Syracuse, KU Leuven et l&#39;université d&#39;Anvers ont été affectées. Aucun groupe n&#39;a revendiqué.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si votre établissement ou vos clients utilisent Blackboard en SSO, vérifiez la signature SAML des réponses et assertions et imposez le MFA. Plus largement, une mauvaise configuration SSO côté SaaS peut ouvrir des environnements de plusieurs clients à la fois.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/" rel="noopener nofollow">Blackboard confirms security breach behind global LMS outage</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" rel="noopener nofollow">Blackboard Breach Triggers Global Learning Platform Outage</a> <span class="feed">SecurityWeek</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="springer-nature-cyberattaque-plateformes-coupees" class="topic t-outage">
+<h3><span class="pill" aria-hidden="true"></span>Springer Nature : plateformes Nature, Link et BioMed Central coupées après une cyberattaque</h3>
+
+<p>Springer Nature a détecté un incident de cybersécurité le 24 décembre et a coupé par précaution plusieurs systèmes et plateformes. Nature, Springer Nature Link, BioMed Central et SNAPP, la plateforme de traitement des articles, sont concernés. Les visiteurs voient des erreurs 503, ou un message indiquant que le « backend is unhealthy ». Les chercheurs ne peuvent plus soumettre ni relire d&#39;articles. L&#39;éditeur affirme que les données clients et les dossiers de recherche ne semblent pas touchés. Il ne dit pas si ses systèmes ont été accédés ni si des données ont été volées, et n&#39;attribue pas l&#39;attaque. Il annonce un retour progressif à partir de la semaine prochaine, sans calendrier précis. Aucun groupe n&#39;a revendiqué, et le groupe n&#39;a pas répondu sur une éventuelle demande de rançon.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos équipes dépendent de ces plateformes pour publier ou relire, prévoyez un délai. L&#39;épisode s&#39;ajoute aux attaques sur le secteur de l&#39;enseignement et de la recherche en fin d&#39;année, dont l&#39;université d&#39;Arizona.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/" rel="noopener nofollow">Academic publishing giant Springer Nature hit by cyberattack</a> <span class="feed">BleepingComputer</span></li>
+<li><a href="https://therecord.media/cyberattack-disrupts-access-to-science-journals" rel="noopener nofollow">Cyberattack disrupts access to hundreds of scientific journals</a> <span class="feed">The Record</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mailcow-sogo-lecture-fichiers" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>mailcow : faille SOGo exploitée, toutes les boîtes exposées, mise à jour 2026-12b requise</h3>
+
+<p>Le projet mailcow avertit que des attaquants exploitent une faille de SOGo, le webmail activé par défaut. Elle permet de lire sans authentification des fichiers du conteneur SOGo, ce qui peut donner accès à toutes les boîtes du serveur, car SOGo dispose d&#39;un identifiant maître interne pour Dovecot. Seule la version mailcow 2026-12b, publiée le 28 décembre, contient le correctif. Les versions 2026-12 et 2026-12a ne l&#39;ont pas, et le numéro SOGo 5.12.14 est identique : la différence est dans les images sogo (5.12.14-2) et dovecot (2.3.21.1-7). Contournements possibles : SKIP_SOGO=y, qui coupe webmail, CalDAV, CardDAV et ActiveSync, ou trois règles nginx fournies dans les notes de version. Un DOVECOT_MASTER_PASS défini à la main doit être changé après la mise à jour. Alinto, mainteneur de SOGo, n&#39;a publié aucune version avec ces correctifs. La faille n&#39;a pas de CVE. Le projet ne donne ni nombre de serveurs touchés, ni indicateurs de compromission.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez mailcow, lancez ./update.sh dès maintenant vers 2026-12b, même si vous êtes en 2026-12a. Changez le mot de passe maître Dovecot s&#39;il est défini manuellement. Les serveurs SOGo hors mailcow n&#39;ont pas de version corrigée : appliquez des règles de filtrage en amont.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html" rel="noopener nofollow">mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="ansible-galaxy-compromission" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Ansible Galaxy compromis : code malveillant exécuté côté serveur, hors ligne depuis samedi</h3>
+
+<p>Selon StepSecurity, des attaquants ont compromis Ansible Galaxy, le registre public de collections Ansible. Ils ont envoyé des collections conçues pour s&#39;exécuter sur les serveurs de Galaxy et voler des identifiants. La dernière interroge la base pour récupérer les jetons OAuth GitHub des utilisateurs. Rien ne prouve à ce jour qu&#39;un jeton ait été pris ou utilisé. L&#39;attaque date du 7 décembre : 14 collections ont été déposées depuis un même espace de noms en onze minutes. Le worker d&#39;import exécute ansible-doc, activé par défaut. Lava Security a découvert l&#39;incident samedi et prévenu Red Hat. L&#39;équipe communautaire a mis Galaxy hors ligne, renouvelé des identifiants et clos toutes les sessions. Le site était toujours hors ligne aujourd&#39;hui. Red Hat a désactivé le réglage dans son code dimanche, sans publier de cause racine. Les chercheurs ont récupéré 1 026 versions de collections publiées entre le 7 décembre et l&#39;arrêt.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Révoquez l&#39;accès « Ansible Galaxy » dans vos applications OAuth GitHub et changez vos jetons de publication. Listez ce que vos CI ont téléchargé depuis le 7 décembre, sans purger caches ni miroirs. Pour galaxy_ng ou Private Automation Hub, mettez run_ansible_doc = False dans galaxy-importer.cfg.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" rel="noopener nofollow">Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="cacti-bypass-nginx-admin" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Cacti 1.2.0 à 1.2.31 : création d&#39;un admin sans login derrière nginx, pas de correctif</h3>
+
+<p>Un avis publié sur GitHub décrit une faille critique de Cacti, notée 9.8 (8.1 si la configuration compte comme obstacle). Elle permet de créer un compte administrateur permanent sans authentification. Elle touche les versions 1.2.0 à 1.2.31, sans version corrigée, et un code d&#39;exploitation est public. Le contournement ne fonctionne que si nginx transmet les requêtes à PHP-FPM sans vérifier que le fichier existe : une requête vers /cacti/user_admin.php/logout.php/ exécute user_admin.php alors que Cacti croit servir logout.php. Le chercheur musicurgy l&#39;a reproduit sur Cacti 1.2.31 avec Rocky Linux 9 et avec la configuration PHP de CentOS Stream. Trois configurations bloquaient l&#39;attaque : nginx avec contrôle du fichier, cgi.fix_pathinfo=0, et le paquet EPEL 1.2.30-2.el9. La même technique révélerait la chaîne SNMP d&#39;un équipement. Aucune attaque confirmée n&#39;est connue, et il n&#39;y a pas encore de CVE.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exposez Cacti derrière nginx, limitez l&#39;accès réseau et ajoutez dans chaque location PHP : if (!-f $document_root$fastcgi_script_name) { return 404; }. Vérifiez aussi les sites par défaut. Contrôlez la liste des comptes et changez les chaînes SNMP potentiellement vues.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" rel="noopener nofollow">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-papercut-correctifs-26-0-8" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : PaperCut publie 26.0.8 et 25.0.15 contre des attaques enchaînant jusqu&#39;à 4 failles</h3>
+<p class="update"><a href="../2026-12-25/#papercut-zero-days-exploites">Mise à jour du 25 décembre</a> : Les correctifs sont disponibles (26.0.8 et 25.0.15), avec sept CVE dont deux critiques, et l&#39;éditeur précise que les attaques enchaînent jusqu&#39;à quatre failles.</p>
+<p>PaperCut a publié les versions 26.0.8 et 25.0.15 pour NG et MF, qui corrigent sept vulnérabilités dont deux critiques notées 9.2 (CVSS 4.0, selon l&#39;éditeur). CVE-2026-160619 est une désérialisation Java dans les intégrations d&#39;appareils MF, exploitable sans authentification. CVE-2026-160620 est une élévation de privilèges par normalisation du nom d&#39;utilisateur. L&#39;éditeur connaît un petit nombre d&#39;attaques ciblées enchaînant jusqu&#39;à quatre failles, sans savoir quelle combinaison a servi. Tous les NG et MF sous Windows, Linux et macOS sont concernés. Les branches 24.x et antérieures n&#39;ont pas de correctif : il faut passer en 26.0.8. Sous Linux et macOS, 25.0.15 n&#39;inclut pas les correctifs Print Provider du bulletin du 10 décembre, d&#39;où la préférence pour 26.0.8. Les Release Stations sur machines séparées cessent de se connecter si le durcissement du 10 décembre n&#39;a pas été fait.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Mettez à jour, puis cherchez des traces de compromission, y compris sur les serveurs déjà mis à jour ou non exposés. L&#39;éditeur conseille, en cas de doute, de reconstruire complètement le serveur d&#39;application et de restaurer une sauvegarde saine. Bloquez l&#39;accès entrant depuis Internet, reverse proxies compris, tant que ce n&#39;est pas fait.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" rel="noopener nofollow">PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-halopsa-exploitation-halo2shell" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : HaloPSA, Halo2Shell exploitée sur des instances auto-hébergées non patchées</h3>
+<p class="update"><a href="../2026-12-28/#halopsa-halo2shell-plateforme-coupee">Mise à jour du 28 décembre</a> : Halo observe une exploitation sur des instances auto-hébergées non patchées, publie des indicateurs de compromission, et la faille reçoit CVE-2026-160777 (CVSS 9.8).</p>
+<p>Halo confirme une exploitation limitée de Halo2Shell, faille sans CVE, sur des instances HaloPSA auto-hébergées non corrigées. Les instances hébergées sont toutes patchées et remises en ligne, sans signe de compromission. Selon Huntress, au moins une organisation a été touchée au 28 décembre. L&#39;exploit public permet de créer une clé API administrateur, de réinitialiser le mot de passe admin et d&#39;exécuter des programmes sur le serveur Windows. La NVD publie aussi CVE-2026-160777 (CVSS 9.8) : contournement d&#39;authentification sur /api/Tickets, avec exécution de SQL arbitraire. Halo recommande les versions 2.250.115 (stable) et 2.264.9 (bêta) et publie des indicateurs : User-Agent « Halo2Shell », chemins /Attachments/SentItems/, cmd.exe ou powershell.exe lancés par w3wp.exe, connexion sortante vers le port 4444. Halo précise que le correctif ne supprime pas un attaquant déjà entré.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez HaloPSA, mettez à jour, mais vérifiez aussi les indicateurs, même si le correctif est déjà appliqué. Avant la mise à jour, conservez les logs et sauvegardez la base. Retirez le rôle sysadmin du compte SQL de Halo et désactivez xp_cmdshell.</p></div>
+<details class="sources">
+<summary>Sources (2)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" rel="noopener nofollow">Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777" rel="noopener nofollow">CVE-2026-160777 (CVSS 9.8) — HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability …</a> <span class="feed">NVD critiques</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-sonicwall-sma1000-kev" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : SonicWall SMA1000 CVE-2026-152654 ajoutée au catalogue KEV de la CISA</h3>
+<p class="update"><a href="../2026-12-19/#sonicwall-sma1000-cve-2026-152654">Mise à jour du 19 décembre</a> : La CISA confirme l&#39;exploitation active en ajoutant la faille au catalogue KEV.</p>
+<p>La CISA a ajouté CVE-2026-152654 à son catalogue des vulnérabilités exploitées. Il s&#39;agit d&#39;un contournement d&#39;authentification dans l&#39;API REST de la console de gestion des appliances SonicWall SMA1000. Un attaquant distant non authentifié ayant accès à l&#39;interface de gestion peut lire la configuration de l&#39;appliance et modifier des paramètres de sécurité. Si SSH est joignable, la prise de contrôle du système sous-jacent est possible. Le correctif avait été publié par SonicWall le 17 décembre. Nous n&#39;avons ici qu&#39;un court descriptif du catalogue.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>L&#39;exploitation est désormais confirmée par la CISA. Si vous avez des SMA1000 (6210, 7210, 8200v), appliquez le correctif du 17 décembre et assurez-vous que l&#39;interface de gestion n&#39;est pas joignable depuis Internet. Limitez aussi l&#39;accès SSH.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" rel="noopener nofollow">CVE-2026-152654 — SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability</a> <span class="feed">CISA KEV</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="cadastre-bercy-vol-de-donnees" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Bercy : vol de données sur le service du plan cadastral, intrusion du 23 au 24 décembre</h3>
+
+<p>Le ministère de l&#39;Économie a révélé le 28 décembre une attaque survenue dans la nuit du 23 au 24 décembre contre le service de consultation du plan cadastral de la DGFiP. L&#39;accès au portail a été interrompu le 24 en début d&#39;après-midi, et cadastre.gouv.fr est toujours en maintenance. Les données compromises concernent les comptes utilisateurs du cadastre en ligne et la documentation cadastrale : parcelles, locaux, propriétaires. Une plainte doit être déposée et l&#39;Anssi a été informée. Les espaces particuliers et professionnels d&#39;impots.gouv.fr ne sont pas concernés. Selon Next, la direction générale du Trésor avait été visée le 12 décembre et la CNIL avait sanctionné la DGFiP pour des manquements liés aux vols de l&#39;été.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les personnes ayant un compte cadastre ou propriétaires de biens peuvent être ciblées par du hameçonnage crédible, car les pirates disposent d&#39;informations personnelles. Méfiez-vous des messages ou appels se réclamant des impôts.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/" rel="noopener nofollow">☕️ Nouvelle fuite de données à Bercy, cette fois au service de consultation du plan cadastral</a> <span class="feed">Next</span></li>
+</ul>
+</details>
+
+</article>
+
+
+<details class="transcript">
+<summary>Transcription</summary>
+<p><strong>Camille</strong> <em>(relaxed, warm morning tone)</em> : Salut à tous, bienvenue dans La veille. On est le mardi 29 décembre 2026. Au programme : mailcow, Ansible Galaxy, Cacti, quelques suites de dossiers, OpenSSH et le cadastre.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Salut Camille. Journée chargée côté auto-hébergement, hein. On commence par mailcow ?</p>
+<p><strong>Camille</strong> <em>(serious but calm)</em> : Oui, et c&#39;est la plus urgente si tu l&#39;héberges. Le projet avertit que des attaquants exploitent une faille dans SOGo, le webmail activé par défaut. Ils peuvent lire des fichiers du conteneur SOGo sans s&#39;authentifier.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Lire des fichiers, d&#39;accord, mais c&#39;est si grave que ça ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, parce que SOGo a un identifiant maître interne pour Dovecot. Du coup, ça peut donner accès à toutes les boîtes du serveur. Le correctif est dans la version 2026-12b, sortie le 28 décembre. Les versions 2026-12 et 2026-12a ne l&#39;ont pas.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, même la 12a ? Et le numéro de SOGo ne bouge pas ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Exactement, c&#39;est le piège. SOGo reste en 5.12.14. La différence est dans les images : sogo en 5.12.14-2 et dovecot en 2.3.21.1-7. Donc lance update.sh sans te fier au numéro.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Et si tu ne peux pas mettre à jour tout de suite ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Tu as deux contournements. SKIP_SOGO=y, mais ça coupe webmail, CalDAV, CardDAV et ActiveSync. Ou trois règles nginx données dans les notes de version. Et si tu as défini à la main un DOVECOT_MASTER_PASS, change-le après la mise à jour.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et les gens qui utilisent SOGo sans mailcow ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Là, c&#39;est plus embêtant. Alinto, qui maintient SOGo, n&#39;a publié aucune version avec ces correctifs. Il faut filtrer en amont. Il n&#39;y a pas de CVE, et le projet ne donne ni nombre de serveurs touchés ni indicateurs de compromission.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Bon, on enchaîne avec une autre histoire de chaîne d&#39;approvisionnement : Ansible Galaxy.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Selon StepSecurity, des attaquants ont compromis le registre public de collections Ansible. Ils ont envoyé des collections conçues pour s&#39;exécuter sur les serveurs de Galaxy eux-mêmes, afin de voler des identifiants. La dernière interroge la base pour récupérer les jetons OAuth GitHub des utilisateurs.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc ce n&#39;est pas du code qui tourne chez les utilisateurs, c&#39;est côté serveur ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Le worker d&#39;import exécute ansible-doc, activé par défaut. L&#39;attaque date du 7 décembre : 14 collections déposées depuis un même espace de noms en onze minutes. Lava Security a découvert ça samedi et prévenu Red Hat.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et là, où on en est ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : L&#39;équipe communautaire a mis Galaxy hors ligne, renouvelé des identifiants et clos toutes les sessions. Le site était toujours hors ligne aujourd&#39;hui. Red Hat a désactivé le réglage dans son code dimanche, sans publier de cause racine. Rien ne prouve à ce jour qu&#39;un jeton ait été pris.</p>
+<p><strong>Max</strong> <em>(relaxed, practical)</em> : Perso, je révoquerais quand même l&#39;accès Ansible Galaxy dans mes applications OAuth GitHub, et je changerais mes jetons de publication. Et il faut lister ce que tes CI ont téléchargé depuis le 7 décembre.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Sans purger les caches ni les miroirs, ça servira d&#39;éléments d&#39;enquête. Les chercheurs ont récupéré 1 026 versions de collections publiées entre le 7 décembre et l&#39;arrêt. Et si tu as galaxy_ng ou Private Automation Hub, mets run_ansible_doc égal False dans galaxy-importer.cfg.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Troisième du trio : Cacti. Une faille critique, notée 9.8.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, 8.1 si on considère la configuration comme un obstacle. Elle permet de créer un compte administrateur permanent sans authentification. Versions 1.2.0 à 1.2.31, pas de version corrigée, et un code d&#39;exploitation est public.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Aïe. C&#39;est quoi la combine ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Ça ne marche que si nginx transmet les requêtes à PHP-FPM sans vérifier que le fichier existe. Une requête vers cacti, user_admin.php, logout.php exécute user_admin.php alors que Cacti croit servir logout.php.</p>
+<p><strong>Max</strong> <em>(amused, impressed)</em> : Ah, le bon vieux coup du chemin qui traîne derrière le script. Et c&#39;est reproduit ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Par le chercheur musicurgy, sur Cacti 1.2.31 avec Rocky Linux 9 et la configuration PHP de CentOS Stream. Trois configurations bloquaient l&#39;attaque : nginx avec contrôle du fichier, cgi.fix_pathinfo à 0, et le paquet EPEL 1.2.30-2.el9.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc en pratique, tu limites l&#39;accès réseau et tu ajoutes dans chaque location PHP un if not file exists, return 404. Et vérifie les sites par défaut.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui, contrôle aussi la liste des comptes. La même technique révélerait la chaîne SNMP d&#39;un équipement, donc change-les si elles ont pu être vues. Aucune attaque confirmée pour l&#39;instant, et pas encore de CVE.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Passons aux suites. Tu te souviens de PaperCut, les zero-days du 25 décembre ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, et là les correctifs sont sortis : 26.0.8 et 25.0.15, pour NG et MF. Sept vulnérabilités corrigées, dont deux critiques à 9.2. La CVE 2026 tiret 160619 est une désérialisation Java dans les intégrations d&#39;appareils MF, exploitable sans authentification. La CVE 2026 tiret 160620 est une élévation de privilèges.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et côté attaques ?</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Un petit nombre d&#39;attaques ciblées enchaînant jusqu&#39;à quatre failles, sans que l&#39;éditeur sache quelle combinaison a servi. Les branches 24.x et antérieures n&#39;ont pas de correctif, il faut passer en 26.0.8. Sous Linux et macOS, la 25.0.15 n&#39;inclut pas les correctifs Print Provider du 10 décembre, d&#39;où la préférence pour la 26.0.8.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc tu mets à jour, tu cherches des traces de compromission, même sur les serveurs déjà à jour. Et en cas de doute, l&#39;éditeur conseille de reconstruire le serveur d&#39;application et de restaurer une sauvegarde saine.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Et bloque l&#39;accès entrant depuis Internet, reverse proxies compris, tant que ce n&#39;est pas fait. Petit piège : les Release Stations sur machines séparées cessent de se connecter si le durcissement du 10 décembre n&#39;a pas été fait.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Autre suite : HaloPSA. Lundi, Halo avait coupé ses instances hébergées.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Halo confirme maintenant une exploitation limitée de Halo2Shell sur des instances auto-hébergées non corrigées. Les instances hébergées sont toutes patchées et remises en ligne, sans signe de compromission. Selon Huntress, au moins une organisation a été touchée au 28 décembre.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Que fait l&#39;exploit ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Il permet de créer une clé API administrateur, de réinitialiser le mot de passe admin et d&#39;exécuter des programmes sur le serveur Windows. Et la NVD publie aussi la CVE 2026 tiret 160777, notée 9.8 : contournement d&#39;authentification sur /api/Tickets, avec exécution de SQL arbitraire.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Versions recommandées : 2.250.115 en stable, 2.264.9 en bêta. Et Halo précise que le correctif ne vire pas un attaquant déjà entré.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Donc vérifie les indicateurs : le User-Agent Halo2Shell, des chemins sous Attachments SentItems, cmd.exe ou powershell.exe lancés par w3wp.exe, une connexion sortante vers le port 4444. Avant la mise à jour, garde les logs et sauvegarde la base. Retire aussi le rôle sysadmin du compte SQL de Halo et désactive xp_cmdshell.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Encore une suite, SonicWall SMA1000, la faille du 19 décembre.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : La CISA a ajouté la CVE 2026 tiret 152654 à son catalogue des vulnérabilités exploitées. C&#39;est un contournement d&#39;authentification dans l&#39;API REST de la console de gestion. Un attaquant distant peut lire la configuration et modifier des paramètres de sécurité. Si SSH est joignable, il peut prendre le contrôle du système sous-jacent.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Le correctif date du 17 décembre. Donc si tu as des SMA1000, 6210, 7210 ou 8200v, tu patches, et l&#39;interface de gestion ne doit pas être joignable depuis Internet. Limite SSH aussi.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : On n&#39;a ici qu&#39;un court descriptif du catalogue, donc pas plus de détails.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Côté pannes, Blackboard : on a du nouveau.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Blackboard confirme que la coupure mondiale de son LMS, lancée le 26 décembre à 2 h 30 heure de l&#39;Est, fait suite à un accès non autorisé lié à un problème de configuration SSO. Un nombre limité d&#39;établissements ont vu leurs données compromises et ont été prévenus.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et la restauration ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Elle a commencé le 27 décembre à 18 h 30, avec un retour complet attendu sous 24 à 36 heures. Certains clients doivent modifier leur configuration d&#39;authentification. L&#39;éditeur recommande d&#39;imposer le MFA et de vérifier que les fournisseurs d&#39;identité signent les réponses et les assertions SAML.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Ça me fait penser qu&#39;une mauvaise config SSO côté SaaS peut ouvrir plusieurs clients d&#39;un coup. Boston University, Syracuse, KU Leuven et l&#39;université d&#39;Anvers ont été affectées. Le nombre d&#39;établissements touchés et la nature des données ne sont pas précisés, et aucun groupe n&#39;a revendiqué.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Dans le même registre, Springer Nature. L&#39;éditeur a détecté un incident le 24 décembre et coupé par précaution plusieurs systèmes : Nature, Springer Nature Link, BioMed Central et SNAPP, la plateforme de traitement des articles.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Côté utilisateurs, ça donne quoi ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Des erreurs 503, ou un message disant que le backend is unhealthy. Les chercheurs ne peuvent plus soumettre ni relire d&#39;articles. L&#39;éditeur affirme que les données clients et les dossiers de recherche ne semblent pas touchés, mais il ne dit pas si ses systèmes ont été accédés ni si des données ont été volées.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Un retour progressif est annoncé à partir de la semaine prochaine, sans calendrier précis. Aucun groupe n&#39;a revendiqué, et pas de réponse sur une éventuelle rançon. Ça s&#39;ajoute aux attaques de fin d&#39;année sur l&#39;enseignement et la recherche, dont l&#39;université d&#39;Arizona.</p>
+<p><strong>Camille</strong> <em>(upbeat)</em> : On passe à OpenSSH 10.7, avec ce que le projet décrit comme un nombre sans précédent de correctifs.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Sans précédent, ça donne envie de mettre à jour vite. D&#39;où ça vient ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Les mainteneurs disent avoir reçu beaucoup de rapports de sécurité issus de l&#39;IA, dont beaucoup sans impact réel. Selon The New Stack, ils ont commis plus de changements en dix semaines que sur toute l&#39;année 2025, avec l&#39;aide de l&#39;OSS Scanner d&#39;Anthropic, crédité dans les notes. Ils prévoient des versions plus fréquentes plutôt que des lots.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Il y a des failles sérieuses ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Une use-after-free exploitable à distance est citée, côté client, en multiplexage de session en mode -O proxy vers un serveur hostile. Hors les trois premières failles listées, les mainteneurs jugent l&#39;impact limité.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Et la clé par défaut change aussi, non ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui, ssh-keygen passe d&#39;Ed25519 à ECDSA sur NIST P-384, considérée comme intermédiaire. ES384 est ajouté pour les clés FIDO/U2F, ainsi que des signatures composites. Le projet veut accélérer le passage au post-quantique et la dépréciation des algorithmes classiques.</p>
+<p><strong>Max</strong> <em>(practical)</em> : Donc mets à jour clients et serveurs, surtout si tu fais du multiplexage. Et attention à tes politiques de clés, vu que les nouvelles clés seront en P-384.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Dernier sujet, plus proche de nous : Bercy. Le ministère de l&#39;Économie a révélé le 28 décembre une attaque dans la nuit du 23 au 24 décembre contre le service de consultation du plan cadastral de la DGFiP.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Qu&#39;est-ce qui a été touché ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : L&#39;accès au portail a été interrompu le 24 en début d&#39;après-midi, et cadastre.gouv.fr est toujours en maintenance. Les données compromises concernent les comptes utilisateurs du cadastre en ligne et la documentation cadastrale : parcelles, locaux, propriétaires. Une plainte doit être déposée et l&#39;Anssi est informée. Les espaces particuliers et professionnels d&#39;impots.gouv.fr ne sont pas concernés.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Selon Next, la direction générale du Trésor avait été visée le 12 décembre, et la CNIL avait sanctionné la DGFiP pour des manquements liés aux vols de l&#39;été. Moi, je me méfierais des messages ou appels qui se réclament des impôts, le hameçonnage peut être très crédible.</p>
+<p><strong>Camille</strong> <em>(warm)</em> : Bon, voilà pour aujourd&#39;hui. Pense à patcher mailcow, et à vérifier tes nginx devant Cacti.</p>
+<p><strong>Max</strong> <em>(relaxed, friendly)</em> : Courage pour les mises à jour. Merci d&#39;avoir écouté, et à demain.</p>
+</details>
+
+<nav class="nav" aria-label="Navigation entre les jours">
+<a class="prev" href="../2026-12-28/">← 28 décembre</a>
+<a href="../../archives/">Archives</a>
+
+</nav>
+
+
+</main>
+<footer class="site">
+<p><a href="../../archives/">Archives</a> · <a href="../../podcast.xml">Podcast (RSS)</a> · <a href="../../feed.xml">Flux texte (RSS)</a></p>
+</footer>
+</body>
+</html>
