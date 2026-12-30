@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Tue, 29 Dec 2026 06:05:41 &#43;0000</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 06:05:22 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Citrix, glibc, Galaxy : la chaîne a encore cassé</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-30/</link>
+<guid isPermaLink="false">ep-2026-12-30</guid>
+<pubDate>Wed, 30 Dec 2026 06:05:22 &#43;0000</pubDate>
+<description>- Citrix Endpoint Management cloud : données et secrets clients volés le 24 décembre
+- glibc : un bug de 26 ans donne root sans mot de passe via OUTPUT_CHARSET
+- Apache Software Foundation : intrusion via la démo publique de Syncope, sauvegardes exposées
+- ByteDance UI-TARS : CVE-2026-81735 (CVSS 10.0) exploitée, le correctif n&#39;est jamais sorti sur npm
+- Mise à jour : Ansible Galaxy, un zero-day d&#39;import exploité dès le 7 décembre, jetons exposés
+- Mise à jour : la CISA classe Nu.Validator, GLPI et CAREL parmi les failles exploitées
+- Google confirme le vol de code de Gemini 4 Hydrogen et Carbon dans un environnement de test
+- Canal&#43; prévient ses abonnés : fuite de coordonnées chez le prestataire Isoskèle
+- Mise à jour : Springer Nature, plus de 3 000 revues toujours inaccessibles, retour progressif promis
+- Kubernetes 1.38 : moins d&#39;allocations dans kube-apiserver, débit d&#39;écriture x2,7
+https://elohyrr.github.io/veille/jours/2026-12-30/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-30/veille-2026-12-30.mp3" length="5593899" type="audio/mpeg"/>
+<itunes:duration>00:11:39</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>mailcow, Galaxy, Cacti : la veille du 29 décembre</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-29/</link>
