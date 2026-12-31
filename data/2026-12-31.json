@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T06:05:04Z",
+  "intro": "Journée chargée côté sécurité : un balayage automatisé de NetScaler, un contournement de pare-feu IPv6 dans le noyau Linux et un avertissement américain sur la cryptographie à courbes elliptiques. Trois fuites s'y ajoutent, dont Zoho et SYNLAB.",
+  "topics": [
+    {
+      "id": "2026-12-31/citrix-netscaler-sessions-cve-2026-19490",
+      "slug": "citrix-netscaler-sessions-cve-2026-19490",
+      "theme": "breach",
+      "title": "Citrix NetScaler : CVE-2026-19490 exploitée en masse, 94 sessions obtenues en huit secondes",
+      "summary": "Selon SOCRadar, une campagne a visé le 24 décembre 2026 9 337 endpoints Citrix NetScaler dans 69 pays. Elle ciblait CVE-2026-19490 (CVSS 9.3), un contournement d'authentification corrigé par Citrix en août 2026. Sur les endpoints testés, 98 étaient vulnérables et 94 ont renvoyé un cookie de session valide en huit secondes. SOCRadar a retrouvé un répertoire public de l'opérateur, avec résultats de scan, scripts d'exploitation, journaux et un rapport rédigé en russe. Sur six passerelles, l'opérateur a tenté sans succès d'obtenir root via CVE-2026-88771 (CVSS 9.5). Il a aussi écrit un script pour CVE-2026-88772, un dépassement mémoire dans le traitement DTLS. Il a testé quatre autres failles Citrix, dont Citrix Bleed 2. Deux passerelles ont relayé une requête externe via un VPN sans client. L'auteur et ses motivations restent inconnus. Le rythme et le style du rapport évoquent, selon SOCRadar, un agent d'IA. Les exploits étaient publics et le correctif avait quatre mois.",
+      "why_it_matters": "Si vous exploitez des NetScaler ADC ou Gateway exposés, vérifiez que les correctifs d'août et de fin septembre 2026 sont appliqués. Sur une passerelle restée non corrigée, cherchez des sessions ou des fichiers suspects. L'exploitation automatisée teste chaque adresse d'une liste : une machine sans intérêt particulier sera trouvée quand même.",
+      "sources": [
+        {
+          "article_id": "c082",
+          "feed": "The Hacker News",
+          "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+          "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+          "key": "link:https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/ecc-dsa-diffie-hellman-agences-americaines",
+      "slug": "ecc-dsa-diffie-hellman-agences-americaines",
+      "theme": "new_tech",
+      "title": "Cryptographie : cinq agences américaines pressent d'abandonner DSA et la plupart des courbes elliptiques",
+      "summary": "Dans une déclaration commune publiée mercredi, l'ODNI, l'ONCD, la NSA, la CISA et le NIST disent que des laboratoires d'IA ont partagé des résultats qui menacent une partie de la cryptographie à clé publique classique. Anthropic et OpenAI confirment avoir découvert indépendamment des faiblesses en testant des modèles non publiés. Selon les entreprises, elles portent sur les fondements mathématiques et non sur les logiciels. Les agences citent DSA, les groupes Diffie-Hellman dépréciés (IKE 22, 23, 24), la cryptographie sur couplages et les courbes sur corps premier autres que P-384 ou P-521, dont P-256 et Ed25519. Les trois premières familles sont jugées les plus vulnérables, à traiter immédiatement. La déclaration n'explique pas l'attaque, n'indique pas sa faisabilité, ne signale aucune exploitation et ne mentionne pas RSA. Elle recommande de migrer vers les standards post-quantiques du NIST. Google a annoncé que Chrome bloquera à partir du 15 mars 2027 les certificats dont une AC de la chaîne utilise une clé ECDSA P-256.",
+      "why_it_matters": "P-256 sert à de nombreux certificats TLS et Ed25519 à beaucoup de clés SSH et de signatures logicielles. Inventoriez ces usages, en priorité sur les systèmes exposés ou à longue durée de confidentialité. Vérifiez aussi vos AC internes si elles émettent des certificats de confiance publique, vu l'échéance de Chrome.",
+      "sources": [
+        {
+          "article_id": "c040",
+          "feed": "BleepingComputer",
+          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+          "key": "link:https://bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/bunkerbuster-noyau-linux-pare-feu-ipv6",
+      "slug": "bunkerbuster-noyau-linux-pare-feu-ipv6",
+      "theme": "breach",
+      "title": "BunkerBuster : une faille Netfilter vieille de 12 ans contourne les pare-feu IPv6 du noyau Linux",
+      "summary": "Ikotas Labs a trouvé CVE-2026-157642 dans le sous-système Netfilter du noyau Linux. Lors du réassemblage d'un paquet IPv6 contenant certaines extensions d'en-tête, le noyau peut enregistrer une mauvaise position de l'en-tête de transport. Le pare-feu hôte voit alors un port autorisé, alors que la pile TCP lit le vrai port de destination. Les chercheurs ont reproduit le contournement sur Ubuntu et Arch Linux. Dans leur démonstration sur Ubuntu 24.04 LTS, une règle ip6tables bloquait le port TCP 2222, et ils ont pourtant obtenu la bannière OpenSSH puis une connexion. Presque toutes les distributions sont potentiellement touchées. L'exploitation exige que des paquets IPv6 fragmentés venant d'Internet atteignent l'hôte, et dépend des autres flux autorisés. Les correctifs sont dans Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10 et 7.4. Les distributions doivent les rétroporter. En attendant, on peut désactiver IPv6 via sysctl, au risque de casser les services qui en dépendent, avertit Red Hat.",
+      "why_it_matters": "Si vos serveurs ont une adresse IPv6 publique et comptent sur ip6tables ou nftables pour masquer SSH ou une base de données, surveillez les noyaux corrigés de votre distribution. Un filtrage en amont, par exemple par un groupe de sécurité du fournisseur, limite le risque. Désactiver IPv6 est un pis-aller coûteux.",
+      "sources": [
+        {
+          "article_id": "c122",
+          "feed": "BleepingComputer",
+          "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+          "key": "link:https://bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/unifi-os-contournement-auth-6-1-13",
+      "slug": "unifi-os-contournement-auth-6-1-13",
+      "theme": "breach",
+      "title": "UniFi OS : dix failles corrigées, dont deux à 9.6 et un contournement d'authentification",
+      "summary": "Ubiquiti a publié des correctifs pour dix failles de UniFi OS. Les plus graves sont CVE-2026-162355 et CVE-2026-162356 (CVSS 9.6). Elles permettent à un attaquant réseau peu privilégié d'obtenir des informations servant à modifier des comptes dans un annuaire externe. CVE-2026-162357 (CVSS 9.0) est un défaut d'isolation de session qui permet, sous conditions, de contourner l'authentification et d'accéder à l'appareil. Quatre autres failles, notées de 7.1 à 7.8, touchent l'élévation locale de privilèges, la gestion des comptes et la configuration de l'annuaire, ainsi que des restaurations non autorisées. Les correctifs sont dans la version 6.1.13 ou ultérieure pour Cloud Keys, NVR, NAS, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways et Enterprise Firewalls. Ils sont dans la 5.2.18 pour Express 7 et dans la 6.0.27 pour UniFi OS Server. Aucune exploitation n'est connue à ce jour.",
+      "why_it_matters": "Ces équipements sont courants dans les petites structures et les laboratoires auto-hébergés. Mettez à jour vers les versions indiquées, surtout si l'interface est joignable depuis un réseau non maîtrisé ou liée à un annuaire externe.",
+      "sources": [
+        {
+          "article_id": "c083",
+          "feed": "The Hacker News",
+          "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+          "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+          "key": "link:https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/mise-a-jour-halopsa-numa-api-tickets",
+      "slug": "mise-a-jour-halopsa-numa-api-tickets",
+      "theme": "breach",
+      "title": "Mise à jour : HaloPSA, un agent d'IA sondait l'API des tickets 24 jours avant Halo2Shell",
+      "summary": "Lupovis rapporte que Numa, un agent d'IA attribué à un opérateur russophone, a créé le 3 décembre 2026 des tickets anonymes via POST /api/Tickets, avec des titres comme « numa pentest probe ». L'opérateur a rejoué la documentation OpenAPI publique de Halo (1 506 requêtes) et relevé 48 réponses obtenues sans connexion. Il a tenté de fabriquer un jeton pour l'utilisateur « 1 » et de casser le secret HS256, sans succès. Lupovis n'a pas de preuve que l'opérateur connaissait Halo2Shell et pense qu'il a trouvé le point d'entrée seul. Halo2Shell est suivie sous CVE-2026-160777 (CVSS v4 9.3). Halo a aussi classé CVE-2026-160778 (9.2), un défaut d'autorisation sur /api/kbarticle/vote. Lupovis recommande de corriger, de chercher dans les tickets depuis le 1er décembre les mentions de « numa » ou « authorized assessment », de bloquer l'IP de l'opérateur et d'auditer les modèles d'e-mail. Halo a mis ses instances d'essai hors ligne jusqu'au 5 janvier.",
+      "why_it_matters": "Si vous auto-hébergez HaloPSA, la fenêtre d'exposition a commencé avant la divulgation du 28 décembre. Après mise à jour, faites la recherche de tickets suspects et vérifiez les modèles d'e-mail et les étapes de workflow modifiés.",
+      "update_of": "2026-12-29/mise-a-jour-halopsa-exploitation-halo2shell",
+      "what_is_new": "Lupovis documente des sondages d'IA sur l'API de tickets dès le 3 décembre, avant la divulgation de Halo2Shell, et Halo a classé une seconde faille, CVE-2026-160778.",
+      "sources": [
+        {
+          "article_id": "c023",
+          "feed": "The Hacker News",
+          "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+          "key": "link:https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/mise-a-jour-kev-papercut-vcenter",
+      "slug": "mise-a-jour-kev-papercut-vcenter",
+      "theme": "breach",
+      "title": "Mise à jour : la CISA ajoute PaperCut NG/MF (CVE-2026-94182) et VMware vCenter au catalogue KEV",
+      "summary": "La CISA a classé comme exploitées CVE-2026-94182, dans PaperCut NG/MF, et CVE-2026-149566, dans VMware vCenter. La première est une authentification faible dans la fonction XML-RPC de Release Station. Un attaquant distant non authentifié peut y obtenir un jeton valide et accéder à des fonctions protégées. Les sources fournies ne précisent pas si elle fait partie des failles déjà décrites dans l'alerte PaperCut du 25 décembre ni du correctif 26.0.8. La seconde est une injection de commandes dans le workflow sendmail de vCenter. Elle exige un attaquant authentifié avec des droits d'administration et un accès réseau. Nous n'avons que de courts descriptifs de la CISA, sans détail sur les attaques.",
+      "why_it_matters": "Une entrée au KEV impose en pratique de traiter ces failles en priorité. Pour PaperCut, vérifiez votre version par rapport aux correctifs publiés. Pour vCenter, restreignez l'accès réseau à l'administration et auditez les comptes administrateurs.",
+      "update_of": "2026-12-29/mise-a-jour-papercut-correctifs-26-0-8",
+      "what_is_new": "La CISA confirme l'exploitation de CVE-2026-94182 dans PaperCut NG/MF, et ajoute en même temps une injection de commandes dans vCenter.",
+      "sources": [
+        {
+          "article_id": "c136",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+        },
+        {
+          "article_id": "c132",
+          "feed": "CISA KEV",
+          "title": "CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+          "key": "link:https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/zoho-comptes-employes-donnees-clients",
+      "slug": "zoho-comptes-employes-donnees-clients",
+      "theme": "leak",
+      "title": "Zoho : deux comptes d'employés piratés par ingénierie sociale, données clients copiées",
+      "summary": "Zoho confirme que des attaquants ont pris le contrôle des comptes de deux employés par ingénierie sociale. Ils ont utilisé l'un d'eux pour copier des informations du système qui contient les fiches clients. Selon l'éditeur, aucun identifiant (mots de passe, jetons), aucun numéro de carte ou de compte bancaire, ni aucune donnée métier stockée dans ses applications n'a été exposé. Les données possibles sont les noms, fonctions, e-mails, téléphones, noms et adresses d'entreprise, ainsi que des détails d'abonnements, renouvellements, factures, paiements et contrats, et des échanges avec les équipes commerciales et support. Le nombre de clients touchés n'est pas indiqué, et Zoho contacte directement les personnes concernées. Zoho n'a pas dit quand les attaquants sont entrés, ni quel système contient ces fiches, ni ce que le second compte a servi à faire. L'éditeur met en garde contre les demandes de changement de coordonnées bancaires et promet des mises à jour.",
+      "why_it_matters": "Les données copiées permettent des fraudes à la facture crédibles. Si vous êtes client Zoho, prévenez vos équipes finance : tout changement de compte bancaire doit être confirmé par un numéro que vous avez trouvé vous-même. Ne communiquez jamais de mot de passe ni de code à usage unique.",
+      "sources": [
+        {
+          "article_id": "c019",
+          "feed": "The Hacker News",
+          "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+          "key": "link:https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+        },
+        {
+          "article_id": "c013",
+          "feed": "Google Actualités : fuites FR",
+          "title": "Zoho, le géant des logiciels aux 150 millions d’utilisateurs, confirme une cyberattaque - FrenchBreaches",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWUpzUk9lNmtXVjZFSVl6TkFOeE1xQk1PR0h0b1hLTzFPTkNkUk5vZnQ4c214T0dLWW82dzYtQTdMOUFDa1B6Rmt0OFN4NzVQRXVRa3VFUnpCaDR2M1E3OFZQakxkX0IwTVZLRThUUEpDSXg3Ykk5TThwVGExVE5QMG9wVQ?oc=5",
+          "key": "link:https://news.google.com/rss/articles/CBMigwFBVV95cUxPWUpzUk9lNmtXVjZFSVl6TkFOeE1xQk1PR0h0b1hLTzFPTkNkUk5vZnQ4c214T0dLWW82dzYtQTdMOUFDa1B6Rmt0OFN4NzVQRXVRa3VFUnpCaDR2M1E3OFZQakxkX0IwTVZLRThUUEpDSXg3Ykk5TThwVGExVE5QMG9wVQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/oscar-health-8-1-millions",
+      "slug": "oscar-health-8-1-millions",
+      "theme": "leak",
+      "title": "Oscar Health : trois incidents touchent plus de 8,1 millions de personnes",
+      "summary": "L'assureur santé Oscar Health a déclaré trois fuites touchant les données de plus de 8,1 millions de personnes, soit 8 103 237 selon une déclaration au Texas. Le 23 novembre, il a constaté qu'un compte d'employé avait servi à copier des données de membres les 22 et 23 novembre. Le 24 novembre, il a découvert des comptes de prestataires de soins créés frauduleusement sur son portail. Ils servaient à obtenir des informations d'éligibilité et à déposer de fausses demandes de remboursement, annulées depuis. Vers le 12 décembre, il a vu que des identifiants de prestataires, courtiers et membres, obtenus hors de ses systèmes, avaient servi à se connecter aux portails et parfois à télécharger des données. Selon les incidents, sont exposés noms, adresses, dates de naissance, numéros de Sécurité sociale, informations cliniques et détails d'assurance. Oscar a réinitialisé les mots de passe concernés et notifie les personnes depuis le 23 décembre. L'assureur ne dit pas si les trois incidents sont liés.",
+      "why_it_matters": "Le troisième incident repose sur des identifiants réutilisés, sans faille logicielle. C'est un rappel pour tout portail exposé : MFA, détection de connexions anormales et contrôle des inscriptions de comptes restent la première défense.",
+      "sources": [
+        {
+          "article_id": "c116",
+          "feed": "SecurityWeek",
+          "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+          "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+          "key": "link:https://securityweek.com/oscar-health-data-breach-impacts-8-1-million-people"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/synlab-france-cyberattaque-donnees-sante",
+      "slug": "synlab-france-cyberattaque-donnees-sante",
+      "theme": "leak",
+      "title": "SYNLAB France confirme une cyberattaque : données de santé et numéros de Sécurité sociale",
+      "summary": "Selon FrenchBreaches, repris par DataBreaches.net, SYNLAB France, qui exploite près de 400 laboratoires d'analyses médicales, confirme avoir subi une cyberattaque. Dans une communication officielle du 29 décembre 2026, le réseau appelle ses patients à la vigilance. Les données concernées incluraient des données de santé, des adresses, des numéros de Sécurité sociale et des informations bancaires. Nous ne disposons que d'un extrait : le nombre de patients touchés, la date de l'intrusion et le vecteur d'attaque ne sont pas précisés.",
+      "why_it_matters": "Pour les patients et les entreprises qui travaillent avec des laboratoires, le risque principal est l'hameçonnage ciblé, qui s'appuie sur des données médicales réelles. Méfiez-vous des messages qui évoquent des analyses ou demandent des coordonnées bancaires. Attendez l'information complète du laboratoire.",
+      "sources": [
+        {
+          "article_id": "c089",
+          "feed": "DataBreaches.net",
+          "title": "SYNLAB hacked: medical, banking data and Social Security numbers stolen",
+          "url": "https://databreaches.net/2026/12/30/synlab-hacked-medical-banking-data-and-social-security-numbers-stolen/",
+          "key": "link:https://databreaches.net/2026/12/30/synlab-hacked-medical-banking-data-and-social-security-numbers-stolen"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31/linux-7-5-dentry-refcount",
+      "slug": "linux-7-5-dentry-refcount",
+      "theme": "new_tech",
+      "title": "Linux 7.5 : jusqu'à 4,2 fois plus de débit sur le comptage de références des dentries",
+      "summary": "Des correctifs tardifs de la fenêtre de fusion de Linux 7.5 ont été intégrés mardi par Linus Torvalds. Ils améliorent le passage à l'échelle du compteur de références des dentries, qui suit l'usage actif d'une entrée de répertoire. Christian Brauner les a proposés. Le gain annoncé atteint 4,2 fois, d'après le titre de Phoronoix, sur des processeurs serveur Intel, AMD et ARM. Torvalds explique que le modèle lockref remontait à 2013 et gardait un comportement équivalent à une mise à jour sous le verrou d_lock du dentry. Le nouveau code sépare ce verrou du comptage, évite cette sérialisation plus lourde et donne un patch plus petit que prévu. Il l'a fusionné rapidement, bien que la fenêtre de fusion soit déjà ouverte.",
+      "why_it_matters": "Les gains devraient concerner surtout les machines à nombreux cœurs où beaucoup de processus accèdent aux mêmes fichiers ou répertoires, par exemple des hôtes de conteneurs denses. Rien à faire aujourd'hui : c'est un signal pour les benchmarks quand 7.5 arrivera dans vos distributions.",
+      "sources": [
+        {
+          "article_id": "c107",
+          "feed": "Phoronix",
+          "title": "Linux 7.5 Shows Up To 4.2x Improvement From Scalability Enhancements For Dentry Refcounts",
+          "url": "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts",
+          "key": "link:https://phoronix.com/news/Linux-7.5-Dentry-Refcounts"
+        }
+      ]
+    }
+  ],
+  "episode_title": "NetScaler, courbes elliptiques et un noyau qui fuit par IPv6",
+  "script": [
+    {
+      "speaker": "Camille",
+      "text": "Salut à tous, bienvenue dans La veille. On est le jeudi 31 décembre 2026, dernier jour de l'année. Au programme : du NetScaler, de la cryptographie qui tremble, un pare-feu IPv6 contourné, et pas mal de fuites.",
+      "style": "relaxed, warm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Salut Camille. Dernier jour de l'année et les attaquants ne prennent pas de vacances. On commence par Citrix NetScaler ?",
+      "style": "relaxed, amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Allez. Selon SOCRadar, le 24 décembre, une campagne a visé 9 337 endpoints NetScaler dans 69 pays. Elle ciblait la CVE 2026 tiret 19490, un contournement d'authentification noté 9,3, corrigé par Citrix en août.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et ça donne quoi, concrètement ? Parce que 9 000 endpoints, ça fait beaucoup, mais combien étaient vraiment vulnérables ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "98 seulement. Mais sur ces 98, 94 ont renvoyé un cookie de session valide en huit secondes.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Attends, huit secondes ? Donc quasiment tous ceux qui n'étaient pas patchés sont tombés.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui. Et SOCRadar a retrouvé un répertoire public de l'opérateur, avec les résultats de scan, les scripts, les journaux et un rapport en russe. Sur six passerelles, il a essayé d'obtenir root avec la CVE 2026 tiret 88771, sans succès. Il a aussi écrit un script pour la CVE 2026 tiret 88772, un dépassement mémoire dans le DTLS, et testé quatre autres failles dont Citrix Bleed 2.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et on sait qui c'est ?",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Non, ni l'auteur ni ses motivations. Par contre, le rythme et le style du rapport évoquent, selon SOCRadar, un agent d'IA. Les exploits étaient publics et le correctif avait quatre mois.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moralité, perso, quand c'est exposé, on patche. Une machine sans intérêt particulier sera trouvée quand même, puisque le scan teste chaque adresse d'une liste. Vérifiez aussi les correctifs d'août et de fin septembre, et cherchez des sessions ou des fichiers suspects.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans la même veine, un contournement de pare-feu côté noyau Linux. Ça s'appelle BunkerBuster, la CVE 2026 tiret 157642, trouvée par Ikotas Labs dans Netfilter.",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Je t'écoute, c'est quoi le principe ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Quand le noyau réassemble un paquet IPv6 avec certaines extensions d'en-tête, il peut enregistrer une mauvaise position de l'en-tête de transport. Le pare-feu voit alors un port autorisé, alors que la pile TCP lit le vrai port de destination.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc le pare-feu regarde au mauvais endroit, et la pile TCP, elle, lit le bon. Joli.",
+      "style": "amused"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Sur Ubuntu 24.04 LTS, une règle ip6tables bloquait le port 2222. Ils ont quand même obtenu la bannière OpenSSH puis une connexion. Presque toutes les distributions sont potentiellement touchées, mais il faut que des paquets IPv6 fragmentés venant d'Internet atteignent l'hôte.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les correctifs ?",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Dans Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10 et 7.4, et les distributions doivent les rétroporter. En attendant, on peut désactiver IPv6 par sysctl, mais Red Hat avertit que ça peut casser des services.",
+      "style": "calm, explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Moi je mettrais plutôt un filtrage en amont, comme un groupe de sécurité chez le fournisseur. Désactiver IPv6, c'est un pis-aller coûteux.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Gros morceau maintenant : cinq agences américaines, l'ODNI, l'ONCD, la NSA, la CISA et le NIST, ont publié mercredi une déclaration commune sur la cryptographie.",
+      "style": "serious, curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Cinq agences d'un coup ? Qu'est-ce qu'elles disent ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Que des laboratoires d'IA ont partagé des résultats qui menacent une partie de la cryptographie à clé publique classique. Anthropic et OpenAI confirment avoir découvert indépendamment des faiblesses en testant des modèles non publiés. Selon elles, ça touche les fondements mathématiques, pas les logiciels.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et c'est quoi qui est visé ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "DSA, les groupes Diffie-Hellman dépréciés IKE 22, 23 et 24, la cryptographie sur couplages, et les courbes sur corps premier autres que P-384 ou P-521. Donc P-256 et Ed25519 y passent. Les trois premières familles sont jugées les plus vulnérables, à traiter immédiatement.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ed25519, c'est ce que j'ai sur la moitié de mes clés SSH.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Oui, et P-256 sert à beaucoup de certificats TLS. Mais attention : la déclaration n'explique pas l'attaque, n'indique pas sa faisabilité, ne signale aucune exploitation, et ne mentionne pas RSA. Elle recommande de migrer vers les standards post-quantiques du NIST.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc beaucoup de flou, mais une échéance concrète : Google a annoncé que Chrome bloquera dès le 15 mars 2027 les certificats dont une AC de la chaîne utilise une clé ECDSA P-256.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Voilà. Donc inventaire de vos usages, en priorité sur les systèmes exposés ou à longue durée de confidentialité, et un coup d'œil à vos AC internes si elles émettent des certificats de confiance publique.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "On enchaîne avec du patch : Ubiquiti a corrigé dix failles dans UniFi OS.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Les deux plus graves, CVE 2026 tiret 162355 et 162356, sont notées 9,6. Un attaquant réseau peu privilégié peut obtenir des informations servant à modifier des comptes dans un annuaire externe. Il y a aussi la CVE 2026 tiret 162357, à 9,0, un défaut d'isolation de session qui permet sous conditions de contourner l'authentification.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et les versions ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "6.1.13 ou plus pour Cloud Keys, NVR, NAS, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways et Enterprise Firewalls. 5.2.18 pour Express 7, et 6.0.27 pour UniFi OS Server. Aucune exploitation connue pour l'instant.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça, c'est typiquement le matériel des petites structures et des homelabs. Mettez à jour, surtout si l'interface est joignable depuis un réseau pas maîtrisé.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Place aux suites. Tu te souviens de HaloPSA et de Halo2Shell, dont on parlait mardi ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Oui, l'exploitation sur les instances auto-hébergées non patchées. Il y a du nouveau ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Lupovis rapporte qu'un agent d'IA nommé Numa, attribué à un opérateur russophone, sondait déjà l'API des tickets le 3 décembre. Il créait des tickets anonymes avec des titres comme numa pentest probe, et il a rejoué la documentation OpenAPI publique, 1 506 requêtes, avec 48 réponses obtenues sans connexion.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc 24 jours avant la divulgation. Il a réussi à aller plus loin ?",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Il a tenté de fabriquer un jeton pour l'utilisateur 1 et de casser le secret HS256, sans succès. Lupovis n'a pas de preuve qu'il connaissait Halo2Shell et pense qu'il a trouvé le point d'entrée seul. Autre nouveauté : Halo a classé une seconde faille, la CVE 2026 tiret 160778, notée 9,2, un défaut d'autorisation sur le vote des articles de la base de connaissances.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc si tu auto-héberges, la fenêtre d'exposition a commencé bien avant le 28 décembre. Après la mise à jour, cherchez dans les tickets depuis le 1er décembre les mentions de numa ou authorized assessment, et auditez les modèles d'e-mail.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et Halo a mis ses instances d'essai hors ligne jusqu'au 5 janvier. Deuxième suite : PaperCut. La CISA a ajouté au catalogue KEV la CVE 2026 tiret 94182 dans PaperCut NG/MF, et une faille vCenter, la CVE 2026 tiret 149566.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "C'est quoi la faille PaperCut ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une authentification faible dans la fonction XML-RPC de Release Station. Un attaquant distant non authentifié peut obtenir un jeton valide et accéder à des fonctions protégées. Par contre, les sources ne précisent pas si elle fait partie des failles de l'alerte du 25 décembre, ni du correctif 26.0.8.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Donc dans le doute, on vérifie sa version. Et côté vCenter ?",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Une injection de commandes dans le workflow sendmail. Il faut un attaquant authentifié avec des droits d'administration et un accès réseau. On n'a que de courts descriptifs de la CISA.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Perso, je restreindrais l'accès réseau à l'administration et j'auditerais les comptes admin. Passons aux fuites.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Zoho confirme que des attaquants ont pris le contrôle des comptes de deux employés par ingénierie sociale. L'un a servi à copier des informations du système qui contient les fiches clients.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Qu'est-ce qui a fuité ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Selon Zoho, pas d'identifiants, pas de numéros de carte ou de compte bancaire, pas de données métier stockées dans les applications. Mais possiblement des noms, fonctions, e-mails, téléphones, infos d'entreprise, détails d'abonnements, factures, paiements, contrats, et des échanges avec les équipes commerciales et le support.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Max",
+      "text": "Ça fait un terrain idéal pour des fausses factures crédibles. Le nombre de clients touchés n'est pas indiqué, ni la date d'entrée, ni ce que le second compte a servi à faire.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Zoho met en garde contre les demandes de changement de coordonnées bancaires. Si t'es client, prévenez la finance : tout changement de compte se confirme par un numéro que vous avez trouvé vous-même.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Max",
+      "text": "Autre fuite, beaucoup plus grosse : Oscar Health, un assureur santé, avec trois incidents touchant plus de 8,1 millions de personnes, 8 103 237 selon une déclaration au Texas.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Trois incidents ? Détaille.",
+      "style": "surprised"
+    },
+    {
+      "speaker": "Max",
+      "text": "Le 23 novembre, ils constatent qu'un compte d'employé a servi à copier des données de membres les 22 et 23. Le 24, ils découvrent des comptes de prestataires de soins créés frauduleusement sur le portail, pour obtenir des infos d'éligibilité et déposer de fausses demandes de remboursement, annulées depuis. Et vers le 12 décembre, des identifiants de prestataires, courtiers et membres, obtenus hors de leurs systèmes, ont servi à se connecter et parfois télécharger des données.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et côté données ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Selon les incidents : noms, adresses, dates de naissance, numéros de Sécurité sociale, informations cliniques et détails d'assurance. Les mots de passe concernés sont réinitialisés et les notifications partent depuis le 23 décembre. Oscar ne dit pas si les trois incidents sont liés.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le dernier, c'est des identifiants réutilisés, pas une faille logicielle. Rappel classique : MFA, détection de connexions anormales et contrôle des inscriptions de comptes.",
+      "style": "thoughtful"
+    },
+    {
+      "speaker": "Max",
+      "text": "Et chez nous, SYNLAB France, qui exploite près de 400 laboratoires d'analyses, confirme une cyberattaque.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Camille",
+      "text": "On a quoi comme infos ?",
+      "style": "concerned"
+    },
+    {
+      "speaker": "Max",
+      "text": "Peu. Selon FrenchBreaches, repris par DataBreaches.net, une communication officielle du 29 décembre appelle les patients à la vigilance. Les données concernées incluraient santé, adresses, numéros de Sécurité sociale et informations bancaires. Nombre de patients, date et vecteur ne sont pas précisés.",
+      "style": "calm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Le risque principal, c'est l'hameçonnage ciblé avec de vraies données médicales. Méfiez-vous des messages qui parlent d'analyses ou demandent des coordonnées bancaires, et attendez l'information complète du laboratoire.",
+      "style": "serious"
+    },
+    {
+      "speaker": "Max",
+      "text": "On finit sur du positif : Linux 7.5. Linus Torvalds a intégré mardi des correctifs tardifs proposés par Christian Brauner, qui améliorent le passage à l'échelle du compteur de références des dentries.",
+      "style": "relaxed, upbeat"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Je prends la question naïve : un dentry, c'est quoi ?",
+      "style": "amused"
+    },
+    {
+      "speaker": "Max",
+      "text": "Une entrée de répertoire en mémoire, et le compteur suit son usage actif. Le gain annoncé atteint 4,2 fois, d'après le titre de Phoronix, sur des processeurs serveur Intel, AMD et ARM.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Et pourquoi c'était lent avant ?",
+      "style": "curious"
+    },
+    {
+      "speaker": "Max",
+      "text": "Torvalds explique que le modèle lockref datait de 2013 et se comportait comme une mise à jour sous le verrou d_lock du dentry. Le nouveau code sépare ce verrou du comptage, évite cette sérialisation plus lourde, et le patch est plus petit que prévu. Il l'a fusionné vite, même si la fenêtre de fusion était déjà ouverte.",
+      "style": "explaining"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Ça devrait surtout profiter aux machines à nombreux cœurs, comme des hôtes de conteneurs denses. Rien à faire aujourd'hui, juste un signal pour vos benchmarks.",
+      "style": "relaxed"
+    },
+    {
+      "speaker": "Max",
+      "text": "Voilà pour aujourd'hui. Bon réveillon à tous, et patchez avant de trinquer.",
+      "style": "warm"
+    },
+    {
+      "speaker": "Camille",
+      "text": "Bonne fin d'année, et à demain pour La veille.",
+      "style": "warm, amused"
+    }
+  ],
+  "episode": {
+    "title": "NetScaler, courbes elliptiques et un noyau qui fuit par IPv6",
+    "release_tag": "ep-2026-12-31",
+    "mp3_url": "https://github.com/Elohyrr/veille/releases/download/ep-2026-12-31/veille-2026-12-31.mp3",
+    "bytes": 5619627,
+    "duration_s": 702,
+    "tts_provider": "openrouter"
+  },
+  "usage": {
+    "digest": {
+      "model": "sonnet",
+      "in": 36981,
+      "out": 7269,
+      "cost_usd": 0.22061
+    },
+    "podcast": {
+      "model": "sonnet",
+      "in": 8105,
+      "out": 6615,
+      "cost_usd": 0.09856600000000001
+    },
+    "triage": {
+      "model": "haiku",
+      "in": 41116,
+      "out": 7559,
+      "cost_usd": 0.012002500000000001
+    }
+  }
+}

@@ -5,9 +5,29 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Wed, 30 Dec 2026 06:05:22 &#43;0000</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 06:05:04 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>NetScaler, courbes elliptiques et un noyau qui fuit par IPv6</title>
+<link>https://elohyrr.github.io/veille/jours/2026-12-31/</link>
+<guid isPermaLink="false">ep-2026-12-31</guid>
+<pubDate>Thu, 31 Dec 2026 06:05:04 &#43;0000</pubDate>
+<description>- Citrix NetScaler : CVE-2026-19490 exploitée en masse, 94 sessions obtenues en huit secondes
+- Cryptographie : cinq agences américaines pressent d&#39;abandonner DSA et la plupart des courbes elliptiques
+- BunkerBuster : une faille Netfilter vieille de 12 ans contourne les pare-feu IPv6 du noyau Linux
+- UniFi OS : dix failles corrigées, dont deux à 9.6 et un contournement d&#39;authentification
+- Mise à jour : HaloPSA, un agent d&#39;IA sondait l&#39;API des tickets 24 jours avant Halo2Shell
+- Mise à jour : la CISA ajoute PaperCut NG/MF (CVE-2026-94182) et VMware vCenter au catalogue KEV
+- Zoho : deux comptes d&#39;employés piratés par ingénierie sociale, données clients copiées
+- Oscar Health : trois incidents touchent plus de 8,1 millions de personnes
+- SYNLAB France confirme une cyberattaque : données de santé et numéros de Sécurité sociale
+- Linux 7.5 : jusqu&#39;à 4,2 fois plus de débit sur le comptage de références des dentries
+https://elohyrr.github.io/veille/jours/2026-12-31/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-31/veille-2026-12-31.mp3" length="5619627" type="audio/mpeg"/>
+<itunes:duration>00:11:42</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Citrix, glibc, Galaxy : la chaîne a encore cassé</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-30/</link>

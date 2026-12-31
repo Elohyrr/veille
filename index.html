@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mercredi 30 décembre 2026 — La veille</title>
+<title>jeudi 31 décembre 2026 — La veille</title>
 <meta name="description" content="Tech, pannes, failles et fuites — digest quotidien">
 <link rel="canonical" href="https://elohyrr.github.io/veille/">
 <link rel="stylesheet" href="style.css">
@@ -18,190 +18,182 @@
 <main>
 
 
-<h1>mercredi 30 décembre 2026</h1>
-<p class="meta">10 sujets · lecture estimée : 10 min</p>
+<h1>jeudi 31 décembre 2026</h1>
+<p class="meta">10 sujets · lecture estimée : 9 min</p>
 
 <section class="player" aria-label="Podcast du jour">
-<p><strong>Écouter</strong> · 12 min · Citrix, glibc, Galaxy : la chaîne a encore cassé</p>
-<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-30/veille-2026-12-30.mp3"></audio>
-<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-30/veille-2026-12-30.mp3" download>Télécharger le MP3</a> <span class="muted">(5,6 Mo)</span></p>
+<p><strong>Écouter</strong> · 12 min · NetScaler, courbes elliptiques et un noyau qui fuit par IPv6</p>
+<audio controls preload="none" src="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-31/veille-2026-12-31.mp3"></audio>
+<p><a class="dl" href="https://github.com/Elohyrr/veille/releases/download/ep-2026-12-31/veille-2026-12-31.mp3" download>Télécharger le MP3</a> <span class="muted">(5,6 Mo)</span></p>
 </section>
 
-<p class="intro">Journée dominée par les chaînes d&#39;approvisionnement et les identifiants volés : Citrix, Apache, Ansible Galaxy. Un bug glibc vieux de 26 ans donne root sur les grandes distributions.</p>
+<p class="intro">Journée chargée côté sécurité : un balayage automatisé de NetScaler, un contournement de pare-feu IPv6 dans le noyau Linux et un avertissement américain sur la cryptographie à courbes elliptiques. Trois fuites s&#39;y ajoutent, dont Zoho et SYNLAB.</p>
 
 <nav class="toc" aria-label="Sommaire">
 <section class="toc-group t-new_tech">
-<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">1</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Nouvelles technos <span class="count">2</span></h2>
 <ul>
-<li><a href="#kubernetes-1-38-allocations-kube-apiserver">Kubernetes 1.38 : moins d&#39;allocations dans kube-apiserver, débit d&#39;écriture x2,7</a></li>
-</ul>
-</section>
-<section class="toc-group t-outage">
-<h2><span class="pill" aria-hidden="true"></span>Pannes <span class="count">1</span></h2>
-<ul>
-<li><a href="#mise-a-jour-springer-nature-3000-revues">Mise à jour : Springer Nature, plus de 3 000 revues toujours inaccessibles, retour progressif promis</a></li>
+<li><a href="#ecc-dsa-diffie-hellman-agences-americaines">Cryptographie : cinq agences américaines pressent d&#39;abandonner DSA et la plupart des courbes elliptiques</a></li>
+<li><a href="#linux-7-5-dentry-refcount">Linux 7.5 : jusqu&#39;à 4,2 fois plus de débit sur le comptage de références des dentries</a></li>
 </ul>
 </section>
 <section class="toc-group t-breach">
-<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">6</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Failles et compromissions <span class="count">5</span></h2>
 <ul>
-<li><a href="#citrix-endpoint-management-cloud-breche">Citrix Endpoint Management cloud : données et secrets clients volés le 24 décembre</a></li>
-<li><a href="#glibc-root-sans-mot-de-passe-output-charset">glibc : un bug de 26 ans donne root sans mot de passe via OUTPUT_CHARSET</a></li>
-<li><a href="#apache-syncope-demo-intrusion-asf">Apache Software Foundation : intrusion via la démo publique de Syncope, sauvegardes exposées</a></li>
-<li><a href="#ui-tars-cve-2026-81735-exploitee">ByteDance UI-TARS : CVE-2026-81735 (CVSS 10.0) exploitée, le correctif n&#39;est jamais sorti sur npm</a></li>
-<li><a href="#mise-a-jour-ansible-galaxy-zero-day-lava">Mise à jour : Ansible Galaxy, un zero-day d&#39;import exploité dès le 7 décembre, jetons exposés</a></li>
-<li><a href="#mise-a-jour-kev-glpi-carel-nu-validator">Mise à jour : la CISA classe Nu.Validator, GLPI et CAREL parmi les failles exploitées</a></li>
+<li><a href="#citrix-netscaler-sessions-cve-2026-19490">Citrix NetScaler : CVE-2026-19490 exploitée en masse, 94 sessions obtenues en huit secondes</a></li>
+<li><a href="#bunkerbuster-noyau-linux-pare-feu-ipv6">BunkerBuster : une faille Netfilter vieille de 12 ans contourne les pare-feu IPv6 du noyau Linux</a></li>
+<li><a href="#unifi-os-contournement-auth-6-1-13">UniFi OS : dix failles corrigées, dont deux à 9.6 et un contournement d&#39;authentification</a></li>
+<li><a href="#mise-a-jour-halopsa-numa-api-tickets">Mise à jour : HaloPSA, un agent d&#39;IA sondait l&#39;API des tickets 24 jours avant Halo2Shell</a></li>
+<li><a href="#mise-a-jour-kev-papercut-vcenter">Mise à jour : la CISA ajoute PaperCut NG/MF (CVE-2026-94182) et VMware vCenter au catalogue KEV</a></li>
 </ul>
 </section>
 <section class="toc-group t-leak">
-<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">2</span></h2>
+<h2><span class="pill" aria-hidden="true"></span>Fuites de données <span class="count">3</span></h2>
 <ul>
-<li><a href="#google-gemini-4-code-vole">Google confirme le vol de code de Gemini 4 Hydrogen et Carbon dans un environnement de test</a></li>
-<li><a href="#canal-plus-isoskele-fuite-donnees-abonnes">Canal&#43; prévient ses abonnés : fuite de coordonnées chez le prestataire Isoskèle</a></li>
+<li><a href="#zoho-comptes-employes-donnees-clients">Zoho : deux comptes d&#39;employés piratés par ingénierie sociale, données clients copiées</a></li>
+<li><a href="#oscar-health-8-1-millions">Oscar Health : trois incidents touchent plus de 8,1 millions de personnes</a></li>
+<li><a href="#synlab-france-cyberattaque-donnees-sante">SYNLAB France confirme une cyberattaque : données de santé et numéros de Sécurité sociale</a></li>
 </ul>
 </section>
 </nav>
 
-<article id="kubernetes-1-38-allocations-kube-apiserver" class="topic t-new_tech">
-<h3><span class="pill" aria-hidden="true"></span>Kubernetes 1.38 : moins d&#39;allocations dans kube-apiserver, débit d&#39;écriture x2,7</h3>
+<article id="ecc-dsa-diffie-hellman-agences-americaines" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Cryptographie : cinq agences américaines pressent d&#39;abandonner DSA et la plupart des courbes elliptiques</h3>
 
-<p>Le blog Kubernetes détaille un chantier de la version 1.38, mené par SIG API Machinery et SIG Scalability. Le goulot d&#39;étranglement des grands clusters n&#39;est plus etcd mais le ramasse-miettes Go de kube-apiserver. Mettre à jour un objet exige de décoder, convertir, fusionner et réencoder l&#39;objet entier, avec jusqu&#39;à 150 fois plus d&#39;octets alloués que sa taille. Le runtime Go plafonne vers 6 à 8 Go/s d&#39;allocations soutenues. Depuis la version précédente, les octets alloués par requête baissent de 30 %, de 40 % pour update et patch, et de 73 % pour watch. Le plafond sain d&#39;écriture sur les Pods passe de 1 800 à 4 800 QPS (x2,7) et le CPU de l&#39;API server à 1 000 QPS baisse de 54 %, sans changer etcd. Les tests à 5 000 nœuds montent à 4,5 Go de ressources Pod, contre 1,5 Go en 1.37. L&#39;article décrit aussi une dégradation durable sous rafales, quand les chemins de repli allouent beaucoup plus de mémoire.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez de grands clusters, ces gains arrivent avec la montée en 1.38, sans réglage particulier. Ils rappellent que augmenter GOGC ou ajouter des réplicas d&#39;API server ne règle pas le problème. Mesurez la taille de vos objets Pod, qui atteignent des dizaines de Ko en production.</p></div>
+<p>Dans une déclaration commune publiée mercredi, l&#39;ODNI, l&#39;ONCD, la NSA, la CISA et le NIST disent que des laboratoires d&#39;IA ont partagé des résultats qui menacent une partie de la cryptographie à clé publique classique. Anthropic et OpenAI confirment avoir découvert indépendamment des faiblesses en testant des modèles non publiés. Selon les entreprises, elles portent sur les fondements mathématiques et non sur les logiciels. Les agences citent DSA, les groupes Diffie-Hellman dépréciés (IKE 22, 23, 24), la cryptographie sur couplages et les courbes sur corps premier autres que P-384 ou P-521, dont P-256 et Ed25519. Les trois premières familles sont jugées les plus vulnérables, à traiter immédiatement. La déclaration n&#39;explique pas l&#39;attaque, n&#39;indique pas sa faisabilité, ne signale aucune exploitation et ne mentionne pas RSA. Elle recommande de migrer vers les standards post-quantiques du NIST. Google a annoncé que Chrome bloquera à partir du 15 mars 2027 les certificats dont une AC de la chaîne utilise une clé ECDSA P-256.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>P-256 sert à de nombreux certificats TLS et Ed25519 à beaucoup de clés SSH et de signatures logicielles. Inventoriez ces usages, en priorité sur les systèmes exposés ou à longue durée de confidentialité. Vérifiez aussi vos AC internes si elles émettent des certificats de confiance publique, vu l&#39;échéance de Chrome.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" rel="noopener nofollow">Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations</a> <span class="feed">Kubernetes blog</span></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" rel="noopener nofollow">NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</a> <span class="feed">BleepingComputer</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-springer-nature-3000-revues" class="topic t-outage">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Springer Nature, plus de 3 000 revues toujours inaccessibles, retour progressif promis</h3>
-<p class="update"><a href="jours/2026-12-29/#springer-nature-cyberattaque-plateformes-coupees">Mise à jour du 29 décembre</a> : Les sites restent en erreur 503 plus de cinq jours après le début, avec plus de 3 000 revues concernées. L&#39;éditeur promet seulement un retour progressif cette semaine, sans date.</p>
-<p>Les sites de Springer Nature affichent depuis le 24 décembre une erreur 503 évoquant un trafic anormal ou un problème de système. Selon Numerama, l&#39;éditeur a parlé le 25 décembre sur LinkedIn d&#39;un incident de cybersécurité, avec fermeture de plusieurs services pendant l&#39;enquête et aucun signe de piratage de données d&#39;utilisateurs à ce stade. Le message ne parle pas clairement de cyberattaque. L&#39;indisponibilité touche Nature et ses titres dérivés, Springer et les quelque 3 000 revues du groupe ; Numerama, citant Ars Technica, précise qu&#39;on ignore si chaque revue est touchée, mais que le message s&#39;affiche sur plusieurs sites, y compris les archives et les sites presse sous embargo. Selon Next, certains articles restent accessibles en prépublication sur arXiv ou via la Wayback Machine, hors articles payants. Springer Nature promet un retour progressif des services cette semaine, sans date de rétablissement complet.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Une panne de plus de cinq jours sur un éditeur de cette taille montre le coût d&#39;une coupure préventive après un incident. Pour vos équipes de recherche et de veille, prévoyez des sources de repli. Cela rappelle aussi l&#39;intérêt de plans de reprise testés pour les plateformes de contenu.</p></div>
+<article id="linux-7-5-dentry-refcount" class="topic t-new_tech">
+<h3><span class="pill" aria-hidden="true"></span>Linux 7.5 : jusqu&#39;à 4,2 fois plus de débit sur le comptage de références des dentries</h3>
+
+<p>Des correctifs tardifs de la fenêtre de fusion de Linux 7.5 ont été intégrés mardi par Linus Torvalds. Ils améliorent le passage à l&#39;échelle du compteur de références des dentries, qui suit l&#39;usage actif d&#39;une entrée de répertoire. Christian Brauner les a proposés. Le gain annoncé atteint 4,2 fois, d&#39;après le titre de Phoronoix, sur des processeurs serveur Intel, AMD et ARM. Torvalds explique que le modèle lockref remontait à 2013 et gardait un comportement équivalent à une mise à jour sous le verrou d_lock du dentry. Le nouveau code sépare ce verrou du comptage, évite cette sérialisation plus lourde et donne un patch plus petit que prévu. Il l&#39;a fusionné rapidement, bien que la fenêtre de fusion soit déjà ouverte.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les gains devraient concerner surtout les machines à nombreux cœurs où beaucoup de processus accèdent aux mêmes fichiers ou répertoires, par exemple des hôtes de conteneurs denses. Rien à faire aujourd&#39;hui : c&#39;est un signal pour les benchmarks quand 7.5 arrivera dans vos distributions.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.numerama.com/tech/2409401-springer-nature-paralyse-depuis-noel-plus-de-3-000-revues-scientifiques-toujours-inaccessibles.html" rel="noopener nofollow">Springer Nature paralysé depuis Noël : plus de 3 000 revues scientifiques toujours inaccessibles</a> <span class="feed">Numerama (pannes)</span></li>
+<li><a href="https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts" rel="noopener nofollow">Linux 7.5 Shows Up To 4.2x Improvement From Scalability Enhancements For Dentry Refcounts</a> <span class="feed">Phoronix</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="citrix-endpoint-management-cloud-breche" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Citrix Endpoint Management cloud : données et secrets clients volés le 24 décembre</h3>
+<article id="citrix-netscaler-sessions-cve-2026-19490" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Citrix NetScaler : CVE-2026-19490 exploitée en masse, 94 sessions obtenues en huit secondes</h3>
 
-<p>Citrix a averti ses clients qu&#39;un attaquant est entré le 24 décembre 2026 dans l&#39;environnement de production du service cloud Citrix Endpoint Management (CEM, ex-XenMobile) et a copié des données clients. Point d&#39;entrée : un serveur CEM compromis via CVE-2026-90436, faille d&#39;Apache Axis 1.4, composant obsolète. BleepingComputer rappelle que la même faille a été chaînée avec un zero-day N-central contre des serveurs N-able le mois dernier. Selon The Record, la CISA l&#39;avait ajoutée au KEV le 18 novembre. Les données exposées comprennent noms, e-mails, numéros de mobile, historiques de localisation des appareils, réglages d&#39;annuaire et de passerelle, identifiants, jetons, certificats et clés. Citrix dit traiter tout secret stocké comme exposé. Le nombre de clients touchés n&#39;est pas communiqué, l&#39;attaquant n&#39;est pas identifié et Citrix ignore si des identifiants volés ont servi. L&#39;éditeur a révoqué l&#39;accès, reconstruit le service sur de nouveaux serveurs, fait tourner ses secrets et retiré le composant vulnérable. XenMobile Server sur site n&#39;est pas touché par la brèche cloud, mais la même faille a été exploitée contre des serveurs non patchés, pour lesquels un correctif existe.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous utilisez CEM cloud, notifié ou non, appliquez les consignes de Citrix : renouveler jetons, clés d&#39;API et certificats, réinitialiser les identifiants Active Directory et Entra ID provisionnés, changer les mots de passe Wi-Fi et VPN des politiques, auditer depuis le 24 décembre. Sur XenMobile Server sur site, installez le correctif sans attendre.</p></div>
+<p>Selon SOCRadar, une campagne a visé le 24 décembre 2026 9 337 endpoints Citrix NetScaler dans 69 pays. Elle ciblait CVE-2026-19490 (CVSS 9.3), un contournement d&#39;authentification corrigé par Citrix en août 2026. Sur les endpoints testés, 98 étaient vulnérables et 94 ont renvoyé un cookie de session valide en huit secondes. SOCRadar a retrouvé un répertoire public de l&#39;opérateur, avec résultats de scan, scripts d&#39;exploitation, journaux et un rapport rédigé en russe. Sur six passerelles, l&#39;opérateur a tenté sans succès d&#39;obtenir root via CVE-2026-88771 (CVSS 9.5). Il a aussi écrit un script pour CVE-2026-88772, un dépassement mémoire dans le traitement DTLS. Il a testé quatre autres failles Citrix, dont Citrix Bleed 2. Deux passerelles ont relayé une requête externe via un VPN sans client. L&#39;auteur et ses motivations restent inconnus. Le rythme et le style du rapport évoquent, selon SOCRadar, un agent d&#39;IA. Les exploits étaient publics et le correctif avait quatre mois.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez des NetScaler ADC ou Gateway exposés, vérifiez que les correctifs d&#39;août et de fin septembre 2026 sont appliqués. Sur une passerelle restée non corrigée, cherchez des sessions ou des fichiers suspects. L&#39;exploitation automatisée teste chaque adresse d&#39;une liste : une machine sans intérêt particulier sera trouvée quand même.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" rel="noopener nofollow">Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="bunkerbuster-noyau-linux-pare-feu-ipv6" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>BunkerBuster : une faille Netfilter vieille de 12 ans contourne les pare-feu IPv6 du noyau Linux</h3>
+
+<p>Ikotas Labs a trouvé CVE-2026-157642 dans le sous-système Netfilter du noyau Linux. Lors du réassemblage d&#39;un paquet IPv6 contenant certaines extensions d&#39;en-tête, le noyau peut enregistrer une mauvaise position de l&#39;en-tête de transport. Le pare-feu hôte voit alors un port autorisé, alors que la pile TCP lit le vrai port de destination. Les chercheurs ont reproduit le contournement sur Ubuntu et Arch Linux. Dans leur démonstration sur Ubuntu 24.04 LTS, une règle ip6tables bloquait le port TCP 2222, et ils ont pourtant obtenu la bannière OpenSSH puis une connexion. Presque toutes les distributions sont potentiellement touchées. L&#39;exploitation exige que des paquets IPv6 fragmentés venant d&#39;Internet atteignent l&#39;hôte, et dépend des autres flux autorisés. Les correctifs sont dans Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10 et 7.4. Les distributions doivent les rétroporter. En attendant, on peut désactiver IPv6 via sysctl, au risque de casser les services qui en dépendent, avertit Red Hat.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vos serveurs ont une adresse IPv6 publique et comptent sur ip6tables ou nftables pour masquer SSH ou une base de données, surveillez les noyaux corrigés de votre distribution. Un filtrage en amont, par exemple par un groupe de sécurité du fournisseur, limite le risque. Désactiver IPv6 est un pis-aller coûteux.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/" rel="noopener nofollow">New BunkerBuster Linux kernel flaw lets attackers bypass firewalls</a> <span class="feed">BleepingComputer</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="unifi-os-contournement-auth-6-1-13" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>UniFi OS : dix failles corrigées, dont deux à 9.6 et un contournement d&#39;authentification</h3>
+
+<p>Ubiquiti a publié des correctifs pour dix failles de UniFi OS. Les plus graves sont CVE-2026-162355 et CVE-2026-162356 (CVSS 9.6). Elles permettent à un attaquant réseau peu privilégié d&#39;obtenir des informations servant à modifier des comptes dans un annuaire externe. CVE-2026-162357 (CVSS 9.0) est un défaut d&#39;isolation de session qui permet, sous conditions, de contourner l&#39;authentification et d&#39;accéder à l&#39;appareil. Quatre autres failles, notées de 7.1 à 7.8, touchent l&#39;élévation locale de privilèges, la gestion des comptes et la configuration de l&#39;annuaire, ainsi que des restaurations non autorisées. Les correctifs sont dans la version 6.1.13 ou ultérieure pour Cloud Keys, NVR, NAS, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways et Enterprise Firewalls. Ils sont dans la 5.2.18 pour Express 7 et dans la 6.0.27 pour UniFi OS Server. Aucune exploitation n&#39;est connue à ce jour.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Ces équipements sont courants dans les petites structures et les laboratoires auto-hébergés. Mettez à jour vers les versions indiquées, surtout si l&#39;interface est joignable depuis un réseau non maîtrisé ou liée à un annuaire externe.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" rel="noopener nofollow">Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-halopsa-numa-api-tickets" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : HaloPSA, un agent d&#39;IA sondait l&#39;API des tickets 24 jours avant Halo2Shell</h3>
+<p class="update"><a href="jours/2026-12-29/#mise-a-jour-halopsa-exploitation-halo2shell">Mise à jour du 29 décembre</a> : Lupovis documente des sondages d&#39;IA sur l&#39;API de tickets dès le 3 décembre, avant la divulgation de Halo2Shell, et Halo a classé une seconde faille, CVE-2026-160778.</p>
+<p>Lupovis rapporte que Numa, un agent d&#39;IA attribué à un opérateur russophone, a créé le 3 décembre 2026 des tickets anonymes via POST /api/Tickets, avec des titres comme « numa pentest probe ». L&#39;opérateur a rejoué la documentation OpenAPI publique de Halo (1 506 requêtes) et relevé 48 réponses obtenues sans connexion. Il a tenté de fabriquer un jeton pour l&#39;utilisateur « 1 » et de casser le secret HS256, sans succès. Lupovis n&#39;a pas de preuve que l&#39;opérateur connaissait Halo2Shell et pense qu&#39;il a trouvé le point d&#39;entrée seul. Halo2Shell est suivie sous CVE-2026-160777 (CVSS v4 9.3). Halo a aussi classé CVE-2026-160778 (9.2), un défaut d&#39;autorisation sur /api/kbarticle/vote. Lupovis recommande de corriger, de chercher dans les tickets depuis le 1er décembre les mentions de « numa » ou « authorized assessment », de bloquer l&#39;IP de l&#39;opérateur et d&#39;auditer les modèles d&#39;e-mail. Halo a mis ses instances d&#39;essai hors ligne jusqu&#39;au 5 janvier.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous auto-hébergez HaloPSA, la fenêtre d&#39;exposition a commencé avant la divulgation du 28 décembre. Après mise à jour, faites la recherche de tickets suspects et vérifiez les modèles d&#39;e-mail et les étapes de workflow modifiés.</p></div>
+<details class="sources">
+<summary>Sources (1)</summary>
+<ul>
+<li><a href="https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html" rel="noopener nofollow">AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure</a> <span class="feed">The Hacker News</span></li>
+</ul>
+</details>
+
+</article>
+
+<article id="mise-a-jour-kev-papercut-vcenter" class="topic t-breach">
+<h3><span class="pill" aria-hidden="true"></span>Mise à jour : la CISA ajoute PaperCut NG/MF (CVE-2026-94182) et VMware vCenter au catalogue KEV</h3>
+<p class="update"><a href="jours/2026-12-29/#mise-a-jour-papercut-correctifs-26-0-8">Mise à jour du 29 décembre</a> : La CISA confirme l&#39;exploitation de CVE-2026-94182 dans PaperCut NG/MF, et ajoute en même temps une injection de commandes dans vCenter.</p>
+<p>La CISA a classé comme exploitées CVE-2026-94182, dans PaperCut NG/MF, et CVE-2026-149566, dans VMware vCenter. La première est une authentification faible dans la fonction XML-RPC de Release Station. Un attaquant distant non authentifié peut y obtenir un jeton valide et accéder à des fonctions protégées. Les sources fournies ne précisent pas si elle fait partie des failles déjà décrites dans l&#39;alerte PaperCut du 25 décembre ni du correctif 26.0.8. La seconde est une injection de commandes dans le workflow sendmail de vCenter. Elle exige un attaquant authentifié avec des droits d&#39;administration et un accès réseau. Nous n&#39;avons que de courts descriptifs de la CISA, sans détail sur les attaques.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Une entrée au KEV impose en pratique de traiter ces failles en priorité. Pour PaperCut, vérifiez votre version par rapport aux correctifs publiés. Pour vCenter, restreignez l&#39;accès réseau à l&#39;administration et auditez les comptes administrateurs.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/" rel="noopener nofollow">Citrix discloses breach, urges customers to rotate credentials</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://therecord.media/citrix-cyberattack-breach-cloud" rel="noopener nofollow">Citrix says breach exposed customers’ device management credentials</a> <span class="feed">The Record</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" rel="noopener nofollow">CVE-2026-94182 — PaperCut NG/MF Weak Authentication Vulnerability</a> <span class="feed">CISA KEV</span></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" rel="noopener nofollow">CVE-2026-149566 — Broadcom VMware vCenter OS Command Injection Vulnerability</a> <span class="feed">CISA KEV</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="glibc-root-sans-mot-de-passe-output-charset" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>glibc : un bug de 26 ans donne root sans mot de passe via OUTPUT_CHARSET</h3>
+<article id="zoho-comptes-employes-donnees-clients" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Zoho : deux comptes d&#39;employés piratés par ingénierie sociale, données clients copiées</h3>
 
-<p>Des chercheurs de Wakefield décrivent une faille de glibc présente depuis 1999-2000. En lançant su avec LANGUAGE=de et OUTPUT_CHARSET=UTF-7, ils ont vu l&#39;erreur afficher des données au-delà de la fin du message. Cause : OUTPUT_CHARSET, introduite en août 1999, est lue par getenv() même dans un programme setuid et ne figure pas dans la liste des variables supprimées (unsecvars.h), encore absente dans glibc 2.44. Le convertisseur UTF-7 encode l&#39;octet nul en Base64 (&#43;AA), si bien que la chaîne n&#39;est plus terminée. Cela donne d&#39;abord une lecture hors limites, puis, selon les chercheurs, une chaîne de format contrôlée par l&#39;attaquant passée à fprintf. Ils affirment que leurs agents ont écrit pour quelques centimes un exploit ouvrant un shell root sur Debian, Ubuntu, RHEL, Fedora, Amazon Linux et Arch, qu&#39;ils ont aidé glibc à corriger, et que la plupart des systèmes restent vulnérables. L&#39;article fourni est tronqué : identifiant CVE et versions corrigées n&#39;y figurent pas.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Il s&#39;agit d&#39;une élévation locale de privilèges sur la quasi-totalité des distributions courantes. Surveillez les avis de sécurité de votre distribution et appliquez le correctif de glibc dès sa publication. En attendant, limitez les comptes locaux non fiables et les conteneurs partageant des binaires setuid.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="noopener nofollow">A 26-year-old glibc bug that gives you root without a password</a> <span class="feed">Hacker News (150&#43; pts)</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="apache-syncope-demo-intrusion-asf" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Apache Software Foundation : intrusion via la démo publique de Syncope, sauvegardes exposées</h3>
-
-<p>L&#39;ASF indique qu&#39;un intrus a accédé à certains de ses systèmes internes, à des sauvegardes et aux identifiants qui y étaient stockés. L&#39;intrusion a été identifiée le 8 décembre. Point d&#39;entrée : la démo publique d&#39;Apache Syncope, qui donnait aux visiteurs des identifiants administrateur. Un connecteur présent par défaut permet à un administrateur d&#39;exécuter des commandes sur le serveur (CVE-2026-149407, 7.2 selon CISA-ADP). L&#39;ASF a coupé la démo, fermé les accès utilisés et remplacé les identifiants possiblement exposés. Elle ne croit pas que le code source ou les releases de ses projets soient touchés. L&#39;avis ne dit pas si des données ont été copiées ni qui est derrière l&#39;accès. Les branches 3.0.x (jusqu&#39;à 3.0.16), 4.0.x (jusqu&#39;à 4.0.9) et 4.1.x (jusqu&#39;à 4.1.4) sont concernées ; la correction est 4.1.5 ou 4.2.0, publiées le 18 décembre. Le projet demande aussi de vérifier l&#39;absence du JAR du connecteur ConnId CMD dans le répertoire des bundles, même après mise à jour, puis de redémarrer tous les Syncope Core.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous exploitez Syncope, passez en 4.1.5 ou 4.2.0, supprimez le JAR ConnId CMD et redémarrez le Core. Ces versions corrigent 24 failles au total : lisez les autres avis. Les 3.0.x et 4.0.x n&#39;ont pas de correctif propre, la migration est obligatoire.</p></div>
-<details class="sources">
-<summary>Sources (1)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" rel="noopener nofollow">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="ui-tars-cve-2026-81735-exploitee" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>ByteDance UI-TARS : CVE-2026-81735 (CVSS 10.0) exploitée, le correctif n&#39;est jamais sorti sur npm</h3>
-
-<p>CVE-2026-81735 touche les serveurs MCP de UI-TARS, l&#39;agent IA open source de ByteDance. En mode HTTP, ils écoutent sur toutes les interfaces, sans authentification, malgré une documentation qui annonce localhost. Quiconque les atteint peut exécuter des commandes shell avec les droits de l&#39;utilisateur. Pluto Security, qui a signalé la faille en juin, dit que ByteDance a corrigé le code sur GitHub le 1er juillet sans jamais publier le correctif sur npm, puis a archivé le projet le 9 novembre. Les paquets npm mcp-http-server (1.2.4), @agent-infra/mcp-server-commands et @agent-infra/mcp-server-filesystem (1.2.29) restent vulnérables ; la source GitHub porte le même numéro 1.2.4, ce qui prête à confusion. VulnCheck a ajouté la faille à son KEV le 26 décembre après des tentatives sur son réseau canari. Une seconde faille, un DNS rebinding (GHSA-h392-jwjc-v348, 9.6), n&#39;est corrigée ni dans le code ni sur npm. Pluto n&#39;a eu aucune réponse de ByteDance.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si des développeurs de votre équipe installent ces paquets npm, retirez-les ou basculez les serveurs MCP en mode stdio, ou isolez-les du réseau. Recherchez toute activité suspecte sur les machines exposées et renouvelez clés SSH, identifiants cloud et jetons accessibles. Les outils d&#39;agents IA locaux sont une surface d&#39;attaque en croissance.</p></div>
+<p>Zoho confirme que des attaquants ont pris le contrôle des comptes de deux employés par ingénierie sociale. Ils ont utilisé l&#39;un d&#39;eux pour copier des informations du système qui contient les fiches clients. Selon l&#39;éditeur, aucun identifiant (mots de passe, jetons), aucun numéro de carte ou de compte bancaire, ni aucune donnée métier stockée dans ses applications n&#39;a été exposé. Les données possibles sont les noms, fonctions, e-mails, téléphones, noms et adresses d&#39;entreprise, ainsi que des détails d&#39;abonnements, renouvellements, factures, paiements et contrats, et des échanges avec les équipes commerciales et support. Le nombre de clients touchés n&#39;est pas indiqué, et Zoho contacte directement les personnes concernées. Zoho n&#39;a pas dit quand les attaquants sont entrés, ni quel système contient ces fiches, ni ce que le second compte a servi à faire. L&#39;éditeur met en garde contre les demandes de changement de coordonnées bancaires et promet des mises à jour.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Les données copiées permettent des fraudes à la facture crédibles. Si vous êtes client Zoho, prévenez vos équipes finance : tout changement de compte bancaire doit être confirmé par un numéro que vous avez trouvé vous-même. Ne communiquez jamais de mot de passe ni de code à usage unique.</p></div>
 <details class="sources">
 <summary>Sources (2)</summary>
 <ul>
-<li><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" rel="noopener nofollow">Hackers exploit critical RCE flaw in ByteDance AI agent</a> <span class="feed">BleepingComputer</span></li>
-<li><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" rel="noopener nofollow">Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html" rel="noopener nofollow">Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts</a> <span class="feed">The Hacker News</span></li>
+<li><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPWUpzUk9lNmtXVjZFSVl6TkFOeE1xQk1PR0h0b1hLTzFPTkNkUk5vZnQ4c214T0dLWW82dzYtQTdMOUFDa1B6Rmt0OFN4NzVQRXVRa3VFUnpCaDR2M1E3OFZQakxkX0IwTVZLRThUUEpDSXg3Ykk5TThwVGExVE5QMG9wVQ?oc=5" rel="noopener nofollow">Zoho, le géant des logiciels aux 150 millions d’utilisateurs, confirme une cyberattaque - FrenchBreaches</a> <span class="feed">Google Actualités : fuites FR</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-ansible-galaxy-zero-day-lava" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : Ansible Galaxy, un zero-day d&#39;import exploité dès le 7 décembre, jetons exposés</h3>
-<p class="update"><a href="jours/2026-12-29/#ansible-galaxy-compromission">Mise à jour du 29 décembre</a> : Lava et SecurityWeek détaillent un zero-day de l&#39;import exploité dès le 7 décembre, avec jetons et identifiants exposés dans des logs publics. Les registres auto-hébergés pourraient aussi être concernés.</p>
-<p>Red Hat enquête sur la compromission d&#39;Ansible Galaxy, hors ligne depuis le 26 décembre. Selon la société Lava, qui a prévenu Red Hat le 26, l&#39;attaque sur la production remonte au 7 décembre et exploite un zero-day. Le code d&#39;une collection téléversée pouvait s&#39;exécuter pendant la collecte de sa documentation, et en cas d&#39;échec la sortie finissait dans un journal public. Lava a compté 14 envois en moins de 20 minutes et trouvé dans les logs 31 jetons d&#39;API Galaxy, 62 jetons GitHub, le mot de passe de la base de production et une paire de clés AWS, d&#39;où des identifiants administrateur. On ignore si une collection existante a été modifiée. StepSecurity a examiné 1 026 versions publiées entre le 7 et le 26 décembre, sans modification malveillante, mais sur la seule base de miroirs publics. Red Hat a désactivé l&#39;étape de documentation le 27 décembre, rotation des identifiants et fin des sessions effectuées. Lava juge les registres auto-hébergés (Private Automation Hub, Galaxy NG) probablement exposés, car ils partagent le composant d&#39;import.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Vérifiez toutes les collections téléchargées depuis Galaxy depuis le 7 décembre, en comparant aux versions connues ou à un miroir. Si vous hébergez Private Automation Hub ou Galaxy NG, surveillez les consignes de Red Hat sur le composant d&#39;import. Épinglez les versions et checksums dans vos requirements.</p></div>
+<article id="oscar-health-8-1-millions" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>Oscar Health : trois incidents touchent plus de 8,1 millions de personnes</h3>
+
+<p>L&#39;assureur santé Oscar Health a déclaré trois fuites touchant les données de plus de 8,1 millions de personnes, soit 8 103 237 selon une déclaration au Texas. Le 23 novembre, il a constaté qu&#39;un compte d&#39;employé avait servi à copier des données de membres les 22 et 23 novembre. Le 24 novembre, il a découvert des comptes de prestataires de soins créés frauduleusement sur son portail. Ils servaient à obtenir des informations d&#39;éligibilité et à déposer de fausses demandes de remboursement, annulées depuis. Vers le 12 décembre, il a vu que des identifiants de prestataires, courtiers et membres, obtenus hors de ses systèmes, avaient servi à se connecter aux portails et parfois à télécharger des données. Selon les incidents, sont exposés noms, adresses, dates de naissance, numéros de Sécurité sociale, informations cliniques et détails d&#39;assurance. Oscar a réinitialisé les mots de passe concernés et notifie les personnes depuis le 23 décembre. L&#39;assureur ne dit pas si les trois incidents sont liés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le troisième incident repose sur des identifiants réutilisés, sans faille logicielle. C&#39;est un rappel pour tout portail exposé : MFA, détection de connexions anormales et contrôle des inscriptions de comptes restent la première défense.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" rel="noopener nofollow">Red Hat Investigating Ansible Galaxy Hack</a> <span class="feed">SecurityWeek</span></li>
+<li><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" rel="noopener nofollow">Oscar Health Data Breaches Impact 8.1 Million People</a> <span class="feed">SecurityWeek</span></li>
 </ul>
 </details>
 
 </article>
 
-<article id="mise-a-jour-kev-glpi-carel-nu-validator" class="topic t-breach">
-<h3><span class="pill" aria-hidden="true"></span>Mise à jour : la CISA classe Nu.Validator, GLPI et CAREL parmi les failles exploitées</h3>
-<p class="update"><a href="jours/2026-12-23/#w3c-validateur-html-intrusion">Mise à jour du 23 décembre</a> : La CISA confirme l&#39;exploitation active de la faille de Nu.Validator (CVE-2026-161211), corrigée en 26.12.22, avec trois autres failles GLPI et CAREL.</p>
-<p>La CISA a ajouté mardi quatre failles à son catalogue KEV, dont CVE-2026-161211 (CVSS 9.8) dans Nu.Validator, le validateur derrière l&#39;intrusion du W3C. Un attaquant non authentifié peut fournir un schéma malveillant à un service de vérification et exécuter des commandes avec les droits du service ; la correction est la version 26.12.22. Les autres : CVE-2020-15175 (GLPI, 7.4, supprime le .htaccess protégeant le répertoire de fichiers, corrigée en 9.5.2), CVE-2026-52728 (plugin genericobject de GLPI, 8.9, injection de code PHP, corrigée en 2.14.15) et CVE-2026-149358 (CAREL boss, 9.3, identifiants prévisibles d&#39;un compte privilégié, corrigée en Service Pack 1.15.0). La CISA indique que CVE-2026-52728 a été vue chaînée à une faiblesse d&#39;autorisation pour une RCE sans authentification ; un chercheur la lie à une XSS du plugin formcreator (CVE-2026-46422). CAREL dit l&#39;avoir vue exploitée en zero-day en novembre.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Si vous hébergez GLPI, mettez à jour le cœur et les plugins genericobject et formcreator. Ne laissez aucun service Nu.Validator accessible depuis Internet et passez à 26.12.22. Pour CAREL, retirez l&#39;interface de l&#39;accès Internet, appliquez le correctif et cherchez des connexions privilégiées depuis des IP inconnues.</p></div>
-<details class="sources">
-<summary>Sources (3)</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" rel="noopener nofollow">CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach</a> <span class="feed">The Hacker News</span></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15175" rel="noopener nofollow">CVE-2020-15175 — Teclib GLPI Files or Directories Accessible to External Parties Vulnerability</a> <span class="feed">CISA KEV</span></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149358" rel="noopener nofollow">CVE-2026-149358 — CAREL boss Supervisors Use of Weak Credentials Vulnerability</a> <span class="feed">CISA KEV</span></li>
-</ul>
-</details>
+<article id="synlab-france-cyberattaque-donnees-sante" class="topic t-leak">
+<h3><span class="pill" aria-hidden="true"></span>SYNLAB France confirme une cyberattaque : données de santé et numéros de Sécurité sociale</h3>
 
-</article>
-
-<article id="google-gemini-4-code-vole" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Google confirme le vol de code de Gemini 4 Hydrogen et Carbon dans un environnement de test</h3>
-
-<p>Google a indiqué mardi qu&#39;un attaquant inconnu a exploité une faille liée à un identifiant d&#39;employé pour entrer dans un environnement cloud de test autonome hébergeant des modèles Gemini. L&#39;intrusion a eu lieu les 24 et 25 décembre 2026. Il a copié du code de deux modèles, Gemini 4 Hydrogen et Gemini 4 Carbon. Google dit avoir bloqué l&#39;accès et ne voir aucun signe de falsification des modèles, de complicité interne ni d&#39;accès aux données de clients, d&#39;utilisateurs ou d&#39;entraînement. Rien n&#39;indique non plus un accès à d&#39;autres modèles, dont les prochains non publiés. Google ne détaille ni la nature de la faille, ni ce qui a été exfiltré, ni l&#39;auteur. Il enquête avec les forces de l&#39;ordre et place l&#39;incident dans une série de tentatives d&#39;accès, de distillation ou d&#39;exfiltration visant les modèles d&#39;IA de Google et d&#39;autres sociétés.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pas d&#39;action directe pour les clients : Google écarte toute atteinte à leurs données. Le cas rappelle qu&#39;un environnement de test isolé, accessible par un seul identifiant employé, suffit pour exfiltrer des actifs critiques. Vérifiez la portée et la durée de vie des identifiants dans vos environnements non production.</p></div>
+<p>Selon FrenchBreaches, repris par DataBreaches.net, SYNLAB France, qui exploite près de 400 laboratoires d&#39;analyses médicales, confirme avoir subi une cyberattaque. Dans une communication officielle du 29 décembre 2026, le réseau appelle ses patients à la vigilance. Les données concernées incluraient des données de santé, des adresses, des numéros de Sécurité sociale et des informations bancaires. Nous ne disposons que d&#39;un extrait : le nombre de patients touchés, la date de l&#39;intrusion et le vecteur d&#39;attaque ne sont pas précisés.</p>
+<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Pour les patients et les entreprises qui travaillent avec des laboratoires, le risque principal est l&#39;hameçonnage ciblé, qui s&#39;appuie sur des données médicales réelles. Méfiez-vous des messages qui évoquent des analyses ou demandent des coordonnées bancaires. Attendez l&#39;information complète du laboratoire.</p></div>
 <details class="sources">
 <summary>Sources (1)</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" rel="noopener nofollow">Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack</a> <span class="feed">The Hacker News</span></li>
-</ul>
-</details>
-
-</article>
-
-<article id="canal-plus-isoskele-fuite-donnees-abonnes" class="topic t-leak">
-<h3><span class="pill" aria-hidden="true"></span>Canal&#43; prévient ses abonnés : fuite de coordonnées chez le prestataire Isoskèle</h3>
-
-<p>Canal&#43; écrit à ses abonnés qu&#39;un incident de sécurité chez Isoskèle, prestataire qui met à jour leurs coordonnées, a pu exposer nom, prénom, adresse postale, e-mail et numéro de téléphone. Selon Canal&#43;, données bancaires, identifiants et mots de passe ne sont pas concernés. Le groupe a notifié la CNIL. Le courriel ne précise ni le nombre d&#39;abonnés ni la date de l&#39;intrusion. Selon Frandroid, Isoskèle, filiale de La Poste, est visée par une attaque revendiquée le 22 décembre par le groupe de rançongiciel Brain Cipher, qui annonce environ 500 Go de fichiers et un ultimatum au 12 janvier 2027 ; Cyberattaque.org n&#39;a pas pu vérifier ce contenu. Le département de la Seine-Saint-Denis a été averti dès le 16 décembre du vol de données de bénéficiaires d&#39;aides sociales, et l&#39;aéroport de Nice a confirmé l&#39;exposition de données de clients.</p>
-<div class="why"><p class="why-title">Pourquoi c'est important</p><p>Le risque principal est l&#39;hameçonnage ciblé, avec nom, adresse et téléphone réels. Sensibilisez vos équipes et vos proches aux faux courriers, SMS et appels de Canal&#43;. Si votre organisation est cliente d&#39;Isoskèle, demandez au prestataire le périmètre exact et ce qui concerne vos fichiers.</p></div>
-<details class="sources">
-<summary>Sources (2)</summary>
-<ul>
-<li><a href="https://www.frandroid.com/culture-tech/securite-applications/3380189_piratage-de-canal-voici-les-donnes-qui-ont-ete-volees" rel="noopener nofollow">Piratage de Canal&#43; : voici les données qui ont été volées</a> <span class="feed">Frandroid (pannes)</span></li>
-<li><a href="https://www.universfreebox.com/article/603548/canal-alerte-par-mail-ses-abonnes-certaines-donnees-personnelles-ont-pu-tomber-entre-de-mauvaises-mains" rel="noopener nofollow">Canal&#43; alerte par mail ses abonnés, certaines données personnelles ont pu tomber entre de mauvaises mains</a> <span class="feed">Univers Freebox</span></li>
+<li><a href="https://databreaches.net/2026/12/30/synlab-hacked-medical-banking-data-and-social-security-numbers-stolen/" rel="noopener nofollow">SYNLAB hacked: medical, banking data and Social Security numbers stolen</a> <span class="feed">DataBreaches.net</span></li>
 </ul>
 </details>
 
@@ -210,67 +202,77 @@
 
 <details class="transcript">
 <summary>Transcription</summary>
-<p><strong>Camille</strong> <em>(relaxed, warm morning greeting)</em> : Salut et bienvenue dans La veille, on est le mercredi 30 décembre 2026. Au programme aujourd&#39;hui : Citrix, un vieux bug glibc qui donne root, Apache, Ansible Galaxy, Google, et une bonne nouvelle côté Kubernetes.</p>
-<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Une bonne nouvelle, il faut la chérir, parce que le reste est assez chargé. On commence par Citrix ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Allez. Citrix a prévenu ses clients que quelqu&#39;un est entré le 24 décembre dans la production de Citrix Endpoint Management cloud, l&#39;ancien XenMobile, et a copié des données clients. Le point d&#39;entrée, c&#39;est un serveur compromis via la CVE 2026 tiret 90436, une faille d&#39;Apache Axis 1.4, un composant obsolète.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et ce qui a été copié, c&#39;est quoi ? Juste des noms et des mails ?</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Non, et c&#39;est ça le problème. Il y a noms, e-mails, numéros de mobile, historiques de localisation des appareils. Mais aussi des identifiants, des jetons, des certificats et des clés. Citrix dit traiter tous les secrets stockés comme exposés.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Aïe. Donc si t&#39;es client, tu fais tourner tout : jetons, clés d&#39;API, certificats, identifiants Active Directory et Entra ID provisionnés, mots de passe Wi-Fi et VPN des politiques. Et tu audites depuis le 24.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Voilà. Citrix a reconstruit le service sur de nouveaux serveurs et fait tourner ses propres secrets. On ne sait pas combien de clients sont touchés, ni qui est derrière. Et côté sur site, XenMobile Server n&#39;est pas touché par la brèche cloud, mais la même faille a été exploitée contre des serveurs non patchés. Là, il y a un correctif.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Et la même faille avait déjà été chaînée avec un zero-day N-central contre des serveurs N-able le mois dernier. La CISA l&#39;avait mise au catalogue des failles exploitées dès le 18 novembre. Donc perso, si t&#39;as du XenMobile sur site, tu patches aujourd&#39;hui.</p>
-<p><strong>Camille</strong> <em>(transition, relaxed)</em> : Bon, on passe à un truc qui m&#39;a fait sourire jaune : un bug de glibc vieux de 26 ans qui donne root.</p>
-<p><strong>Max</strong> <em>(surprised)</em> : Vingt-six ans ? Sur toutes les distributions ?</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Des chercheurs de Wakefield ont lancé su avec la langue en allemand et la variable OUTPUT_CHARSET réglée sur UTF-7. Le message d&#39;erreur s&#39;est mis à afficher des données au-delà de la fin du message. La variable date d&#39;août 1999, elle est lue même dans un programme setuid, et elle n&#39;est pas dans la liste des variables supprimées. Elle y est toujours absente dans glibc 2.44.</p>
-<p><strong>Max</strong> <em>(curious)</em> : Et pourquoi UTF-7 casse la chaîne ?</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Le convertisseur encode l&#39;octet nul en Base64, donc la chaîne n&#39;est plus terminée. Ça donne d&#39;abord une lecture hors limites, puis, selon eux, une chaîne de format contrôlée par l&#39;attaquant passée à fprintf.</p>
-<p><strong>Max</strong> <em>(amused, incredulous)</em> : Et ils disent que leurs agents IA ont écrit l&#39;exploit pour quelques centimes, avec un shell root sur Debian, Ubuntu, RHEL, Fedora, Amazon Linux et Arch.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : Oui. Ils disent avoir aidé glibc à corriger, mais que la plupart des systèmes restent vulnérables. Attention, l&#39;article est tronqué : pas de CVE ni de versions corrigées. Donc on surveille les avis de sa distribution.</p>
-<p><strong>Max</strong> <em>(calm)</em> : C&#39;est une élévation locale, donc en attendant, on limite les comptes locaux non fiables et les conteneurs qui partagent des binaires setuid.</p>
-<p><strong>Camille</strong> <em>(transition)</em> : Et de l&#39;autre côté, Apache Software Foundation, qui s&#39;est fait entrer dedans.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Oui, un intrus a accédé à des systèmes internes, à des sauvegardes et aux identifiants stockés dedans. Identifié le 8 décembre. L&#39;entrée, c&#39;était la démo publique d&#39;Apache Syncope, qui donnait aux visiteurs des identifiants administrateur.</p>
-<p><strong>Camille</strong> <em>(amused, incredulous)</em> : Attends, la démo donnait un compte admin à tout le monde, et un connecteur présent par défaut permet d&#39;exécuter des commandes sur le serveur ?</p>
-<p><strong>Max</strong> <em>(dry humor)</em> : Exactement, c&#39;est la CVE 2026 tiret 149407, notée 7,2. Ça fait mal comme combo. L&#39;ASF a coupé la démo et remplacé les identifiants. Elle ne croit pas que le code source ou les releases soient touchés, mais l&#39;avis ne dit pas si des données ont été copiées.</p>
-<p><strong>Camille</strong> <em>(calm, explaining)</em> : Si tu exploites Syncope : passe en 4.1.5 ou 4.2.0, sorties le 18 décembre. Vérifie que le JAR du connecteur ConnId CMD n&#39;est pas dans le répertoire des bundles, même après mise à jour, et redémarre tous les Core. Et les 3.0.x et 4.0.x n&#39;ont pas de correctif propre, donc migration obligatoire.</p>
-<p><strong>Max</strong> <em>(relaxed)</em> : Et ces versions corrigent 24 failles au total, donc lisez les autres avis.</p>
-<p><strong>Camille</strong> <em>(transition)</em> : Dans la série des agents IA, UI-TARS de ByteDance.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : La CVE 2026 tiret 81735, CVSS 10. Les serveurs MCP en mode HTTP écoutent sur toutes les interfaces, sans authentification, alors que la doc dit localhost. Et n&#39;importe qui peut exécuter des commandes shell avec les droits de l&#39;utilisateur.</p>
-<p><strong>Camille</strong> <em>(surprised)</em> : Et le correctif ?</p>
-<p><strong>Max</strong> <em>(explaining)</em> : C&#39;est le pire : ByteDance a corrigé le code sur GitHub le 1er juillet, mais ne l&#39;a jamais publié sur npm. Puis le projet a été archivé le 9 novembre. Donc mcp-http-server en 1.2.4 et les deux paquets agent-infra restent vulnérables. Et la source GitHub porte le même numéro 1.2.4, ce qui prête à confusion.</p>
-<p><strong>Camille</strong> <em>(serious)</em> : VulnCheck l&#39;a ajoutée à son KEV le 26 décembre après des tentatives sur son réseau canari. Et il y a une seconde faille, un DNS rebinding noté 9,6, corrigée ni dans le code ni sur npm. Pluto Security n&#39;a eu aucune réponse de ByteDance.</p>
-<p><strong>Max</strong> <em>(calm)</em> : Donc : tu retires les paquets, ou tu passes en mode stdio, ou tu isoles du réseau. Et si une machine était exposée, tu renouvelles clés SSH, identifiants cloud et jetons.</p>
-<p><strong>Camille</strong> <em>(transition)</em> : On enchaîne avec la suite d&#39;Ansible Galaxy, tu te souviens, la compromission d&#39;hier ?</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Oui, et on a du détail. Galaxy est hors ligne depuis le 26 décembre. Selon la société Lava, l&#39;attaque sur la production remonte au 7 décembre et exploite un zero-day. Le code d&#39;une collection téléversée pouvait s&#39;exécuter pendant la collecte de sa documentation, et en cas d&#39;échec, la sortie finissait dans un journal public.</p>
-<p><strong>Camille</strong> <em>(surprised)</em> : Donc les secrets finissent dans des logs publics. Il y avait quoi ?</p>
-<p><strong>Max</strong> <em>(serious)</em> : Lava a trouvé 31 jetons d&#39;API Galaxy, 62 jetons GitHub, le mot de passe de la base de production et une paire de clés AWS. Donc des identifiants administrateur. Ils ont compté 14 envois en moins de 20 minutes.</p>
-<p><strong>Camille</strong> <em>(thoughtful)</em> : On sait si des collections ont été modifiées ?</p>
-<p><strong>Max</strong> <em>(calm)</em> : On l&#39;ignore. StepSecurity a examiné 1 026 versions publiées entre le 7 et le 26 décembre, sans modification malveillante, mais seulement sur la base de miroirs publics. Red Hat a désactivé l&#39;étape de documentation le 27, fait la rotation des identifiants et mis fin aux sessions.</p>
-<p><strong>Camille</strong> <em>(concerned)</em> : Et Lava pense que les registres auto-hébergés, Private Automation Hub et Galaxy NG, sont probablement exposés, parce qu&#39;ils partagent le composant d&#39;import. Donc compare tes collections téléchargées depuis le 7 décembre, et épingle versions et checksums.</p>
-<p><strong>Max</strong> <em>(transition)</em> : Autre suite : la CISA a ajouté quatre failles à son catalogue KEV mardi, dont celle de Nu.Validator, derrière l&#39;intrusion du W3C dont on avait parlé.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : La CVE 2026 tiret 161211, notée 9,8. Un attaquant non authentifié fournit un schéma malveillant à un service de vérification et exécute des commandes. Correction en 26.12.22. Il ne faut surtout pas laisser ce service accessible depuis Internet.</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Les trois autres : deux sur GLPI, la CVE 2020 tiret 15175, qui supprime le .htaccess protégeant le répertoire de fichiers, corrigée en 9.5.2, et la CVE 2026 tiret 52728 dans le plugin genericobject, une injection de code PHP corrigée en 2.14.15. La CISA l&#39;a vue chaînée à une faiblesse d&#39;autorisation pour une exécution de code sans authentification. Un chercheur la lie à une XSS du plugin formcreator.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Et la dernière, CAREL boss, CVE 2026 tiret 149358, 9,3 : identifiants prévisibles d&#39;un compte privilégié, corrigée en Service Pack 1.15.0. CAREL dit l&#39;avoir vue exploitée en zero-day en novembre. Donc interface hors Internet, correctif, et on cherche des connexions privilégiées depuis des IP inconnues.</p>
-<p><strong>Max</strong> <em>(transition)</em> : Côté fuites, Google confirme un vol de code de Gemini 4.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Un attaquant inconnu a exploité une faille liée à un identifiant d&#39;employé pour entrer dans un environnement cloud de test autonome hébergeant des modèles Gemini, les 24 et 25 décembre. Il a copié du code de Gemini 4 Hydrogen et Gemini 4 Carbon.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Google dit avoir bloqué l&#39;accès, et ne voit aucun signe de falsification, de complicité interne ni d&#39;accès aux données clients ou d&#39;entraînement. Mais pas de détail sur la faille, ni sur ce qui a été exfiltré.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Moi ce que j&#39;en retiens : un seul identifiant sur un environnement de test, et ça suffit. Alors regarde la portée et la durée de vie des identifiants dans tes environnements hors production.</p>
-<p><strong>Max</strong> <em>(transition)</em> : Et en France, Canal&#43; prévient ses abonnés.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Un incident chez Isoskèle, prestataire qui met à jour leurs coordonnées, a pu exposer nom, prénom, adresse postale, e-mail et téléphone. Pas de données bancaires, ni d&#39;identifiants ou de mots de passe, selon Canal&#43;. La CNIL est notifiée.</p>
-<p><strong>Max</strong> <em>(concerned)</em> : Selon Frandroid, Isoskèle, filiale de La Poste, est visée par une attaque revendiquée le 22 décembre par Brain Cipher, qui annonce environ 500 Go de fichiers et un ultimatum au 12 janvier 2027. Cyberattaque.org n&#39;a pas pu vérifier. La Seine-Saint-Denis a été prévenue dès le 16 décembre, et l&#39;aéroport de Nice a confirmé l&#39;exposition de données de clients.</p>
-<p><strong>Camille</strong> <em>(calm)</em> : Le risque principal, c&#39;est l&#39;hameçonnage ciblé avec de vraies coordonnées. Donc prudence sur les faux courriers, SMS et appels de Canal&#43;.</p>
-<p><strong>Max</strong> <em>(transition)</em> : Dernière suite : Springer Nature.</p>
-<p><strong>Camille</strong> <em>(explaining)</em> : Les sites affichent une erreur 503 depuis le 24 décembre. Le 25, l&#39;éditeur a parlé sur LinkedIn d&#39;un incident de cybersécurité, avec fermeture de services pendant l&#39;enquête et aucun signe de piratage de données d&#39;utilisateurs à ce stade. Plus de 3 000 revues sont concernées, même si on ignore si chacune est touchée.</p>
-<p><strong>Max</strong> <em>(thoughtful)</em> : Plus de cinq jours de panne. Certains articles restent accessibles en prépublication sur arXiv ou la Wayback Machine, hors articles payants. Et l&#39;éditeur promet un retour progressif cette semaine, sans date. Pour les équipes de recherche, prévois des sources de repli.</p>
-<p><strong>Camille</strong> <em>(upbeat)</em> : Allez, on finit sur la bonne nouvelle : Kubernetes 1.38.</p>
-<p><strong>Max</strong> <em>(curious, upbeat)</em> : Oui ! Le goulot d&#39;étranglement des grands clusters n&#39;est plus etcd mais le ramasse-miettes Go de kube-apiserver. Mettre à jour un objet, ça veut dire décoder, convertir, fusionner et réencoder l&#39;objet entier, avec jusqu&#39;à 150 fois plus d&#39;octets alloués que sa taille.</p>
-<p><strong>Camille</strong> <em>(impressed)</em> : Et les résultats ?</p>
-<p><strong>Max</strong> <em>(explaining)</em> : Les octets alloués par requête baissent de 30 %, de 40 % pour update et patch, et de 73 % pour watch. Le plafond sain d&#39;écriture sur les Pods passe de 1 800 à 4 800 requêtes par seconde, soit 2,7 fois plus, et le CPU de l&#39;API server baisse de 54 % à 1 000 par seconde, sans toucher à etcd.</p>
-<p><strong>Camille</strong> <em>(relaxed)</em> : Et ça arrive sans réglage, avec la montée en 1.38. Ça rappelle qu&#39;augmenter GOGC ou ajouter des réplicas ne règle pas le problème. Mesure la taille de tes objets Pod.</p>
-<p><strong>Max</strong> <em>(relaxed, warm)</em> : Voilà pour aujourd&#39;hui. Patchez, faites tourner vos secrets, et prenez soin de vous.</p>
-<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Merci d&#39;avoir écouté La veille. À demain !</p>
+<p><strong>Camille</strong> <em>(relaxed, warm)</em> : Salut à tous, bienvenue dans La veille. On est le jeudi 31 décembre 2026, dernier jour de l&#39;année. Au programme : du NetScaler, de la cryptographie qui tremble, un pare-feu IPv6 contourné, et pas mal de fuites.</p>
+<p><strong>Max</strong> <em>(relaxed, amused)</em> : Salut Camille. Dernier jour de l&#39;année et les attaquants ne prennent pas de vacances. On commence par Citrix NetScaler ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Allez. Selon SOCRadar, le 24 décembre, une campagne a visé 9 337 endpoints NetScaler dans 69 pays. Elle ciblait la CVE 2026 tiret 19490, un contournement d&#39;authentification noté 9,3, corrigé par Citrix en août.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et ça donne quoi, concrètement ? Parce que 9 000 endpoints, ça fait beaucoup, mais combien étaient vraiment vulnérables ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : 98 seulement. Mais sur ces 98, 94 ont renvoyé un cookie de session valide en huit secondes.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Attends, huit secondes ? Donc quasiment tous ceux qui n&#39;étaient pas patchés sont tombés.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Oui. Et SOCRadar a retrouvé un répertoire public de l&#39;opérateur, avec les résultats de scan, les scripts, les journaux et un rapport en russe. Sur six passerelles, il a essayé d&#39;obtenir root avec la CVE 2026 tiret 88771, sans succès. Il a aussi écrit un script pour la CVE 2026 tiret 88772, un dépassement mémoire dans le DTLS, et testé quatre autres failles dont Citrix Bleed 2.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Et on sait qui c&#39;est ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Non, ni l&#39;auteur ni ses motivations. Par contre, le rythme et le style du rapport évoquent, selon SOCRadar, un agent d&#39;IA. Les exploits étaient publics et le correctif avait quatre mois.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Moralité, perso, quand c&#39;est exposé, on patche. Une machine sans intérêt particulier sera trouvée quand même, puisque le scan teste chaque adresse d&#39;une liste. Vérifiez aussi les correctifs d&#39;août et de fin septembre, et cherchez des sessions ou des fichiers suspects.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Dans la même veine, un contournement de pare-feu côté noyau Linux. Ça s&#39;appelle BunkerBuster, la CVE 2026 tiret 157642, trouvée par Ikotas Labs dans Netfilter.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Je t&#39;écoute, c&#39;est quoi le principe ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Quand le noyau réassemble un paquet IPv6 avec certaines extensions d&#39;en-tête, il peut enregistrer une mauvaise position de l&#39;en-tête de transport. Le pare-feu voit alors un port autorisé, alors que la pile TCP lit le vrai port de destination.</p>
+<p><strong>Max</strong> <em>(amused)</em> : Donc le pare-feu regarde au mauvais endroit, et la pile TCP, elle, lit le bon. Joli.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Sur Ubuntu 24.04 LTS, une règle ip6tables bloquait le port 2222. Ils ont quand même obtenu la bannière OpenSSH puis une connexion. Presque toutes les distributions sont potentiellement touchées, mais il faut que des paquets IPv6 fragmentés venant d&#39;Internet atteignent l&#39;hôte.</p>
+<p><strong>Max</strong> <em>(calm)</em> : Et les correctifs ?</p>
+<p><strong>Camille</strong> <em>(calm, explaining)</em> : Dans Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10 et 7.4, et les distributions doivent les rétroporter. En attendant, on peut désactiver IPv6 par sysctl, mais Red Hat avertit que ça peut casser des services.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Moi je mettrais plutôt un filtrage en amont, comme un groupe de sécurité chez le fournisseur. Désactiver IPv6, c&#39;est un pis-aller coûteux.</p>
+<p><strong>Camille</strong> <em>(serious, curious)</em> : Gros morceau maintenant : cinq agences américaines, l&#39;ODNI, l&#39;ONCD, la NSA, la CISA et le NIST, ont publié mercredi une déclaration commune sur la cryptographie.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Cinq agences d&#39;un coup ? Qu&#39;est-ce qu&#39;elles disent ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Que des laboratoires d&#39;IA ont partagé des résultats qui menacent une partie de la cryptographie à clé publique classique. Anthropic et OpenAI confirment avoir découvert indépendamment des faiblesses en testant des modèles non publiés. Selon elles, ça touche les fondements mathématiques, pas les logiciels.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Et c&#39;est quoi qui est visé ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : DSA, les groupes Diffie-Hellman dépréciés IKE 22, 23 et 24, la cryptographie sur couplages, et les courbes sur corps premier autres que P-384 ou P-521. Donc P-256 et Ed25519 y passent. Les trois premières familles sont jugées les plus vulnérables, à traiter immédiatement.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Ed25519, c&#39;est ce que j&#39;ai sur la moitié de mes clés SSH.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Oui, et P-256 sert à beaucoup de certificats TLS. Mais attention : la déclaration n&#39;explique pas l&#39;attaque, n&#39;indique pas sa faisabilité, ne signale aucune exploitation, et ne mentionne pas RSA. Elle recommande de migrer vers les standards post-quantiques du NIST.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc beaucoup de flou, mais une échéance concrète : Google a annoncé que Chrome bloquera dès le 15 mars 2027 les certificats dont une AC de la chaîne utilise une clé ECDSA P-256.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Voilà. Donc inventaire de vos usages, en priorité sur les systèmes exposés ou à longue durée de confidentialité, et un coup d&#39;œil à vos AC internes si elles émettent des certificats de confiance publique.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : On enchaîne avec du patch : Ubiquiti a corrigé dix failles dans UniFi OS.</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Les deux plus graves, CVE 2026 tiret 162355 et 162356, sont notées 9,6. Un attaquant réseau peu privilégié peut obtenir des informations servant à modifier des comptes dans un annuaire externe. Il y a aussi la CVE 2026 tiret 162357, à 9,0, un défaut d&#39;isolation de session qui permet sous conditions de contourner l&#39;authentification.</p>
+<p><strong>Max</strong> <em>(curious)</em> : Et les versions ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : 6.1.13 ou plus pour Cloud Keys, NVR, NAS, Dream Machines, Dream Routers, Dream Wall, Cloud Gateways et Enterprise Firewalls. 5.2.18 pour Express 7, et 6.0.27 pour UniFi OS Server. Aucune exploitation connue pour l&#39;instant.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Ça, c&#39;est typiquement le matériel des petites structures et des homelabs. Mettez à jour, surtout si l&#39;interface est joignable depuis un réseau pas maîtrisé.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Place aux suites. Tu te souviens de HaloPSA et de Halo2Shell, dont on parlait mardi ?</p>
+<p><strong>Max</strong> <em>(curious)</em> : Oui, l&#39;exploitation sur les instances auto-hébergées non patchées. Il y a du nouveau ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Lupovis rapporte qu&#39;un agent d&#39;IA nommé Numa, attribué à un opérateur russophone, sondait déjà l&#39;API des tickets le 3 décembre. Il créait des tickets anonymes avec des titres comme numa pentest probe, et il a rejoué la documentation OpenAPI publique, 1 506 requêtes, avec 48 réponses obtenues sans connexion.</p>
+<p><strong>Max</strong> <em>(surprised)</em> : Donc 24 jours avant la divulgation. Il a réussi à aller plus loin ?</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Il a tenté de fabriquer un jeton pour l&#39;utilisateur 1 et de casser le secret HS256, sans succès. Lupovis n&#39;a pas de preuve qu&#39;il connaissait Halo2Shell et pense qu&#39;il a trouvé le point d&#39;entrée seul. Autre nouveauté : Halo a classé une seconde faille, la CVE 2026 tiret 160778, notée 9,2, un défaut d&#39;autorisation sur le vote des articles de la base de connaissances.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Donc si tu auto-héberges, la fenêtre d&#39;exposition a commencé bien avant le 28 décembre. Après la mise à jour, cherchez dans les tickets depuis le 1er décembre les mentions de numa ou authorized assessment, et auditez les modèles d&#39;e-mail.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Et Halo a mis ses instances d&#39;essai hors ligne jusqu&#39;au 5 janvier. Deuxième suite : PaperCut. La CISA a ajouté au catalogue KEV la CVE 2026 tiret 94182 dans PaperCut NG/MF, et une faille vCenter, la CVE 2026 tiret 149566.</p>
+<p><strong>Max</strong> <em>(curious)</em> : C&#39;est quoi la faille PaperCut ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Une authentification faible dans la fonction XML-RPC de Release Station. Un attaquant distant non authentifié peut obtenir un jeton valide et accéder à des fonctions protégées. Par contre, les sources ne précisent pas si elle fait partie des failles de l&#39;alerte du 25 décembre, ni du correctif 26.0.8.</p>
+<p><strong>Max</strong> <em>(calm)</em> : Donc dans le doute, on vérifie sa version. Et côté vCenter ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Une injection de commandes dans le workflow sendmail. Il faut un attaquant authentifié avec des droits d&#39;administration et un accès réseau. On n&#39;a que de courts descriptifs de la CISA.</p>
+<p><strong>Max</strong> <em>(relaxed)</em> : Perso, je restreindrais l&#39;accès réseau à l&#39;administration et j&#39;auditerais les comptes admin. Passons aux fuites.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Zoho confirme que des attaquants ont pris le contrôle des comptes de deux employés par ingénierie sociale. L&#39;un a servi à copier des informations du système qui contient les fiches clients.</p>
+<p><strong>Max</strong> <em>(concerned)</em> : Qu&#39;est-ce qui a fuité ?</p>
+<p><strong>Camille</strong> <em>(explaining)</em> : Selon Zoho, pas d&#39;identifiants, pas de numéros de carte ou de compte bancaire, pas de données métier stockées dans les applications. Mais possiblement des noms, fonctions, e-mails, téléphones, infos d&#39;entreprise, détails d&#39;abonnements, factures, paiements, contrats, et des échanges avec les équipes commerciales et le support.</p>
+<p><strong>Max</strong> <em>(thoughtful)</em> : Ça fait un terrain idéal pour des fausses factures crédibles. Le nombre de clients touchés n&#39;est pas indiqué, ni la date d&#39;entrée, ni ce que le second compte a servi à faire.</p>
+<p><strong>Camille</strong> <em>(calm)</em> : Zoho met en garde contre les demandes de changement de coordonnées bancaires. Si t&#39;es client, prévenez la finance : tout changement de compte se confirme par un numéro que vous avez trouvé vous-même.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Autre fuite, beaucoup plus grosse : Oscar Health, un assureur santé, avec trois incidents touchant plus de 8,1 millions de personnes, 8 103 237 selon une déclaration au Texas.</p>
+<p><strong>Camille</strong> <em>(surprised)</em> : Trois incidents ? Détaille.</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Le 23 novembre, ils constatent qu&#39;un compte d&#39;employé a servi à copier des données de membres les 22 et 23. Le 24, ils découvrent des comptes de prestataires de soins créés frauduleusement sur le portail, pour obtenir des infos d&#39;éligibilité et déposer de fausses demandes de remboursement, annulées depuis. Et vers le 12 décembre, des identifiants de prestataires, courtiers et membres, obtenus hors de leurs systèmes, ont servi à se connecter et parfois télécharger des données.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : Et côté données ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Selon les incidents : noms, adresses, dates de naissance, numéros de Sécurité sociale, informations cliniques et détails d&#39;assurance. Les mots de passe concernés sont réinitialisés et les notifications partent depuis le 23 décembre. Oscar ne dit pas si les trois incidents sont liés.</p>
+<p><strong>Camille</strong> <em>(thoughtful)</em> : Le dernier, c&#39;est des identifiants réutilisés, pas une faille logicielle. Rappel classique : MFA, détection de connexions anormales et contrôle des inscriptions de comptes.</p>
+<p><strong>Max</strong> <em>(serious)</em> : Et chez nous, SYNLAB France, qui exploite près de 400 laboratoires d&#39;analyses, confirme une cyberattaque.</p>
+<p><strong>Camille</strong> <em>(concerned)</em> : On a quoi comme infos ?</p>
+<p><strong>Max</strong> <em>(calm)</em> : Peu. Selon FrenchBreaches, repris par DataBreaches.net, une communication officielle du 29 décembre appelle les patients à la vigilance. Les données concernées incluraient santé, adresses, numéros de Sécurité sociale et informations bancaires. Nombre de patients, date et vecteur ne sont pas précisés.</p>
+<p><strong>Camille</strong> <em>(serious)</em> : Le risque principal, c&#39;est l&#39;hameçonnage ciblé avec de vraies données médicales. Méfiez-vous des messages qui parlent d&#39;analyses ou demandent des coordonnées bancaires, et attendez l&#39;information complète du laboratoire.</p>
+<p><strong>Max</strong> <em>(relaxed, upbeat)</em> : On finit sur du positif : Linux 7.5. Linus Torvalds a intégré mardi des correctifs tardifs proposés par Christian Brauner, qui améliorent le passage à l&#39;échelle du compteur de références des dentries.</p>
+<p><strong>Camille</strong> <em>(amused)</em> : Je prends la question naïve : un dentry, c&#39;est quoi ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Une entrée de répertoire en mémoire, et le compteur suit son usage actif. Le gain annoncé atteint 4,2 fois, d&#39;après le titre de Phoronix, sur des processeurs serveur Intel, AMD et ARM.</p>
+<p><strong>Camille</strong> <em>(curious)</em> : Et pourquoi c&#39;était lent avant ?</p>
+<p><strong>Max</strong> <em>(explaining)</em> : Torvalds explique que le modèle lockref datait de 2013 et se comportait comme une mise à jour sous le verrou d_lock du dentry. Le nouveau code sépare ce verrou du comptage, évite cette sérialisation plus lourde, et le patch est plus petit que prévu. Il l&#39;a fusionné vite, même si la fenêtre de fusion était déjà ouverte.</p>
+<p><strong>Camille</strong> <em>(relaxed)</em> : Ça devrait surtout profiter aux machines à nombreux cœurs, comme des hôtes de conteneurs denses. Rien à faire aujourd&#39;hui, juste un signal pour vos benchmarks.</p>
+<p><strong>Max</strong> <em>(warm)</em> : Voilà pour aujourd&#39;hui. Bon réveillon à tous, et patchez avant de trinquer.</p>
+<p><strong>Camille</strong> <em>(warm, amused)</em> : Bonne fin d&#39;année, et à demain pour La veille.</p>
 </details>
 
 <nav class="nav" aria-label="Navigation entre les jours">
-<a class="prev" href="jours/2026-12-29/">← 29 décembre</a>
+<a class="prev" href="jours/2026-12-30/">← 30 décembre</a>
 <a href="archives/">Archives</a>
 
 </nav>
