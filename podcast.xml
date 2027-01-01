@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Thu, 31 Dec 2026 06:05:04 &#43;0000</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 06:04:23 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Tout est coupé, sauf la veille</title>
+<link>https://elohyrr.github.io/veille/jours/2027-01-01/</link>
+<guid isPermaLink="false">ep-2027-01-01</guid>
+<pubDate>Fri, 01 Jan 2027 06:04:23 &#43;0000</pubDate>
+<description>- Mise à jour : la France coupe impots.gouv.fr et suspend des services de France Titres
+- Au moins 18 banques de six pays européens restreignent leurs services en ligne
+- GitHub corrige en urgence une faille du plan de contrôle d&#39;Actions, service dégradé
+- ZeroTier : intrusion via un zero-day présumé de Legacy Central, réseaux à recréer
+- Mise à jour : la CISA classe aussi Trellix HX et quatre failles PaperCut parmi les exploitées
+- Android passe au TLS 1.3 hybride post-quantique X25519MLKEM768 jusqu&#39;en janvier 2027
+- Kubernetes 1.38 : kubectl drain publie DrainInProgress et Drained sur le Node (alpha)
+- Dolibarr, WGDashboard, imagemagick-webui et Linksys RE6700 : quatre failles critiques publiées
+- OVHcloud : erreurs sur l&#39;Object Storage S3 à Paris pendant neuf heures, incident résolu
+https://elohyrr.github.io/veille/jours/2027-01-01/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2027-01-01/veille-2027-01-01.mp3" length="4994091" type="audio/mpeg"/>
+<itunes:duration>00:10:24</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>NetScaler, courbes elliptiques et un noyau qui fuit par IPv6</title>
 <link>https://elohyrr.github.io/veille/jours/2026-12-31/</link>
