@@ -5,9 +5,28 @@
 <link>https://elohyrr.github.io/veille/</link>
 <description>Tech, pannes, failles et fuites — digest quotidien</description>
 <language>fr-fr</language>
-<lastBuildDate>Fri, 01 Jan 2027 06:04:23 &#43;0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 06:05:00 &#43;0000</lastBuildDate>
 <itunes:image href="https://elohyrr.github.io/veille/cover.png"/>
 <itunes:explicit>false</itunes:explicit>
+<item>
+<title>Secrets en fuite, iOS sous pression et Travis CI range ses affaires</title>
+<link>https://elohyrr.github.io/veille/jours/2027-01-02/</link>
+<guid isPermaLink="false">ep-2027-01-02</guid>
+<pubDate>Sat, 02 Jan 2027 06:05:00 &#43;0000</pubDate>
+<description>- Foxit : faille inter-tenants de l&#39;Admin Console, secrets Entra à révoquer
+- d0wnp0ur : un kit d&#39;exploitation iOS 27 testé en conditions réelles via des sites piratés
+- Zapier : accès à Looker par un compte employé, identifiants de Zaps possiblement exposés
+- ProjectDiscovery : nuclei-templates 10.5.6 contient un voleur d&#39;identifiants
+- Mise à jour : la CISA classe Halo2Shell (HaloPSA) comme exploitée, échéance au 3 janvier
+- Anthropic : des titres de conversations Claude envoyés par erreur à Sift pendant plus de deux ans
+- État français : au moins 27 services perturbés par des cyberattaques, selon FrenchBreaches
+- Ministère du Logement : fuite revendiquée visant 13,3 millions de personnes
+- Travis CI fermerait d&#39;ici juillet 2027, selon un fil Hacker News
+https://elohyrr.github.io/veille/jours/2027-01-02/</description>
+<enclosure url="https://github.com/Elohyrr/veille/releases/download/ep-2027-01-02/veille-2027-01-02.mp3" length="5250987" type="audio/mpeg"/>
+<itunes:duration>00:10:56</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
 <item>
 <title>Tout est coupé, sauf la veille</title>
 <link>https://elohyrr.github.io/veille/jours/2027-01-01/</link>
